@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // searchParams を読むページ(/jitsurei・/gokai)は動的描画になり、Next 15 のメタデータのストリーミングで
+  // <title>・description・canonical・robots が <body> に出ていた。Google は <body> の canonical を見ないので、
+  // サチコで /jitsurei?case=… が「重複(正規ページの指定なし)」になっていた(2026-12-10)。全 UA に <head> で返す。
+  htmlLimitedBots: /.*/,
   // 誤解カードのOG画像が同梱フォント(lib/fonts)を読むため、関数バンドルに含める。
   outputFileTracingIncludes: {
     "/gokai/[slug]/opengraph-image": ["./lib/fonts/*.ttf"],

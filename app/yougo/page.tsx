@@ -12,8 +12,8 @@ import { pageMetadata } from "@/lib/seo";
 // 各語は <section id="<slug>"> で、/yougo#<slug> で直接飛べる。
 
 const META_TITLE = "障害年金の用語辞典";
-const DESCRIPTION = "障害年金の手続きや審査で使われる40の用語を、やさしい言葉で確認できます。";
-export const metadata: Metadata = pageMetadata({ title: META_TITLE, description: DESCRIPTION, path: "/yougo" });
+const DESCRIPTION = "障害年金の手続きや審査で使われる40の用語を、やさしい言葉で説明しています。初診日、障害認定日、事後重症請求、現症日、保険料納付要件、日常生活能力の判定、額改定請求、障害状態確認届、支給停止、法定免除など、書類に出てくる言葉の意味をその場で確かめられます。";
+export const metadata: Metadata = pageMetadata({ title: `${META_TITLE}｜書類と審査に出てくる40の言葉`, description: DESCRIPTION, path: "/yougo" });
 
 const CATEGORY_IDS: Record<YougoCategory, string> = {
   "初診日まわり": "cat-shoshinbi",

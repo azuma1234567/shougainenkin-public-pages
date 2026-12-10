@@ -18,7 +18,7 @@ const DESCRIPTION =
 const isPublished = isPublishedInternalPath("/dougu/shorui");
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: TOOLS.shorui.question, description: DESCRIPTION, path: "/dougu/shorui", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/shorui" }),
+  ...pageMetadata({ title: "障害年金の必要書類チェックリスト｜自分に要る書類だけを出して印刷", description: DESCRIPTION, path: "/dougu/shorui", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/shorui" }),
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 

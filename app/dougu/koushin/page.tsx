@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 
-/* 数字の帯。日本年金機構「障害年金業務統計(令和6年度決定分)」(data/stats/gyoumu-toukei-r06.json)。 */
-const renewal = stats.r06["決定区分別件数"]["再認定・合計"];
-const mental = stats.r06["診断書種類別件数・再認定"]["精神障害・知的障害"];
+/* 数字の帯。日本年金機構「障害年金業務統計(令和7年度決定分)」(data/stats/gyoumu-toukei-r07.json)。 */
+const renewal = stats.r07["決定区分別件数"]["再認定・合計"];
+const mental = stats.r07["診断書種類別件数・再認定"]["精神障害・知的障害"];
 
 /* FAQ。答えは /nayami/koushin・/jukyuugo/hataraku と同じ。 */
 const FAQ = [
@@ -37,7 +37,7 @@ const faqLd = faqJsonLd(FAQ.map((f) => ({ question: f.q, answer: f.a })));
 
 const SOURCES = [
   "日本年金機構「障害状態確認届(診断書)が届いたとき」「障害の程度が変わったとき」「年金の決定に不服があるとき」",
-  "日本年金機構「障害年金業務統計(令和6年度決定分)」",
+  "日本年金機構「障害年金業務統計(令和7年度決定分)」・確認日 2026-12-10",
   "確認日: 2026-09-06",
 ];
 
@@ -59,7 +59,7 @@ export default function Page() {
           />
           <h1>{TITLE}</h1>
           <p className="kg-lead">
-            年金証書の「次回診断書提出年月」を入れると、用紙が届く時期、診断書の現症日として使える期間、提出期限が日付で出ます。更新で審査されるのは障害の状態だけで、初診日や納付要件のやり直しではありません。令和6年度の更新{formatCount(renewal["計"] as StatCell)}のうち、そのまま続いたのは{formatPercent(renewal["継続"].pct ?? 0)}。準備は、用紙が届いてからではなく、その1年前から始まります。入力した内容はサーバーへ送らず、この端末の中だけで動きます。
+            年金証書の「次回診断書提出年月」を入れると、用紙が届く時期、診断書の現症日として使える期間、提出期限が日付で出ます。更新で審査されるのは障害の状態だけで、初診日や納付要件のやり直しではありません。令和7年度の更新{formatCount(renewal["計"] as StatCell)}のうち、そのまま続いたのは{formatPercent(renewal["継続"].pct ?? 0)}。準備は、用紙が届いてからではなく、その1年前から始まります。入力した内容はサーバーへ送らず、この端末の中だけで動きます。
           </p>
           <p className="jc-hero-meta jc--kingaku">
             <span className="jc-time">{TOOLS.koushin.time}</span>
@@ -80,7 +80,7 @@ export default function Page() {
               <tr><th scope="row">精神障害・知的障害</th><td className="kg-n">継続 {formatCount(mental["継続"] as StatCell)} に対して 支給停止 {formatCount(mental["支給停止"] as StatCell)}</td></tr>
             </tbody>
           </table>
-          <p className="kg-hintline">100人のうち約97人は、そのまま続いています。出典: 日本年金機構「障害年金業務統計(令和6年度決定分)」。</p>
+          <p className="kg-hintline">100人のうち約97人は、そのまま続いています。出典: 日本年金機構「障害年金業務統計(令和7年度決定分)」。</p>
         </section>
 
         <KoushinTool />

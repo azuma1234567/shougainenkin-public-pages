@@ -14,7 +14,7 @@ const DESCRIPTION =
 const isPublished = isPublishedInternalPath("/dougu/mitate");
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: "等級の目安をしらべる｜国の目安表に、毎日の生活を当てはめる", description: DESCRIPTION, path: "/dougu/mitate", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/mitate" }),
+  ...pageMetadata({ title: "障害年金の等級の目安をしらべる｜精神の等級判定ガイドラインの表", description: DESCRIPTION, path: "/dougu/mitate", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/mitate" }),
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 

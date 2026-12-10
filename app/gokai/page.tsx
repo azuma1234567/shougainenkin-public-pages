@@ -5,7 +5,7 @@ import { GOKAI, GOKAI_CATEGORIES, GOKAI_UPDATED, type GokaiCategory } from "@/da
 import { pageMetadata } from "@/lib/seo";
 
 const TITLE = "障害年金のよくある誤解";
-const DESCRIPTION = "「手帳がないともらえない」「働いていたら無理」など、障害年金でよく信じられている48の誤解を、本当はどうなのかと合わせて確認できます。";
+const DESCRIPTION = `「手帳がないともらえない」「働いていたら無理」「貯金があると通らない」など、障害年金でよく信じられている${GOKAI.length}の誤解を、本当はどうなのか、公的資料の出典つきで1枚ずつ確かめられます。あきらめる前に、自分の思い込みがないか見てください。`;
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/gokai" });
 
 type Props = { searchParams: Promise<{ category?: string }> };
@@ -21,7 +21,7 @@ export default async function GokaiPage({ searchParams }: Props) {
         <div className="p-container hub-reading-width">
           <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: TITLE }]} currentPath="/gokai" />
           <h1>{TITLE}</h1>
-          <p className="p-page-intro">よく信じられている誤解を48枚に分けました。1枚ずつ「本当は」まで読めます。</p>
+          <p className="p-page-intro">よく信じられている誤解を{GOKAI.length}枚に分けました。1枚ずつ「本当は」まで読めます。</p>
           <PageDate updated={GOKAI_UPDATED} />
         </div>
       </header>
@@ -32,7 +32,7 @@ export default async function GokaiPage({ searchParams }: Props) {
             <Link className={category === name ? "is-active" : ""} href={`/gokai?category=${encodeURIComponent(name)}`} key={name}>{name}</Link>
           ))}
         </nav>
-        <div className="gokai-results-head"><h2>{category ?? "全48枚"}</h2><span>{items.length}枚</span></div>
+        <div className="gokai-results-head"><h2>{category ?? `全${GOKAI.length}枚`}</h2><span>{items.length}枚</span></div>
         <div className="gokai-grid">
           {items.map((card) => (
             <Link className="gokai-card" href={`/gokai/${card.slug}`} key={card.slug} data-gokai-slug={card.slug}>

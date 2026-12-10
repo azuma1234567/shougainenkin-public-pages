@@ -1,0 +1,500 @@
+{
+  "年度": "令和7年度",
+  "決定区分別件数": {
+    "新規裁定・合計": {
+      "計": {
+        "value": 144107,
+        "unit": "件",
+        "pct": null
+      },
+      "1級": {
+        "value": 16216,
+        "unit": "件",
+        "pct": 11.3
+      },
+      "2級": {
+        "value": 84391,
+        "unit": "件",
+        "pct": 58.6
+      },
+      "3級": {
+        "value": 27902,
+        "unit": "件",
+        "pct": 19.4
+      },
+      "障害手当金": {
+        "value": 387,
+        "unit": "件",
+        "pct": 0.3
+      },
+      "非該当": {
+        "value": 15211,
+        "unit": "件",
+        "pct": 10.6
+      },
+      "支給": {
+        "value": 128896,
+        "unit": "件",
+        "pct": 89.4,
+        "derived": true
+      }
+    },
+    "新規裁定・障害基礎": {
+      "計": {
+        "value": 88052,
+        "unit": "件",
+        "pct": null
+      },
+      "1級": {
+        "value": 11865,
+        "unit": "件",
+        "pct": 13.5
+      },
+      "2級": {
+        "value": 64619,
+        "unit": "件",
+        "pct": 73.4
+      },
+      "3級": {
+        "value": 0,
+        "unit": "件",
+        "pct": null
+      },
+      "障害手当金": {
+        "value": 0,
+        "unit": "件",
+        "pct": null
+      },
+      "非該当": {
+        "value": 11568,
+        "unit": "件",
+        "pct": 13.1
+      }
+    },
+    "新規裁定・障害厚生": {
+      "計": {
+        "value": 56055,
+        "unit": "件",
+        "pct": null
+      },
+      "1級": {
+        "value": 4351,
+        "unit": "件",
+        "pct": 7.8
+      },
+      "2級": {
+        "value": 19772,
+        "unit": "件",
+        "pct": 35.3
+      },
+      "3級": {
+        "value": 27902,
+        "unit": "件",
+        "pct": 49.8
+      },
+      "障害手当金": {
+        "value": 387,
+        "unit": "件",
+        "pct": 0.7
+      },
+      "非該当": {
+        "value": 3643,
+        "unit": "件",
+        "pct": 6.5
+      }
+    },
+    "再認定・合計": {
+      "計": {
+        "value": 208177,
+        "unit": "件",
+        "pct": null
+      },
+      "継続": {
+        "value": 200818,
+        "unit": "件",
+        "pct": 96.5
+      },
+      "増額改定": {
+        "value": 3304,
+        "unit": "件",
+        "pct": 1.6
+      },
+      "減額改定": {
+        "value": 1871,
+        "unit": "件",
+        "pct": 0.9
+      },
+      "支給停止": {
+        "value": 2184,
+        "unit": "件",
+        "pct": 1.0
+      }
+    },
+    "再認定・障害基礎": {
+      "計": {
+        "value": 119679,
+        "unit": "件",
+        "pct": null
+      },
+      "継続": {
+        "value": 116831,
+        "unit": "件",
+        "pct": 97.6
+      },
+      "増額改定": {
+        "value": 1106,
+        "unit": "件",
+        "pct": 0.9
+      },
+      "減額改定": {
+        "value": 606,
+        "unit": "件",
+        "pct": 0.5
+      },
+      "支給停止": {
+        "value": 1136,
+        "unit": "件",
+        "pct": 0.9
+      }
+    },
+    "再認定・障害厚生": {
+      "計": {
+        "value": 88498,
+        "unit": "件",
+        "pct": null
+      },
+      "継続": {
+        "value": 83987,
+        "unit": "件",
+        "pct": 94.9
+      },
+      "増額改定": {
+        "value": 2198,
+        "unit": "件",
+        "pct": 2.5
+      },
+      "減額改定": {
+        "value": 1265,
+        "unit": "件",
+        "pct": 1.4
+      },
+      "支給停止": {
+        "value": 1048,
+        "unit": "件",
+        "pct": 1.2
+      }
+    }
+  },
+  "診断書種類別件数・新規裁定": {
+    "精神障害・知的障害": {
+      "決定": {
+        "value": 98917,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給": {
+        "value": 89725,
+        "unit": "件",
+        "pct": null
+      },
+      "非該当": {
+        "value": 9192,
+        "unit": "件",
+        "pct": 9.3,
+        "derived": true
+      }
+    },
+    "眼": {
+      "決定": {
+        "value": 2922,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給": {
+        "value": 2773,
+        "unit": "件",
+        "pct": null
+      },
+      "非該当": {
+        "value": 149,
+        "unit": "件",
+        "pct": 5.1,
+        "derived": true
+      }
+    },
+    "聴覚等": {
+      "決定": {
+        "value": 3045,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給": {
+        "value": 2850,
+        "unit": "件",
+        "pct": null
+      },
+      "非該当": {
+        "value": 195,
+        "unit": "件",
+        "pct": 6.4,
+        "derived": true
+      }
+    },
+    "肢体": {
+      "決定": {
+        "value": 24142,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給": {
+        "value": 21707,
+        "unit": "件",
+        "pct": null
+      },
+      "非該当": {
+        "value": 2435,
+        "unit": "件",
+        "pct": 10.1,
+        "derived": true
+      }
+    },
+    "呼吸器疾患": {
+      "決定": {
+        "value": 1013,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給": {
+        "value": 674,
+        "unit": "件",
+        "pct": null
+      },
+      "非該当": {
+        "value": 339,
+        "unit": "件",
+        "pct": 33.5,
+        "derived": true
+      }
+    },
+    "循環器疾患": {
+      "決定": {
+        "value": 4710,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給": {
+        "value": 3924,
+        "unit": "件",
+        "pct": null
+      },
+      "非該当": {
+        "value": 786,
+        "unit": "件",
+        "pct": 16.7,
+        "derived": true
+      }
+    },
+    "腎疾患・肝疾患・糖尿病": {
+      "決定": {
+        "value": 7461,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給": {
+        "value": 6596,
+        "unit": "件",
+        "pct": null
+      },
+      "非該当": {
+        "value": 865,
+        "unit": "件",
+        "pct": 11.6,
+        "derived": true
+      }
+    },
+    "血液・造血器・その他": {
+      "決定": {
+        "value": 6194,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給": {
+        "value": 4319,
+        "unit": "件",
+        "pct": null
+      },
+      "非該当": {
+        "value": 1875,
+        "unit": "件",
+        "pct": 30.3,
+        "derived": true
+      }
+    }
+  },
+  "診断書種類別・大分類・新規裁定": {
+    "精神障害": {
+      "件数": {
+        "value": 98917,
+        "unit": "件",
+        "pct": 66.7,
+        "derived": true
+      },
+      "非該当": {
+        "value": 9192,
+        "unit": "件",
+        "pct": 9.3,
+        "derived": true
+      }
+    },
+    "外部障害": {
+      "件数": {
+        "value": 30109,
+        "unit": "件",
+        "pct": 20.3,
+        "derived": true
+      },
+      "非該当": {
+        "value": 2779,
+        "unit": "件",
+        "pct": 9.2,
+        "derived": true
+      }
+    },
+    "内部障害": {
+      "件数": {
+        "value": 19378,
+        "unit": "件",
+        "pct": 13.1,
+        "derived": true
+      },
+      "非該当": {
+        "value": 3865,
+        "unit": "件",
+        "pct": 19.9,
+        "derived": true
+      }
+    }
+  },
+  "診断書種類別件数・再認定": {
+    "精神障害・知的障害": {
+      "継続": {
+        "value": 161722,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給停止": {
+        "value": 666,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      }
+    },
+    "眼": {
+      "継続": {
+        "value": 3967,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給停止": {
+        "value": 55,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      }
+    },
+    "聴覚等": {
+      "継続": {
+        "value": 3057,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給停止": {
+        "value": 72,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      }
+    },
+    "肢体": {
+      "継続": {
+        "value": 17430,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給停止": {
+        "value": 377,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      }
+    },
+    "呼吸器疾患": {
+      "継続": {
+        "value": 597,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給停止": {
+        "value": 42,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      }
+    },
+    "循環器疾患": {
+      "継続": {
+        "value": 5603,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給停止": {
+        "value": 245,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      }
+    },
+    "腎疾患・肝疾患・糖尿病": {
+      "継続": {
+        "value": 8808,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給停止": {
+        "value": 437,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      }
+    },
+    "血液・造血器・その他": {
+      "継続": {
+        "value": 4230,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      },
+      "支給停止": {
+        "value": 301,
+        "unit": "件",
+        "pct": null,
+        "derived": true
+      }
+    }
+  }
+}

@@ -9,6 +9,8 @@ import { isPublishedInternalPath } from "@/lib/published-links";
 
 const UPDATED = "2026-09-06";
 const TITLE = "年金事務所を探す — 管轄と予約のしかた";
+/* <title> は検索される言葉(どこでもいい・管轄・予約)で。h1 は TITLE のまま */
+const META_TITLE = "障害年金の年金事務所はどこでもいい？｜管轄の調べ方と予約の電話";
 
 const DESCRIPTION =
   "市区町村名を打つと、管轄の年金事務所(電話・住所・機構ページ)が出ます。予約のしかたと電話で言うこと、行く日の持ち物と窓口で聞くことまで1枚に。街角の年金相談センターや市区町村の窓口に出せる場合も。入力内容は送信されません。";
@@ -16,7 +18,7 @@ const DESCRIPTION =
 const isPublished = isPublishedInternalPath("/dougu/madoguchi");
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/dougu/madoguchi", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/madoguchi" }),
+  ...pageMetadata({ title: META_TITLE, description: DESCRIPTION, path: "/dougu/madoguchi", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/madoguchi" }),
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 

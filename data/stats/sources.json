@@ -1,6 +1,18 @@
 {
   "確認日": "2026-09-02",
   "sources": {
+    "gyoumuToukeiR07": {
+      "title": "日本年金機構『障害年金業務統計（令和7年度決定分）』",
+      "url": "https://www.nenkin.go.jp/info/kokaitokei/tokei/shogai/index.files/r07.pdf",
+      "publishedAt": "2026-09",
+      "publishedLabel": "令和8年9月",
+      "checkedAt": "2026-12-10",
+      "notes": [
+        "各表の内訳の合計が決定件数・支給件数の合計と一致することを確かめて転記した(2026-12-10)。",
+        "新規裁定の『非該当』は、国民年金法第30条等の支給要件に該当しない場合を指し、障害の程度以外の理由も含む。書類の不備等による『却下』は別(障害基礎704件、障害厚生686件)。",
+        "診断書種類別件数は、1人が複数の診断書を用いる場合に診断書ごとに計上されるため、決定区分別件数とは一致しない。"
+      ]
+    },
     "gyoumuToukeiR06": {
       "title": "日本年金機構『障害年金業務統計（令和6年度決定分）』",
       "url": "https://www.nenkin.go.jp/info/kokaitokei/tokei/shogai/index.files/r06.pdf",
@@ -39,8 +51,8 @@
     "tenken": {
       "title": "日本年金機構『障害年金の認定状況について』",
       "url": "https://www.nenkin.go.jp/tokusetsu/tenken.html",
-      "publishedAt": "2026-08-31",
-      "checkedAt": "2026-09-02",
+      "publishedAt": "2026-11-30",
+      "checkedAt": "2026-12-10",
       "notes": [
         "進行中の点検であるため、取得日をデータに保持する。"
       ]

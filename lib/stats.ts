@@ -3,6 +3,7 @@ import r03 from "@/data/stats/gyoumu-toukei-r03.json";
 import r04 from "@/data/stats/gyoumu-toukei-r04.json";
 import r05 from "@/data/stats/gyoumu-toukei-r05.json";
 import r06 from "@/data/stats/gyoumu-toukei-r06.json";
+import r07 from "@/data/stats/gyoumu-toukei-r07.json";
 import nintei from "@/data/stats/nintei-chousa-r06.json";
 import tenken from "@/data/stats/tenken.json";
 import sources from "@/data/stats/sources.json";
@@ -15,11 +16,12 @@ export type StatCell = {
 };
 
 export const stats = {
+  r07,
   r06,
   nintei,
   tenken,
   sources,
-  annual: [r02, r03, r04, r05, r06],
+  annual: [r02, r03, r04, r05, r06, r07],
 } as const;
 
 export function formatCount(cell: StatCell) {

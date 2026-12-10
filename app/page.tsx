@@ -95,8 +95,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /* 統計はすべて data/stats から(scripts/verify-stats.mjs がこのファイルに直書きが無いことを見る)。 */
-const newDecisions = stats.r06["決定区分別件数"]["新規裁定・合計"];
-const renewals = stats.r06["決定区分別件数"]["再認定・合計"];
+const newDecisions = stats.r07["決定区分別件数"]["新規裁定・合計"];
+const renewals = stats.r07["決定区分別件数"]["再認定・合計"];
 const renewalStopRate = formatPercent(renewals["支給停止"].pct ?? 0);
 
 /* 入口の「次にやること」6枚(docs/top-2026-09-15-instructions.md §2-2。文言はモックのまま)。
@@ -168,7 +168,7 @@ const misconceptions = [
 
 /* 「ほかの人はどうだったか」の4つ(§2-5)。値は data/stats と SAIKETSU_COUNTS から。 */
 const proofs = [
-  { value: formatPercent(newDecisions["非該当"].pct ?? 0), copy: `新規申請の非該当率(令和6年度・${newDecisions["計"].value.toLocaleString("ja-JP")}件)` },
+  { value: formatPercent(newDecisions["非該当"].pct ?? 0), copy: `新規申請の非該当率(令和7年度・${newDecisions["計"].value.toLocaleString("ja-JP")}件)` },
   { value: `${MENTAL_NON_PAYMENT_CASES}件`, copy: "精神の不支給の内訳。4つの型に分かれる", href: "/columns/fushikyu-85ken" },
   { value: renewalStopRate, copy: `更新で支給停止になる割合(${renewals["計"].value.toLocaleString("ja-JP")}件中)` },
   { value: `${SAIKETSU_COUNTS.all}件`, copy: "結論が分かれた公開裁決。原文PDFつき", href: "/jitsurei" },

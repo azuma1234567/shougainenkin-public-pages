@@ -8,6 +8,7 @@ const r03 = read("gyoumu-toukei-r03.json");
 const r04 = read("gyoumu-toukei-r04.json");
 const r05 = read("gyoumu-toukei-r05.json");
 const r06 = read("gyoumu-toukei-r06.json");
+const r07 = read("gyoumu-toukei-r07.json");
 const nintei = read("nintei-chousa-r06.json");
 const tenken = read("tenken.json");
 const sources = read("sources.json");
@@ -26,10 +27,22 @@ expect("新規裁定 非該当率", newTotal["非該当"].pct, 13.0);
 expect("再認定 合計", renewalTotal["計"].value, 304456);
 expect("精神障害・知的障害の診断書", r06["診断書種類別件数・新規裁定"]["精神障害・知的障害"]["決定"].value, 99386);
 
-const mentalAverage = Math.round([r04, r05, r06].reduce((sum, year) => (
+/* 令和7年度(令和8年9月公表)。/・/suuji・/dougu/koushin はこちらを描く */
+const newR07 = r07["決定区分別件数"]["新規裁定・合計"];
+const renewalR07 = r07["決定区分別件数"]["再認定・合計"];
+expect("R07 新規裁定 合計", newR07["計"].value, 144107);
+expect("R07 新規裁定 内訳の合計", ["1級", "2級", "3級", "障害手当金", "非該当"].reduce((sum, key) => sum + newR07[key].value, 0), 144107);
+expect("R07 非該当率", newR07["非該当"].pct, 10.6);
+expect("R07 再認定 合計", renewalR07["計"].value, 208177);
+expect("R07 再認定 内訳の合計", ["継続", "増額改定", "減額改定", "支給停止"].reduce((sum, key) => sum + renewalR07[key].value, 0), 208177);
+expect("R07 継続率", renewalR07["継続"].pct, 96.5);
+expect("R07 支給停止率", renewalR07["支給停止"].pct, 1.0);
+expect("R07 支給件数(診断書種類別の合計)", Object.values(r07["診断書種類別件数・新規裁定"]).reduce((sum, row) => sum + row["支給"].value, 0), 132568);
+
+const mentalAverage = Math.round([r05, r06, r07].reduce((sum, year) => (
   sum + year["診断書種類別件数・新規裁定"]["精神障害・知的障害"]["決定"].value
 ), 0) / 3);
-expect("精神障害・知的障害 令和4〜6年度平均", mentalAverage, 95173);
+expect("精神障害・知的障害 令和5〜7年度平均", mentalAverage, 99133);
 
 const newSample = nintei["新規裁定・抽出1000件"]["合計"];
 expect("抽出 新規合計", newSample["計"].value, 1000);
@@ -67,8 +80,8 @@ expect("抽出 停止率", renewalSample["支給停止"].pct, 1.0);
 
 expect("点検 不支給事案", tenken["不支給事案"]["令和8年3月31日現在"]["点検済"].value, 14841);
 expect("点検 支給へ変更", tenken["不支給事案"]["令和8年3月31日現在"]["支給へ変更"].value, 444);
-expect("点検 支給事案", tenken["支給事案"]["令和8年8月31日現在"]["点検済"].value, 12918);
-expect("点検 上位等級へ変更", tenken["支給事案"]["令和8年8月31日現在"]["上位等級へ変更"].value, 0);
+expect("点検 支給事案", tenken["支給事案"]["令和8年11月30日現在"]["点検済"].value, 23478);
+expect("点検 上位等級へ変更", tenken["支給事案"]["令和8年11月30日現在"]["上位等級へ変更"].value, 0);
 
 expect("訂正反映", sources.sources.gyoumuToukeiR06.correction, "訂正反映: あり(令和7年10月31日)");
 for (const [name, expected] of Object.entries({
@@ -89,8 +102,8 @@ if (!nonApplicableNote.includes("障害の程度以外の理由も含む")) {
   failures.push({ label: "非該当の定義注記", expected: "障害の程度以外の理由も含む", actual: nonApplicableNote });
 }
 
-const years = [r02, r03, r04, r05, r06].map((year) => year["年度"]);
-expect("年次推移 年度数", years.length, 5);
+const years = [r02, r03, r04, r05, r06, r07].map((year) => year["年度"]);
+expect("年次推移 年度数", years.length, 6);
 
 /* トップの「次にやること」6枚と「ほかの人はどうだったか」(docs/top-2026-09-15-instructions.md §2-5)。
    精神の不支給事案 85件は区分の件数の合計(lib/stats.ts の MENTAL_NON_PAYMENT_CASES と同じ計算) */
@@ -99,12 +112,13 @@ expect("精神 不支給事案 件数", mentalCases, 85);
 expect("再認定 支給停止率", renewalTotal["支給停止"].pct, 1.1);
 /* meta description(9/13 に決めた文言。変えない)とコメントは検査から外し、描画に使う部分だけを見る */
 const topSource = readFileSync(join(root, "app/page.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^const DESCRIPTION = .*$/m, "");
-for (const literal of ["146225", "146,225", "304456", "304,456", "13.0%", "1.1%", "85件"]) {
+for (const literal of ["146225", "146,225", "304456", "304,456", "144107", "144,107", "208177", "208,177", "13.0%", "10.6%", "1.1%", "1.0%", "85件"]) {
   if (topSource.includes(literal)) failures.push({ label: "トップの統計値ハードコード", expected: "data/statsから描画", actual: literal });
 }
 
 const pageSource = readFileSync(join(root, "app/suuji/page.tsx"), "utf8");
 const forbiddenLiterals = [
+  "144107", "144,107", "15211", "15,211", "208177", "208,177", "98917", "98,917",
   "146225", "146,225", "18982", "18,982", "304456", "304,456",
   "99386", "99,386", "95173", "95,173", "75.3", "9681", "9,681",
   "14841", "14,841", "12918", "12,918", "444件"
@@ -120,7 +134,7 @@ if (origin) {
   for (const marker of ["suuji-stat-grid", "suuji-bar-track", "suuji-stacked", "suuji-donut", "suuji-line-chart"]) {
     if (!html.includes(marker)) failures.push({ label: `グラフ ${marker}`, expected: "rendered", actual: "missing" });
   }
-  for (const text of ["146,225件", "87.0%", "99,386件", "304,456件", "75.3%", "14,841件", "444件", "12,918件"]) {
+  for (const text of ["144,107件", "89.4%", "98,917件", "208,177件", "75.3%", "14,841件", "444件", "23,478件"]) {
     if (!html.includes(text)) failures.push({ label: `本文表示 ${text}`, expected: "rendered from data", actual: "missing" });
   }
   if (html.includes("執筆メモ")) failures.push({ label: "執筆メモ", expected: "not rendered", actual: "rendered" });
@@ -128,7 +142,7 @@ if (origin) {
   const top = await fetch(`${origin.replace(/\/$/, "")}/`);
   const topHtml = await top.text();
   expect("/ status", top.status, 200);
-  for (const text of ["13.0%", "146,225件", "1.1%", "304,456件", "85件"]) {
+  for (const text of ["10.6%", "144,107件", "1.0%", "208,177件", "85件"]) {
     if (!topHtml.includes(text)) failures.push({ label: `トップ表示 ${text}`, expected: "rendered from data", actual: "missing" });
   }
 }
