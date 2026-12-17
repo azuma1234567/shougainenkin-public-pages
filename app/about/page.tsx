@@ -15,7 +15,7 @@ import {
   organizationJsonLd,
   pageMetadata,
 } from "@/lib/seo";
-import { ABOUT_VIDEOS_LEAD, ABOUT_VIDEOS_TITLE, PAGE_VIDEOS } from "@/data/videos";
+import { ABOUT_VIDEOS_LEAD, ABOUT_VIDEOS_TITLE, PAGE_VIDEOS, VIDEO_NOTE } from "@/data/videos";
 
 const DESCRIPTION =
   `「${SITE_NAME}」の運営者情報です。サイトの目的、運営者、情報の作り方(監修の有無・訂正の扱い)、広告についての約束、情報の位置づけ、お問い合わせ先をご案内します。`;
@@ -101,9 +101,10 @@ export default function AboutPage() {
       <p>{ABOUT_VIDEOS_LEAD}</p>
       <div className="yt-grid">
         {PAGE_VIDEOS.about.map((video) => (
-          <YouTubeLite key={video.id} id={video.id} title={video.title} thumb={video.thumb} />
+          <YouTubeLite key={video.id} id={video.id} title={video.title} thumb={video.thumb} note={false} />
         ))}
       </div>
+      <p className="yt-note">{VIDEO_NOTE}</p>
 
       <h2>情報の作り方</h2>
 

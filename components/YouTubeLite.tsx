@@ -8,7 +8,8 @@ import { useState } from "react";
 import { VIDEO_NOTE } from "@/data/videos";
 import "./youtube-lite.css";
 
-export default function YouTubeLite({ id, title, thumb }: { id: string; title: string; thumb: string }) {
+/* note: 動画の下の注意書きを出すか。動画を並べるページ(/about)は false にして、並びの下に1回だけ出す */
+export default function YouTubeLite({ id, title, thumb, note = true }: { id: string; title: string; thumb: string; note?: boolean }) {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="yt-lite">
@@ -37,7 +38,7 @@ export default function YouTubeLite({ id, title, thumb }: { id: string; title: s
       </div>
       <figcaption>
         {title}
-        <small className="yt-note">{VIDEO_NOTE}</small>
+        {note ? <small className="yt-note">{VIDEO_NOTE}</small> : null}
       </figcaption>
     </figure>
   );

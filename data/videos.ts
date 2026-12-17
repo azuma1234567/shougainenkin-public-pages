@@ -5,7 +5,8 @@
    - thumb : 再生を押す前に出す絵。サイトの中に置く(public/img/videos/。横 960px の webp)。
              YouTube の絵の住所(i.ytimg.com)は使わない。再生を押すまで、YouTube と通信しないため。
              3本はアプリと同じ絵(kokoro-care の assets/images/thumb_*.jpg)、FY1ZFfIi1Ww は YouTube の絵を1枚もらったもの。
-   どの動画の下にも VIDEO_NOTE を小さく出す(components/YouTubeLite.tsx)。 */
+   どの動画の下にも VIDEO_NOTE を小さく出す(components/YouTubeLite.tsx)。
+   ただし /about は、動画ごとには出さず、動画の並びの下に1回だけ出す。 */
 export type Video = { id: string; title: string; thumb: string };
 
 const VIDEOS = {
@@ -31,4 +32,4 @@ export const PAGE_VIDEOS: Record<"about" | "checkHub" | "checkConsult" | "kizuki
 
 /* /about の見出しと前置き */
 export const ABOUT_VIDEOS_TITLE = "運営者が話している動画";
-export const ABOUT_VIDEOS_LEAD = "運営者が、当事者として自分の体験を話しています。個人の体験です。";
+export const ABOUT_VIDEOS_LEAD = "運営者が、当事者として自分の体験を話しています。";
