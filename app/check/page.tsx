@@ -5,6 +5,8 @@ import { CHECK_PUBLISHED, HUB, PAGES } from "@/data/check/texts";
 import { CHECK_KINDS } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
 import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import YouTubeLite from "@/components/YouTubeLite";
+import { PAGE_VIDEOS } from "@/data/videos";
 import "./check.css";
 
 const PATH = "/check";
@@ -74,6 +76,11 @@ export default function Page() {
             );
           })}
         </ul>
+        {PAGE_VIDEOS.checkHub.map((video) => (
+          <div key={video.id} className="yt-single">
+            <YouTubeLite id={video.id} title={video.title} />
+          </div>
+        ))}
         <p className="ck-note">{HUB.note}</p>
         <p className="ck-nenkin">
           {HUB.nenkinText}

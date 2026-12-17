@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AppStoreBadge from "@/components/AppStoreBadge";
+import YouTubeLite from "@/components/YouTubeLite";
 import { Breadcrumb, Card, CheckIcon, PageDate, SectionHeader } from "@/components/platform/Platform";
 import { AUTHOR_NAME, SITE_URL } from "@/lib/constants";
 import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
 import { pageMetadata } from "@/lib/seo";
 import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
+import { PAGE_VIDEOS } from "@/data/videos";
 
 /* 運営者のもうひとつのアプリの紹介ページ。手本は app/app/page.tsx。
    書いてよいのは、App Store にいま出ている版の説明にある事実だけ(名前・年齢・OS・リンクは lib/kizuki/app.ts)。
@@ -69,6 +71,8 @@ export default function KizukiPage() {
         <p>わたしは、こころの不調を「性格のせいだ」と思いこんだまま、6年を過ごしました。<br />もっと早く、自分の変化に気づけていたら。もっと早く、だれかに相談できていたら。</p>
         <p>このアプリは、当事者のひとりが「あのとき、これが欲しかった」と思うものを、形にしたものです。<br />同じことで後悔する人がひとりでも減りますように。救われますように。</p>
         <p className="kizuki-story-name"><Link href="/about">{AUTHOR_NAME}</Link></p>
+        {/* 運営者の動画(data/videos.ts)。押した人にだけ、YouTube のプレーヤーを読みこむ */}
+        {PAGE_VIDEOS.kizuki.map((video) => <div key={video.id} className="yt-single"><YouTubeLite id={video.id} title={video.title} /></div>)}
       </div></section>
 
       <section className="p-section p-soft-band"><div className="p-container">

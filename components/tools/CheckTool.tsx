@@ -17,6 +17,8 @@ import {
   UTSU_OPTIONAL_INDEX,
   type Band,
 } from "@/data/check/questions";
+import YouTubeLite from "@/components/YouTubeLite";
+import { PAGE_VIDEOS } from "@/data/videos";
 import { APP_CTA, CONTACTS, CONTACTS_TITLE, CONTACTS_YOUNG, CONTACTS_YOUNG_TITLE, PAGES, RESULT, TOOL } from "@/data/check/texts";
 import {
   CHECK_KINDS,
@@ -349,6 +351,12 @@ function NextStep({ over }: { over: boolean }) {
           <ContactList />
         </>
       ) : null}
+      {/* 運営者の動画(data/videos.ts)。印刷には出さない */}
+      {PAGE_VIDEOS.checkConsult.map((video) => (
+        <div key={video.id} className="yt-single ck-noprint">
+          <YouTubeLite id={video.id} title={video.title} />
+        </div>
+      ))}
     </div>
   );
 }

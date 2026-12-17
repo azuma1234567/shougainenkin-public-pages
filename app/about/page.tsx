@@ -15,7 +15,7 @@ import {
   organizationJsonLd,
   pageMetadata,
 } from "@/lib/seo";
-import { ABOUT_VIDEOS, ABOUT_VIDEOS_LEAD, ABOUT_VIDEOS_NOTICE, ABOUT_VIDEOS_TITLE } from "@/data/about-videos";
+import { ABOUT_VIDEOS_LEAD, ABOUT_VIDEOS_TITLE, PAGE_VIDEOS } from "@/data/videos";
 
 const DESCRIPTION =
   `「${SITE_NAME}」の運営者情報です。サイトの目的、運営者、情報の作り方(監修の有無・訂正の扱い)、広告についての約束、情報の位置づけ、お問い合わせ先をご案内します。`;
@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
 
 /* 構造化データは1ページ1つの script にまとめる(docs/seo-aio-2026-09-16-instructions.md の方針)。
    BreadcrumbList・Person・Organization を1つの @graph に入れる。
-   動画は 2026-12-17 に YouTube の4本へ入れかえた(data/about-videos.ts)。公開日などが手元に無いので、VideoObject は書かない。 */
+   動画は YouTube(data/videos.ts)。公開日などが手元に無いので、VideoObject は書かない。 */
 const { "@context": _breadcrumbContext, ...breadcrumb } = breadcrumbJsonLd([
   { name: "トップ", path: "/" },
   { name: "運営者情報", path: "/about" },
@@ -96,15 +96,14 @@ export default function AboutPage() {
         社会保険労務士事務所ではなく、特定の事務所や団体に所属していません。
       </p>
 
-      {/* 運営者の動画(YouTube の4本。data/about-videos.ts)。押した人にだけ、YouTube のプレーヤーを読みこむ */}
+      {/* 運営者の動画(YouTube。どれを出すかは data/videos.ts)。押した人にだけ、YouTube のプレーヤーを読みこむ */}
       <h3>{ABOUT_VIDEOS_TITLE}</h3>
       <p>{ABOUT_VIDEOS_LEAD}</p>
       <div className="yt-grid">
-        {ABOUT_VIDEOS.map((video) => (
+        {PAGE_VIDEOS.about.map((video) => (
           <YouTubeLite key={video.id} id={video.id} title={video.title} />
         ))}
       </div>
-      <p className="yt-notice">{ABOUT_VIDEOS_NOTICE}</p>
 
       <h2>情報の作り方</h2>
 

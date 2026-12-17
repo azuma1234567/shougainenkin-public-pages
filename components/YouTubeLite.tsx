@@ -2,8 +2,10 @@
 
 /* YouTube の軽い埋め込み。はじめは絵(サムネイル)だけを出し、押した人にだけ YouTube のプレーヤーを読みこむ
    (ページを開いただけでは、YouTube のプレーヤーを読みこまない)。
-   JavaScript が動かないときは、絵が YouTube へのふつうのリンクになる。 */
+   JavaScript が動かないときは、絵が YouTube へのふつうのリンクになる。
+   どの動画の下にも、題名と、決まった注意書き(data/videos.ts の VIDEO_NOTE)を出す。 */
 import { useState } from "react";
+import { VIDEO_NOTE } from "@/data/videos";
 import "./youtube-lite.css";
 
 export default function YouTubeLite({ id, title }: { id: string; title: string }) {
@@ -33,7 +35,10 @@ export default function YouTubeLite({ id, title }: { id: string; title: string }
           </a>
         )}
       </div>
-      <figcaption>{title}</figcaption>
+      <figcaption>
+        {title}
+        <small className="yt-note">{VIDEO_NOTE}</small>
+      </figcaption>
     </figure>
   );
 }
