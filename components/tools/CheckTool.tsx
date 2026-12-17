@@ -18,6 +18,7 @@ import {
   type Band,
 } from "@/data/check/questions";
 import YouTubeLite from "@/components/YouTubeLite";
+import CheckShare from "@/components/tools/CheckShare";
 import { PAGE_VIDEOS } from "@/data/videos";
 import { APP_CTA, CONTACTS, CONTACTS_TITLE, CONTACTS_YOUNG, CONTACTS_YOUNG_TITLE, PAGES, RESULT, TOOL } from "@/data/check/texts";
 import {
@@ -299,6 +300,7 @@ export default function CheckTool({ kind }: { kind: CheckKind }) {
               {RESULT.print}
             </button>
             <p>{RESULT.printNote}</p>
+            <CheckShare kind={kind} />
           </div>
 
           <div className="ck-app ck-noprint">

@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
 import CheckTool from "@/components/tools/CheckTool";
 import { MEASURES, STRESS_METER } from "@/data/check/questions";
-import { CHECK_PUBLISHED, CHECK_UPDATED, FOLD, HUB, PAGES } from "@/data/check/texts";
+import { CHECK_UPDATED, FOLD, HUB, PAGES } from "@/data/check/texts";
 import { CHECK_KINDS, isCheckKind, type CheckKind } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
-import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { checkMetadata } from "@/lib/check-seo";
+import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import "../check.css";
 
 type Props = { params: Promise<{ kind: string }> };
@@ -22,10 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kind } = await params;
   if (!isCheckKind(kind)) return {};
   const page = PAGES[kind];
-  return {
-    ...pageMetadata({ title: page.title, description: page.description, path: page.path }),
-    ...(!CHECK_PUBLISHED && { robots: { index: false, follow: false } }),
-  };
+  return checkMetadata({ title: page.title, description: page.description, path: page.path });
 }
 
 const withoutContext = ({ "@context": _c, ...rest }: Record<string, unknown>) => rest;

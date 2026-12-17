@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/platform/Platform";
-import { CHECK_PUBLISHED, HUB, PAGES } from "@/data/check/texts";
+import { HUB, PAGES } from "@/data/check/texts";
 import { CHECK_KINDS } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
-import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { checkMetadata } from "@/lib/check-seo";
+import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd } from "@/lib/seo";
 import YouTubeLite from "@/components/YouTubeLite";
 import { PAGE_VIDEOS } from "@/data/videos";
 import "./check.css";
 
 const PATH = "/check";
 
-export const metadata: Metadata = {
-  ...pageMetadata({ title: HUB.title, description: HUB.description, path: PATH }),
-  ...(!CHECK_PUBLISHED && { robots: { index: false, follow: false } }),
-};
+export const metadata: Metadata = checkMetadata({ title: HUB.title, description: HUB.description, path: PATH });
 
 /* 構造化データは1つにまとめる: このページ(CollectionPage)・3つのチェックの並び(ItemList)・パンくず。 */
 const jsonLd = {
