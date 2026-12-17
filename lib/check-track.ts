@@ -10,5 +10,8 @@ function send(name: string, params: Record<string, string>) {
   window.gtag("event", name, params);
 }
 
+/* 「結果を見る」を押して、結果が出たとき。どのチェックかだけを送る */
+export const trackCheckComplete = (kind: CheckKind) => send("check_complete", { check_kind: kind });
+
 /* 結果の下の「シェアする」。native は端末のシェアの画面 */
 export const trackCheckShare = (kind: CheckKind, method: ShareMethod) => send("check_share", { check_kind: kind, method });

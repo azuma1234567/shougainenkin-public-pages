@@ -19,6 +19,7 @@ import {
 } from "@/data/check/questions";
 import YouTubeLite from "@/components/YouTubeLite";
 import CheckShare from "@/components/tools/CheckShare";
+import { trackCheckComplete } from "@/lib/check-track";
 import { PAGE_VIDEOS } from "@/data/videos";
 import { APP_CTA, CONTACTS, CONTACTS_TITLE, CONTACTS_YOUNG, CONTACTS_YOUNG_TITLE, PAGES, RESULT, TOOL } from "@/data/check/texts";
 import {
@@ -186,6 +187,8 @@ export default function CheckTool({ kind }: { kind: CheckKind }) {
       return;
     }
     setShown(true);
+    /* 計測は「どのチェックか」だけ。点数や答えは送らない(lib/check-track.ts) */
+    trackCheckComplete(kind);
     /* 結果が描かれてから、そこへ動かす。 */
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
