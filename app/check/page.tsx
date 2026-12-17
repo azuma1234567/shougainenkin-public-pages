@@ -1,0 +1,85 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Breadcrumb } from "@/components/platform/Platform";
+import { CHECK_PUBLISHED, HUB, PAGES } from "@/data/check/texts";
+import { CHECK_KINDS } from "@/lib/check";
+import { SITE_URL } from "@/lib/constants";
+import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import "./check.css";
+
+const PATH = "/check";
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title: HUB.title, description: HUB.description, path: PATH }),
+  ...(!CHECK_PUBLISHED && { robots: { index: false, follow: false } }),
+};
+
+/* 構造化データは1つにまとめる: このページ(CollectionPage)・3つのチェックの並び(ItemList)・パンくず。 */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE_URL}${PATH}#webpage`,
+      url: `${SITE_URL}${PATH}`,
+      name: HUB.title,
+      description: HUB.description,
+      inLanguage: "ja",
+      isAccessibleForFree: true,
+      publisher: { "@id": ABOUT_PUBLISHER_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: CHECK_KINDS.map((kind, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: PAGES[kind].cardName,
+          url: `${SITE_URL}${PAGES[kind].path}`,
+        })),
+      },
+    },
+    (({ "@context": _c, ...rest }) => rest)(breadcrumbJsonLd([{ name: "トップ", path: "/" }, { name: HUB.h1, path: PATH }])),
+  ],
+};
+
+export default function Page() {
+  return (
+    <div className="platform ck-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <header className="dougu-hero">
+        <div className="p-container ck-width">
+          <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: HUB.h1 }]} currentPath={PATH} jsonLd={false} />
+          <h1>{HUB.h1}</h1>
+          <p className="ck-lead">{HUB.lead}</p>
+          <ul className="ck-points">
+            {HUB.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      </header>
+
+      <main className="p-container ck-width ck-main">
+        <ul className="ck-cards">
+          {CHECK_KINDS.map((kind) => {
+            const page = PAGES[kind];
+            return (
+              <li key={kind}>
+                <Link className="ck-card" href={page.path}>
+                  <b>{page.cardName}</b>
+                  <small>{page.time}</small>
+                  <span>{page.cardText}</span>
+                  <i>{HUB.cardButton} →</i>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="ck-note">{HUB.note}</p>
+        <p className="ck-nenkin">
+          {HUB.nenkinText}
+          <Link href="/shinsei">{HUB.nenkinLink}</Link>
+        </p>
+      </main>
+    </div>
+  );
+}
