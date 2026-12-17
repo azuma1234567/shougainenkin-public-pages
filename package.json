@@ -29,7 +29,7 @@
     "verify:erabu-batch2": "node scripts/verify-erabu-batch2.mjs",
     "verify:joukyou-okane-batch2": "node scripts/verify-joukyou-okane-batch2.mjs",
     "test:sharoushi": "node --import ./scripts/lib/ts-alias.mjs --test tests/sharoushi-apply.test.mjs tests/sharoushi.test.mjs",
-    "test:app-store-click": "node --import ./scripts/lib/ts-alias.mjs --test tests/app-store-click.test.mjs",
+    "test:app-store-click": "node --import ./scripts/lib/ts-alias.mjs --test tests/app-store-click.test.mjs tests/analytics-host.test.mjs",
     "verify:app-store-click": "node scripts/verify-app-store-click.mjs",
     "test:moushitatesho": "node --import ./scripts/lib/ts-alias.mjs --test tests/wareki.test.mjs tests/moushitatesho-migrate.test.mjs tests/moushitatesho-tel.test.mjs",
     "verify:moushitatesho:layout": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-moushitatesho-layout.mjs",

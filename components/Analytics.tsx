@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { isProductionHostname } from "@/lib/analytics-host";
 import { appStoreClick, type AppStoreClick } from "@/lib/app-store-click";
 import { recordPathname } from "@/lib/nav-from";
 
@@ -164,6 +165,17 @@ function isAutomatedBrowser(): boolean {
   return typeof navigator !== "undefined" && navigator.webdriver === true;
 }
 
+/* 本番の住所で開いているか(lib/analytics-host.ts)。プレビューやローカルでは gtag.js を読み込まず、window.gtag も作らない。
+   window.gtag が無いので、ほかの部品のイベント(lib/sharoushi-track.ts など)も送られない。 */
+function isProductionSite(): boolean {
+  return typeof window !== "undefined" && isProductionHostname(window.location.hostname);
+}
+
+/* page_view もイベントも送らない開き方。 */
+function isExcludedFromAnalytics(): boolean {
+  return isAutomatedBrowser() || !isProductionSite();
+}
+
 export default function Analytics() {
   const pathname = usePathname();
   const [consent, setConsent] = useState<ConsentChoice | null>(null);
@@ -183,7 +195,7 @@ export default function Analytics() {
 
   const configureAnalyticsOnce = useCallback(() => {
     if (analyticsConfiguredRef.current) return;
-    if (isAutomatedBrowser()) return;
+    if (isExcludedFromAnalytics()) return;
 
     initializeGoogleTagQueue();
     if (!window.gtag) return;
@@ -219,7 +231,7 @@ export default function Analytics() {
   useEffect(() => {
     const savedConsent = readConsent();
 
-    if (savedConsent !== "denied" && !isAutomatedBrowser()) {
+    if (savedConsent !== "denied" && !isExcludedFromAnalytics()) {
       initializeGoogleTagQueue();
     }
 
@@ -239,7 +251,7 @@ export default function Analytics() {
 
   /* scroll_depth: パスが変わるたびに送った % を空にし、スクロール・リサイズ・表示直後に測る。 */
   useEffect(() => {
-    if (!pathname || isAutomatedBrowser()) return;
+    if (!pathname || isExcludedFromAnalytics()) return;
     if (scrollDepthSentRef.current.pathname !== pathname) {
       scrollDepthSentRef.current = { pathname, sent: new Set() };
     }
@@ -329,7 +341,7 @@ export default function Analytics() {
        - 中ボタンで新しいタブに開いたとき(auxclick, button 1)も、Cmd/Shift クリックと同じく 1 回数える
        - 最初の page_view を送る前のクリックは pendingEventsRef に貯めて、page_view の直後に送る */
     const trackNextReadClick = (event: MouseEvent) => {
-      if (isAutomatedBrowser() || !window.gtag) return;
+      if (isExcludedFromAnalytics() || !window.gtag) return;
       if (event.type === "auxclick" && event.button !== 1) return;
       if (event.detail > 1) return;
 
@@ -384,7 +396,7 @@ export default function Analytics() {
 
   /* localStorage を読むまでは読み込まない(denied の人に一瞬でも gtag を読ませないため)。
      読むときも描画が終わってから(lazyOnload)。未選択の人にも読むが、LCP の前には走らせない(2026-09-15)。 */
-  if (!isReady || consent === "denied") return null;
+  if (!isReady || consent === "denied" || !isProductionSite()) return null;
 
   return (
     <Script
