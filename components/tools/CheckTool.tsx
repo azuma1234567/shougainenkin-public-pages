@@ -19,7 +19,7 @@ import {
 } from "@/data/check/questions";
 import YouTubeLite from "@/components/YouTubeLite";
 import CheckShare from "@/components/tools/CheckShare";
-import { trackCheckComplete } from "@/lib/check-track";
+import { trackCheckComplete, type CheckLink } from "@/lib/check-track";
 import { PAGE_VIDEOS } from "@/data/videos";
 import { APP_CTA, CONTACTS, CONTACTS_TITLE, CONTACTS_YOUNG, CONTACTS_YOUNG_TITLE, PAGES, RESULT, TOOL } from "@/data/check/texts";
 import {
@@ -315,7 +315,7 @@ export default function CheckTool({ kind }: { kind: CheckKind }) {
               {APP_CTA.button}
             </a>
             <p className="ck-app-more">
-              <Link href={KIZUKI_PATH}>{APP_CTA.more}</Link>
+              <Link href={KIZUKI_PATH} data-check-link={`check_result_${kind}` satisfies CheckLink}>{APP_CTA.more}</Link>
             </p>
           </div>
 

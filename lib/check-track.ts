@@ -15,3 +15,8 @@ export const trackCheckComplete = (kind: CheckKind) => send("check_complete", { 
 
 /* 結果の下の「シェアする」。native は端末のシェアの画面 */
 export const trackCheckShare = (kind: CheckKind, method: ShareMethod) => send("check_share", { check_kind: kind, method });
+
+/* /check と /kizuki をつなぐリンク。リンクに data-check-link を付けると、押したときに
+   components/Analytics.tsx が check_link_click { link } を送る。送るのは、どのリンクかだけ。
+   サイトの中の移動では、どのページから来たかを GA4 に送っていない(最初のページだけ)ので、page_view からは分からない。 */
+export type CheckLink = `kizuki_top_${CheckKind}` | "kizuki_bottom" | `check_result_${CheckKind}` | "check_hub";

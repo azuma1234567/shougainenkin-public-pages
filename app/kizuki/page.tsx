@@ -10,6 +10,7 @@ import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
 import { PAGE_VIDEOS } from "@/data/videos";
 import { CHECK_PUBLISHED, PAGES } from "@/data/check/texts";
 import { CHECK_KINDS } from "@/lib/check";
+import type { CheckLink } from "@/lib/check-track";
 
 /* 運営者のもうひとつのアプリの紹介ページ。手本は app/app/page.tsx。
    書いてよいのは、アプリの版 1.0.3 の要件と画面の下書きにある事実だけ(kokoro-care の docs/要件のまとめ.md
@@ -84,7 +85,7 @@ export default function KizukiPage() {
             <ul>
               {CHECK_KINDS.map((kind) => (
                 <li key={kind}>
-                  <Link href={PAGES[kind].path}>{PAGES[kind].cardName}<span>{PAGES[kind].time}</span></Link>
+                  <Link href={PAGES[kind].path} data-check-link={`kizuki_top_${kind}` satisfies CheckLink}>{PAGES[kind].cardName}<span>{PAGES[kind].time}</span></Link>
                 </li>
               ))}
             </ul>
@@ -127,7 +128,7 @@ export default function KizukiPage() {
           <li>動画を再生するときは、YouTubeに接続します。</li>
         </ul>
         <AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} />
-        {CHECK_PUBLISHED ? <p><Link href="/check">{CHECK_GUIDE.bottomLink}</Link></p> : null}
+        {CHECK_PUBLISHED ? <p><Link href="/check" data-check-link={"kizuki_bottom" satisfies CheckLink}>{CHECK_GUIDE.bottomLink}</Link></p> : null}
         {/* この3ページは共通のわくを通さない別の HTML(lib/kizuki/page.ts)なので、next/link ではなくふつうのリンクにする */}
         <p><a href="/kizuki/privacy">アプリのプライバシーポリシー</a> ／ <a href="/kizuki/terms">アプリの利用規約</a> ／ <a href="/kizuki/support">アプリのサポート</a></p>
         <PageDate updated={SITEMAP_STATIC_DATES[KIZUKI_PATH]} />
