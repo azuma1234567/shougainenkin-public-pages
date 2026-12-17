@@ -17,7 +17,7 @@ import {
   UTSU_OPTIONAL_INDEX,
   type Band,
 } from "@/data/check/questions";
-import { APP_CTA, CONTACTS, CONTACTS_TITLE, PAGES, RESULT, TOOL } from "@/data/check/texts";
+import { APP_CTA, CONTACTS, CONTACTS_TITLE, CONTACTS_YOUNG, CONTACTS_YOUNG_TITLE, PAGES, RESULT, TOOL } from "@/data/check/texts";
 import {
   CHECK_KINDS,
   bandOf,
@@ -69,10 +69,10 @@ function buildGroups(kind: CheckKind, work: boolean): Group[] {
   }));
 }
 
-function ContactList() {
+function Contacts({ list }: { list: { name: string; tel: string; note: string }[] }) {
   return (
     <ul className="ck-contacts">
-      {CONTACTS.map((c) => (
+      {list.map((c) => (
         <li key={c.tel}>
           <a href={`tel:${c.tel.replaceAll("-", "")}`}>
             <b>{c.name}</b>
@@ -82,6 +82,17 @@ function ContactList() {
         </li>
       ))}
     </ul>
+  );
+}
+
+/* 相談先(4つ)と、そのすぐ下に18歳までの方の相談先(2つ)。アプリの SOS の画面と同じ並び。 */
+function ContactList() {
+  return (
+    <>
+      <Contacts list={CONTACTS} />
+      <p className="ck-young">{CONTACTS_YOUNG_TITLE}</p>
+      <Contacts list={CONTACTS_YOUNG} />
+    </>
   );
 }
 

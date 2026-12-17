@@ -70,6 +70,7 @@
 .ck-contacts b { display: block; font-size: var(--text-sm); }
 .ck-tel { display: block; font-size: var(--text-h3); font-weight: 700; color: var(--primary); }
 .ck-contact-note { display: block; font-size: var(--text-note); color: var(--ink-faint); }
+.ck-young { margin: var(--space-2) 0 0 !important; font-size: var(--text-sm); font-weight: 700; }
 .ck-missing { margin: 0 0 var(--space-2); font-weight: 700; color: var(--warn); }
 .ck-submit, .ck-print, .ck-app-button { display: inline-block; min-height: 52px; padding: 14px 28px; border: 0; border-radius: 999px; background: var(--primary); color: var(--paper-card); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .ck-submit { width: 100%; }

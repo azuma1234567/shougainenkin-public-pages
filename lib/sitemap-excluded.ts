@@ -24,15 +24,15 @@ export const SITEMAP_EXCLUDED: SitemapExclusion[] = [
   },
   {
     path: "/kizuki/support",
-    reason: "アプリ「気づき。」のサポート。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
+    reason: "アプリ「こころのストレスチェック・メンタル日記」のサポート。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
   },
   {
     path: "/kizuki/privacy",
-    reason: "アプリ「気づき。」のプライバシーポリシー。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
+    reason: "アプリ「こころのストレスチェック・メンタル日記」のプライバシーポリシー。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
   },
   {
     path: "/kizuki/terms",
-    reason: "アプリ「気づき。」の利用規約。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
+    reason: "アプリ「こころのストレスチェック・メンタル日記」の利用規約。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
   },
 ];
 

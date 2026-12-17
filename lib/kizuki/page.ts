@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-/* アプリ「気づき。こころとメンタルの記録」用の3ページ(/kizuki/support・/kizuki/privacy・/kizuki/terms)。
+/* アプリ「こころのストレスチェック・メンタル日記」用の3ページ(/kizuki/support・/kizuki/privacy・/kizuki/terms)。
    アプリの利用者が Safari で開くページなので、サイトの共通のわく(app/layout.tsx)を通さない。
    Route Handler で HTML をそのまま返すことで、次の3つを守る:
    - アクセス解析(components/Analytics.tsx)を動かさない
@@ -13,7 +13,7 @@ import path from "node:path";
 
 export type KizukiPage = "support" | "privacy" | "terms";
 
-const APP_NAME = "気づき。こころとメンタルの記録";
+const APP_NAME = "こころのストレスチェック・メンタル日記";
 
 const NAV: { page: KizukiPage; label: string }[] = [
   { page: "support", label: "サポート" },

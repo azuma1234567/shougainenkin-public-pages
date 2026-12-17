@@ -281,3 +281,11 @@ export const CONTACTS = [
   { name: "命の危険があるとき", tel: "119", note: "救急" },
 ];
 export const CONTACTS_TITLE = "今すぐ話せる場所";
+
+/* ---------- 18歳までの方の相談先(上の相談先のすぐ下に出る) ----------
+   アプリ(版 1.0.3)と同じ文。番号と時間は、2026年12月17日に厚生労働省「まもろうよ こころ」でも確かめた。 */
+export const CONTACTS_YOUNG_TITLE = "18歳までの方";
+export const CONTACTS_YOUNG = [
+  { name: "チャイルドライン", tel: "0120-99-7777", note: "毎日16時〜21時・無料（12月29日〜1月3日は休み）" },
+  { name: "24時間子供SOSダイヤル", tel: "0120-0-78310", note: "24時間・無料" },
+];

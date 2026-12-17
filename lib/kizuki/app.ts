@@ -1,15 +1,15 @@
 /* 運営者のもうひとつのアプリ(App Store ID 6845470737)の、版が変わると変わる事実。
    紹介ページ(app/kizuki/page.tsx)・/app からのリンク・構造化データ・llms.txt は、すべてここを読む。
-   値は App Store にいま出ている版(1.0.2)と同じにする。版 1.0.3 が App Store に出たら、ここだけ直す:
-     name → 「こころのストレスチェック・メンタル日記」 / age → 「13歳以上」
+   値は版 1.0.3(名前「こころのストレスチェック・メンタル日記」、13歳以上)に合わせてある(2026-12-17)。
+   1.0.3 が App Store に出るまでは、この変更を push しない(1.0.2 のままの App Store と食い違うため)。
    /kizuki/support・privacy・terms の3ページの名前は、文書の側で別に決まっているので、ここを読まない(lib/kizuki/page.ts)。 */
 const APP_ID = "6845470737";
 
 export const KIZUKI_APP = {
   id: APP_ID,
-  name: "気づき。こころのストレスチェック・メンタル日記",
+  name: "こころのストレスチェック・メンタル日記",
   /* 使える人の年齢 */
-  age: "18歳以上",
+  age: "13歳以上",
   /* 対応する OS */
   os: "iOS 16.4以降",
   /* 画面のボタンのリンク。App Store Connect で作ったキャンペーンリンク(ct=site_kizuki)。
