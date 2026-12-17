@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { appStoreClick, type AppStoreClick } from "@/lib/app-store-click";
 import { recordPathname } from "@/lib/nav-from";
 
 /* アクセス解析はオプトアウト方式(docs/analytics-optout-2026-09-08-instructions.md)。
@@ -11,7 +12,6 @@ import { recordPathname } from "@/lib/nav-from";
    キーと値は同意方式のときのまま。変えると既存の denied を読めなくなる。 */
 const CONSENT_STORAGE_KEY = "analytics-consent-v1";
 const GA_MEASUREMENT_ID = "G-PHHDYX0H53";
-const APP_STORE_HOSTNAME = "apps.apple.com";
 const EVENT_SEND_TIMEOUT_MS = 1000;
 
 type ConsentChoice = "granted" | "denied";
@@ -96,17 +96,15 @@ function optInToAnalytics() {
   window.location.reload();
 }
 
-function getAppStoreLink(target: EventTarget | null): HTMLAnchorElement | null {
+/* App Store へのリンクと、送るイベント名・アプリの ID。イベントはアプリごとに分ける(lib/app-store-click.ts)。 */
+function getAppStoreLink(target: EventTarget | null): ({ link: HTMLAnchorElement } & AppStoreClick) | null {
   if (!(target instanceof Element)) return null;
 
   const link = target.closest<HTMLAnchorElement>("a[href]");
   if (!link) return null;
 
-  try {
-    return new URL(link.href).hostname === APP_STORE_HOSTNAME ? link : null;
-  } catch {
-    return null;
-  }
+  const click = appStoreClick(link.href);
+  return click && { link, ...click };
 }
 
 function getLinkText(link: HTMLAnchorElement): string {
@@ -279,8 +277,9 @@ export default function Analytics() {
 
   useEffect(() => {
     const trackAppStoreClick = (event: MouseEvent) => {
-      const link = getAppStoreLink(event.target);
-      if (!link || !window.gtag) return;
+      const click = getAppStoreLink(event.target);
+      if (!click || !window.gtag) return;
+      const { link, eventName, appId } = click;
 
       const opensInCurrentPage =
         event.button === 0 &&
@@ -310,7 +309,8 @@ export default function Analytics() {
         );
       }
 
-      window.gtag("event", "app_store_click", {
+      window.gtag("event", eventName, {
+        ...(appId ? { app_id: appId } : {}),
         link_url: link.href,
         link_text: getLinkText(link),
         page_location: window.location.href,
