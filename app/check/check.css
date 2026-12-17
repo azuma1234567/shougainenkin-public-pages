@@ -132,9 +132,6 @@
   .ck-noprint, .ck-page .ck-section, .ck-page .ck-nenkin, .ck-page .dougu-hero, .ck-page .ck-back, .ck-page .p-page-date, .site-header, .site-footer, header.site-header, footer { display: none !important; }
   /* 画面では外枠をサイトの頭の下へ少しもぐらせている(.platform の上の余白がマイナス)。頭を消す印刷では、そのぶん結果の上の線が紙の外に出るので戻す。 */
   .ck-page.platform { margin-top: 0 !important; }
-  /* 画面の上端の読了バー(globals.css の body::after)が、紙に青い線として出る。globals.css の印刷の決まりは、
-     いま働いていない(2026-12-17 確認)ので、このページでは自分で消す。 */
-  body:has(.ck-page)::after { content: none !important; display: none !important; }
   .ck-result { margin: 0; border: 1px solid #000; }
   /* 「18歳までの方」の見出しだけがページの下に残り、番号が次のページに分かれないようにする */
   .ck-young-group { break-inside: avoid; }
