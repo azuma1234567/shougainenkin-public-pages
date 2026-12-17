@@ -19,7 +19,11 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/app": "2026-12-17",
   "/app/privacy": "2026-09-13",
   "/app/terms": "2026-09-13",
-  "/kizuki": "2026-12-17",
+  "/kizuki": "2026-12-18",
+  "/check": "2026-12-18",
+  "/check/stress": "2026-12-18",
+  "/check/utsu": "2026-12-18",
+  "/check/fuan": "2026-12-18",
   "/quality": "2026-09-08",
   "/yougo": "2026-12-10",
   "/gokai": "2026-12-10",
@@ -41,6 +45,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/morita": "2026-10-06",
 };
 
-/* この表が対応する page.tsx の場所。公開前チェックが git の日付と突き合わせるのに使う。 */
+/* この表が対応する page.tsx の場所。公開前チェックが git の日付と突き合わせるのに使う。
+   3つのチェック(/check/stress など)は、1つの app/check/[kind]/page.tsx が出している。 */
 export const sitemapStaticSource = (path: string): string =>
-  path === "/" ? "app/page.tsx" : `app${path}/page.tsx`;
+  path === "/" ? "app/page.tsx" : path.startsWith("/check/") ? "app/check/[kind]/page.tsx" : `app${path}/page.tsx`;

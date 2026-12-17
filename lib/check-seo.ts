@@ -14,6 +14,6 @@ export function checkMetadata({ title, description, path }: { title: string; des
     ...pageMetadata({ title, description, path, absoluteTitle: true }),
     openGraph: { title, description, type: "website", siteName: SITE_NAME, url, locale: "ja_JP" },
     twitter: { card: "summary_large_image", title, description },
-    ...(!CHECK_PUBLISHED && { robots: { index: false, follow: false } }),
+    ...(CHECK_PUBLISHED ? {} : { robots: { index: false, follow: false } }),
   };
 }
