@@ -22,6 +22,18 @@ export const SITEMAP_EXCLUDED: SitemapExclusion[] = [
     path: "/dev/design",
     reason: "デザインシステムの部品の見本(docs/design-system.md)。運営者が見た目を確かめる用で、読者向けの内容ではないので noindex",
   },
+  {
+    path: "/kizuki/support",
+    reason: "アプリ「気づき。」のサポート。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
+  },
+  {
+    path: "/kizuki/privacy",
+    reason: "アプリ「気づき。」のプライバシーポリシー。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
+  },
+  {
+    path: "/kizuki/terms",
+    reason: "アプリ「気づき。」の利用規約。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
+  },
 ];
 
 export const SITEMAP_EXCLUDED_PATHS = SITEMAP_EXCLUDED.map((e) => e.path);

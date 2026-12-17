@@ -7,6 +7,7 @@ import sitemap from "@/app/sitemap";
 import { SITE_URL } from "@/lib/constants";
 import { COLUMNS } from "@/lib/columns";
 import { HUBS } from "@/lib/hubs";
+import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
 import { HUB_CONTENT } from "@/lib/hub-content";
 import { HUB_HINTS, HUB_INDEX } from "@/lib/hub-index";
 import { GOKAI } from "@/data/gokai";
@@ -29,6 +30,7 @@ const STATIC_TITLES: Record<string, string> = {
   "/app": "障害年金申請サポート｜AI相談・申請ガイドアプリ",
   "/app/privacy": "アプリのプライバシーポリシー",
   "/app/terms": "アプリの利用規約",
+  [KIZUKI_PATH]: `${KIZUKI_APP.name}｜無料のiPhoneアプリ`,
 };
 
 const toolByPath = new Map(Object.values(TOOLS).map((tool) => [tool.path, tool]));

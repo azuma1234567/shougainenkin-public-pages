@@ -4,6 +4,7 @@ import Link from "next/link";
 import AppStoreBadge from "@/components/AppStoreBadge";
 import { Breadcrumb, Card, CheckIcon, PageDate, SectionHeader } from "@/components/platform/Platform";
 import { APP_STORE_URL, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
 import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
 import { pageMetadata } from "@/lib/seo";
 
@@ -61,6 +62,7 @@ export default function AppPage() {
         <AppStoreBadge href={APP_STORE_URL} />
         {/* 更新日は sitemap の表と同じ値を出す(ページを変えたら表の日付も直す決まりなので、表示もそれに従う) */}
         <PageDate updated={SITEMAP_STATIC_DATES["/app"]} />
+        <p>運営者のもうひとつのアプリ：<Link href={KIZUKI_PATH}>{KIZUKI_APP.name}</Link></p>
       </div></section>
     </div>
   );

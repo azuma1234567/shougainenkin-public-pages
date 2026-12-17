@@ -42,6 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // アプリ向けの法務ページ。サイト向けの /privacy /terms とは別文書。
     "/app/privacy",
     "/app/terms",
+    // 運営者のもうひとつのアプリの紹介ページ。/kizuki/support・privacy・terms は noindex なので入れない。
+    "/kizuki",
     "/quality",
     "/yougo",
     "/gokai",

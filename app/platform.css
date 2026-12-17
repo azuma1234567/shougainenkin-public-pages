@@ -946,6 +946,18 @@ a.p-proof-card:hover { border-color: var(--platform-primary); text-decoration: n
 .app-screenshot-grid img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 10px 32px rgba(20, 66, 94, 0.14); }
 .app-safety { display: grid; justify-items: start; gap: 18px; max-width: 820px; }
 .app-safety > p { color: var(--platform-muted); line-height: 1.85; }
+/* 運営者のもうひとつのアプリの紹介(/kizuki) */
+.kizuki-sos { width: min(560px, 100%); display: grid; gap: 6px; padding: 16px 20px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--paper-card); text-align: left; }
+.kizuki-sos h2 { color: var(--platform-heading); font-size: 17px; line-height: 1.4; }
+.kizuki-sos p { color: var(--platform-muted); font-size: 15px; line-height: 1.85; }
+.kizuki-sos a { color: var(--platform-link); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+.kizuki-story { display: grid; gap: 18px; max-width: 820px; }
+.kizuki-story h2 { font-size: var(--text-h1); line-height: 1.4; }
+.kizuki-story p { color: var(--platform-text); font-size: 17px; line-height: 1.85; }
+.kizuki-story .kizuki-story-name { color: var(--platform-muted); font-size: 15px; }
+.kizuki-landing .p-card-copy { font-size: 15px; }
+.kizuki-landing .app-store-badge-link { justify-content: center; }
+.kizuki-notes { display: grid; gap: 8px; padding-left: 1.2em; color: var(--platform-muted); line-height: 1.85; }
 
 @media (max-width: 760px) {
   .app-screenshot-grid { display: flex; overflow-x: auto; padding: 4px 20px 24px 0; scroll-snap-type: x mandatory; }
