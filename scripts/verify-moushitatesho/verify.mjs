@@ -245,11 +245,20 @@ check(1, "外部へ何も送らない", () => {
     note: reached ? "Tab と Enter だけで印刷プレビューのリンクに到達" : "400回の Tab で印刷まで届かなかった" });
 }
 
+/* 10 と 11 で使う。その見本で出るはずの紙の大きさ(mm)と、PDF の各ページの大きさ */
+const { planSheets } = await import("../../lib/moushitatesho-sheets.ts");
+const FORMATS = ["A3原寸", "A4分割"];
+const wantPages = (sample, label) => {
+  const conts = planSheets(sample.waku).conts;
+  const contPages = conts.length + conts.filter((c) => c.back.length).length;
+  return label === "A3原寸" ? [...Array(2).fill("297x420"), ...Array(contPages).fill("210x297")] : Array((2 + contPages) * 2).fill("297x210");
+};
+const pdfPages = (text, perMm = 10) => [...text.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)].map((m) => m.slice(1).map((v) => Math.round(v * 25.4 / 72 * perMm) / perMm).join("x"));
+
 /* 10. iPhone では、印刷を通さず端末の中で原寸の PDF を作る(lib/moushitatesho-pdf.ts。2026-12-17)。
    iPhone の名乗りと画面の大きさで開き、できた PDF のページ数と大きさ、出ていった通信を見る。
    Safari そのものの動きはここでは見られないので、直したら iOS シミュレータでも確かめること。 */
 {
-  const { planSheets } = await import("../../lib/moushitatesho-sheets.ts");
   const bad = [], notes = [];
   try { execFileSync("node", ["scripts/build-moushitatesho-pdf-forms.mjs", "--check"], { stdio: "pipe" }); }
   catch (e) { bad.push(String(e.stderr).match(/Error: (.*)/)?.[1] ?? "pdf-forms.ts の確認に失敗"); }
@@ -265,12 +274,8 @@ check(1, "外部へ何も送らない", () => {
       URL.createObjectURL = (b) => { if (b.type === "application/pdf") window.__pdf = b; return make(b); };
     }, SAMPLES[name]);
     await page.goto(PRINT_URL);
-    const conts = planSheets(SAMPLES[name].waku).conts;
-    const contPages = conts.length + conts.filter((c) => c.back.length).length;
-    for (const [label, want] of [
-      ["A3原寸", [...Array(2).fill("297x420"), ...Array(contPages).fill("210x297")]],
-      ["A4分割", Array((2 + contPages) * 2).fill("297x210")],
-    ]) {
+    for (const label of FORMATS) {
+      const want = wantPages(SAMPLES[name], label);
       await page.getByLabel(label).check();
       await page.getByRole("button", { name: "PDFをつくる" }).click();
       await page.getByRole("button", { name: "PDFを保存する" }).waitFor({ timeout: 60000 }).catch(() => {});
@@ -278,7 +283,7 @@ check(1, "外部へ何も送らない", () => {
         const b = window.__pdf; window.__pdf = undefined;
         return b ? { text: new TextDecoder("latin1").decode(await b.arrayBuffer()), size: b.size } : { text: "", size: 0 };
       });
-      const got = [...text.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)].map((m) => m.slice(1).map((v) => Math.round(v * 254 / 72) / 10).join("x"));
+      const got = pdfPages(text);
       if (got.join() !== want.join()) bad.push(`${name}/${label}: ${got.join(",") || "PDF ができない"}(正しくは ${want.join(",")})`);
       if (size > 10 * 1024 * 1024) bad.push(`${name}/${label}: ${(size / 1048576).toFixed(1)}MB(コンビニの登録の上限 10MB を超える)`);
       notes.push(`${name}/${label} ${got.length}ページ ${(size / 1048576).toFixed(1)}MB`);
@@ -287,6 +292,36 @@ check(1, "外部へ何も送らない", () => {
     await ctx.close();
   }
   results.push({ id: 10, label: "iPhone では、端末の中で原寸の PDF ができる", ok: !bad.length, note: bad.join(" / ") || notes.join(" / ") });
+}
+
+/* 11. パソコンと Android の印刷で、最後に白紙が付かない(2026-12-17)。
+   白紙も1ページなので、コンビニで印刷する人にはその分の料金がかかるおそれがある。
+   本物の印刷と同じ経路(page.pdf)で出し、ページ数と大きさを順番どおりに見る。
+   Chrome は紙の大きさを画素に丸める(420mm が 420.2mm になる)ので、大きさは 1mm 単位で比べる。 */
+{
+  const bad = [], notes = [];
+  const { defaultBrowserType: _, ...pixel } = devices["Pixel 7"];
+  for (const [device, opt] of [["パソコン", { viewport: { width: 1400, height: 1000 } }], ["Pixel 7", pixel]]) {
+    const counts = [];
+    for (const [name, sample] of Object.entries(SAMPLES)) {
+      const ctx = await browser.newContext(opt);
+      const page = await ctx.newPage();
+      await page.addInitScript((v) => { window.name = `moushitatesho:${JSON.stringify(v)}`; }, sample);
+      await page.goto(PRINT_URL);
+      for (const label of FORMATS) {
+        await page.getByLabel(label).check();
+        await page.evaluate(() => document.fonts?.ready);
+        const want = wantPages(sample, label);
+        const got = pdfPages((await page.pdf({ printBackground: true, preferCSSPageSize: true })).toString("latin1"), 1);
+        if (got.length !== want.length) bad.push(`${device}/${name}/${label}: ${got.length}ページ(正しくは ${want.length}ページ)`);
+        else if (got.join() !== want.join()) bad.push(`${device}/${name}/${label}: ${got.join(",")}(正しくは ${want.join(",")})`);
+        counts.push(`${name}/${label} ${got.length}`);
+      }
+      await ctx.close();
+    }
+    notes.push(`${device}: ${counts.join("・")}`);
+  }
+  results.push({ id: 11, label: "パソコンと Android の印刷で、最後に白紙が付かない", ok: !bad.length, note: bad.join(" / ") || notes.join(" / ") });
 }
 
 await browser.close();
