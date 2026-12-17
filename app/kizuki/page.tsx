@@ -17,7 +17,7 @@ import { PAGE_VIDEOS } from "@/data/videos";
 
 const TITLE = `${KIZUKI_APP.name}｜無料のiPhoneアプリ`;
 const DESCRIPTION =
-  "なんとなくつらい日が続いている人のための、無料のiPhoneアプリ。ストレスチェックでいまのストレスを測り、1日1分・5つの質問でこころの調子を記録できます。14日間のまとめと、受診で見せる1枚も作れます。会員登録なし、記録はiPhoneの中だけ。";
+  "なんとなくつらい日が続いている人のための、無料のiPhoneアプリ。ストレスチェックでいまのストレスを測り、1日1分・5つの質問でこころの調子を記録できます。14日間のまとめと、受診で見せる1枚も作れます。会員登録なし。記録が、自動で外に送られることはありません。";
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: KIZUKI_PATH, absoluteTitle: true });
 
@@ -41,7 +41,8 @@ const features = [
 ] as const;
 
 const promises = [
-  ["記録は、iPhoneの中だけ", "記録は、あなたのiPhoneの中だけに残ります。運営者に送られることはありません。"],
+  /* 1.0.3 のポリシー(content/kizuki/privacy.md の 4 のはじめと、1 の2つめ)の言葉のまま。画像の保存とシェアがあるので「iPhoneの中だけ」とは書かない */
+  ["記録が、自動で外に送られることはありません", "運営者は、あなたの記録を受け取りません。見ることもできません。"],
   ["会員登録なし", "名前もメールアドレスも聞きません。"],
   ["無料・広告なし", "アプリは無料です。アプリの中に広告も出ません。"],
 ] as const;
