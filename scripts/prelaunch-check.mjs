@@ -276,12 +276,15 @@ const reservedPaths = HUBS.filter((hub) => !hub.published).map((hub) => hub.path
   // B-12 scroll_depth(docs/site-audit-2026-10-13.md §7-1)は 1 ページ最大 4 回(25/50/75/100 を各 1 回)。
   //      サイトの webdriver ガードを外して計測コードを実際に動かすので、GA4 への送信は Playwright で横取りして 204 を返し、
   //      さらに収集ホストを 127.0.0.1 に向けて(unload 時の beacon が route を素通りしても)Google に届かないようにする。
+  //      計測は本番の住所でしか動かないので、ブラウザの中でだけ本番の住所を origin へ向けて開く(scripts/lib/production-host.mjs)。
   {
     const { chromium } = await import("playwright");
+    const { asProductionSite } = await import("./lib/production-host.mjs");
+    const site = asProductionSite(origin);
     const pagesToScroll = ["/columns/shinsatsu-mae-memo", "/gokai/chokin-ga-aru", "/byoki/utsu-soukyoku", "/morita"];
     const browser = await chromium.launch({
       executablePath: process.env.CHROME_PATH,
-      args: ["--host-resolver-rules=MAP *.google-analytics.com 127.0.0.1, MAP google-analytics.com 127.0.0.1, MAP *.analytics.google.com 127.0.0.1, MAP analytics.google.com 127.0.0.1"],
+      args: site.args,
     });
     const context = await browser.newContext({ viewport: { width: 375, height: 700 } });
     await context.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false, configurable: true }); } catch {} });
@@ -315,7 +318,7 @@ const reservedPaths = HUBS.filter((hub) => !hub.published).map((hub) => hub.path
       summary.push(`${slug} ${percents.join("/")}`);
     };
     for (const target of pagesToScroll) {
-      await page.goto(`${origin}${target}`, { waitUntil: "networkidle" });
+      await page.goto(`${site.origin}${target}`, { waitUntil: "networkidle" });
       await page.waitForFunction(() => (window.dataLayer ?? []).some((e) => e?.[0] === "config"), null, { timeout: 15000 }).catch(() => problems.push(`${target}: gtag の config が 15 秒以内に来ない`));
       await scrollThrough();
       const before = await countsOf();
