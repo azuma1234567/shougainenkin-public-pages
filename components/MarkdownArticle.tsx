@@ -2,6 +2,7 @@ import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 
 import Link from "next/link";
 import AppCta from "@/components/AppCta";
 import CaseLead from "@/components/platform/CaseLead";
+import TableScrollHint from "@/components/TableScrollHint";
 import { TOOLS } from "@/data/dougu";
 import { COLUMN_SOURCE_LINKS } from "@/components/ColumnFooter";
 
@@ -271,7 +272,11 @@ export default function MarkdownArticle({
 
       // 3列以上の表はスマホで横スクロールが必要になる。切れていることが
       // 分からないため、注記を添えたうえでスクロール領域をキーボード操作可能にする。
+      // コラムの2列の表は画面の幅に収まるので(app/columns/columns.css)、スクロール領域にしない。
       const isWide = headers.length >= 3;
+      const scrollRegion = isWide || !columnStyle
+        ? { role: "region", "aria-label": "表(横にスクロールできます)", tabIndex: 0 }
+        : {};
       const isEpilepsyScale = headers[0]?.includes("発作の型と頻度") ?? false;
 
       blocks.push(
@@ -279,15 +284,8 @@ export default function MarkdownArticle({
           className={isWide ? "article-table-figure is-wide" : isEpilepsyScale ? "article-table-figure is-epilepsy-scale" : "article-table-figure"}
           key={`table-${index}`}
         >
-          {isWide ? (
-            <p className="article-table-hint">→ 横にスクロールできます</p>
-          ) : null}
-          <div
-            className="article-table-wrap"
-            role="region"
-            aria-label="表(横にスクロールできます)"
-            tabIndex={0}
-          >
+          {isWide ? <TableScrollHint /> : null}
+          <div className="article-table-wrap" {...scrollRegion}>
             <table>
               <thead>
                 <tr>

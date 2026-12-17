@@ -342,8 +342,9 @@ blockquote {
 
 /*
  * 3列以上の表はスマホで横スクロールが必要になる。右端が切れていること自体が
- * 見た目では分からないため、表の直前に注記を出す。768px以上ではスクロールが
- * 発生しないので隠す。
+ * 見た目では分からないため、表の直前に注記を出す。721px以上ではスクロールが
+ * 発生しないので隠す。720px以下でも、表が収まっているときは
+ * components/TableScrollHint.tsx が data-fits を付けて隠す。
  */
 .article-table-hint {
   display: none;
@@ -353,7 +354,7 @@ blockquote {
 }
 
 @media (max-width: 720px) {
-  .article-table-figure.is-wide .article-table-hint {
+  .article-table-figure.is-wide .article-table-hint:not([data-fits]) {
     display: block;
   }
 }

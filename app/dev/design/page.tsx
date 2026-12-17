@@ -4,6 +4,7 @@ import AppCta from "@/components/AppCta";
 import ArticleToc from "@/components/ArticleToc";
 import Breadcrumb from "@/components/Breadcrumb";
 import { NENKIN_REFERENCES } from "@/components/ColumnFooter";
+import TableScrollHint from "@/components/TableScrollHint";
 import CaseLead from "@/components/platform/CaseLead";
 import { DouguCard } from "@/components/platform/DouguCard";
 import { CaseCard } from "@/components/platform/Platform";
@@ -135,8 +136,8 @@ export default function DesignSamplePage() {
         <h2 className="ds-h">表(横スクロール)</h2>
         <Note>見出し行の地 --paper-deep(現行 --green-pale)。数字の右寄せ・tabular は第2段。</Note>
         <div className="column-body">
-          <figure className="article-table-figure">
-            <p className="article-table-hint">→ 横にスクロールできます</p>
+          <figure className="article-table-figure is-wide">
+            <TableScrollHint />
             <div className="article-table-wrap" tabIndex={0}>
               <table>
                 <thead><tr><th>書類</th><th>誰が用意するか</th><th>注意点</th></tr></thead>

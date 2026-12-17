@@ -18,7 +18,9 @@
 .column-body .gokai-case p { margin: 0; }
 .column-body .article-table-figure { max-width: 100%; min-width: 0; margin: 1.2em 0; }
 .column-body .article-table-wrap { max-width: 100%; overflow-x: auto; }
-.column-body .article-table-wrap table { display: table; width: 100%; min-width: 560px; }
+/* 2列の表は画面の幅に収めて折り返す(スマホで右の「答え」の列が切れていた。2026-12-17)。横に送るのは3列以上だけ。 */
+.column-body .article-table-wrap table { display: table; width: 100%; min-width: 0; }
+.column-body .article-table-figure.is-wide table { min-width: 560px; }
 .column-body .article-table-wrap thead { display: table-header-group; }
 .column-body .article-table-wrap tbody { display: table-row-group; }
 .column-body .article-table-wrap tr { display: table-row; }
