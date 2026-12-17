@@ -51,9 +51,6 @@ const network = [];
     network.push({ method: r.method(), url: u, body: r.postData() || "",
       /* 2026-09-05 に全ページへ入れた AdSense の読み込み。道具の入力とは無関係だが、入力文字が乗っていないかは下で全通信を見る */
       ads: /googlesyndication\.com|doubleclick\.net|adtrafficquality\.google|google\.com\/recaptcha/.test(u),
-      /* 2026-09-08 にオプトアウト方式へ変えてから、全ページで読み込むアクセス解析の本体(components/Analytics.tsx)。
-         通すのはこのファイルの読み込みだけ。計測の送信(/collect など)が出たら、ここでは通さず × にする */
-      analytics: u.startsWith("https://www.googletagmanager.com/gtag/js?id="),
       /* 同じサーバーの静的ファイル・ページ自身・画面遷移の先読みは「送信」ではない。
          入力が外へ出ているかは、URL と本文に入力文字列が乗っているかで見る。 */
       sameOriginStatic: u.startsWith(`http://127.0.0.1:${PORT}/`)
@@ -78,8 +75,8 @@ check(1, "外部へ何も送らない", () => {
     const code = stripComments(src(f));
     for (const b of BAD) if (code.includes(b)) fail(`${f} に ${b}`);
   }
-  const outside = network.filter((n) => !n.sameOriginStatic && !n.ads && !n.analytics);
-  if (outside.length) fail(`同じサーバーの静的ファイル・広告・アクセス解析の読み込み以外への通信 ${outside.length}件: ${outside.slice(0, 3).map((n) => n.method + " " + n.url).join(" / ")}`);
+  const outside = network.filter((n) => !n.sameOriginStatic && !n.ads);
+  if (outside.length) fail(`同じサーバーの静的ファイル・広告以外への通信 ${outside.length}件: ${outside.slice(0, 3).map((n) => n.method + " " + n.url).join(" / ")}`);
   const posts = network.filter((n) => n.method !== "GET" || n.body);
   if (posts.length) fail(`本文つき・GET以外の通信 ${posts.length}件`);
   /* 入力した文字が URL や本文に乗っていないか */
@@ -88,8 +85,8 @@ check(1, "外部へ何も送らない", () => {
     const hay = decodeURIComponent(n.url) + n.body;
     for (const w of secrets) if (hay.includes(w)) fail(`入力「${w}」が ${n.url} に乗っている`);
   }
-  const ads = network.filter((n) => n.ads).length, analytics = network.filter((n) => n.analytics).length;
-  return `ソース ${SOURCES.length}本に送信コード0 / 通信 ${network.length}件は同じサーバーの静的ファイル ${network.length - ads - analytics}件と全ページ共通の広告 ${ads}件・アクセス解析の読み込み ${analytics}件(いずれも GET・本文なし)で、入力文字は乗っていない`;
+  const ads = network.filter((n) => n.ads).length;
+  return `ソース ${SOURCES.length}本に送信コード0 / 通信 ${network.length}件は同じサーバーの静的ファイル ${network.length - ads}件と全ページ共通の広告 ${ads}件(いずれも GET・本文なし)で、入力文字は乗っていない`;
 });
 
 /* 2. 期間が6つ以上で続紙へ自動で送られる */
