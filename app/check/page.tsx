@@ -4,6 +4,7 @@ import { Breadcrumb } from "@/components/platform/Platform";
 import { HUB, PAGES } from "@/data/check/texts";
 import { CHECK_KINDS } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
+import { KIZUKI_PATH } from "@/lib/kizuki/app";
 import { checkMetadata } from "@/lib/check-seo";
 import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd } from "@/lib/seo";
 import YouTubeLite from "@/components/YouTubeLite";
@@ -80,6 +81,10 @@ export default function Page() {
           </div>
         ))}
         <p className="ck-note">{HUB.note}</p>
+        <p className="ck-app-line">
+          {HUB.appText}
+          <Link href={KIZUKI_PATH}>{HUB.appLink}</Link>
+        </p>
         <p className="ck-nenkin">
           {HUB.nenkinText}
           <Link href="/shinsei">{HUB.nenkinLink}</Link>

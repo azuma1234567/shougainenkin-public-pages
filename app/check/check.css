@@ -121,6 +121,7 @@
 .ck-share-failed input { display: block; width: 100%; margin-top: 6px; padding: 8px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; }
 .ck-app { margin-top: var(--space-4); padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
 .ck-app p { margin: 0 0 var(--space-2); font-size: var(--text-sm); line-height: 1.8; }
+.ck-app p.ck-app-more { margin: var(--space-2) 0 0; }
 .ck-more { margin-top: var(--space-4); }
 .ck-more ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ck-more a { display: flex; justify-content: space-between; gap: 8px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); color: inherit; text-decoration: none; }
@@ -146,3 +147,5 @@
 .ck-folds details[open] { padding-bottom: var(--space-3); }
 .ck-back { margin-top: var(--space-4); }
 p.ck-nenkin { font-size: var(--text-sm); }
+/* 入口のいちばん下、障害年金への案内のすぐ上の、アプリの紹介ページへの1行 */
+p.ck-app-line { margin: var(--space-4) 0 0; font-size: var(--text-sm); }

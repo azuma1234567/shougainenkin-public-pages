@@ -33,7 +33,7 @@ import {
   strongReactions,
   type CheckKind,
 } from "@/lib/check";
-import { KIZUKI_APP } from "@/lib/kizuki/app";
+import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
 
 type Question = {
   id: string;
@@ -314,6 +314,9 @@ export default function CheckTool({ kind }: { kind: CheckKind }) {
             <a className="ck-app-button" href={KIZUKI_APP.checkStoreUrl} rel="noopener">
               {APP_CTA.button}
             </a>
+            <p className="ck-app-more">
+              <Link href={KIZUKI_PATH}>{APP_CTA.more}</Link>
+            </p>
           </div>
 
           <div className="ck-more ck-noprint">
