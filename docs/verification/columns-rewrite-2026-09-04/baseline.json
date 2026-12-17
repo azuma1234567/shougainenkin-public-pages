@@ -275,6 +275,16 @@
         "metaTitle",
         "htmlTitle"
       ]
+    },
+    "2026-12-17": {
+      "reason": "サチコ・GA4 2026-11-19〜12-16: 郵送の記事の h1(title)を、検索結果のタイトルの約束(郵送・宛名・送付状)に合わせる。metaTitle・description・dateModified は変えない",
+      "slugs": [
+        "teishutsusaki-yuusou"
+      ],
+      "fields": [
+        "title",
+        "h1"
+      ]
     }
   },
   "baseRef": "76deb22",
@@ -361,9 +371,9 @@
     },
     {
       "slug": "teishutsusaki-yuusou",
-      "title": "障害年金の書類はどこに提出する? — 年金事務所・市役所・郵送の違いと、出す前の最終チェック",
+      "title": "障害年金の書類を年金事務所へ郵送する — 宛名の書き方・送り方・送付状",
       "metaTitle": "障害年金の書類を年金事務所へ郵送｜宛名の書き方・簡易書留・送付状の見本",
-      "h1": "障害年金の書類はどこに提出する? — 年金事務所・市役所・郵送の違いと、出す前の最終チェック",
+      "h1": "障害年金の書類を年金事務所へ郵送する — 宛名の書き方・送り方・送付状",
       "htmlTitle": "障害年金の書類を年金事務所へ郵送｜宛名の書き方・簡易書留・送付状の見本｜障害年金申請サポート",
       "canonical": "https://shougainenkin-note.net/columns/teishutsusaki-yuusou"
     },

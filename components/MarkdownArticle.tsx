@@ -2,6 +2,7 @@ import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 
 import Link from "next/link";
 import AppCta from "@/components/AppCta";
 import CaseLead from "@/components/platform/CaseLead";
+import EnvelopeSample from "@/components/EnvelopeSample";
 import TableScrollHint from "@/components/TableScrollHint";
 import { TOOLS } from "@/data/dougu";
 import { COLUMN_SOURCE_LINKS } from "@/components/ColumnFooter";
@@ -196,6 +197,12 @@ export default function MarkdownArticle({
 
     if (line === "[App Storeバッジ]") {
       blocks.push(<AppCta key={`cta-${index}`} ct={appCtaSlug} />);
+      index += 1;
+      continue;
+    }
+
+    if (columnStyle && line === "[封筒の見本]") {
+      blocks.push(<EnvelopeSample key={`envelope-${index}`} />);
       index += 1;
       continue;
     }

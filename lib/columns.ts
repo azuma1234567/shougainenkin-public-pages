@@ -307,7 +307,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
   {
     slug: "teishutsusaki-yuusou",
     title:
-      "障害年金の書類はどこに提出する? — 年金事務所・市役所・郵送の違いと、出す前の最終チェック",
+      "障害年金の書類を年金事務所へ郵送する — 宛名の書き方・送り方・送付状",
     metaTitle:
       "障害年金の書類を年金事務所へ郵送｜宛名の書き方・簡易書留・送付状の見本",
     description:

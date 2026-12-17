@@ -35,3 +35,22 @@
   .column-conclusion { padding: 20px; }
   .column-body .gokai-case { padding: 16px; }
 }
+/* 角形2号封筒の見本(components/EnvelopeSample.tsx)。縦横の比は角形2号と同じ 240:332。 */
+.column-body .envelope-sample { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; gap: 16px; margin: 1.2em 0; padding: 16px 12px; border-radius: 12px; background: var(--platform-band); }
+.column-body .envelope-sample p { margin: 0; line-height: 1.4; }
+.column-body .envelope-label { font-size: 13px; font-weight: 700; text-align: center; color: var(--platform-heading); }
+.column-body .envelope-paper { position: relative; container-type: inline-size; aspect-ratio: 240 / 332; margin-top: 8px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper-card); font-size: 13px; overflow-wrap: normal; }
+/* 幅320pxの端末では紙が小さいので、そこだけ文字を縮める。375px以上は13px */
+.column-body .envelope-paper p { font-size: clamp(11px, 9cqw, 13px); }
+.column-body .envelope-zip { white-space: nowrap; }
+.column-body .envelope-address, .column-body .envelope-name, .column-body .envelope-stamp { writing-mode: vertical-rl; white-space: nowrap; }
+.column-body .envelope-paper > .envelope-zip { position: absolute; top: 5%; right: 6%; }
+.column-body .envelope-paper > .envelope-address { position: absolute; top: 18%; right: 9%; }
+.column-body .envelope-paper > .envelope-name { position: absolute; top: 18%; left: 50%; transform: translateX(-50%); font-size: clamp(14px, 10.4cqw, 17px); font-weight: 700; }
+/* 朱書きの赤。飾りではなく「赤い字で書く」ことを示すので、意味色の --danger を使う */
+.column-body .envelope-stamp { position: absolute; left: 7%; bottom: 5%; padding: 6px 3px; border: 1px solid var(--danger); color: var(--danger); font-weight: 700; }
+.column-body .envelope-back::before { content: ""; display: block; height: 11%; border-bottom: 1px solid var(--line-strong); background: var(--paper-deep); }
+.column-body .envelope-sender { position: absolute; left: 7%; bottom: 5%; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 8px; }
+.column-body .envelope-sender .envelope-zip { grid-column: 1 / -1; }
+.column-body .envelope-sender .envelope-address { order: 2; }
+.column-body .envelope-sender .envelope-name { order: 1; align-self: end; font-size: 15px; font-weight: 700; }
