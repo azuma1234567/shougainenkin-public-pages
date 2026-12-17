@@ -147,6 +147,9 @@ export type Column = {
   // 「次に読む 1 本」(結論の箱の直後に 1 行で出す。docs/site-audit-2026-10-05.md §2・§5-2)。
   // この記事を読み終えた人の次の動作で手で選ぶ。無ければ page.tsx の relatedSlugs[0] を使う。
   nextSlug?: string;
+  // 結論の箱のすぐ下に 1 行で出す、同じ記事の中の節へのリンク。検索で来た人の一部だけに当てはまる答えが
+  // 記事の後ろのほうにあるときに使う。hash は見出しの id(components/MarkdownArticle.tsx の headingId)。
+  jumpLink?: { label: string; hash: string };
 };
 
 // 第3弾の記事は一覧で分散表示できるよう、公開日を1本ずつ管理する。
@@ -481,6 +484,9 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
       "障害年金の結果が届く目安は提出から約3か月。令和7年度の実績は3か月以内が95.0%、平均68.9日です。2026年は自治体のシステム更改で1〜2週間長くなることがあります。遅いときは審査状況確認専用ダイヤル(03-5155-1933)へ。更新の結果が届く時期、ねんきんネットで見られるか、不支給の通知の届き方も。",
     datePublished: "2026-07-23",
     dateModified: "2026-12-10",
+    /* もう書類を出した人の記事なので、次の段階(決まったあとに来る更新)へ。更新の結果を待っている人にも合う(2026-12-17) */
+    nextSlug: "koushin-kakuninhodo",
+    jumpLink: { label: "更新（障害状態確認届）の結果を待っている方は、こちら", hash: "更新の結果はいつ届く" },
     primaryCluster: "application",
     category: "結果を待つ・不支給のとき",
     orderInCategory: 20,

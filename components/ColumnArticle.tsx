@@ -67,6 +67,10 @@ export default function ColumnArticle({
         <h2 id="column-conclusion-heading">この記事の結論</h2>
         {column.lead.map((line, index) => <p key={index}>{line}</p>)}
       </section>}
+      {column.jumpLink && (
+        /* 素の <a href="#…"> ではなく next/link を使う(理由は components/ArticleToc.tsx) */
+        <p className="column-jump"><Link href={`#${column.jumpLink.hash}`}>{column.jumpLink.label}</Link></p>
+      )}
       {/* 次に読む 1 本(docs/site-audit-2026-10-05.md §2・§5-2)。読者が次の記事に出会うのが最下部の「あわせて読みたい」だけだったので、
           結論の箱の直後に 1 行で置く。記事ごとに lib/columns.ts の nextSlug で手で選び、無ければ relatedSlugs の先頭。
           .column-body の外に置くので、本文の検査(道具リンク・内部リンク)の対象にはならない。 */}

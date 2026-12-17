@@ -12,10 +12,11 @@ export default function Page() {
       column={column}
       source={articleSource}
       relatedSlugs={[
-        "shindansho-kakunin",
-        "shinsatsu-mae-memo",
-        "nichijo-seikatsu-7koumoku",
+        "jukyuugo-tetsuduki",
         "fushikyuu-shinsa-seikyu",
+        "koushin-kakuninhodo",
+        "shoubyou-teatekin",
+        "shinsa-shikumi-nintei-i",
       ]}
       references={[
   {
