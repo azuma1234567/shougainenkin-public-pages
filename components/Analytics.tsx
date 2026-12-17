@@ -138,6 +138,17 @@ function getNextReadClick(target: EventTarget | null): { from_slug: string; to_s
   return fromSlug && toSlug ? { from_slug: fromSlug, to_slug: toSlug } : null;
 }
 
+/* /check と /kizuki をつなぐリンク(data-check-link。値の一覧は lib/check-track.ts の CheckLink)のクリック。
+   送るのは、どのリンクかだけ。 */
+const CHECK_LINK_VALUE = /^[a-z_]{1,40}$/;
+
+function getCheckLinkClick(target: EventTarget | null): { link: string } | null {
+  if (!(target instanceof Element)) return null;
+
+  const link = target.closest<HTMLAnchorElement>("a[data-check-link]")?.dataset.checkLink;
+  return link && CHECK_LINK_VALUE.test(link) ? { link } : null;
+}
+
 /* スクロール深度(docs/site-audit-2026-10-13.md §7-1)。記事本文(main の article、無ければ main)の高さを基準に、
    25/50/75/100% を 1 ページ各 1 回 scroll_depth {percent, slug} で送る。slug はコラムなら slug、それ以外はパス。
    読んでいる間に送信が無いと 30 分でセッションが切れる(10/9 の調査)ので、その対策も兼ねる。 */
@@ -351,13 +362,29 @@ export default function Analytics() {
       sendOrBuffer("next_read_click", params);
     };
 
+    /* /check と /kizuki をつなぐリンク。「次に読む」と同じ数え方(ダブルクリックの2回目は数えない・中ボタンも1回) */
+    const trackCheckLinkClick = (event: MouseEvent) => {
+      if (isExcludedFromAnalytics() || !window.gtag) return;
+      if (event.type === "auxclick" && event.button !== 1) return;
+      if (event.detail > 1) return;
+
+      const params = getCheckLinkClick(event.target);
+      if (!params) return;
+
+      sendOrBuffer("check_link_click", params);
+    };
+
     document.addEventListener("click", trackAppStoreClick, true);
     document.addEventListener("click", trackNextReadClick, true);
     document.addEventListener("auxclick", trackNextReadClick, true);
+    document.addEventListener("click", trackCheckLinkClick, true);
+    document.addEventListener("auxclick", trackCheckLinkClick, true);
     return () => {
       document.removeEventListener("click", trackAppStoreClick, true);
       document.removeEventListener("click", trackNextReadClick, true);
       document.removeEventListener("auxclick", trackNextReadClick, true);
+      document.removeEventListener("click", trackCheckLinkClick, true);
+      document.removeEventListener("auxclick", trackCheckLinkClick, true);
     };
   }, [sendOrBuffer]);
 

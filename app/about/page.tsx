@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment } from "react";
-import AboutIntroChapters from "@/components/AboutIntroChapters";
+import YouTubeLite from "@/components/YouTubeLite";
 import { adSourceList, HAS_ACTIVE_ADS } from "@/lib/ads";
 import {
   APP_STORE_URL,
@@ -9,25 +8,14 @@ import {
   CONTACT_EMAIL,
   SITE_LEGAL_UPDATED,
   SITE_NAME,
-  SITE_URL,
 } from "@/lib/constants";
 import {
-  ABOUT_PERSON_ID,
-  ABOUT_PUBLISHER_ID,
   authorPersonJsonLd,
   breadcrumbJsonLd,
   organizationJsonLd,
   pageMetadata,
 } from "@/lib/seo";
-import {
-  ABOUT_INTRO_CHAPTERS,
-  ABOUT_INTRO_DURATION_LABEL,
-  ABOUT_INTRO_DURATION_SECONDS,
-  ABOUT_INTRO_RECORDED_ON,
-  ABOUT_INTRO_TITLE,
-  ABOUT_INTRO_TRANSCRIPT,
-  ABOUT_INTRO_TRANSCRIPT_TEXT,
-} from "@/data/about-intro";
+import { ABOUT_VIDEOS_LEAD, ABOUT_VIDEOS_TITLE, PAGE_VIDEOS, VIDEO_NOTE } from "@/data/videos";
 
 const DESCRIPTION =
   `「${SITE_NAME}」の運営者情報です。サイトの目的、運営者、情報の作り方(監修の有無・訂正の扱い)、広告についての約束、情報の位置づけ、お問い合わせ先をご案内します。`;
@@ -39,61 +27,16 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /* 構造化データは1ページ1つの script にまとめる(docs/seo-aio-2026-09-16-instructions.md の方針)。
-   BreadcrumbList・Person・Organization・VideoObject を1つの @graph に入れる
-   (docs/about-video-2026-09-18-instructions.md §3)。Person と Organization は lib/seo.ts の定義をそのまま使い、
-   VideoObject からは @id で参照する(定義を二重に置かない)。iframe で配っていないので embedUrl は書かない。 */
+   BreadcrumbList・Person・Organization を1つの @graph に入れる。
+   動画は YouTube(data/videos.ts)。公開日などが手元に無いので、VideoObject は書かない。 */
 const { "@context": _breadcrumbContext, ...breadcrumb } = breadcrumbJsonLd([
   { name: "トップ", path: "/" },
   { name: "運営者情報", path: "/about" },
 ]);
 
-const ABOUT_URL = `${SITE_URL}/about`;
-
-/* 書き起こしの段落にある [ラベル](/path) を、サイト内リンクにする(data/about-intro.ts の書き方) */
-function withLinks(text: string) {
-  return text.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, index) => {
-    const match = part.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);
-    return match ? (
-      <Link href={match[2]} key={index}>
-        {match[1]}
-      </Link>
-    ) : (
-      part
-    );
-  });
-}
-
-/* 795 秒 → "PT13M15S"。動画を差し替えたら data/about-intro.ts の秒数だけ直せば追随する */
-const isoDuration = (seconds: number) => `PT${Math.floor(seconds / 60)}M${seconds % 60}S`;
-
-const introVideo = {
-  "@type": "VideoObject",
-  "@id": `${ABOUT_URL}#video`,
-  name: ABOUT_INTRO_TITLE,
-  /* ページの導入文と同じ文(食い違わせない) */
-  description:
-    "自分が病気だと気づくまでに8年かかりました。その8年に何があって、なぜ気づけなかったのか、そして「これは最初に知りたかった」と思ったことを話しています。",
-  thumbnailUrl: [`${SITE_URL}/img/about/intro-poster.webp`],
-  uploadDate: ABOUT_INTRO_RECORDED_ON,
-  duration: isoDuration(ABOUT_INTRO_DURATION_SECONDS),
-  contentUrl: `${SITE_URL}/video/about-intro.mp4`,
-  transcript: ABOUT_INTRO_TRANSCRIPT_TEXT,
-  inLanguage: "ja",
-  isFamilyFriendly: true,
-  author: { "@id": ABOUT_PERSON_ID },
-  publisher: { "@id": ABOUT_PUBLISHER_ID },
-  hasPart: ABOUT_INTRO_CHAPTERS.map((chapter, index, all) => ({
-    "@type": "Clip",
-    name: chapter.label,
-    startOffset: chapter.at,
-    endOffset: all[index + 1]?.at ?? ABOUT_INTRO_DURATION_SECONDS,
-    url: `${ABOUT_URL}#t=${chapter.at}`,
-  })),
-};
-
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [breadcrumb, authorPersonJsonLd, organizationJsonLd, introVideo],
+  "@graph": [breadcrumb, authorPersonJsonLd, organizationJsonLd],
 };
 
 export default function AboutPage() {
@@ -153,35 +96,15 @@ export default function AboutPage() {
         社会保険労務士事務所ではなく、特定の事務所や団体に所属していません。
       </p>
 
-      {/* 運営者の自己紹介動画(docs/about-video-2026-09-18-instructions.md)。書き起こしは閉じていても HTML に入れる */}
-      <h3>なぜこのサイトを作ったか(動画 {ABOUT_INTRO_DURATION_LABEL})</h3>
-      <p>
-        自分が病気だと気づくまでに8年かかりました。気づいてから病院に行くまでにも、時間がかかりました。
-        制度を知ったのは、そのあとです。その8年に何があって、なぜ気づけなかったのか、
-        そして「これは最初に知りたかった」と思ったことを話しています。
-      </p>
-
-      <AboutIntroChapters />
-
-      <details className="about-video-transcript">
-        <summary>動画で話している内容(書き起こし)</summary>
-        {ABOUT_INTRO_TRANSCRIPT.map((section) => (
-          <Fragment key={section.start}>
-            <h4>
-              {section.start} {section.heading}
-            </h4>
-            {section.items.map((item, index) =>
-              "sub" in item ? (
-                <p key={index}>
-                  <strong>{item.sub}</strong>
-                </p>
-              ) : (
-                <p key={index}>{withLinks(item.p)}</p>
-              ),
-            )}
-          </Fragment>
+      {/* 運営者の動画(YouTube。どれを出すかは data/videos.ts)。押した人にだけ、YouTube のプレーヤーを読みこむ */}
+      <h3>{ABOUT_VIDEOS_TITLE}</h3>
+      <p>{ABOUT_VIDEOS_LEAD}</p>
+      <div className="yt-grid">
+        {PAGE_VIDEOS.about.map((video) => (
+          <YouTubeLite key={video.id} id={video.id} title={video.title} thumb={video.thumb} note={false} />
         ))}
-      </details>
+      </div>
+      <p className="yt-note">{VIDEO_NOTE}</p>
 
       <h2>情報の作り方</h2>
 

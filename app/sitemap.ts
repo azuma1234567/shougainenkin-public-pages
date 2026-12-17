@@ -44,6 +44,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/app/terms",
     // 運営者のもうひとつのアプリの紹介ページ。/kizuki/support・privacy・terms は noindex なので入れない。
     "/kizuki",
+    // こころのセルフチェック(入口と3つのチェック)。data/check/texts.ts の CHECK_PUBLISHED が true のときに検索に出す。
+    "/check",
+    "/check/stress",
+    "/check/utsu",
+    "/check/fuan",
     "/quality",
     "/yougo",
     "/gokai",

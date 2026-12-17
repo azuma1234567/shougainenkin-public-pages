@@ -13,6 +13,7 @@ import { HUB_HINTS, HUB_INDEX } from "@/lib/hub-index";
 import { GOKAI } from "@/data/gokai";
 import { TOOLS } from "@/data/dougu";
 import { MORITA_ARTICLES, moritaPath } from "@/lib/morita";
+import { HUB as CHECK_HUB, PAGES as CHECK_PAGES } from "@/data/check/texts";
 
 export const dynamic = "force-static";
 
@@ -31,6 +32,9 @@ const STATIC_TITLES: Record<string, string> = {
   "/app/privacy": "アプリのプライバシーポリシー",
   "/app/terms": "アプリの利用規約",
   [KIZUKI_PATH]: `${KIZUKI_APP.name}｜無料のiPhoneアプリ`,
+  /* こころのセルフチェック。題名は data/check/texts.ts の title(ページの <title> と同じ) */
+  "/check": CHECK_HUB.title,
+  ...Object.fromEntries(Object.values(CHECK_PAGES).map((page) => [page.path, page.title])),
 };
 
 const toolByPath = new Map(Object.values(TOOLS).map((tool) => [tool.path, tool]));

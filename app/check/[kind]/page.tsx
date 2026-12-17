@@ -1,0 +1,155 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Breadcrumb, PageDate } from "@/components/platform/Platform";
+import CheckTool from "@/components/tools/CheckTool";
+import { MEASURES, STRESS_METER } from "@/data/check/questions";
+import { CHECK_UPDATED, FOLD, HUB, PAGES } from "@/data/check/texts";
+import { CHECK_KINDS, isCheckKind, type CheckKind } from "@/lib/check";
+import { SITE_URL } from "@/lib/constants";
+import { checkMetadata } from "@/lib/check-seo";
+import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import "../check.css";
+
+type Props = { params: Promise<{ kind: string }> };
+
+/* /check/stress・/check/utsu・/check/fuan の3つだけを作る。ほかの住所は 404。 */
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return CHECK_KINDS.map((kind) => ({ kind }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { kind } = await params;
+  if (!isCheckKind(kind)) return {};
+  const page = PAGES[kind];
+  return checkMetadata({ title: page.title, description: page.description, path: page.path });
+}
+
+const withoutContext = ({ "@context": _c, ...rest }: Record<string, unknown>) => rest;
+
+/* 構造化データは1つにまとめる:
+   ページ(WebPage)・道具(WebApplication)・よくある質問(FAQPage)・パンくず(BreadcrumbList)。
+   よくある質問の文は、画面に出しているもの(data/check/texts.ts)と同じ。 */
+function jsonLdFor(kind: CheckKind) {
+  const page = PAGES[kind];
+  const url = `${SITE_URL}${page.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: page.title,
+        description: page.description,
+        inLanguage: "ja",
+        dateModified: CHECK_UPDATED,
+        isAccessibleForFree: true,
+        author: { "@id": ABOUT_PERSON_ID },
+        publisher: { "@id": ABOUT_PUBLISHER_ID },
+        mainEntity: { "@id": `${url}#tool` },
+        isBasedOn: { "@type": "CreativeWork", name: page.sourceLabel, url: page.sourceUrl },
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${url}#tool`,
+        name: page.h1,
+        url,
+        description: page.description,
+        applicationCategory: "HealthApplication",
+        operatingSystem: "Any",
+        browserRequirements: "JavaScript が動くブラウザ",
+        inLanguage: "ja",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+        provider: { "@id": ABOUT_PUBLISHER_ID },
+      },
+      withoutContext(faqJsonLd(page.faq.map((f) => ({ question: f.q, answer: f.a })))),
+      withoutContext(
+        breadcrumbJsonLd([
+          { name: "トップ", path: "/" },
+          { name: HUB.h1, path: "/check" },
+          { name: page.h1, path: page.path },
+        ]),
+      ),
+    ],
+  };
+}
+
+function bandsFor(kind: CheckKind) {
+  return kind === "stress" ? STRESS_METER.bands : MEASURES[kind].bands;
+}
+
+export default async function Page({ params }: Props) {
+  const { kind } = await params;
+  if (!isCheckKind(kind)) notFound();
+  const page = PAGES[kind];
+
+  return (
+    <div className="platform ck-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(kind)) }} />
+      <header className="dougu-hero">
+        <div className="p-container ck-width">
+          <Breadcrumb items={[{ href: "/", label: "トップ" }, { href: "/check", label: HUB.h1 }, { label: page.h1 }]} currentPath={page.path} jsonLd={false} />
+          <h1>{page.h1}</h1>
+          <p className="ck-lead">{page.lead}</p>
+        </div>
+      </header>
+
+      <main className="p-container ck-width ck-main">
+        <CheckTool kind={kind} />
+
+        {/* 説明は、道具の下に折りたたんで置く(開かなくても、文はページの中にある)。 */}
+        <section className="ck-section ck-folds" aria-label={page.aboutTitle}>
+          <details>
+            <summary>{FOLD.read}</summary>
+            <p>{page.readLead}</p>
+            <table className="ck-bands">
+              <tbody>
+                {bandsFor(kind).map((b) => (
+                  <tr key={b.name}>
+                    <th scope="row">
+                      <i style={{ background: b.color }} />
+                      {b.min}〜{b.max}点
+                    </th>
+                    <td>{b.name}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p>{page.readNote}</p>
+          </details>
+          <details>
+            <summary>{page.aboutTitle}</summary>
+            {page.about.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+            <p className="ck-source">
+              {FOLD.source}
+              <a href={page.sourceUrl} rel="noopener">
+                {page.sourceLabel}
+              </a>
+            </p>
+          </details>
+          <details>
+            <summary>{FOLD.faq}</summary>
+            <dl className="ck-faq">
+              {page.faq.map((f) => (
+                <div key={f.q}>
+                  <dt>{f.q}</dt>
+                  <dd>{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        </section>
+
+        <p className="ck-back">
+          <Link href="/check">{FOLD.back}</Link>
+        </p>
+        <PageDate updated={CHECK_UPDATED} />
+      </main>
+    </div>
+  );
+}

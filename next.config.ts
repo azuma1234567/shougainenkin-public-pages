@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   // 誤解カードのOG画像が同梱フォント(lib/fonts)を読むため、関数バンドルに含める。
   outputFileTracingIncludes: {
     "/gokai/[slug]/opengraph-image": ["./lib/fonts/*.ttf"],
+    "/check/opengraph-image": ["./lib/fonts/*.ttf"],
+    "/check/[kind]/opengraph-image": ["./lib/fonts/*.ttf"],
   },
   // AI クローラー方針(2026-09-15): RSL 1.0 のライセンス文書(public/license.xml)を仕様どおりの media type で返し、
   // 全ページに Link ヘッダでライセンスの場所を示す。HTML の <link rel="license"> は重複になるので入れない。

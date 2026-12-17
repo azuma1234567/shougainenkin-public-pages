@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE_NAME } from "@/lib/constants";
 
-/* 8項目 + 無料アプリ。柱(申請の流れ)を前に、区分名はすべて名詞にそろえる。
-   docs/site-structure-2026-09-05-instructions.md §1。 */
+/* 9項目 + 無料アプリ。柱(申請の流れ)を前に、区分名はすべて名詞にそろえる。
+   docs/site-structure-2026-09-05-instructions.md §1。
+   先頭の「セルフチェック」(/check)は 2026-12-18 に足した。 */
 const NAV_ITEMS = [
+  { href: "/check", label: "セルフチェック" },
   { href: "/hajimete", label: "はじめての方へ" },
   { href: "/shinsei", label: "申請の流れ" },
   { href: "/byoki", label: "病気別" },
@@ -19,6 +21,7 @@ const NAV_ITEMS = [
 
 /* いまどの区画にいるか。道具は申請の流れの下に置くが、金額の計算だけはお金に寄せる。 */
 export function currentNavHref(pathname: string): string | null {
+  if (pathname === "/check" || pathname.startsWith("/check/")) return "/check";
   if (pathname === "/dougu/kingaku" || pathname.startsWith("/okane")) return "/okane";
   if (pathname.startsWith("/dougu")) return "/shinsei";
   if (pathname.startsWith("/shinsei")) return "/shinsei";

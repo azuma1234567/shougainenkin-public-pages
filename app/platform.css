@@ -947,10 +947,15 @@ a.p-proof-card:hover { border-color: var(--platform-primary); text-decoration: n
 .app-safety { display: grid; justify-items: start; gap: 18px; max-width: 820px; }
 .app-safety > p { color: var(--platform-muted); line-height: 1.85; }
 /* 運営者のもうひとつのアプリの紹介(/kizuki) */
-.kizuki-sos { width: min(560px, 100%); display: grid; gap: 6px; padding: 16px 20px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--paper-card); text-align: left; }
-.kizuki-sos h2 { color: var(--platform-heading); font-size: 17px; line-height: 1.4; }
-.kizuki-sos p { color: var(--platform-muted); font-size: 15px; line-height: 1.85; }
+.kizuki-sos, .kizuki-check { width: min(560px, 100%); display: grid; gap: 6px; padding: 16px 20px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--paper-card); text-align: left; }
+.kizuki-sos h2, .kizuki-check h2 { color: var(--platform-heading); font-size: 17px; line-height: 1.4; }
+.kizuki-sos p, .kizuki-check p { color: var(--platform-muted); font-size: 15px; line-height: 1.85; }
 .kizuki-sos a { color: var(--platform-link); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+/* /kizuki の「入れる前に、まずWebで測ってみる」。CHECK_PUBLISHED が true のときだけ出る(app/kizuki/page.tsx) */
+.kizuki-check ul { display: grid; margin: 2px 0 0; padding: 0; list-style: none; }
+.kizuki-check li + li { border-top: 1px solid var(--line); }
+.kizuki-check a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 10px 0; color: var(--platform-link); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+.kizuki-check a span { display: inline-block; color: var(--platform-muted); font-size: 13px; font-weight: 400; }
 .kizuki-story { display: grid; gap: 18px; max-width: 820px; }
 .kizuki-story h2 { font-size: var(--text-h1); line-height: 1.4; }
 .kizuki-story p { color: var(--platform-text); font-size: 17px; line-height: 1.85; }
