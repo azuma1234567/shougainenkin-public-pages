@@ -1,6 +1,6 @@
 /* セルフチェックの計算。ここは計算だけ(画面の部品は読みこまない)。
    アプリ(kokoro-care の src/lib/stress.ts と、くわしく測るの計算)と同じ決まり。 */
-import type { Band } from "@/data/check/questions";
+import { UTSU_OPTIONAL_INDEX, type Band, type MeasureKind } from "@/data/check/questions";
 
 export type CheckKind = "stress" | "utsu" | "fuan";
 export const CHECK_KINDS: CheckKind[] = ["stress", "utsu", "fuan"];
@@ -17,6 +17,20 @@ export function bandOf(bands: Band[], total: number): Band {
 /** メーターの上の、印の位置(0〜100)。 */
 export function meterPercent(total: number, min: number, max: number): number {
   return Math.min(100, Math.max(0, ((total - min) / (max - min)) * 100));
+}
+
+/* ---- うつ・不安: 結果の一覧に出す質問 ----
+   アプリ(kokoro-care の src/lib/measure.ts の shownItems。結果の画面は half = true)と同じ決まり。
+   - 「ほぼ毎日あった」(3)と答えた質問。1つもなければ、「半分より多い日にあった」(2)と答えた質問。
+   - うつの9問目は、どう答えていても出さない(画面にも印刷にも)。
+   返すのは質問の番号(0から)。どちらも無ければ null。 */
+export function shownItems(kind: MeasureKind, answers: (number | null | undefined)[]): { level: 3 | 2; items: number[] } | null {
+  const pick = (value: number) =>
+    answers.flatMap((answer, index) => (answer === value && !(kind === "utsu" && index === UTSU_OPTIONAL_INDEX) ? [index] : []));
+  const nearly = pick(3);
+  if (nearly.length > 0) return { level: 3, items: nearly };
+  const half = pick(2);
+  return half.length > 0 ? { level: 2, items: half } : null;
 }
 
 /* ---- ストレスチェック ----

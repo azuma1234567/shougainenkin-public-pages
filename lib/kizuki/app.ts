@@ -16,6 +16,8 @@ export const KIZUKI_APP = {
      App Store Connect が出す /app/apple-store/id… の形は、パソコンのブラウザでは開けない(2026-12-17 に確認)ので、/jp/app/id… にする。
      クリックの計測(lib/app-store-click.ts)は URL の中の ID で見分けるので、リンクの形を変えても直さなくてよい。 */
   storeUrl: `https://apps.apple.com/jp/app/id${APP_ID}?pt=129162943&ct=site_kizuki&mt=8`,
+  /* セルフチェック(/check)の結果の下のボタン。どのページから来たかを App Store Connect で分けるため、印(ct)だけ変える。 */
+  checkStoreUrl: `https://apps.apple.com/jp/app/id${APP_ID}?pt=129162943&ct=site_check&mt=8`,
   /* 構造化データに書く、計測の印が付かない App Store のページ */
   canonicalStoreUrl: `https://apps.apple.com/jp/app/id${APP_ID}`,
 } as const;

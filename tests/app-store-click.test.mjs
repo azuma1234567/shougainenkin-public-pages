@@ -24,6 +24,11 @@ test("紹介ページの定数は、渡されたキャンペーンリンクそ�
   assert.deepEqual(appStoreClick(KIZUKI_APP.storeUrl), KOKORO);
 });
 
+test("セルフチェックの結果の下のリンクは、印だけちがう(ct=site_check)。送るイベントは同じ", () => {
+  assert.equal(KIZUKI_APP.checkStoreUrl, "https://apps.apple.com/jp/app/id6845470737?pt=129162943&ct=site_check&mt=8");
+  assert.deepEqual(appStoreClick(KIZUKI_APP.checkStoreUrl), KOKORO);
+});
+
 test("障害年金申請サポート: 今まで通り app_store_click", () => {
   for (const url of [APP_STORE_URL, "https://apps.apple.com/jp/app/id6790402509", "https://apps.apple.com/app/apple-store/id6790402509?pt=1&ct=x&mt=8"]) {
     assert.deepEqual(appStoreClick(url), NENKIN, url);

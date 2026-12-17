@@ -277,7 +277,7 @@ export const APP_CTA = {
 export const CONTACTS = [
   { name: "#いのちSOS", tel: "0120-061-338", note: "24時間365日・無料" },
   { name: "よりそいホットライン", tel: "0120-279-338", note: "24時間・無料" },
-  { name: "こころの健康相談統一ダイヤル", tel: "0570-064-556", note: "かけた地域の公的な相談機関につながる" },
+  { name: "こころの健康相談統一ダイヤル", tel: "0570-064-556", note: "通話料がかかります。受付時間は地域でちがいます" },
   { name: "命の危険があるとき", tel: "119", note: "救急" },
 ];
 export const CONTACTS_TITLE = "今すぐ話せる場所";

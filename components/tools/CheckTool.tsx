@@ -23,6 +23,7 @@ import {
   bandOf,
   causeHigh,
   meterPercent,
+  shownItems,
   stressOver,
   stressTotals,
   strongReactions,
@@ -290,7 +291,7 @@ export default function CheckTool({ kind }: { kind: CheckKind }) {
           <div className="ck-app ck-noprint">
             <h3>{APP_CTA.title}</h3>
             <p>{APP_CTA.text}</p>
-            <a className="ck-app-button" href={KIZUKI_APP.storeUrl} rel="noopener">
+            <a className="ck-app-button" href={KIZUKI_APP.checkStoreUrl} rel="noopener">
               {APP_CTA.button}
             </a>
           </div>
@@ -347,8 +348,8 @@ function MeasureResult({ kind, answers }: { kind: "utsu" | "fuan"; answers: (num
   const band = bandOf(m.bands, total);
   const over = total >= MEASURE_GUIDE;
   const q9Skipped = kind === "utsu" && answers[UTSU_OPTIONAL_INDEX] === undefined;
-  const nearly = m.items.filter((_, i) => answers[i] === 3);
-  const half = m.items.filter((_, i) => answers[i] === 2);
+  /* 一覧に出す質問(アプリと同じ決まり。うつの9問目は出さない)。lib/check.ts の shownItems。 */
+  const shown = shownItems(kind, answers);
   return (
     <>
       <p className="ck-score">
@@ -370,19 +371,13 @@ function MeasureResult({ kind, answers }: { kind: "utsu" | "fuan"; answers: (num
       ) : (
         <p className="ck-under">{RESULT.underText}</p>
       )}
-      {nearly.length > 0 ? (
+      {shown ? (
         <div className="ck-list">
-          <h3>{RESULT.nearly}</h3>
-          <ul>{nearly.map((t) => <li key={t}>{t}</li>)}</ul>
+          <h3>{shown.level === 3 ? RESULT.nearly : RESULT.half}</h3>
+          <ul>{shown.items.map((i) => <li key={i}>{m.items[i]}</li>)}</ul>
         </div>
       ) : null}
-      {half.length > 0 ? (
-        <div className="ck-list">
-          <h3>{RESULT.half}</h3>
-          <ul>{half.map((t) => <li key={t}>{t}</li>)}</ul>
-        </div>
-      ) : null}
-      {nearly.length + half.length > 0 ? <p className="ck-note">{RESULT.tellNote}</p> : null}
+      {shown ? <p className="ck-note">{RESULT.tellNote}</p> : null}
       <NextStep over={over} />
     </>
   );
