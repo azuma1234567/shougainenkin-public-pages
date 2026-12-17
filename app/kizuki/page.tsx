@@ -8,6 +8,8 @@ import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
 import { pageMetadata } from "@/lib/seo";
 import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
 import { PAGE_VIDEOS } from "@/data/videos";
+import { CHECK_PUBLISHED, PAGES } from "@/data/check/texts";
+import { CHECK_KINDS } from "@/lib/check";
 
 /* 運営者のもうひとつのアプリの紹介ページ。手本は app/app/page.tsx。
    書いてよいのは、アプリの版 1.0.3 の要件と画面の下書きにある事実だけ(kokoro-care の docs/要件のまとめ.md
@@ -47,6 +49,16 @@ const promises = [
   ["無料・広告なし", "アプリは無料です。アプリの中に広告も出ません。"],
 ] as const;
 
+/* サイトのセルフチェック(/check)への案内。CHECK_PUBLISHED(data/check/texts.ts)が true のときだけ出す。
+   チェックの名前と所要は、二重に持たないよう data/check/texts.ts の PAGES から読む。 */
+const CHECK_GUIDE = {
+  /* いちばん上の App Store のボタンの下の、小さな案内 */
+  title: "入れる前に、まずWebで測ってみる",
+  text: "登録はいりません。答えは送信しません。iPhone 以外でも使えます。",
+  /* ページのいちばん下の App Store のボタンの下の、1つのリンク */
+  bottomLink: "Webのセルフチェックを見る",
+};
+
 export default function KizukiPage() {
   const jsonLd = {
     "@context": "https://schema.org", "@type": "MobileApplication", name: KIZUKI_APP.name,
@@ -65,6 +77,19 @@ export default function KizukiPage() {
         <h1 id="kizuki-title">なんとなく、つらい日が<br />続いている人へ。</h1>
         <p className="p-hero-copy">だれに、どう話せばいいかわからない。そんなときのための、iPhoneアプリです。「{KIZUKI_APP.name}」は、毎日のこころの調子を記録して、自分の変化をふりかえり、相談や受診のときに話すことを準備できます。</p>
         <AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} />
+        {CHECK_PUBLISHED ? (
+          <aside className="kizuki-check" aria-labelledby="kizuki-check-heading">
+            <h2 id="kizuki-check-heading">{CHECK_GUIDE.title}</h2>
+            <p>{CHECK_GUIDE.text}</p>
+            <ul>
+              {CHECK_KINDS.map((kind) => (
+                <li key={kind}>
+                  <Link href={PAGES[kind].path}>{PAGES[kind].cardName}<span>{PAGES[kind].time}</span></Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        ) : null}
         <aside className="kizuki-sos" aria-labelledby="kizuki-sos-heading">
           <h2 id="kizuki-sos-heading">いま、とてもつらいとき</h2>
           <p>アプリを入れなくても、電話やSNSで話せる窓口があります。</p>
@@ -102,6 +127,7 @@ export default function KizukiPage() {
           <li>動画を再生するときは、YouTubeに接続します。</li>
         </ul>
         <AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} />
+        {CHECK_PUBLISHED ? <p><Link href="/check">{CHECK_GUIDE.bottomLink}</Link></p> : null}
         {/* この3ページは共通のわくを通さない別の HTML(lib/kizuki/page.ts)なので、next/link ではなくふつうのリンクにする */}
         <p><a href="/kizuki/privacy">アプリのプライバシーポリシー</a> ／ <a href="/kizuki/terms">アプリの利用規約</a> ／ <a href="/kizuki/support">アプリのサポート</a></p>
         <PageDate updated={SITEMAP_STATIC_DATES[KIZUKI_PATH]} />
