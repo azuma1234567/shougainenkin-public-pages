@@ -75,6 +75,8 @@
 .ck-submit, .ck-print, .ck-app-button { display: inline-block; min-height: 52px; padding: 14px 28px; border: 0; border-radius: 999px; background: var(--primary); color: var(--paper-card); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .ck-submit { width: 100%; }
 .ck-submit:hover, .ck-print:hover, .ck-app-button:hover { background: var(--primary-deep); }
+/* App Store のボタンは a なので、サイト共通の .platform a(リンクの青)が文字の色に勝ってしまい、地と同じ青で文字が見えなかった。ここで白に戻す。 */
+.platform a.ck-app-button, .platform a.ck-app-button:hover { color: var(--paper-card); text-decoration: none; }
 .ck-reset { margin-top: var(--space-3); padding: 0; border: 0; background: none; color: var(--primary); font: inherit; text-decoration: underline; cursor: pointer; }
 
 /* 結果 */
