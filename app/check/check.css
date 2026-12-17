@@ -136,6 +136,8 @@
      いま働いていない(2026-12-17 確認)ので、このページでは自分で消す。 */
   body:has(.ck-page)::after { content: none !important; display: none !important; }
   .ck-result { margin: 0; border: 1px solid #000; }
+  /* 「18歳までの方」の見出しだけがページの下に残り、番号が次のページに分かれないようにする */
+  .ck-young-group { break-inside: avoid; }
   .ck-meter-bar span, .ck-cause-bar span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 

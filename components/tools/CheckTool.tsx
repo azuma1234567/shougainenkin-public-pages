@@ -94,8 +94,10 @@ function ContactList() {
   return (
     <>
       <Contacts list={CONTACTS} />
-      <p className="ck-young">{CONTACTS_YOUNG_TITLE}</p>
-      <Contacts list={CONTACTS_YOUNG} />
+      <div className="ck-young-group">
+        <p className="ck-young">{CONTACTS_YOUNG_TITLE}</p>
+        <Contacts list={CONTACTS_YOUNG} />
+      </div>
     </>
   );
 }
