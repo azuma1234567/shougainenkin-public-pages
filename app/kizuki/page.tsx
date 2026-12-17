@@ -72,7 +72,7 @@ export default function KizukiPage() {
         <p>このアプリは、当事者のひとりが「あのとき、これが欲しかった」と思うものを、形にしたものです。<br />同じことで後悔する人がひとりでも減りますように。救われますように。</p>
         <p className="kizuki-story-name"><Link href="/about">{AUTHOR_NAME}</Link></p>
         {/* 運営者の動画(data/videos.ts)。押した人にだけ、YouTube のプレーヤーを読みこむ */}
-        {PAGE_VIDEOS.kizuki.map((video) => <div key={video.id} className="yt-single"><YouTubeLite id={video.id} title={video.title} /></div>)}
+        {PAGE_VIDEOS.kizuki.map((video) => <div key={video.id} className="yt-single"><YouTubeLite id={video.id} title={video.title} thumb={video.thumb} /></div>)}
       </div></section>
 
       <section className="p-section p-soft-band"><div className="p-container">

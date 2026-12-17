@@ -76,7 +76,7 @@ export default function Page() {
         </ul>
         {PAGE_VIDEOS.checkHub.map((video) => (
           <div key={video.id} className="yt-single">
-            <YouTubeLite id={video.id} title={video.title} />
+            <YouTubeLite id={video.id} title={video.title} thumb={video.thumb} />
           </div>
         ))}
         <p className="ck-note">{HUB.note}</p>

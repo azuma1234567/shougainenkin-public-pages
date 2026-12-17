@@ -361,7 +361,7 @@ function NextStep({ over }: { over: boolean }) {
       {/* 運営者の動画(data/videos.ts)。印刷には出さない */}
       {PAGE_VIDEOS.checkConsult.map((video) => (
         <div key={video.id} className="yt-single ck-noprint">
-          <YouTubeLite id={video.id} title={video.title} />
+          <YouTubeLite id={video.id} title={video.title} thumb={video.thumb} />
         </div>
       ))}
     </div>

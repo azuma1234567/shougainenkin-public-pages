@@ -101,7 +101,7 @@ export default function AboutPage() {
       <p>{ABOUT_VIDEOS_LEAD}</p>
       <div className="yt-grid">
         {PAGE_VIDEOS.about.map((video) => (
-          <YouTubeLite key={video.id} id={video.id} title={video.title} />
+          <YouTubeLite key={video.id} id={video.id} title={video.title} thumb={video.thumb} />
         ))}
       </div>
 
