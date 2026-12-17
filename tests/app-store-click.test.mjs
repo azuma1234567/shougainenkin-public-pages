@@ -11,6 +11,7 @@ const NENKIN = { eventName: "app_store_click", appId: "6790402509" };
 
 test("新しいアプリ: どの形の URL でも kokoro_app_store_click", () => {
   for (const url of [
+    "https://apps.apple.com/jp/app/id6845470737?pt=129162943&ct=site_kizuki&mt=8",
     "https://apps.apple.com/app/apple-store/id6845470737?pt=129162943&ct=site_kizuki&mt=8",
     "https://apps.apple.com/jp/app/apple-store/id6845470737?pt=129162943&ct=site_kizuki&mt=8",
     "https://apps.apple.com/jp/app/id6845470737",
@@ -19,7 +20,7 @@ test("新しいアプリ: どの形の URL でも kokoro_app_store_click", () =>
 });
 
 test("紹介ページの定数は、渡されたキャンペーンリンクそのもの", () => {
-  assert.equal(KIZUKI_APP.storeUrl, "https://apps.apple.com/app/apple-store/id6845470737?pt=129162943&ct=site_kizuki&mt=8");
+  assert.equal(KIZUKI_APP.storeUrl, "https://apps.apple.com/jp/app/id6845470737?pt=129162943&ct=site_kizuki&mt=8");
   assert.deepEqual(appStoreClick(KIZUKI_APP.storeUrl), KOKORO);
 });
 

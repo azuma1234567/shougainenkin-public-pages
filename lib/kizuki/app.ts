@@ -13,8 +13,9 @@ export const KIZUKI_APP = {
   /* 対応する OS */
   os: "iOS 16.4以降",
   /* 画面のボタンのリンク。App Store Connect で作ったキャンペーンリンク(ct=site_kizuki)。
+     App Store Connect が出す /app/apple-store/id… の形は、パソコンのブラウザでは開けない(2026-12-17 に確認)ので、/jp/app/id… にする。
      クリックの計測(lib/app-store-click.ts)は URL の中の ID で見分けるので、リンクの形を変えても直さなくてよい。 */
-  storeUrl: `https://apps.apple.com/app/apple-store/id${APP_ID}?pt=129162943&ct=site_kizuki&mt=8`,
+  storeUrl: `https://apps.apple.com/jp/app/id${APP_ID}?pt=129162943&ct=site_kizuki&mt=8`,
   /* 構造化データに書く、計測の印が付かない App Store のページ */
   canonicalStoreUrl: `https://apps.apple.com/jp/app/id${APP_ID}`,
 } as const;

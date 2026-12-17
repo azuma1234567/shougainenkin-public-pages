@@ -9,7 +9,7 @@ const origin = (process.argv[2] ?? process.env.VERIFY_ORIGIN ?? "http://localhos
 const APP_STORE_EVENTS = ["app_store_click", "kokoro_app_store_click"];
 const CASES = [
   { path: "/app", event: "app_store_click", appId: "6790402509" },
-  { path: "/kizuki", event: "kokoro_app_store_click", appId: "6845470737", href: "https://apps.apple.com/app/apple-store/id6845470737?pt=129162943&ct=site_kizuki&mt=8" },
+  { path: "/kizuki", event: "kokoro_app_store_click", appId: "6845470737", href: "https://apps.apple.com/jp/app/id6845470737?pt=129162943&ct=site_kizuki&mt=8" },
 ];
 
 const browser = await chromium.launch({
