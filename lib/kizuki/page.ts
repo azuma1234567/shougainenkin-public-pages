@@ -24,17 +24,22 @@ const NAV: { page: KizukiPage; label: string }[] = [
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** 文の中の URL とメールアドレスを押せるようにし、**太い字** を太くする。文は変えない。 */
+/** 文の中の URL とメールアドレスを押せるようにし、**太い字** を太くする。文は変えない。
+    [文](/kizuki/…) は、この3ページの中へのリンクにする(文はそのまま出す。サポートページの「4をご覧ください」など)。 */
 function inline(text: string): string {
-  const pattern = /https?:\/\/[A-Za-z0-9._~\/-]+|[A-Za-z0-9._-]+@[A-Za-z0-9.-]+/g;
+  const pattern = /\[([^\]\n]+)\]\((\/kizuki\/(?:support|privacy|terms)(?:#[a-z0-9-]+)?)\)|https?:\/\/[A-Za-z0-9._~\/-]+|[A-Za-z0-9._-]+@[A-Za-z0-9.-]+/g;
   let html = "";
   let from = 0;
   for (const match of text.matchAll(pattern)) {
     const found = match[0];
     const index = match.index ?? 0;
     html += bold(text.slice(from, index));
-    const href = found.includes("@") ? `mailto:${found}` : found;
-    html += `<a href="${escapeHtml(href)}">${escapeHtml(found)}</a>`;
+    if (match[1] !== undefined && match[2] !== undefined) {
+      html += `<a href="${escapeHtml(match[2])}">${bold(match[1])}</a>`;
+    } else {
+      const href = found.includes("@") ? `mailto:${found}` : found;
+      html += `<a href="${escapeHtml(href)}">${escapeHtml(found)}</a>`;
+    }
     from = index + found.length;
   }
   return html + bold(text.slice(from));
@@ -89,7 +94,9 @@ export function renderBody(source: string): string {
       out.push(`<h3>${inline(line.slice(4))}</h3>`);
     } else if (line.startsWith("## ")) {
       flush();
-      out.push(`<h2>${inline(line.slice(3))}</h2>`);
+      /* 「## 4. …」のような番号つきの見出しには、リンクの行き先(id="s4")を付ける。文は変えない */
+      const number = /^(\d+)\. /.exec(line.slice(3))?.[1];
+      out.push(`<h2${number ? ` id="s${number}"` : ""}>${inline(line.slice(3))}</h2>`);
     } else if (line.startsWith("# ")) {
       flush();
       out.push(`<h1>${inline(line.slice(2))}</h1>`);
