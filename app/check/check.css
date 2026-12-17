@@ -10,6 +10,9 @@
 .ck-section h2 { margin: 0 0 var(--space-2); font-size: var(--text-h2); line-height: var(--leading-heading); }
 .ck-section p { line-height: var(--leading-body); }
 .ck-source { font-size: var(--text-sm); color: var(--ink-muted); }
+/* 入口(/check)のいちばん下の出典(3つのチェックのページと同じ文) */
+.ck-hub-sources { margin-top: var(--space-4); }
+.ck-hub-sources .ck-source { margin: 0 0 4px; }
 
 /* 入口のカード */
 .ck-cards { display: grid; gap: var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; }

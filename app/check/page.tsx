@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumb } from "@/components/platform/Platform";
-import { HUB, PAGES } from "@/data/check/texts";
+import { Breadcrumb, PageDate } from "@/components/platform/Platform";
+import { CHECK_UPDATED, FOLD, HUB, PAGES } from "@/data/check/texts";
 import { CHECK_KINDS } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
@@ -90,6 +90,18 @@ export default function Page() {
           {HUB.nenkinText}
           <Link href="/shinsei">{HUB.nenkinLink}</Link>
         </p>
+        {/* 3つのチェックのページと同じ「出典」と「更新日」(文は data/check/texts.ts のもの。ここで新しく書かない) */}
+        <div className="ck-hub-sources">
+          {CHECK_KINDS.map((kind) => (
+            <p key={kind} className="ck-source">
+              {FOLD.source}
+              <a href={PAGES[kind].sourceUrl} rel="noopener">
+                {PAGES[kind].sourceLabel}
+              </a>
+            </p>
+          ))}
+        </div>
+        <PageDate updated={CHECK_UPDATED} />
       </main>
     </div>
   );
