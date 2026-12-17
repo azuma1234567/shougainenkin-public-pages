@@ -2,6 +2,7 @@
 """公式様式PDF → 背景用SVG(設計書 §3-1)。
 
   python3 scripts/forms-to-svg.py
+  npm run build:moushitatesho:pdf-forms   # 続けて必ず実行する(iPhone 用の PDF の背景を、この SVG から作る)
 
 設計書は pdftocairo を指定しているが、この環境には poppler が入らなかったので
 PyMuPDF で同じことをする(どちらも PDF のベクターをそのまま SVG にする。

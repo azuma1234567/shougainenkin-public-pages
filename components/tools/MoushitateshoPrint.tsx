@@ -2,9 +2,10 @@
 /* /dougu/moushitatesho/insatsu。設計書 §8。
    プレビューと印刷は同じ DOM(components/tools/MoushitateshoSheet.tsx)。
    自動縮小はしない(§3-3)。収まらない欄は入力画面で知らせる(§6-3)。
-   入力はサーバーへ送らない。fetch/XHR/sendBeacon/WebSocket を書かない。 */
+   入力はサーバーへ送らない。fetch/XHR/sendBeacon/WebSocket を書かない。
+   iPhone・iPad だけは印刷を通さず、端末の中で PDF を作る(IosPdf。理由は lib/moushitatesho-pdf.ts)。 */
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useRouter } from "next/navigation";
 import Sheet from "@/components/tools/MoushitateshoSheet";
 import { FONT_SIZES } from "@/data/moushitatesho/layout";
@@ -15,12 +16,16 @@ import { planSheets } from "@/lib/moushitatesho-sheets";
 type Format = "a4" | "a3";
 const WINDOW_NAME_PREFIX = "moushitatesho:";
 
+/* iPhone・iPad。中身はどのブラウザでも Safari と同じなので、Chrome も含む。iPad は Mac を名乗るので指の数で見分ける。 */
+const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
 export default function MoushitateshoPrint() {
   const router = useRouter();
   const [state, setState] = useState<MoushitateshoState | null>(null);
   const [format, setFormat] = useState<Format>("a4");
   /* 紙に入りきらなかった欄。入力画面だけでなく、印刷の直前にも見せる(指示書2 §2)。 */
   const [tooLong, setTooLong] = useState<string[]>([]);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let value: MoushitateshoState | null = null;
@@ -54,6 +59,7 @@ export default function MoushitateshoPrint() {
   if (!state) return <p>入力画面へ戻ります…</p>;
 
   const plan = planSheets(state.waku);
+  const ios = isIos();     // state はブラウザでしか入らないので、ここはサーバーでは動かない
   const setFont = (pt: (typeof FONT_SIZES)[number]) => {
     const next = { ...state, fontPt: pt };
     setState(next);
@@ -95,7 +101,7 @@ export default function MoushitateshoPrint() {
         <div className="mt-print-note">
           <p><strong>A3は倍率100%（等倍）</strong>にし、「用紙に合わせる」は選ばないでください。</p>
           <p>A4分割で提出できるかは、提出前に年金事務所へご確認ください。</p>
-          <p>Chrome／Edgeは「その他の設定」、Safariは印刷設定で「ヘッダーとフッター」をオフにしてください。</p>
+          {!ios && <p>Chrome／Edgeは「その他の設定」、Safariは印刷設定で「ヘッダーとフッター」をオフにしてください。</p>}
           <p>この紙は本紙1枚{plan.conts.length > 0 && `と続紙${plan.conts.length}枚`}です。{plan.total >= 2 ? `No. は 1 ― ${plan.total}枚中 から順に入ります。` : "1枚だけなので No. と枚中は空欄のままです（記載要領のとおり）。"}</p>
         </div>
         {tooLong.length > 0 && (
@@ -111,12 +117,60 @@ export default function MoushitateshoPrint() {
         {state.seikyuuType === null && (
           <p className="mt-print-missing">認定日頃も書くかを決めていません。いまの状態だけで印刷します。</p>
         )}
-        <button className="mt-primary" onClick={() => window.print()}>印刷画面を開く</button>
+        {ios
+          ? <IosPdf key={`${format}-${state.fontPt}`} stage={stageRef} format={format} />
+          : <button className="mt-primary" onClick={() => window.print()}>印刷画面を開く</button>}
       </section>
 
-      <div className="mt-preview-stage">
+      <div className="mt-preview-stage" ref={stageRef}>
         {format === "a3" ? sheets : sheets.map((s, i) => <A4Split key={i}>{s}</A4Split>)}
       </div>
+    </div>
+  );
+}
+
+/* iPhone・iPad 用。紙の設定を変えたら key が変わって最初からになるので、古い PDF を渡すことはない。
+   作るのと渡すのを分けているのは、共有の画面は指で押した直後にしか開けないため。 */
+function IosPdf({ stage, format }: { stage: RefObject<HTMLDivElement | null>; format: Format }) {
+  const [status, setStatus] = useState<"idle" | "working" | "failed">("idle");
+  const [pdf, setPdf] = useState<{ file: File; url: string } | null>(null);
+  useEffect(() => () => { if (pdf) URL.revokeObjectURL(pdf.url); }, [pdf]);
+
+  const make = async () => {
+    if (!stage.current) return;
+    setStatus("working");
+    try {
+      const { buildMoushitateshoPdf } = await import("@/lib/moushitatesho-pdf");
+      const blob = await buildMoushitateshoPdf(stage.current);
+      const file = new File([blob], `病歴・就労状況等申立書_${format === "a3" ? "A3" : "A4分割"}.pdf`, { type: "application/pdf" });
+      setPdf({ file, url: URL.createObjectURL(file) });
+      setStatus("idle");
+    } catch { setStatus("failed"); }
+  };
+  const canShare = !!pdf && !!navigator.canShare?.({ files: [pdf.file] });
+  const save = async () => {
+    if (!pdf) return;
+    /* 共有の画面は、閉じただけでも例外になる。PDF は残っているので、もう一度押せばよい */
+    if (canShare) { await navigator.share({ files: [pdf.file] }).catch(() => {}); return; }
+    const a = document.createElement("a");     // 共有が使えないアプリ内のブラウザなど。ふつうのダウンロードにする
+    a.href = pdf.url; a.download = pdf.file.name; a.click();
+  };
+
+  if (!pdf) {
+    return (
+      <>
+        <button className="mt-primary" onClick={make} disabled={status === "working"}>
+          {status === "working" ? "PDFをつくっています…" : "PDFをつくる"}
+        </button>
+        {status === "failed" && <p className="mt-print-missing" role="alert">PDFをつくれませんでした。ページを読み込み直して、もう一度押してください。</p>}
+      </>
+    );
+  }
+  return (
+    <div className="mt-print-note mt-ios-pdf" role="status">
+      <p><strong>PDFができました。</strong>この端末の中で作ったもので、どこにも送っていません。</p>
+      {canShare && <p>下のボタンを押して「“ファイル”に保存」を選ぶと、PDFとして残ります。</p>}
+      <button className="mt-primary" onClick={save}>PDFを保存する</button>
     </div>
   );
 }

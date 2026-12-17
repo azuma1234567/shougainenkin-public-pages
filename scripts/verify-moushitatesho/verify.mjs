@@ -2,7 +2,7 @@
      npm run build && node scripts/verify-moushitatesho/verify.mjs
    位置の検証は scripts/verify-moushitatesho-layout.mjs のほう。
    2026-09-04 に v2 用へ書き直した(旧版は v1 のデータと旧クラス名を前提にしていた)。 */
-import { chromium } from "playwright";
+import { chromium, devices } from "playwright";
 import { execFileSync, spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { SAMPLES } from "./samples.mjs";
@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SOURCES = [
   "components/tools/MoushitateshoTool.tsx", "components/tools/MoushitateshoPrint.tsx",
   "components/tools/MoushitateshoSheet.tsx", "components/tools/MoushitateshoCapacity.tsx",
-  "lib/moushitatesho-storage.ts", "lib/moushitatesho-sheets.ts", "lib/moushitatesho-tel.ts",
+  "lib/moushitatesho-pdf.ts", "lib/moushitatesho-storage.ts", "lib/moushitatesho-sheets.ts", "lib/moushitatesho-tel.ts",
   "lib/wareki.ts", "data/moushitatesho/types.ts", "data/moushitatesho/layout.ts",
   "app/dougu/moushitatesho/page.tsx", "app/dougu/moushitatesho/insatsu/page.tsx",
 ];
@@ -246,6 +246,50 @@ check(1, "外部へ何も送らない", () => {
   await ctx.close();
   results.push({ id: 7, label: "キーボードだけで印刷まで到達できる", ok: reached,
     note: reached ? "Tab と Enter だけで印刷プレビューのリンクに到達" : "400回の Tab で印刷まで届かなかった" });
+}
+
+/* 10. iPhone では、印刷を通さず端末の中で原寸の PDF を作る(lib/moushitatesho-pdf.ts。2026-12-17)。
+   iPhone の名乗りと画面の大きさで開き、できた PDF のページ数と大きさ、出ていった通信を見る。
+   Safari そのものの動きはここでは見られないので、直したら iOS シミュレータでも確かめること。 */
+{
+  const { planSheets } = await import("../../lib/moushitatesho-sheets.ts");
+  const bad = [], notes = [];
+  try { execFileSync("node", ["scripts/build-moushitatesho-pdf-forms.mjs", "--check"], { stdio: "pipe" }); }
+  catch (e) { bad.push(String(e.stderr).match(/Error: (.*)/)?.[1] ?? "pdf-forms.ts の確認に失敗"); }
+  const { defaultBrowserType: _, ...iphone } = devices["iPhone 14"];
+  for (const name of ["typical", "max"]) {
+    const ctx = await browser.newContext(iphone);
+    const page = await ctx.newPage();
+    const sent = [];
+    page.on("request", (r) => { if (r.method() !== "GET" || r.postData()) sent.push(`${r.method()} ${r.url()}`); });
+    await page.addInitScript((v) => {
+      window.name = `moushitatesho:${JSON.stringify(v)}`;
+      const make = URL.createObjectURL.bind(URL);
+      URL.createObjectURL = (b) => { if (b.type === "application/pdf") window.__pdf = b; return make(b); };
+    }, SAMPLES[name]);
+    await page.goto(PRINT_URL);
+    const conts = planSheets(SAMPLES[name].waku).conts;
+    const contPages = conts.length + conts.filter((c) => c.back.length).length;
+    for (const [label, want] of [
+      ["A3原寸", [...Array(2).fill("297x420"), ...Array(contPages).fill("210x297")]],
+      ["A4分割", Array((2 + contPages) * 2).fill("297x210")],
+    ]) {
+      await page.getByLabel(label).check();
+      await page.getByRole("button", { name: "PDFをつくる" }).click();
+      await page.getByRole("button", { name: "PDFを保存する" }).waitFor({ timeout: 60000 }).catch(() => {});
+      const { text, size } = await page.evaluate(async () => {
+        const b = window.__pdf; window.__pdf = undefined;
+        return b ? { text: new TextDecoder("latin1").decode(await b.arrayBuffer()), size: b.size } : { text: "", size: 0 };
+      });
+      const got = [...text.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)].map((m) => m.slice(1).map((v) => Math.round(v * 254 / 72) / 10).join("x"));
+      if (got.join() !== want.join()) bad.push(`${name}/${label}: ${got.join(",") || "PDF ができない"}(正しくは ${want.join(",")})`);
+      if (size > 10 * 1024 * 1024) bad.push(`${name}/${label}: ${(size / 1048576).toFixed(1)}MB(コンビニの登録の上限 10MB を超える)`);
+      notes.push(`${name}/${label} ${got.length}ページ ${(size / 1048576).toFixed(1)}MB`);
+    }
+    if (sent.length) bad.push(`${name}: GET 以外の通信 ${sent[0]}`);
+    await ctx.close();
+  }
+  results.push({ id: 10, label: "iPhone では、端末の中で原寸の PDF ができる", ok: !bad.length, note: bad.join(" / ") || notes.join(" / ") });
 }
 
 await browser.close();
