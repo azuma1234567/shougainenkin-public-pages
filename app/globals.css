@@ -2801,7 +2801,9 @@ table.kg-br{width:100%;margin:8px 0;border-collapse:collapse;font-size:15px}tabl
 .mi-static{width:min(680px,100%);margin:0 auto;padding:8px 0 40px;border-top:1px solid #cbd5df}.mi-static h2{margin:34px 0 10px;color:#263746;font-family:var(--font-platform-heading),sans-serif;font-size:19px;line-height:1.4}.mi-static p,.mi-static li,.mi-static dd{color:#526575;font-size:15px;line-height:1.85}.mi-static ol{margin:6px 0 14px;padding-left:1.6em}.mi-static li{margin:2px 0}.mi-static caption{padding:0 0 6px;color:#71808d;font-size:13px;text-align:left;caption-side:top}.mi-static dl{margin:0}.mi-static dt{margin:16px 0 4px;color:#263746;font-weight:700;line-height:1.85}.mi-static dd{margin:0}.mi-static .mi-src{margin:4px 0 0}
 @media(max-width:520px){.mi-card{padding:18px 16px}table.mi-gt{font-size:13px}.mi-intro{padding:26px 0 44px}.mi-question-screen{min-height:560px;padding:25px 0 48px}.mi-question{font-size:19px}.mi-result-heading,.mi-result-section{padding:18px 16px}.mi-result-heading h2{font-size:24px}.mi-answers-head,.mi-answer-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 34px;gap:8px;font-size:13px}.mi-guide-row .mi-guide{padding-left:14px}}
 @media print{
-   98 
+  /* 主治医に見せる1枚(2026-09-06 刷新)。画面の結果は落とし、.mi-doctor-sheet だけを A4 1枚に出す。
+     載せるのは 7項目の正式文言・全体の程度・押した総合評価の項目・出典。原文引用と目安表は載せない
+     (docs/mitate-sasshin-2026-09-06-instructions.md §2-3-8)。.mi-printhead(主語の1行)は残す。 */
   .no-print,.mi-screen-only,.mi-next-lines{display:none!important}
   .mi-result>*:not(.mi-doctor-sheet){display:none!important}
   .mi-doctor-sheet{display:block;color:#000;font-size:10pt;line-height:1.6}
@@ -2822,7 +2824,7 @@ table.kg-br{width:100%;margin:8px 0;border-collapse:collapse;font-size:15px}tabl
   .mi-note,.mi-warnbox,.mi-verdict{padding:5pt 7pt;background:#fff;border:1px solid #bbb}
   .mi-verdict{font-size:10pt;line-height:1.6;margin:6pt 0}
   .mi-avg{margin:2pt 0}.mi-avg b{font-size:16pt}.mi-g{font-size:12.5pt}
-   99 
+  /* 目安表はページ境界で割らない(割れると自分の位置が読めなくなる) */
   .mi-tbl-scroll,table.mi-gt{break-inside:avoid;page-break-inside:avoid;overflow:visible}
   table.mi-gt{font-size:8pt;margin:5pt 0 3pt}table.mi-gt th,table.mi-gt td{padding:2.5pt 2pt}
   table.mi-gt td.mi-hit{box-shadow:none;outline:2px solid #000;background:#e6e6e6}
@@ -2868,7 +2870,8 @@ ul.sr-ask{margin:8px 0;padding-left:1.25em;font-size:15px;line-height:1.85}ul.sr
 .sr-printhead{display:none}
 @media(max-width:520px){.sr-card{padding:18px 16px}.sr-top{padding:4px 0 2px}.sr-page .sr-top h1{margin:2px 0 0}.sr-lead{margin:8px 0 0;line-height:1.4}.sr-page .jc-hero-meta{margin:6px 0 0}.sr-main{padding-top:0}.sr-card{margin:8px 0;padding-top:8px}.sr-card h2{margin-bottom:2px}.sr-sec{margin-top:8px;margin-bottom:0}.sr-doc{padding:10px 2px}.sr-n{font-size:15px}.sr-links{display:block;margin-top:2px}.sr-links a{margin:0 12px 0 0}.sr-meta{font-size:13px;line-height:1.4}.sr-meta span{margin-right:10px}.sr-stuck{margin-top:3px;font-size:13px;line-height:1.4}.sr-hint{margin-top:2px;font-size:13px}.sr-forms{font-size:13px;line-height:1.4}}
 @media print{
-   102 
+  /* 窓口へ持っていく紙。A4 2枚以内(1枚には収まらない。docs/shorui-tool-design-2026-09-02.md §5-4)。
+     持ち物と窓口で聞くことは落とさない——この紙の本体はそちらなので。 */
   @page{size:A4 portrait;margin:14mm}
   .no-print{display:none!important}
   .sr-page{background:#fff}.sr-main{padding:0}
@@ -2876,9 +2879,10 @@ ul.sr-ask{margin:8px 0;padding-left:1.25em;font-size:15px;line-height:1.85}ul.sr
   .sr-printhead{display:block;margin:0 0 6px;color:#000;font-size:10px;line-height:1.5}
   .sr-card{padding:0;margin:0 0 8px;border:0;border-radius:0}
   .sr-card h2{font-size:13px;margin:0 0 2px;break-after:avoid;page-break-after:avoid}
-   103 
+  /* 手で書き込む余白なので詰めない。項目は改ページで割らない。 */
   .sr-doc{padding:6px 2px;break-inside:avoid;page-break-inside:avoid}
-   104 
+  /* チェック欄。input は隠し、::before の枠線で箱を描く。
+     背景グラフィックをオフにして印刷しても消えないよう、背景色を使わない。 */
   .sr-doc input{display:none!important}
   .sr-box{display:inline-block;flex:none;margin-top:2px}
   .sr-box::before{content:"";display:inline-block;width:11px;height:11px;border:1px solid #333;border-radius:2px;vertical-align:-1px}
@@ -2932,7 +2936,7 @@ ul.md-list{margin:8px 0;padding-left:1.25em;font-size:15px;line-height:1.85}ul.m
 .md-printhead{display:none}
 @media(max-width:560px){.md-grid2{grid-template-columns:1fr}.md-card{padding:18px 16px}.md-top{padding:6px 0 10px}}@media(max-width:520px){.md-grid2{grid-template-columns:1fr 1fr;gap:10px}.md-grid2>div{min-width:0}.md-card select{padding:11px 8px}.md-picked-card{padding:12px 16px}}
 @media print{
-   108 
+  /* 窓口へ持っていく紙。A4 2枚以内(ほかの道具と同じ)。 */
   @page{size:A4 portrait;margin:14mm}
   .no-print,.md-screen-only{display:none!important}
   .md-page{background:#fff}.md-main{padding:0}
@@ -3083,7 +3087,7 @@ ul.md-list{margin:8px 0;padding-left:1.25em;font-size:15px;line-height:1.85}ul.m
    新しく position:fixed を足すときは、必ずここに1行足すこと。紙の検査は
    scripts/verify-moushitatesho-layout.mjs の検査9(紙の全画素が白か無彩色)が見ている。 */
 @media print {
-   120 
+  /* 読了バー。@media print では animation-timeline の指定ごと打ち消す */
   body::after { content: none !important; display: none !important; }
   .analytics-preference-button,
   .lp-sticky-cta { display: none !important; }
