@@ -17,7 +17,7 @@ export type HeaderKind = "kokoro" | "nenkin";
 const KOKORO_PATHS = ["/check", "/soudan", "/kizuki", "/about", "/support", "/privacy", "/terms", "/tokushoho", "/ads", "/quality"];
 
 /* 中身が1列・最大幅 720 のページ。広い画面でも、頭は2段・最大幅 720 のまま */
-const NARROW_PATHS = ["/", "/soudan", "/check", "/check/stress", "/check/utsu", "/check/fuan", NENKIN_PATH];
+const NARROW_PATHS = ["/", "/soudan", "/check", "/check/stress", "/check/utsu", "/check/fuan", "/about", "/kizuki", NENKIN_PATH];
 
 export function headerKind(pathname: string): HeaderKind {
   if (pathname === "/") return "kokoro";

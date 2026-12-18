@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AppStoreBadge from "@/components/AppStoreBadge";
-import YouTubeLite from "@/components/YouTubeLite";
-import { Breadcrumb, Card, CheckIcon, PageDate, SectionHeader } from "@/components/platform/Platform";
-import { AUTHOR_NAME, SITE_URL } from "@/lib/constants";
-import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
-import { pageMetadata } from "@/lib/seo";
-import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
-import { PAGE_VIDEOS } from "@/data/videos";
-import { CHECK_PUBLISHED, PAGES } from "@/data/check/texts";
-import { CHECK_KINDS } from "@/lib/check";
+import StoreBar from "@/components/kizuki/StoreBar";
+import Motion from "@/components/kz/Motion";
+import { Breakable, rise, Shield } from "@/components/kz/Parts";
+import VideoCard from "@/components/kz/VideoCard";
+import { PageDate } from "@/components/platform/Platform";
+import { CHECK_PUBLISHED } from "@/data/check/texts";
+import { VIDEO_CARDS } from "@/data/videos";
 import type { CheckLink } from "@/lib/check-track";
+import { SITE_URL } from "@/lib/constants";
+import { TOP_ROOT } from "@/lib/entrance";
+import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
+import "./kizuki.css";
 
-/* 運営者のもうひとつのアプリの紹介ページ。手本は app/app/page.tsx。
+/* 運営者のもうひとつのアプリの紹介ページ。2026-12-18 サイト刷新 段階4: design/site-2026-12/App.html のとおり
+   (下書きの言葉は変えない。アプリの画面の絵は public/img/kizuki/。もとは design/site-2026-12/img/)。
    書いてよいのは、アプリの版 1.0.3 の要件と画面の下書きにある事実だけ(kokoro-care の docs/要件のまとめ.md
    「版 1.0.3 で決めたこと」と design/1.0.3/ の文。言葉もそこから使う)。名前・年齢・OS・リンクは lib/kizuki/app.ts。
    /kizuki/support・privacy・terms と違い、サイトの共通のわくを通すのでアクセス解析が動く。
@@ -24,21 +29,36 @@ const DESCRIPTION =
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: KIZUKI_PATH, absoluteTitle: true });
 
-/* 厚生労働省「まもろうよ こころ」。電話・SNSの相談窓口の案内(2026-12-17 に公式サイトで確認)。
-   電話番号や受付時間は変わるので、ここには書き写さない。 */
-const MHLW_SOUDAN_URL = "https://www.mhlw.go.jp/mamorouyokokoro/";
+/* 測る・続ける・伝える。絵の説明(alt)も下書きのまま */
+const STEPS = [
+  {
+    label: "測る",
+    title: <>4つの質問票で、いまの状態を<br />数字に落とし込める</>,
+    text: "医療や行政の現場で使われている、4つの質問票です。ストレスチェック、WHO-5（今の精神的健康状態）、PHQ-9（うつ症状）、GAD-7（不安の症状）を、いつでも測れます。",
+    image: "app_result",
+    alt: "ストレスチェックの結果の画面。メーターと、33点という点数",
+  },
+  {
+    label: "続ける",
+    title: "1日1分。14日ごとに、1枚にまとめます",
+    text: "毎日の質問は5つだけ。選んで答えるだけなので、約1分で終わります。14日ごとに、質問票の結果と毎日の記録を、1枚にまとめます。",
+    image: "app_14",
+    alt: "14日間のまとめの画面。質問票の結果が、初日と14日後でならんでいる",
+  },
+  {
+    label: "伝える",
+    title: "受診で見せる1枚を、自動で作ります",
+    text: "記録から自動で作ります。問診票を書くときに、そのまま写せます。受付や診察で、画面を見せても使えます。画像やPDFにもできます。",
+    image: "app_visit",
+    alt: "受診で見せる1枚の画面。困っていることと、質問票の点数がまとまっている",
+  },
+];
 
-/* 版 1.0.3 に合わせた(2026-12-17)。文のもと: ストレスチェック=SStart、4つの質問票=SHome・STrust と要件「いつでも測れる」、
-   14日間のまとめ=X14、受診で見せる1枚=XVisit、シェア=VShare(どれも design/1.0.3/)。 */
+/* ほかにも、できること。文は刷新の前の「できること」のまま */
 const features = [
-  ["ストレスチェック", "まず、いまのストレスを測ります。職場のストレスチェックで使われている「職業性ストレス簡易調査票」の簡略版です。選んで答えるだけです。"],
-  ["1日1分、5つの質問", "毎日の質問は5つだけ。選んで答えるだけなので、約1分で終わります。"],
-  ["4つの質問票", "医療や行政の現場で使われている、4つの質問票です。ストレスチェック、WHO-5（今の精神的健康状態）、PHQ-9（うつ症状）、GAD-7（不安の症状）を、いつでも測れます。"],
-  ["14日間のまとめ", "14日ごとに、質問票の結果と毎日の記録を、1枚にまとめます。「ふりかえり」から、いつでも見られます。"],
-  ["受診で見せる1枚", "記録から自動で作ります。問診票を書くときに、そのまま写せます。受付や診察で、画面を見せても使えます。画像やPDFにもできます。"],
-  ["結果をシェアする", "結果を、SNSにのせる画像にできます。のせるものは、自分で選べます。アプリからは何も送りません。"],
   ["無料で相談できる場所", "学校の相談室や、地域の精神保健福祉センターなど、無料で相談できる場所と、行く前の準備を案内します。"],
   ["受診の準備", "はじめて受診するときの流れや、費用の助けになる制度を、やさしい言葉で説明しています。"],
+  ["結果をシェアする", "結果を、SNSにのせる画像にできます。のせるものは、自分で選べます。アプリからは何も送りません。"],
   ["当事者の声", "同じように悩んだ当事者の話を、短い動画で見ることができます。"],
   ["つらいときの連絡先", "どの画面からでも、すぐに連絡先を開けます。"],
 ] as const;
@@ -50,15 +70,22 @@ const promises = [
   ["無料・広告なし", "アプリは無料です。アプリの中に広告も出ません。"],
 ] as const;
 
-/* サイトのセルフチェック(/check)への案内。CHECK_PUBLISHED(data/check/texts.ts)が true のときだけ出す。
-   チェックの名前と所要は、二重に持たないよう data/check/texts.ts の PAGES から読む。 */
-const CHECK_GUIDE = {
-  /* いちばん上の App Store のボタンの下の、小さな案内 */
-  title: "入れる前に、まずWebで測ってみる",
-  text: "登録はいりません。答えは送信しません。iPhone 以外でも使えます。",
-  /* ページのいちばん下の App Store のボタンの下の、1つのリンク */
-  bottomLink: "Webのセルフチェックを見る",
-};
+/* サイトのセルフチェック(/check)への案内。CHECK_PUBLISHED(data/check/texts.ts)が true のときだけ出す */
+const CHECK_GUIDE = { top: "入れる前に、まずWebで測ってみる", bottom: "Webのセルフチェックを見る" };
+
+const APP_FREE = "無料・会員登録なし";
+const STORE_TOP = "kp-store-top";
+const STORE_BOTTOM = "kp-store-bottom";
+
+/* アプリの画面の絵。いちばん上の1枚だけ先に読みこむ。ほかは近づいてから読みこむ */
+const Phone = ({ image, alt, first = false }: { image: string; alt: string; first?: boolean }) => (
+  <div className={`kp-phone ${rise(2, first).className}`} style={rise(2).style}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={`/img/kizuki/${image}.webp`} alt={alt} width={390} height={750} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} />
+  </div>
+);
+
+const json = (data: object) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 export default function KizukiPage() {
   const jsonLd = {
@@ -69,70 +96,83 @@ export default function KizukiPage() {
   };
 
   return (
-    <div className="platform app-landing kizuki-landing" data-yougo-skip>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <div className="p-container"><Breadcrumb currentPath={KIZUKI_PATH} items={[{ href: "/", label: "トップ" }, { label: KIZUKI_APP.name }]} /></div>
+    <div className="kz kz-narrow kp-page" data-yougo-skip>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(breadcrumbJsonLd([TOP_ROOT, { name: KIZUKI_APP.name, path: KIZUKI_PATH }])) }} />
 
-      <section className="p-hero" aria-labelledby="kizuki-title"><div className="p-container p-hero-inner">
-        <p className="p-trust-pill"><CheckIcon size={15} />無料・会員登録なし・広告なし</p>
-        <h1 id="kizuki-title">なんとなく、つらい日が<br />続いている人へ。</h1>
-        <p className="p-hero-copy">だれに、どう話せばいいかわからない。そんなときのための、iPhoneアプリです。「{KIZUKI_APP.name}」は、毎日のこころの調子を記録して、自分の変化をふりかえり、相談や受診のときに話すことを準備できます。</p>
-        <AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} />
-        {CHECK_PUBLISHED ? (
-          <aside className="kizuki-check" aria-labelledby="kizuki-check-heading">
-            <h2 id="kizuki-check-heading">{CHECK_GUIDE.title}</h2>
-            <p>{CHECK_GUIDE.text}</p>
-            <ul>
-              {CHECK_KINDS.map((kind) => (
-                <li key={kind}>
-                  <Link href={PAGES[kind].path} data-check-link={`kizuki_top_${kind}` satisfies CheckLink}>{PAGES[kind].cardName}<span>{PAGES[kind].time}</span></Link>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        ) : null}
-        <aside className="kizuki-sos" aria-labelledby="kizuki-sos-heading">
-          <h2 id="kizuki-sos-heading">いま、とてもつらいとき</h2>
-          <p>アプリを入れなくても、電話やSNSで話せる窓口があります。</p>
-          <p><a href={MHLW_SOUDAN_URL} target="_blank" rel="noopener noreferrer">厚生労働省「まもろうよ こころ」で相談窓口を見る</a></p>
-        </aside>
-      </div></section>
+      <section className="kz-box kp-hero">
+        <p className="kp-pill">{APP_FREE}・広告なし</p>
+        <h1 {...rise(0, true)}>なんとなく、つらい日が<wbr />続いている人へ。</h1>
+        <p className="kp-lead">だれに、どう話せばいいかわからない。そんなときのためのアプリです。</p>
+        <div id={STORE_TOP} className={`kp-store ${rise(1, true).className}`} style={rise(1).style}><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
+        <p className="kp-name">{KIZUKI_APP.name}</p>
+        <Phone image="app_home" alt="アプリの「今日」の画面。毎日の記録と、4つの質問票が並んでいる" first />
+        {CHECK_PUBLISHED ? <p className="kp-web"><Link href="/check" data-check-link={"kizuki_top" satisfies CheckLink}>{CHECK_GUIDE.top} →</Link></p> : null}
+      </section>
 
-      <section className="p-section-lg" aria-labelledby="kizuki-story-heading"><div className="p-container kizuki-story">
-        <h2 id="kizuki-story-heading">作った人から</h2>
-        <p>わたしは、こころの不調を「性格のせいだ」と思いこんだまま、6年を過ごしました。<br />もっと早く、自分の変化に気づけていたら。もっと早く、だれかに相談できていたら。</p>
-        <p>このアプリは、当事者のひとりが「あのとき、これが欲しかった」と思うものを、形にしたものです。<br />同じことで後悔する人がひとりでも減りますように。救われますように。</p>
-        <p className="kizuki-story-name"><Link href="/about">{AUTHOR_NAME}</Link></p>
-        {/* 運営者の動画(data/videos.ts)。押した人にだけ、YouTube のプレーヤーを読みこむ */}
-        {PAGE_VIDEOS.kizuki.map((video) => <div key={video.id} className="yt-single"><YouTubeLite id={video.id} title={video.title} thumb={video.thumb} /></div>)}
-      </div></section>
+      {STEPS.map((step, i) => (
+        <section key={step.label} className={i % 2 === 0 ? "kz-band" : undefined}>
+          <div className="kz-box">
+            <p className="kp-step-label"><span>{i + 1}</span>{step.label}</p>
+            <h2 className={`kz-h2 ${rise().className}`}>{step.title}</h2>
+            <p className="kp-step-text">{step.text}</p>
+            <Phone image={step.image} alt={step.alt} />
+          </div>
+        </section>
+      ))}
 
-      <section className="p-section p-soft-band"><div className="p-container">
-        <SectionHeader title="できること" />
-        <div className="p-grid p-grid-2">{features.map(([title, copy]) => <Card key={title} className="p-card-lg"><h3 className="p-card-title">{title}</h3><p className="p-card-copy">{copy}</p></Card>)}</div>
-      </div></section>
-
-      <section className="p-section"><div className="p-container">
-        <SectionHeader title="大切にしていること" />
-        <div className="p-grid p-grid-3">{promises.map(([title, copy]) => <Card key={title} className="p-card-lg"><h3 className="p-card-title">{title}</h3><p className="p-card-copy">{copy}</p></Card>)}</div>
-      </div></section>
-
-      <section className="p-section p-soft-band"><div className="p-container app-safety">
-        <SectionHeader title="ご利用の前に" />
-        <ul className="kizuki-notes">
-          <li>このアプリは医療機器ではありません。病気の診断・治療・予防を目的としたものではありません。点数は診断ではありません。</li>
-          <li>体やこころの状態について心配なことがあるときは、医師などの専門家にご相談ください。</li>
-          <li>{KIZUKI_APP.age}の方に向けたアプリです。</li>
-          <li>iPhoneだけで使えます（{KIZUKI_APP.os}）。</li>
-          <li>PHQ-9とGAD-7の日本語は、英語の原版をこのアプリが訳したものです。</li>
-          <li>動画を再生するときは、YouTubeに接続します。</li>
+      <section className="kz-box">
+        <h2 className={`kz-h2 ${rise().className}`}>ほかにも、できること</h2>
+        <ul className="kp-list">
+          {features.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}
         </ul>
-        <AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} />
-        {CHECK_PUBLISHED ? <p><Link href="/check" data-check-link={"kizuki_bottom" satisfies CheckLink}>{CHECK_GUIDE.bottomLink}</Link></p> : null}
-        {/* この3ページは共通のわくを通さない別の HTML(lib/kizuki/page.ts)なので、next/link ではなくふつうのリンクにする */}
-        <p><a href="/kizuki/privacy">アプリのプライバシーポリシー</a> ／ <a href="/kizuki/terms">アプリの利用規約</a> ／ <a href="/kizuki/support">アプリのサポート</a></p>
-        <PageDate updated={SITEMAP_STATIC_DATES[KIZUKI_PATH]} />
-      </div></section>
+      </section>
+
+      <section className="kz-band">
+        <div className="kz-box kp-story">
+          <h2 className={`kz-h2 ${rise().className}`}>作った人から</h2>
+          <p>わたしは、こころの不調を「性格のせいだ」と思いこんだまま、6年を過ごしました。</p>
+          <p>もっと早く、自分の変化に気づけていたら。もっと早く、だれかに相談できていたら。</p>
+          <p>このアプリは、「あのとき、これが欲しかった」と思うものを、形にしたものです。同じことで後悔する人がひとりでも減りますように。救われますように</p>
+          <p className="kp-sign">あずま たいすけ</p>
+          {/* 運営者の動画(data/videos.ts)。押した人にだけ、YouTube のプレーヤーを読みこむ */}
+          <VideoCard video={VIDEO_CARDS.kizuki} i={1} />
+        </div>
+      </section>
+
+      <section className="kz-box">
+        <h2 className={`kz-h2 ${rise().className}`}>大切にしていること</h2>
+        <div className="kz-stack kp-promises">
+          {promises.map(([title, copy], i) => (
+            <div key={title} className={`kz-card kp-promise ${rise(i + 1).className}`} style={rise(i + 1).style}>
+              <Shield /><div><h3><Breakable text={title} at="記録が、自動で外に送られることは" /></h3><p>{copy}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="kz-band">
+        <div className="kz-box kp-last">
+          <h2 className={rise().className}>今日から、1日1分。</h2>
+          <div id={STORE_BOTTOM} className={`kp-store ${rise(1).className}`} style={rise(1).style}><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
+          {CHECK_PUBLISHED ? <p className="kp-web"><Link href="/check" data-check-link={"kizuki_bottom" satisfies CheckLink}>{CHECK_GUIDE.bottom}</Link></p> : null}
+          <h3>ご利用の前に</h3>
+          <ul className="kp-notes">
+            <li>このアプリは医療機器ではありません。病気の診断・治療・予防を目的としたものではありません。点数は診断ではありません。</li>
+            <li>体やこころの状態について心配なことがあるときは、医師などの専門家にご相談ください。</li>
+            <li>{KIZUKI_APP.age}の方に向けたアプリです。</li>
+            <li>iPhoneだけで使えます（{KIZUKI_APP.os}）。</li>
+            <li>PHQ-9とGAD-7の日本語は、英語の原版をこのアプリが訳したものです。</li>
+            <li>動画を再生するときは、YouTubeに接続します。</li>
+          </ul>
+          {/* この3ページは共通のわくを通さない別の HTML(lib/kizuki/page.ts)なので、next/link ではなくふつうのリンクにする */}
+          <p className="kp-docs"><a href="/kizuki/privacy">アプリのプライバシーポリシー</a> ／ <a href="/kizuki/terms">アプリの利用規約</a> ／ <a href="/kizuki/support">アプリのサポート</a></p>
+          <PageDate updated={SITEMAP_STATIC_DATES[KIZUKI_PATH]} />
+        </div>
+      </section>
+
+      <StoreBar topId={STORE_TOP} bottomId={STORE_BOTTOM} href={KIZUKI_APP.storeUrl} lead={APP_FREE} appName={KIZUKI_APP.name} />
+      <Motion />
     </div>
   );
 }

@@ -12,7 +12,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/shinsei": "2026-12-18",
   "/jitsurei": "2026-12-18",
   "/columns": "2026-12-18",
-  "/about": "2026-12-17",
+  "/about": "2026-12-18",
   "/support": "2026-09-08",
   "/privacy": "2026-12-18",
   "/terms": "2026-09-05",

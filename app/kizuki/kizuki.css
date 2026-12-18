@@ -1,0 +1,65 @@
+/* アプリの紹介(/kizuki)。数字は design/site-2026-12/App.html の style のとおり */
+.kp-hero { padding-top: 36px; }
+.kp-pill { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper-card); font-size: 13px; font-weight: 700; color: var(--primary); }
+/* 下書きは 32。390 より細い画面では「つらい日が」までが1行に入るように少し小さくする */
+.kp-hero h1 { margin-top: 12px; font-size: min(32px, 7.9vw); line-height: 1.5; }
+.kp-lead { margin-top: 14px; color: var(--ink-muted); }
+.kp-store { margin-top: 24px; }
+.kp-page .app-store-badge-link { width: min(100%, 260px); margin: 0 auto; }
+/* ボタンの絵の、四隅の白い所をかくす(絵の角の丸みに合わせる) */
+.kp-page .app-store-badge-image { border-radius: 16px; }
+.kp-name { margin: 10px 0 28px; font-size: 14px; color: var(--ink-muted); text-align: center; }
+.kp-web { margin-top: 24px; font-size: 14px; text-align: center; }
+.kp-web a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+/* アプリの画面。下書きの枠(中の幅 250 / 230、枠の線 8) */
+.kp-phone { box-sizing: border-box; width: 246px; max-width: 100%; margin: 0 auto; overflow: hidden; border: 8px solid var(--ink); border-radius: 36px; background: #fff8f1; }
+.kp-phone img { display: block; width: 100%; height: 440px; object-fit: cover; object-position: top; }
+.kp-hero .kp-phone { width: 266px; }
+.kp-hero .kp-phone img { height: 480px; }
+
+/* 測る・続ける・伝える */
+.kp-step-label { display: flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 700; color: var(--primary); }
+.kp-step-label span { font-family: var(--font-display); font-size: 34px; line-height: 1; }
+.kp-step-text { margin: 10px 0 24px; color: var(--ink-muted); }
+
+.kp-list { margin-top: 12px; border-bottom: 1px solid var(--line); }
+.kp-list li { padding: 12px 0; border-top: 1px solid var(--line); }
+.kp-page :is(.kp-list, .kp-promise) h3 { font-family: var(--font-body); font-size: 16px; line-height: 1.8; }
+.kp-list p, .kp-promise p { font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+
+.kp-story p { margin-top: 12px; }
+.kp-story .kp-sign { margin-bottom: 20px; font-weight: 700; text-align: right; }
+
+.kp-promises { margin-top: 14px; }
+.kp-promise { display: flex; gap: 12px; align-items: flex-start; padding: 16px; }
+.kp-promise svg { margin-top: 4px; }
+
+.kp-last { padding-bottom: 48px; }
+.kp-last h2 { font-size: 26px; line-height: 1.5; text-align: center; }
+.kp-last .kp-store { margin-top: 20px; }
+.kp-last .kp-web { margin-top: 2px; }
+.kz .kp-last h3 { margin-top: 24px; font-family: var(--font-body); font-size: 15px; }
+.kp-last .kp-notes { margin-top: 8px; padding-left: 20px; list-style: disc; font-size: 13px; line-height: 1.8; color: var(--ink-muted); }
+.kp-docs { margin-top: 8px; font-size: 13px; }
+.kp-docs a { display: inline-block; padding: 11px 0; }
+.kp-last .p-page-date { margin: 4px 0 0; }
+
+/* 画面の下の細い帯。components/kizuki/StoreBar.tsx */
+.kp-bar { position: fixed; inset: auto 0 0; z-index: 30; border-top: 1px solid var(--line); background: var(--paper-card); padding-bottom: env(safe-area-inset-bottom); visibility: hidden; transform: translateY(100%); }
+.kp-bar[data-shown] { visibility: visible; transform: none; }
+.kp-bar-inner { display: flex; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto; padding: 10px 20px; }
+.kp-bar p { flex: 1; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+.kp-bar b { display: block; color: var(--ink); }
+.kz .kp-bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border-radius: var(--radius); background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; text-decoration: none; }
+.kz .kp-bar a:hover { background: var(--primary-deep); }
+/* とても細い画面では、名前とボタンだけにする */
+@media (max-width: 359px) { .kp-bar b { display: none; } .kp-bar p { font-size: 12px; } }
+/* 帯が出ている間、キーボードで進んだ先が帯の下にかくれないようにする */
+html:has(.kp-bar[data-shown]) { scroll-padding-bottom: 80px; }
+@media (min-width: 761px) { .kp-bar { display: none; } html:has(.kp-bar[data-shown]) { scroll-padding-bottom: 0; } }
+@media print { .kp-bar { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .kp-bar { transition: transform 0.25s ease-out, visibility 0s 0.25s; }
+  .kp-bar[data-shown] { transition-delay: 0s; }
+}

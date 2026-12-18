@@ -1,0 +1,32 @@
+/* 運営者情報(/about)。数字は design/site-2026-12/About.html の style のとおり */
+.ab-page .kz-entry .ab-date { margin-top: 6px; font-size: 13px; color: var(--ink-muted); }
+.ab-why, .ab-why + p { margin-top: 12px; }
+.ab-videos-note { margin-top: 10px; }
+.ab-card { margin-top: 14px; }
+.ab-name { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.ab-name + p { margin-top: 6px; font-size: 15px; }
+.ab-promise { margin-top: 32px; }
+.ab-checks { margin-top: 12px; }
+/* 「す。」だけが次の行に落ちないようにする */
+.ab-checks span, .ab-name + p { text-wrap: balance; }
+.ab-more { padding-bottom: 48px; }
+
+/* くわしく: 押すと、その下に全文が開く */
+.ab-folds { margin-top: 12px; border-bottom: 1px solid var(--line); }
+.ab-folds details { border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.ab-folds summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 4px; cursor: pointer; list-style: none; }
+.ab-folds summary::-webkit-details-marker { display: none; }
+.ab-folds summary > span { flex: 1; min-width: 0; }
+.kz .ab-folds h3 { font-family: var(--font-body); font-size: 16px; line-height: 1.8; }
+.ab-folds small { display: block; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+.ab-folds .kz-chevron { transform: rotate(90deg); }
+.ab-folds details[open] .kz-chevron { transform: rotate(-90deg); }
+.ab-fold-body { display: flex; flex-direction: column; gap: 12px; padding: 4px 4px 20px; font-size: 15px; line-height: 1.8; }
+.ab-fold-body :is(p, li) { text-wrap: pretty; }
+/* 文の中のリンク: 見た目はそのままで、押せる所だけ上下に広げる */
+.ab-fold-body a { padding-block: 8px; }
+.ab-fold-body ul { display: flex; flex-direction: column; gap: 6px; padding-left: 20px; list-style: disc; }
+
+.ab-contact { margin-top: 24px; }
+.ab-contact p { margin: 4px 0 2px; font-size: 14px; color: var(--ink-muted); }
+.kz .ab-contact a { display: inline-flex; align-items: center; min-height: 44px; }
