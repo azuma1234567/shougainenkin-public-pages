@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/columns";
 import { getMoritaArticle, moritaJsonLd, moritaPath, moritaShortTitle, type MoritaArticleMeta } from "@/lib/morita";
 import "@/app/columns/columns.css";
 import "@/app/morita/morita.css";
+import { TOP_ROOT } from "@/lib/entrance";
 
 /* 森田療法の記事(ColumnArticle の森田版。docs/claude-code-morita-2026-10-06-instructions.md §5)。
    使わないもの: ColumnFooter(年金の参考リンク)・DouguCards・AppCta・AdLabel・ColumnThemeBlock・社労士導線。
@@ -46,7 +47,7 @@ export default function MoritaArticle({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(moritaJsonLd(article, faqs)).replace(/</g, "\\u003c") }}
       />
-      <Breadcrumb current={isHub ? "森田療法" : article.title} parents={isHub ? [] : [{ name: "森田療法", path: "/morita" }]} showColumns={false} />
+      <Breadcrumb current={isHub ? "森田療法" : article.title} parents={isHub ? [] : [{ name: "森田療法", path: "/morita" }]} showColumns={false} root={TOP_ROOT} />
       <h1>{article.title}</h1>
       <p className="meta-line">
         公開日: <time dateTime={article.datePublished}>{formatDate(article.datePublished)}</time>

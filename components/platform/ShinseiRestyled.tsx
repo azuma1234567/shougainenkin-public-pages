@@ -9,6 +9,8 @@ import { AMOUNT_ROWS, APP_POINTS, CONSIDER_PRO, FAQ_ITEMS, SELF_OK } from "@/com
 import { Breadcrumb, CheckIcon } from "@/components/platform/Platform";
 import { APP_STORE_URL, SITE_URL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
+import { NENKIN_CRUMB } from "@/lib/entrance";
+import CheckFootBox from "@/components/CheckFootBox";
 
 const TITLE = "障害年金の申請の流れと必要書類｜8つのステップ";
 const DESCRIPTION = "初診日の確認から結果が届くまで。障害年金の申請を8つのステップに分け、各段階ですること、つまずきやすいところ、関連記事を案内します。";
@@ -110,7 +112,7 @@ export default function ShinseiRestyled() {
   return (
     <div className="platform shinsei-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <header className="p-page-hero shinsei-hero"><div className="p-container shinsei-reading-width"><Breadcrumb items={[{ href: "/", label: "トップ" }, { label: "申請の流れ" }]} currentPath="/shinsei" /><h1>申請の流れ — 8つのステップ</h1><p className="p-page-intro">初診日の確認から結果が届くまで。全体の地図を先に持つと、いま自分がどこにいるかで迷いにくくなります。1ステップずつ、必要なことだけを載せています。</p><StepFlow tools={false} /></div></header>
+      <header className="p-page-hero shinsei-hero"><div className="p-container shinsei-reading-width"><Breadcrumb items={[NENKIN_CRUMB, { label: "申請の流れ" }]} currentPath="/shinsei" /><h1>申請の流れ — 8つのステップ</h1><p className="p-page-intro">初診日の確認から結果が届くまで。全体の地図を先に持つと、いま自分がどこにいるかで迷いにくくなります。1ステップずつ、必要なことだけを載せています。</p><StepFlow tools={false} /></div></header>
       <div className="p-container shinsei-reading-width shinsei-content">
         <section className="shinsei-section" aria-labelledby="stumbles-heading"><h2 id="stumbles-heading">つまずくのは、たいてい同じ3か所です</h2><div className="p-grid p-grid-3 shinsei-stumbles">{STUMBLES.map((item) => <a className="p-card" href={item.href} key={item.title}><span className="p-label">{item.step}</span><strong>{item.title}</strong><p>{item.copy}</p></a>)}</div></section>
         <div className="shinsei-steps">{STEPS.map((step, index) => <section className="shinsei-step-card" id={step.id} aria-labelledby={`${step.id}-title`} key={step.id}><header><span className="shinsei-step-number">{index + 1}</span><div><span className="shinsei-step-label">STEP {index + 1}</span><h2 id={`${step.id}-title`}>{step.title}</h2><p>{step.oneLine}</p></div></header><p className="shinsei-step-body">{step.body}</p><div className="shinsei-tasks"><h3>この段階ですること</h3><ul>{step.tasks.map((task) => <li key={task}><CheckIcon size={16} /><span>{task}</span></li>)}</ul></div><DouguCards placements={PLACEMENTS.shinseiSteps[step.id]} variant="grid" /><aside className="shinsei-stumble"><strong>つまずきやすいところ</strong><p>{step.stumble}</p></aside><footer><nav aria-label={`ステップ${index + 1}の関連記事`}>{step.links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}</nav>{index < STEPS.length - 1 && <a className="shinsei-next" href={`#${STEPS[index + 1].id}`}>次へ: {STEPS[index + 1].title} →</a>}</footer></section>)}</div>
@@ -126,6 +128,7 @@ export default function ShinseiRestyled() {
         <section className="shinsei-section"><HubGokai hubPath="/shinsei" /></section>
 
         <section className="shinsei-section" aria-labelledby="faq-heading"><h2 id="faq-heading">よくある質問</h2><div className="shinsei-faq">{FAQ_ITEMS.map((item) => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
+        <CheckFootBox />
       </div>
     </div>
   );

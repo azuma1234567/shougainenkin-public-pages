@@ -10,6 +10,7 @@ import { approx100 } from "@/lib/kingaku-hosoku";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { stats } from "@/lib/stats";
 import { isPublishedInternalPath } from "@/lib/published-links";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 const UPDATED = "2026-09-06";
 const TITLE = `障害年金の金額 — ${FISCAL_YEAR}の額で計算`;
@@ -74,7 +75,7 @@ export default function Page() {
       <header className="dougu-hero">
         <div className="p-container kg-width">
           <Breadcrumb
-            items={[{ href: "/", label: "トップ" }, { href: "/okane", label: "お金" }, { label: "障害年金の金額" }]}
+            items={[NENKIN_CRUMB, { href: "/okane", label: "お金" }, { label: "障害年金の金額" }]}
             currentPath="/dougu/kingaku"
           />
           <h1>{TITLE}</h1>

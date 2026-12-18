@@ -42,9 +42,9 @@ assert.match(linker, /anchor\.href = `\/yougo#\$\{match\.entry\.slug\}`/, "自�
 assert.match(linker, /pathname === "\/yougo"\) return/, "用語辞典ページでは自動リンクを動かさない");
 const markdown = await readFile(new URL("../components/MarkdownArticle.tsx", import.meta.url), "utf8");
 assert.match(markdown, /"data-yougo-skip": ""/, "出典ブロックを自動リンク対象外にする");
-const homepage = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
-assert.match(homepage, /searchableYomi/, "検索インデックスによみを登録");
-assert.match(homepage, /href: `\/yougo#\$\{item\.slug\}`/, "検索結果もアンカーへ");
+const searchItems = await readFile(new URL("../lib/site-search-items.ts", import.meta.url), "utf8");
+assert.match(searchItems, /searchableYomi/, "検索インデックスによみを登録");
+assert.match(searchItems, /href: `\/yougo#\$\{item\.slug\}`/, "検索結果もアンカーへ");
 const sitemap = await readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8");
 assert.doesNotMatch(sitemap, /\/yougo\/\$\{/, "サイトマップに個票URLを出さない");
 const css = await readFile(new URL("../app/platform.css", import.meta.url), "utf8");
@@ -94,11 +94,11 @@ if (origin) {
     if (published) assert.ok(has, `${item.slug}: 公開済みの関連(${link.href})をリンク`);
     else assert.ok(!has, `${item.slug}: 未公開の関連(${link.href})はリンクしない`);
   }
-  assert.match(page, /href="\/#site-search-input"/, "サイト内検索への導線");
+  assert.match(page, /href="\/columns#site-search-input"/, "サイト内検索への導線");
   // 4. 出典ブロックの除外(ハブ)
   const hub = await fetchHtml("/nayami/koushin");
   assert.match(hub, /data-yougo-skip/, "ハブ本文の出典ブロックに印が付く");
-  const home = await fetchHtml("/");
+  const home = await fetchHtml("/columns");
   assert.ok(home.includes("げんしょうび"), "検索インデックス: げんしょうび");
   assert.ok(home.includes("しょうがいじょうたいかくにんとどけ"), "検索インデックス: しょうがいじょうたいかくにんとどけ");
 }

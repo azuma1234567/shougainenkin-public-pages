@@ -5,6 +5,7 @@ import MitateTool from "@/components/tools/MitateTool";
 import { MITATE_ABILITY_CHOICES, MITATE_ABILITY_ITEMS, MITATE_AVERAGE_BANDS, MITATE_DEGREE_CHOICES, MITATE_GRADE_TABLE, MITATE_SOURCE } from "@/data/mitate";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 const UPDATED = "2026-09-06";
 
@@ -68,7 +69,7 @@ export default function Page() {
       <header className="no-print">
         <div className="p-container mi-width mi-breadcrumb-wrap">
           <Breadcrumb
-            items={[{ href: "/", label: "トップ" }, { href: "/shinsei", label: "申請の流れ" }, { label: "等級の目安をしらべる" }]}
+            items={[NENKIN_CRUMB, { href: "/shinsei", label: "申請の流れ" }, { label: "等級の目安をしらべる" }]}
             currentPath="/dougu/mitate"
           />
         </div>

@@ -6,6 +6,7 @@ import { Breadcrumb, PageDate } from "@/components/platform/Platform";
 import { SITE_URL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 const UPDATED = "2026-09-04";
 const PATH = "/dougu/moushitatesho";
@@ -64,7 +65,7 @@ export default function Page() {
 
       <div className="mt-tool no-print">
         <Breadcrumb
-          items={[{ href: "/", label: "トップ" }, { href: "/shinsei", label: "申請の流れ" }, { label: "申立書をつくる" }]}
+          items={[NENKIN_CRUMB, { href: "/shinsei", label: "申請の流れ" }, { label: "申立書をつくる" }]}
           currentPath={PATH}
         />
         {/* 道具の上は3行まで。離脱を作らない(設計 §11) */}

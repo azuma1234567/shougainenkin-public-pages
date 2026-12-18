@@ -259,7 +259,8 @@ for (const [slug, before] of Object.entries(baseline.special)) {
     return false;
   });
   const links = new Set(dom.querySelectorAll('a[href^="/"]').map(el => el.getAttribute("href")));
-  const missingLinks = before.links.filter(href => !links.has(href));
+  /* パンくずの先頭は、2026-12-18 のサイト刷新でトップ(/)から障害年金の入口(/shougainenkin)に変わった */
+  const missingLinks = before.links.map(href => href === "/" ? "/shougainenkin" : href).filter(href => !links.has(href));
   const cta = dom.querySelectorAll(".app-cta").map(el => el.textContent.replace(/\s/g, ""));
   const ctaOk = before.cta.every(text => cta.includes(text));
   const oldSource = execFileSync("git", ["show", `${baseline.baseRef}:content/columns/${slug}.ts`], { encoding: "utf8" });

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
 import { GOKAI, GOKAI_CATEGORIES, GOKAI_UPDATED, type GokaiCategory } from "@/data/gokai";
 import { pageMetadata } from "@/lib/seo";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 const TITLE = "障害年金のよくある誤解";
 const DESCRIPTION = `「手帳がないともらえない」「働いていたら無理」「貯金があると通らない」など、障害年金でよく信じられている${GOKAI.length}の誤解を、本当はどうなのか、公的資料の出典つきで1枚ずつ確かめられます。あきらめる前に、自分の思い込みがないか見てください。`;
@@ -19,7 +20,7 @@ export default async function GokaiPage({ searchParams }: Props) {
     <div className="platform gokai-page">
       <header className="p-page-hero gokai-hero">
         <div className="p-container hub-reading-width">
-          <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: TITLE }]} currentPath="/gokai" />
+          <Breadcrumb items={[NENKIN_CRUMB, { label: TITLE }]} currentPath="/gokai" />
           <h1>{TITLE}</h1>
           <p className="p-page-intro">よく信じられている誤解を{GOKAI.length}枚に分けました。1枚ずつ「本当は」まで読めます。</p>
           <PageDate updated={GOKAI_UPDATED} />

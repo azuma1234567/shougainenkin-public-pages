@@ -7,6 +7,7 @@ import { APP_STORE_URL, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
 import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
 import { pageMetadata } from "@/lib/seo";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 const TITLE = "障害年金申請サポート｜AI相談・申請ガイドアプリ";
 const DESCRIPTION = "障害年金の申請準備を8つの段階で案内する無料iPhoneアプリ。AI相談、日々の記録、診察メモ、病歴・就労状況等申立書の下書きに対応。アカウント登録は不要です。";
@@ -40,7 +41,7 @@ export default function AppPage() {
   return (
     <div className="platform app-landing">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <div className="p-container"><Breadcrumb currentPath="/app" items={[{ href: "/", label: "トップ" }, { label: "アプリ" }]} /></div>
+      <div className="p-container"><Breadcrumb currentPath="/app" items={[NENKIN_CRUMB, { label: "アプリ" }]} /></div>
       <section className="p-hero" aria-labelledby="app-title"><div className="p-container p-hero-inner">
         <p className="p-trust-pill"><CheckIcon size={15} />すべての機能が無料・アカウント登録不要</p>
         <h1 id="app-title">障害年金の申請準備を、<br />ひとつずつ手元で。</h1>

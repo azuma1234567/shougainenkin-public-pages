@@ -6,6 +6,7 @@ import { CHECKED_ON, COMMON_TEL } from "@/lib/madoguchi";
 import { TOOLS } from "@/data/dougu";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 const UPDATED = "2026-09-06";
 const TITLE = "年金事務所を探す — 管轄と予約のしかた";
@@ -63,7 +64,7 @@ export default function Page() {
       <header className="no-print">
         <div className="p-container md-width md-top">
           <Breadcrumb
-            items={[{ href: "/", label: "トップ" }, { href: "/shinsei", label: "申請の流れ" }, { label: "年金事務所を探す" }]}
+            items={[NENKIN_CRUMB, { href: "/shinsei", label: "申請の流れ" }, { label: "年金事務所を探す" }]}
             currentPath="/dougu/madoguchi"
           />
           <h1>{TITLE}</h1>

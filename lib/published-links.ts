@@ -12,7 +12,9 @@ const ALWAYS_PUBLISHED_PREFIXES = ["/columns/", "/yougo#", "/gokai/", "/jitsurei
 const SECTION_INDEX_PATHS = ["/byoki", "/joukyou", "/nayami", "/okane", "/erabu"];
 /* こころのセルフチェック(入口と3つ)。data/check/texts.ts の CHECK_PUBLISHED が true のときだけ公開扱い。 */
 const CHECK_PATHS = CHECK_PUBLISHED ? ["/check", ...Object.values(PAGES).map((page) => page.path)] : [];
-const ALWAYS_PUBLISHED_PATHS = [...SECTION_INDEX_PATHS, ...CHECK_PATHS, "/jitsurei", "/dougu/moushitatesho", "/dougu/kingaku", "/dougu/mitate", "/dougu/shorui", "/dougu/madoguchi", "/dougu/kougin", "/dougu/koushin"];
+/* 2つの入口のうち障害年金の入口と、相談・受診(2026-12-18 サイト刷新) */
+const ENTRANCE_PATHS = ["/shougainenkin", "/soudan"];
+const ALWAYS_PUBLISHED_PATHS = [...SECTION_INDEX_PATHS, ...ENTRANCE_PATHS, ...CHECK_PATHS, "/jitsurei", "/dougu/moushitatesho", "/dougu/kingaku", "/dougu/mitate", "/dougu/shorui", "/dougu/madoguchi", "/dougu/kougin", "/dougu/koushin"];
 // 実装が入るまで非公開にしているページ。ここにある間は本文からリンクしない。
 const UNPUBLISHED_PATHS: string[] = [];
 

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
-import SiteSearch, { type SearchItem } from "@/components/platform/SiteSearch";
+import SiteSearch from "@/components/platform/SiteSearch";
 import { CATEGORY_ANCHORS, CATEGORY_ORDER, COLUMNS, columnsInCategory, type Column, type ColumnCategory } from "@/lib/columns";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { SITE_SEARCH_ITEMS } from "@/lib/site-search-items";
+import { NENKIN_CRUMB, NENKIN_ROOT } from "@/lib/entrance";
 
 /*
   2026-09-02 コラム一覧の再設計。
@@ -12,7 +14,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
   - 「段階から探す」の大きなカード9枚と、その下のカテゴリ9節が二重になっていた
   - 47本が全部同じ重さで、実測で読まれている記事(上位3本で全クリックの67%)の手がかりが無かった
   - カードに更新日が無く、タイトルは副題まで全部表示で2〜3行
-  - 検索が無い(トップにはあるのに、47本を探すページに無い)
+  - 検索が無い
   - 「テーマ別まとめ」が最下部にあり、誰も到達しない
   直し方:
   - 検索を最上部に。段階の目次はチップ1〜2行に圧縮し、追従させる
@@ -24,7 +26,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 const DESCRIPTION =
   "申請の段階ごとの疑問に、47本のコラムで答えます。初診日、納付要件、診断書、申立書、不支給後の選択肢まで。検索と段階の目次から探せます。";
 export const metadata: Metadata = pageMetadata({ title: "障害年金の申請準備コラム", description: DESCRIPTION, path: "/columns" });
-const breadcrumb = breadcrumbJsonLd([{ name: "トップ", path: "/" }, { name: "コラム", path: "/columns" }]);
+const breadcrumb = breadcrumbJsonLd([NENKIN_ROOT, { name: "コラム", path: "/columns" }]);
 
 // Search Console(2026-09-02 時点・過去3か月)のクリック上位3本。実測で選ぶ。増やさない。
 const MOST_READ = ["moushitatesho-a4-insatsu", "moushitatesho-kikan-kugiri", "teishutsusaki-yuusou"] as const;
@@ -66,13 +68,6 @@ function fmtDate(value: string): string {
   return `${y}年${Number(m)}月${Number(d)}日`;
 }
 
-const searchItems: SearchItem[] = COLUMNS.map((column) => ({
-  href: `/columns/${column.slug}`,
-  title: shortTitle(column),
-  description: column.description,
-  category: column.category,
-}));
-
 function ArticleCard({ column, featured = false }: { column: Column; featured?: boolean }) {
   const sub = subTitle(column);
   return (
@@ -98,11 +93,11 @@ export default function ColumnsPage() {
 
       <header className="p-page-hero columns-hero">
         <div className="p-container columns-width">
-          <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: "コラム" }]} currentPath="/columns" jsonLd={false} />
+          <Breadcrumb items={[NENKIN_CRUMB, { label: "コラム" }]} currentPath="/columns" jsonLd={false} />
           <h1>コラム</h1>
           <p className="p-page-intro">申請の段階ごとの疑問に、1記事ずつ答えています。全{COLUMNS.length}本。言葉で探すか、段階から探してください。</p>
           <PageDate updated={COLUMNS.map((column) => column.dateModified).sort().at(-1) ?? "2026-09-02"} />
-          <div className="columns-search"><SiteSearch items={searchItems} /></div>
+          <div className="columns-search"><SiteSearch items={SITE_SEARCH_ITEMS} /></div>
         </div>
       </header>
 

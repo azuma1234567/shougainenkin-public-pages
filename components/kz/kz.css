@@ -1,0 +1,165 @@
+/* 2026-12-18 サイト刷新の新しいページ(トップ・/check・/soudan・/shougainenkin)の部品。
+   数字(大きさ・すきま・角・線)は design/site-2026-12/ の下書きの style="..." のとおり。色は app/design-tokens.css。
+   .kz        : 画面の幅いっぱいの地
+   .kz-narrow : 中身が1列・最大幅 720(トップ・/soudan)。スマホの幅が先
+   .kz-wide   : 最大幅 1040(/check・/shougainenkin) */
+
+.kz {
+  width: 100vw;
+  max-width: none;
+  margin: -1.75rem calc(50% - 50vw) -4rem;
+  overflow: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.kz :where(h1, h2, h3, p, ul, li, dl, dt, dd, figure) { margin: 0; padding: 0; border: 0; }
+.kz :where(h1, h2, h3) {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: inherit;
+  /* 見出しは、読点と <wbr> の所だけで折り返す(言葉の途中で切らない) */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+}
+.kz :where(ul) { list-style: none; }
+.kz :where(strong, b) { color: inherit; }
+.kz svg { flex-shrink: 0; }
+
+.kz-band { background: var(--paper-deep); }
+/* 下書きの最大幅(720・1040)は、左右の余白を入れない幅。ここは余白をふくむ幅(760・1088)で書く */
+.kz-box { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+.kz-wide .kz-box { max-width: 1088px; padding: 64px 24px; }
+
+.kz-muted { color: var(--ink-muted); }
+.kz-note { font-size: 13px; color: var(--ink-muted); }
+.kz-go { font-weight: 700; color: var(--primary); }
+.kz-h2 { font-size: 24px; line-height: 1.5; }
+.kz-wide .kz-h2 { font-size: 28px; line-height: 1.45; }
+/* 下の2つの枠と「いまの気持ちに近いものを」の見出しは、下書きではゴシック */
+.kz .kz-h2-plain { font-family: var(--font-body); font-size: 17px; }
+
+/* ---- ボタン(高さ 56・角 8) ---- */
+.kz a.kz-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-height);
+  padding: 10px 24px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+}
+.kz a.kz-button:hover { background: var(--primary-deep); border-color: var(--primary-deep); }
+.kz-wide a.kz-button { padding-inline: 28px; font-size: 16px; }
+.kz a.kz-button-outline { border-color: var(--line-strong); background: var(--paper-card); color: var(--ink); font-size: 16px; }
+.kz a.kz-button-outline:hover { border-color: var(--primary); background: var(--primary-wash); }
+
+/* ---- 枠 ---- */
+.kz-card { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.kz-card-plain { background: transparent; }
+.kz-stack { display: flex; flex-direction: column; gap: 10px; }
+
+/* 点つきの行(3つのチェック・4つの選択肢) */
+.kz a.kz-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-card);
+  color: var(--ink);
+  text-decoration: none;
+}
+.kz a.kz-row:hover, .kz a.kz-step:hover, .kz a.kz-topic:hover, .kz a.kz-stage:hover { border-color: var(--primary); }
+.kz-row-text { flex: 1; min-width: 0; font-weight: 700; line-height: 1.5; }
+.kz-row-text small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.kz-dot { flex-shrink: 0; width: 12px; height: 12px; border-radius: 50%; }
+.kz-dot-stress { background: var(--q-stress); }
+.kz-dot-utsu { background: var(--q-phq); }
+.kz-dot-fuan { background: var(--q-gad); }
+
+/* 番号つきのカード(大きな明朝の数字) */
+.kz a.kz-step {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-card);
+  color: var(--ink);
+  text-decoration: none;
+}
+.kz-step-n { font-family: var(--font-display); font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--primary); }
+/* 書体が届く前とあとで番号の幅が変わると、右の文がずれる。Noto Serif JP の数字の幅に決めておく(1 だけ細い) */
+.kz-step-n { flex: 0 0 auto; width: 0.594em; }
+.kz-step-n[data-n="1"] { width: 0.466em; }
+.kz-step-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.kz-step-feel { font-size: 14px; color: var(--ink-muted); }
+.kz-step-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.5; }
+.kz-step-text { font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+.kz-step-body .kz-go { margin-top: 6px; }
+
+/* 印つきの行(こんなこと、続いていませんか) */
+.kz-checks { border-bottom: 1px solid var(--line); }
+.kz-checks li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+.kz-checks svg { margin-top: 6px; }
+
+/* 盾の印つきの説明(質問票の信頼性) */
+.kz-trust { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); font-size: 14px; line-height: 1.7; }
+.kz-trust svg { margin-top: 4px; }
+.kz-trust a { font-weight: 700; }
+/* 文の中の小さなリンク: 見た目はそのままで、押せる範囲だけを上下に広げて 44 以上にする */
+.kz .kz-trust a, .kz .ckh-trustline a, .kz .sd-check a, .kz a.kz-tag { position: relative; }
+.kz .kz-trust a::after, .kz .ckh-trustline a::after, .kz .sd-check a::after, .kz a.kz-tag::after { content: ""; position: absolute; inset: -15px 0; }
+.kz-tag { display: inline-block; padding: 2px 10px; border-radius: var(--radius-sm); background: var(--teal-wash); color: var(--teal); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+.kz-date { margin-top: 20px; font-size: 13px; color: var(--ink-muted); }
+
+/* ---- 動き(README「動き」) ----
+   下から 14 上がりながら出る。0.5秒、同じかたまりの中で 0.07秒ずつ遅らせる(最大 0.56秒)。--i が順番。
+   .kz-now: 開いたときに見えている所。CSS だけで動く。
+   .is-in : 下のほうの部品。画面に入ったときに1回だけ、components/kz/Motion.tsx が付ける。
+   どの部品も、はじめから見えている(隠した状態から始めない)。動きを減らす設定では、何も動かさない。 */
+@media (prefers-reduced-motion: no-preference) {
+  .kz-rise.kz-now, .kz-rise.is-in {
+    animation: kz-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: min(calc(var(--i, 0) * 0.07s), 0.56s);
+  }
+  h1.kz-rise.kz-now { animation-name: kz-up-h1; }
+}
+@keyframes kz-up { from { opacity: 0; transform: translateY(14px); } }
+/* 開いてすぐ見える大見出しは、うすくしない(うすいあいだは「まだ出ていない」と数えられ、表示が遅くなる)。14px 上がるだけ */
+@keyframes kz-up-h1 { from { transform: translateY(14px); } }
+
+/* ---- 下の枠(アプリの案内・障害年金の案内) ---- */
+.kz-end + .kz-end { margin-top: 12px; }
+.kz-end p { margin: 4px 0 4px; font-size: 14px; color: var(--ink-muted); }
+.kz-card-plain .kz-h2-plain { font-size: 16px; }
+.kz a.kz-end-go { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* ---- トップ(/) ---- */
+.top-hero { padding-bottom: 32px; }
+.top-wish { margin-bottom: 10px; font-size: 15px; font-weight: 700; color: var(--primary); }
+/* 幅 333 より細い画面では、「を」だけが次の行に落ちないように少し小さくする */
+.top-hero h1 { font-size: min(32px, 9.6vw); line-height: 1.5; }
+.top-lead { margin-top: 14px; color: var(--ink-muted); }
+.top-start { margin-top: 24px; }
+.top-terms { margin-top: 10px; font-size: 14px; color: var(--ink-muted); text-align: center; }
+.top-signs, .top-signs-after { margin-top: 16px; }
+.top-story { margin: 10px 0 20px; }
+.top-sub { margin: 8px 0 16px; }
+.top-trust { margin-top: 16px; }
+.top-note { margin-top: 12px; }
+.top-end { padding-top: 8px; padding-bottom: 48px; }

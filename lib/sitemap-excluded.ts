@@ -14,11 +14,6 @@ export type SitemapExclusion = {
 
 export const SITEMAP_EXCLUDED: SitemapExclusion[] = [
   {
-    path: "/soudan",
-    reason: "相談・受診の入口。2026-12-18 サイト刷新の段階1 では「今すぐ話せる場所」の一覧だけの仮ページなので noindex。段階2 で中身を入れたら、app/soudan/page.tsx の noindex を外し、app/sitemap.ts へ足し、ここから消す",
-    until: "サイト刷新の段階2",
-  },
-  {
     path: "/tokushoho",
     reason: "有料掲載を受け付けるまで未確定の項目が残るため noindex。app/tokushoho/page.tsx の DRAFT を false にするとき、ここと app/sitemap.ts から外す",
     until: "有料掲載の受付を始めるとき",

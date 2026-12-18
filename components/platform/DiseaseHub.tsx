@@ -2,6 +2,7 @@ import Link from "next/link";
 import HubGokai from "@/components/platform/HubGokai";
 import { Breadcrumb, Card, CaseCard, CheckIcon, SectionHeader } from "@/components/platform/Platform";
 import type { SaiketsuCase } from "@/lib/saiketsu";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 export type DiseaseHubData = {
   name: string;
@@ -20,7 +21,7 @@ export default function DiseaseHub({ data, showListings = false }: { data: Disea
     <div className="platform">
       <header className="p-page-hero">
         <div className="p-container">
-          <Breadcrumb items={[{ href: "/", label: "トップ" }, { href: "/byoki/utsu-soukyoku", label: "病気から探す" }, { label: data.name }]} currentPath="/byoki/utsu-soukyoku" />
+          <Breadcrumb items={[NENKIN_CRUMB, { href: "/byoki/utsu-soukyoku", label: "病気から探す" }, { label: data.name }]} currentPath="/byoki/utsu-soukyoku" />
           <h1>{data.name}の障害年金</h1>
           <div className="p-answer">
             <p className="p-answer-title"><CheckIcon size={20} />{data.answer}</p>

@@ -10,7 +10,7 @@ const { AMOUNTS_2026, REFERENCE_AMOUNTS, STATISTICS } = await import("../data/am
 const amountSources = { reference: REFERENCE_AMOUNTS, statistics: STATISTICS };
 
 const origin = process.env.VERIFY_ORIGIN;
-const PAGE_BACKGROUND = [0xf7, 0xfb, 0xfe];
+const PAGE_BACKGROUND = [0xf4, 0xf8, 0xf3]; // lib/gokai-og.tsx の地の色(2026-12-18 サイト刷新)
 
 // docs/gokai-cards-batch3 / batch4 のハブ別配分表(batch4で更新された後の姿)。
 // 2026-09-13(ユーザー承認): data/gokai.ts に合わせて、49枚目 hataraitara-make(e5c5feb)の配布と、

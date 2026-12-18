@@ -9,6 +9,7 @@ import { PREFECTURES_47, prefectureBySlug } from "@/data/sharoushi/prefectures";
 import { SHOW_LISTINGS } from "@/lib/ads";
 import { officesForPref } from "@/lib/sharoushi";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { NENKIN_ROOT } from "@/lib/entrance";
 
 /* 都道府県の一覧(docs/claude-code-sharoushi-list-2026-09-16-instructions.md §2-2)。
    出す条件は §1(所在地・対応地域・全国対応)。0件の都道府県は noindex, follow(§6)。 */
@@ -40,7 +41,7 @@ export default async function PrefPage({ params }: { params: Promise<Params> }) 
   if (!SHOW_LISTINGS || !p) notFound();
   const offices = officesForPref(p.pref);
   const breadcrumb = breadcrumbJsonLd([
-    { name: "トップ", path: "/" },
+    NENKIN_ROOT,
     { name: "社労士を探す", path: "/sharoushi" },
     { name: p.prefName, path: `/sharoushi/${p.pref}` },
   ]);

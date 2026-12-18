@@ -5,6 +5,7 @@ import ScrollToCase from "@/components/platform/ScrollToCase";
 import { resolveDiseaseFilter, resolveSotenFilter } from "@/lib/jitsurei-filters";
 import { SAIKETSU_CASES, SAIKETSU_COUNTS, type SaiketsuCase } from "@/lib/saiketsu";
 import { pageMetadata } from "@/lib/seo";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 const TITLE = "結論が変わった実例｜障害年金の公開裁決例";
 const DESCRIPTION = "障害年金の不支給や却下に対する不服申立ての公開実例を、傷病、争点、結論から探せます。構造化した94件のうち、原文を確認できた91件を公開しています。";
@@ -86,7 +87,7 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
     <div className="platform">
       <header className="p-page-hero" style={{ background: "var(--paper)", paddingBottom: 28 }}>
         <div className="p-container">
-          <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: "結論が変わった実例" }]} currentPath="/jitsurei" />
+          <Breadcrumb items={[NENKIN_CRUMB, { label: "結論が変わった実例" }]} currentPath="/jitsurei" />
           <h1>結論が変わった実例</h1>
           <p className="p-page-intro">
             同じような状況なのに、結論が分かれた事例を{SAIKETSU_COUNTS.all}件集めています。体験談ではありません。<strong>国の再審査（社会保険審査会）の裁決</strong>から取ったもので、全件、裁決の原文（PDF）へのリンクつきです。<strong>通ったものだけを並べていません。</strong>通らなかったものも、同じ密度で載せています。通った話だけを見せられても、自分がどちらに近いかは分からないからです。

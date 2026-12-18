@@ -7,6 +7,7 @@ import { SHINDANSHO_FORMS, SHINDANSHO_NAIBU, SHORUI_DOCS, SHORUI_URLS, emptyShor
 import { shoruiDocs, shoruiSections } from "@/lib/shorui";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 const UPDATED = "2026-09-08";
 /* 書類データの照合日(data/shorui.ts §6。日本年金機構の公式ページから転記した日) */
@@ -84,7 +85,7 @@ export default function Page() {
       <header className="no-print">
         <div className="p-container sr-width sr-top">
           <Breadcrumb
-            items={[{ href: "/", label: "トップ" }, { href: "/shinsei", label: "申請の流れ" }, { label: "必要書類チェックリスト" }]}
+            items={[NENKIN_CRUMB, { href: "/shinsei", label: "申請の流れ" }, { label: "必要書類チェックリスト" }]}
             currentPath="/dougu/shorui"
           />
           <h1>{TOOLS.shorui.question}</h1>

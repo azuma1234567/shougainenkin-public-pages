@@ -7,6 +7,8 @@ import { GOKAI, GOKAI_UPDATED } from "@/data/gokai";
 import { GOKAI_BODIES, GOKAI_BODIES_UPDATED } from "@/data/gokai-bodies";
 import { gokaiCardBySlug } from "@/lib/gokai";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { NENKIN_CRUMB } from "@/lib/entrance";
+import CheckFootBox from "@/components/CheckFootBox";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -63,7 +65,7 @@ export default async function GokaiDetailPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <header className="p-page-hero gokai-detail-hero">
         <div className="p-container gokai-reading-width">
-          <Breadcrumb items={[{ href: "/", label: "トップ" }, { href: "/gokai", label: "よくある誤解" }, { label: card.category }]} currentPath={`/gokai/${card.slug}`} />
+          <Breadcrumb items={[NENKIN_CRUMB, { href: "/gokai", label: "よくある誤解" }, { label: card.category }]} currentPath={`/gokai/${card.slug}`} />
           <span className="p-label">よくある誤解</span>
           <p className="gokai-detail-quote">{card.misconception}</p>
           <h1>{body.title}</h1>
@@ -73,6 +75,7 @@ export default async function GokaiDetailPage({ params }: Props) {
       <article className="p-container gokai-reading-width gokai-detail">
         <GokaiBody body={body} />
         <Link className="gokai-back" href="/gokai">よくある誤解の一覧へ戻る</Link>
+        <CheckFootBox />
       </article>
     </div>
   );

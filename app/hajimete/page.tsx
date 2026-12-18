@@ -7,6 +7,8 @@ import { Breadcrumb, Card, CheckIcon, SectionHeader } from "@/components/platfor
 import { AMOUNTS_2026 as A } from "@/data/amounts";
 import { SAIKETSU_COUNTS } from "@/lib/saiketsu";
 import { pageMetadata } from "@/lib/seo";
+import { NENKIN_CRUMB } from "@/lib/entrance";
+import CheckFootBox from "@/components/CheckFootBox";
 
 const TITLE = "障害年金がゼロからわかる｜はじめての方へ";
 const DESCRIPTION =
@@ -103,7 +105,7 @@ export default function HajimetePage() {
     <div className="platform">
       <header className="p-page-hero">
         <div className="p-container">
-          <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: "はじめての方へ" }]} currentPath="/hajimete" />
+          <Breadcrumb items={[NENKIN_CRUMB, { label: "はじめての方へ" }]} currentPath="/hajimete" />
           <h1>障害年金が、ゼロからわかる</h1>
           <p className="p-page-intro">
             このページは、「障害年金」という言葉を今日はじめて知った方のためのページです。むずかしい言葉は使いません。読み終わるころには、自分が対象になりそうか、いくらぐらいか、最初に何をすればいいかが分かります。
@@ -243,6 +245,7 @@ export default function HajimetePage() {
           <p className="p-source" style={{ marginTop: 14 }}>
             出典: 日本年金機構「障害年金ガイド」／日本年金機構「障害年金業務統計(令和6年度決定分)」／厚生労働省「精神の障害に係る等級判定ガイドライン」／国民年金法・厚生年金保険法 ・ 確認日 2026-08-31
           </p>
+          <CheckFootBox />
         </div>
       </section>
     </div>

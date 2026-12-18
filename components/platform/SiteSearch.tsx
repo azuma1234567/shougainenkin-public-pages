@@ -51,7 +51,7 @@ function search(items: SearchItem[], query: string) {
     .map(({ item }) => item);
 }
 
-/* placeholder は置き場所ごとに変えられる(トップは「次にやること」向けの文言。docs/top-2026-09-15-instructions.md §2-6) */
+/* placeholder は置き場所ごとに変えられる */
 export default function SiteSearch({ items, placeholder = "例: うつ病 働きながら / 初診日 カルテがない / 不支給" }: { items: SearchItem[]; placeholder?: string }) {
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");

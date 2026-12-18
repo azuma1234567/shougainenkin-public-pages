@@ -10,6 +10,8 @@ import { hubColumnSlugs, type HubDefinition, HUBS } from "@/lib/hubs";
 import { COLUMNS, type Column } from "@/lib/columns";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { SHOW_LISTINGS } from "@/lib/ads";
+import { NENKIN_CRUMB } from "@/lib/entrance";
+import CheckFootBox from "@/components/CheckFootBox";
 
 /* 「社労士を探す」への導線を末尾に出すハブ(docs/claude-code-sharoushi-list-2026-09-16-instructions.md §4-3)。
    SHOW_LISTINGS が true のときだけ。本文の途中には入れない。これ以外のハブ・47記事には置かない。 */
@@ -71,9 +73,9 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
   /* 途中の階層(病気から探す など)にも href を付ける。付けないと BreadcrumbList から
      落ちてしまい、表示のパンくずと構造化データの経路がずれる(site-structure §8 検査5)。 */
   const sectionPath = `/${hub.path.split("/")[1]}`;
-  const crumbs = content.breadcrumb.map((label, index, all) => ({
+  const crumbs = content.breadcrumb.map((label, index, all) => index === 0 ? NENKIN_CRUMB : ({
     label,
-    href: index === 0 ? "/" : index === all.length - 1 ? undefined : sectionPath,
+    href: index === all.length - 1 ? undefined : sectionPath,
   }));
   /* 構造化データは lib/hub-jsonld.ts が1つの @graph にまとめる(Article ＋ BreadcrumbList ＋ FAQPage ＋ Person。
      docs/seo-aio-2026-09-16-instructions.md §1)。<Breadcrumb> 側の BreadcrumbList は止めて二重にしない。
@@ -106,6 +108,7 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
         <ul>{themeColumns.map((column) => <li key={column.slug}><Link href={`/columns/${column.slug}`}>{column.title}</Link></li>)}</ul>
       </section> : null}
       {SHOW_LISTINGS && SHAROUSHI_LINK_HUBS.has(hub.path) ? <p className="sr-find-link">相談先を探す → <Link href="/sharoushi">社労士を探す</Link></p> : null}
+      <CheckFootBox />
     </article>
   </div>;
 }

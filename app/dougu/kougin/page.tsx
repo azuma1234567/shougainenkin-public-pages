@@ -7,6 +7,7 @@ import { TOOLS, TOOL_CROSS_LINKS } from "@/data/dougu";
 import { num } from "@/lib/kougin";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 /* docs/dougu-2hon-2026-09-06-instructions.md §A-4 の文言をそのまま使う。 */
 const UPDATED = "2026-09-06";
@@ -72,7 +73,7 @@ export default function Page() {
       <header className="dougu-hero">
         <div className="p-container kg-width">
           <Breadcrumb
-            items={[{ href: "/", label: "トップ" }, { href: "/jukyuugo", label: "受給が始まってから" }, { label: TOOLS.kougin.name }]}
+            items={[NENKIN_CRUMB, { href: "/jukyuugo", label: "受給が始まってから" }, { label: TOOLS.kougin.name }]}
             currentPath="/dougu/kougin"
           />
           <h1>{TITLE}</h1>

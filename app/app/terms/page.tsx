@@ -3,6 +3,7 @@ import Link from "next/link";
 import { APP_LEGAL_VERSION, APP_TERMS_SECTIONS } from "@/lib/app-legal";
 import { SITE_NAME } from "@/lib/constants";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { NENKIN_ROOT } from "@/lib/entrance";
 
 const DESCRIPTION =
   `iPhoneアプリ「${SITE_NAME}」の利用規約です。アプリでできること、AI機能の使い方、料金、免責について定めています。`;
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const breadcrumb = breadcrumbJsonLd([
-  { name: "トップ", path: "/" },
+  NENKIN_ROOT,
   { name: "アプリの利用規約", path: "/app/terms" },
 ]);
 

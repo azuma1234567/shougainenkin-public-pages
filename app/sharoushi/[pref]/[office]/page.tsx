@@ -15,6 +15,7 @@ import { jurisdictionOf, municipalitiesOf } from "@/lib/madoguchi";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { OFFICES, officeBySlug } from "@/lib/sharoushi";
+import { NENKIN_ROOT } from "@/lib/entrance";
 
 /* 事務所ページ(docs/claude-code-sharoushi-list-2026-09-16-instructions.md §2-3)。
    「掲載(広告)」ラベルと免責は電話ボタンより上(景表法の位置の要件)。
@@ -53,7 +54,7 @@ export default async function OfficePage({ params }: { params: Promise<Params> }
   if (!SHOW_LISTINGS || !p || !o) notFound();
   const path = `/sharoushi/${o.pref}/${o.id}`;
   const breadcrumb = breadcrumbJsonLd([
-    { name: "トップ", path: "/" },
+    NENKIN_ROOT,
     { name: "社労士を探す", path: "/sharoushi" },
     { name: p.prefName, path: `/sharoushi/${p.pref}` },
     { name: o.name, path },

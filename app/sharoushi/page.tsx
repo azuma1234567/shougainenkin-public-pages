@@ -10,6 +10,7 @@ import { prefSlugOf } from "@/data/sharoushi/prefectures";
 import { SHOW_LISTINGS } from "@/lib/ads";
 import { countByPref, nationwideOffices, OFFICES } from "@/lib/sharoushi";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { NENKIN_ROOT } from "@/lib/entrance";
 
 /* 「社労士を探す」一覧(docs/claude-code-sharoushi-list-2026-09-16-instructions.md §2-1)。
    文面は指示書のまま。SHOW_LISTINGS が false の間は 404(sitemap にも載せず、どこからもリンクしない)。
@@ -22,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const breadcrumb = breadcrumbJsonLd([
-  { name: "トップ", path: "/" },
+  NENKIN_ROOT,
   { name: "社労士を探す", path: "/sharoushi" },
 ]);
 

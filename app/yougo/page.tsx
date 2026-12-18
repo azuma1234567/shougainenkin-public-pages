@@ -7,6 +7,7 @@ import { YOUGO, YOUGO_CATEGORIES, type YougoCategory, type YougoEntry } from "@/
 import { SITE_URL } from "@/lib/constants";
 import { isPublishedRelatedPath, kanaGroup, YOUGO_KANA_GROUPS } from "@/lib/yougo";
 import { pageMetadata } from "@/lib/seo";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 // 用語辞典は1ページに40語(docs/codex-phase2-yougo-revision-2026-09-02.md)。
 // 各語は <section id="<slug>"> で、/yougo#<slug> で直接飛べる。
@@ -83,7 +84,7 @@ export default function YougoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetJsonLd()).replace(/</g, "\\u003c") }} />
       <header className="p-page-hero yougo-hero">
         <div className="p-container yougo-reading-width">
-          <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: "用語辞典" }]} currentPath="/yougo" />
+          <Breadcrumb items={[NENKIN_CRUMB, { label: "用語辞典" }]} currentPath="/yougo" />
           <h1>用語辞典</h1>
           <p className="p-page-intro">障害年金でよく出てくる言葉を、むずかしくない言い方から説明します(40語)。</p>
         </div>
@@ -133,7 +134,7 @@ export default function YougoPage() {
 
         <div className="yougo-search-cta" data-yougo-skip>
           <p>ここに無い言葉は、サイト内検索でも探せます。</p>
-          <Link className="p-button" href="/#site-search-input">サイト内検索へ →</Link>
+          <Link className="p-button" href="/columns#site-search-input">サイト内検索へ →</Link>
         </div>
       </div>
     </div>

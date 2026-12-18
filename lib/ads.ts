@@ -19,7 +19,7 @@ export const AFFILIATE_ASPS: string[] = [];
 export const AFFILIATE_ENABLED = AFFILIATE_ASPS.length > 0;
 
 // 社労士事務所などの掲載枠を出しているか。
-// トップの掲載枠(app/page.tsx の Listings)の出し分けも、このフラグが決める。
+// 障害年金の入口の掲載枠(app/shougainenkin/page.tsx)の出し分けも、このフラグが決める。
 export const SHOW_LISTINGS = false;
 
 // 収益源の呼び名。/terms と /about で言い回しが違うので、両方を持つ。

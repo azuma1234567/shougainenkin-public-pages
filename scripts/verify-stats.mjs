@@ -111,7 +111,7 @@ const mentalCases = Object.values(nintei["精神障害・不支給事案"]).redu
 expect("精神 不支給事案 件数", mentalCases, 85);
 expect("再認定 支給停止率", renewalTotal["支給停止"].pct, 1.1);
 /* meta description(9/13 に決めた文言。変えない)とコメントは検査から外し、描画に使う部分だけを見る */
-const topSource = readFileSync(join(root, "app/page.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^const DESCRIPTION = .*$/m, "");
+const topSource = ["app/page.tsx", "app/shougainenkin/page.tsx"].map((file) => readFileSync(join(root, file), "utf8")).join("\n").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^const DESCRIPTION = .*$/gm, "");
 for (const literal of ["146225", "146,225", "304456", "304,456", "144107", "144,107", "208177", "208,177", "13.0%", "10.6%", "1.1%", "1.0%", "85件"]) {
   if (topSource.includes(literal)) failures.push({ label: "トップの統計値ハードコード", expected: "data/statsから描画", actual: literal });
 }

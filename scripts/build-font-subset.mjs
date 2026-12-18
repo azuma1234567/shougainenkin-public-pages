@@ -173,7 +173,13 @@ for (const [remote, out, set, axes] of FONTS) {
   const target = join(outDir, out);
   execFileSync(pyftsubset, [src, `--text-file=${join(outDir, `charset-${set}.txt`)}`, `--output-file=${subset}`, "--layout-features=kern,liga,calt,ccmp,locl", "--no-hinting", "--name-IDs=0,1,2,4,6,13,14"]);
   execFileSync(fonttools, ["varLib.instancer", subset, axes, "-o", instanced, "-q"]);
-  execFileSync(fonttools, ["ttLib.woff2", "compress", "-o", target, instanced]);
+  /* 行の中での文字の高さ(ascent・descent)を、iPhone と Mac の標準の書体(ヒラギノ)と同じ値にそろえる。
+     元のままだと、書体が届いた瞬間に文字が数 px 上下にずれる(CLS)。字の形は変わらない。2026-12-18 */
+  const fea = `${src}.metrics.fea`;
+  const aligned = `${src}.aligned.ttf`;
+  writeFileSync(fea, "table hhea {\n  Ascender 880;\n  Descender -120;\n  LineGap 500;\n} hhea;\n");
+  execFileSync(fonttools, ["feaLib", "-t", "hhea", "-o", aligned, fea, instanced]);
+  execFileSync(fonttools, ["ttLib.woff2", "compress", "-o", target, aligned]);
   results.push([out, statSync(target).size]);
 }
 

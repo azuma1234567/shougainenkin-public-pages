@@ -18,14 +18,7 @@ const hubs = readFileSync(resolve(root, "lib/hubs.ts"), "utf8");
 assert.equal([...hubs.matchAll(/hub\("\/joukyou\/[^"#]+"[^\n]+"joukyou", true/g)].length, 9, "状況ハブは9本");
 assert.equal([...hubs.matchAll(/hub\("\/okane\/[^"#]+"[^\n]+"okane", true/g)].length, 3, "お金ハブは3本");
 
-const home = readFileSync(resolve(root, "app/page.tsx"), "utf8");
-const expectedOrder = ["hatarakinagara", "hatachi-mae", "hitorigurashi", "shoubyou-teatekin-kara", "65sai-ijou", "shufu-mushoku", "gakusei", "kazoku-ga-tetsudau", "seikatsu-hogo"];
-let cursor = home.indexOf("const situations");
-for (const slug of expectedOrder) {
-  const next = home.indexOf(`/joukyou/${slug}`, cursor);
-  assert.ok(next > cursor, `トップの状況順: ${slug}`);
-  cursor = next;
-}
+/* 状況の並びの検査(前のトップの一覧)は、2026-12-18 のサイト刷新でトップから一覧が無くなったので外した。一覧は /joukyou にある */
 
 const amounts = readFileSync(resolve(root, "data/amounts.ts"), "utf8");
 assert.match(amounts, /dependentDisabledIncomeLimit: "180"/);

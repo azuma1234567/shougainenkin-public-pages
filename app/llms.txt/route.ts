@@ -14,12 +14,18 @@ import { GOKAI } from "@/data/gokai";
 import { TOOLS } from "@/data/dougu";
 import { MORITA_ARTICLES, moritaPath } from "@/lib/morita";
 import { HUB as CHECK_HUB, PAGES as CHECK_PAGES } from "@/data/check/texts";
+import { DRAFT as SOUDAN } from "@/data/soudan/texts";
+import { NENKIN_PATH } from "@/lib/entrance";
 
 export const dynamic = "force-static";
 
 /* 一覧・法務のページ。題名は各ページの metadata の title をそのまま写している
    (app/jitsurei/page.tsx の TITLE、app/about/page.tsx の title など)。 */
 const STATIC_TITLES: Record<string, string> = {
+  /* 2つの入口(2026-12-18 サイト刷新)。トップは頭のサイト名、障害年金の入口はページの見出し */
+  "/": "こころチェック",
+  [NENKIN_PATH]: "障害年金申請をサポート",
+  "/soudan": SOUDAN.title,
   "/jitsurei": "結論が変わった実例｜障害年金の公開裁決例",
   "/columns": "障害年金の申請準備コラム",
   "/about": "運営者情報",
@@ -35,6 +41,15 @@ const STATIC_TITLES: Record<string, string> = {
   /* こころのセルフチェック。題名は data/check/texts.ts の title(ページの <title> と同じ) */
   "/check": CHECK_HUB.title,
   ...Object.fromEntries(Object.values(CHECK_PAGES).map((page) => [page.path, page.title])),
+};
+
+/* 説明を付けるページ。文は、そのページの下書き(画面)と説明文のまま */
+const STATIC_DESCRIPTIONS: Record<string, string> = {
+  "/": "早く気づいて、早く相談する。それが、回復へのいちばんの近道です。",
+  [NENKIN_PATH]: "通院していて、仕事や生活に支障が続いているときに使える制度です。申請する手順を紹介いたします。",
+  "/soudan": SOUDAN.description,
+  "/check": CHECK_HUB.description,
+  ...Object.fromEntries(Object.values(CHECK_PAGES).map((page) => [page.path, page.description])),
 };
 
 const toolByPath = new Map(Object.values(TOOLS).map((tool) => [tool.path, tool]));
@@ -68,7 +83,7 @@ function entryFor(path: string): { title: string; description?: string } {
     return { title: spec.title, description: spec.description };
   }
   const staticTitle = STATIC_TITLES[path];
-  if (staticTitle) return { title: staticTitle };
+  if (staticTitle) return { title: staticTitle, description: STATIC_DESCRIPTIONS[path] };
 
   return { title: hubLabel.get(path) ?? path };
 }
@@ -87,18 +102,26 @@ export function GET() {
   const isHub = (path: string) => !isTool(path) && Boolean(HUB_CONTENT[path]);
   const isGokaiCard = (path: string) => path.startsWith("/gokai/");
   const isColumn = (path: string) => path.startsWith("/columns/");
-  const isMain = (path: string) => !isTool(path) && !isHub(path) && !isGokaiCard(path) && !isColumn(path);
+  /* こころチェックの入口側(トップ・セルフチェック・相談・受診・アプリの紹介) */
+  const isKokoro = (path: string) => path === "/" || path === "/soudan" || path === KIZUKI_PATH || path === "/check" || path.startsWith("/check/");
+  const isMain = (path: string) => !isKokoro(path) && !isTool(path) && !isHub(path) && !isGokaiCard(path) && !isColumn(path);
 
   const body = `# 障害年金申請サポート
 
-> 障害年金について、公的資料の出典と確認日をつけて説明するサイトです。
+> 入口が2つあるサイトです。
+> 「こころチェック」は、ストレス・うつ・不安のセルフチェックと、相談・受診の案内です。点数は診断ではありません。
+> 「障害年金申請サポート」は、障害年金について、公的資料の出典と確認日をつけて説明しています。
 > 公開されている裁決例の原文つきの実例と、自分の場合を確かめる機能を置いています。
 > 特定の事務所を推薦・選定しません。
 
-すべてのページに、その記述の出典(法令・厚生労働省・日本年金機構の公表資料)と確認日を書いています。
+障害年金のページには、その記述の出典(法令・厚生労働省・日本年金機構の公表資料)と確認日を書いています。
 金額は令和8年度の年金額です。制度は変わるため、最後は年金事務所で確認してください。
 
-## 主要ページ
+## こころチェック
+
+${pick(isKokoro).join("\n")}
+
+## 障害年金申請サポートの主要ページと、運営者情報
 
 ${pick(isMain).join("\n")}
 

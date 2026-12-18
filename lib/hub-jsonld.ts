@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/constants";
 import { extractHubFaqs, getHubContent, type HubContent } from "@/lib/hub-content";
 import type { HubDefinition } from "@/lib/hubs";
 import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, authorPersonJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { NENKIN_ROOT } from "@/lib/entrance";
 
 /* meta description。lib/hub-pages.tsx の hubMetadata と同じ文(Article.description にも使う)。
    metaDescription があればそれ、なければ本文の1行目からインラインの Markdown を外した文(SEO 2026-09-23 §2-2)。 */
@@ -26,12 +27,13 @@ function stripInlineMarkdown(text: string): string {
 }
 
 /* パンくずの経路。表示の <Breadcrumb>(components/platform/Platform.tsx)と同じ規則:
-   先頭はトップ、途中は区分の入口(/byoki など)、末尾はこのハブ。 */
+   先頭は障害年金の入口(/shougainenkin)、途中は区分の入口(/byoki など)、末尾はこのハブ。
+   data/hubs/*.json の breadcrumb の先頭は「トップ」のままなので、ここで読みかえる(2026-12-18)。 */
 export function hubBreadcrumbTrail(hub: HubDefinition, content: HubContent): { name: string; path: string }[] {
   const sectionPath = `/${hub.path.split("/")[1]}`;
-  return content.breadcrumb.map((label, index, all) => ({
+  return content.breadcrumb.map((label, index, all) => index === 0 ? NENKIN_ROOT : ({
     name: label,
-    path: index === 0 ? "/" : index === all.length - 1 ? hub.path : sectionPath,
+    path: index === all.length - 1 ? hub.path : sectionPath,
   }));
 }
 

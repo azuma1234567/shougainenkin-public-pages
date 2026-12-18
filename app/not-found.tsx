@@ -10,6 +10,7 @@ export default function NotFound() {
       </p>
       <p>
         <Link href="/">トップページへ戻る</Link> ・{" "}
+        <Link href="/shougainenkin">障害年金申請サポートへ</Link> ・{" "}
         <Link href="/columns">コラム一覧を見る</Link>
       </p>
     </div>

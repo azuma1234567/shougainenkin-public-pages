@@ -9,6 +9,7 @@ import {
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, authorPersonJsonLd, faqJsonLd } from "@/lib/seo";
 import { COLUMN_HUB_ASSIGNMENTS, HUBS, type HubRole } from "@/lib/hubs";
+import { NENKIN_ROOT } from "@/lib/entrance";
 
 // コラム記事のメタデータ。一覧・sitemap・JSON-LDで共通利用する。
 // slugは計測用キャンペーンリンクのctにも使うため変更しないこと。
@@ -1125,12 +1126,12 @@ export function columnJsonLd(
 ) {
   const faqs = options.source ? extractColumnFaqs(options.source) : [];
   // BreadcrumbListには実際にアクセスできるURLだけを入れる。柱ページが未公開の間は
-  // columnBreadcrumbParents が空になるので、従来どおりトップ>コラム>記事になる。
+  // columnBreadcrumbParents が空になるので、障害年金>コラム>記事になる。
   const parents = columnBreadcrumbParents(column);
   const trail = [
-    { name: "トップ", path: "/" },
-    /* ハブ経由のときは トップ > ハブ > 記事 の3階層。柱ページ経由と、親が無いときは
-       従来どおり トップ > コラム > 記事。 */
+    NENKIN_ROOT,
+    /* ハブ経由のときは 障害年金 > ハブ > 記事 の3階層。柱ページ経由と、親が無いときは
+       障害年金 > コラム > 記事。 */
     ...(columnParentIsHub(column) ? [] : [{ name: "コラム", path: "/columns" }]),
     ...parents,
     { name: column.title, path: `/columns/${column.slug}` },

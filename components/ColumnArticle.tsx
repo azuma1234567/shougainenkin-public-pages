@@ -16,6 +16,7 @@ import { DouguCards } from "@/components/platform/DouguCard";
 import { PLACEMENTS } from "@/data/dougu";
 import AdLabel from "@/components/AdLabel";
 import "@/app/columns/columns.css";
+import CheckFootBox from "@/components/CheckFootBox";
 
 /* 「次に読む」の表示名。title の「 — 」以降(副題)は落として 1 行に収める(app/columns/page.tsx の shortTitle と同じ規則)。 */
 function shortTitle(title: string): string {
@@ -103,6 +104,7 @@ export default function ColumnArticle({
         relatedSlugs={relatedSlugs}
         references={references}
       />
+      <CheckFootBox />
     </article>
   );
 }

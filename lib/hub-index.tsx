@@ -12,6 +12,7 @@ import { AMOUNTS_2026 } from "@/data/amounts";
 import { latestHubCheckedDate, prepareHubSource } from "@/lib/hub-content";
 import { PUBLISHED_CONTENT_HUBS } from "@/lib/hubs";
 import { pageMetadata } from "@/lib/seo";
+import { NENKIN_CRUMB } from "@/lib/entrance";
 
 type Kind = "byoki" | "nayami" | "joukyou" | "okane" | "erabu" | "jukyuugo";
 
@@ -352,7 +353,7 @@ export function renderHubIndex(kind: Kind) {
 
       <header className="p-page-hero">
         <div className="p-container">
-          <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: spec.title }]} currentPath={`/${kind}`} />
+          <Breadcrumb items={[NENKIN_CRUMB, { label: spec.title }]} currentPath={`/${kind}`} />
           <h1>{spec.h1}</h1>
           <p className="p-hero-copy hub-index-lead">{spec.lead}</p>
           <p className="hub-index-count">

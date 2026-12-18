@@ -1,0 +1,51 @@
+/* 相談・受診(/soudan)。数字は design/site-2026-12/Soudan.html の style のとおり。
+   下書きに無い所(アプリから写した中身)は、下書きの枠・行・ボタンと同じ形にそろえている。 */
+.sd-urgent { border-bottom: 1px solid var(--line); background: var(--paper-card); }
+.sd-urgent-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: 760px; margin: 0 auto; padding: 12px 20px; font-weight: 700; }
+.sd-urgent a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: var(--radius); background: var(--danger-strong); color: #fff; font-size: 15px; text-decoration: none; }
+.sd-urgent a:hover { background: var(--danger); color: #fff; }
+
+.sd-hero { padding-top: 32px; padding-bottom: 36px; }
+.sd-hero h1 { font-size: 30px; line-height: 1.5; }
+.sd-hero > p { margin-top: 10px; }
+.sd-hero > h2 { margin: 28px 0 12px; }
+.sd-video { padding-block: 32px; }
+.sd-after { margin-top: 10px; }
+
+.sd-page h3 { margin: 36px 0 12px; font-size: 19px; line-height: 1.5; }
+.sd-page h4 { color: var(--ink); font-family: var(--font-body); font-size: 16px; font-weight: 700; line-height: 1.5; }
+.sd-lead { margin-top: 8px; }
+.sd-lead + h3 { margin-top: 24px; }
+.sd-small { margin-top: 12px; font-size: 14px; line-height: 1.7; }
+.sd-page .sd-tight { margin: -4px 0 12px; }
+.sd-source { margin-top: 10px; }
+.sd-source a { color: var(--ink-muted); }
+.sd-button { margin-top: 14px; }
+.sd-button + .kz-note { margin-top: 10px; }
+
+.sd-place { margin-top: 16px; }
+.sd-place h3 { margin: 0; }
+.sd-points { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-size: 15px; line-height: 1.7; }
+.sd-points li { display: flex; gap: 10px; align-items: flex-start; }
+.sd-points svg { margin-top: 4px; }
+.kz a.sd-tag { padding-block: 3px; text-decoration: none; }
+.kz a.sd-tag:hover { text-decoration: underline; }
+
+/* 1行ずつの並び(下書きの「よくある心配」と同じ形)。質問は、押すと答えが開く */
+.sd-faq, .sd-jump { border-bottom: 1px solid var(--line-strong); }
+.sd-faq details, .sd-jump a { border-top: 1px solid var(--line-strong); }
+.sd-faq summary, .sd-jump a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 4px; color: var(--ink); font-weight: 500; text-decoration: none; cursor: pointer; list-style: none; }
+.sd-faq summary::-webkit-details-marker { display: none; }
+.sd-faq summary > span, .sd-jump a > span { flex: 1; min-width: 0; }
+.sd-faq .kz-chevron { transform: rotate(90deg); }
+.sd-faq details[open] .kz-chevron { transform: rotate(-90deg); }
+.sd-jump .kz-chevron { transform: rotate(90deg); }
+.sd-faq details > p { padding: 0 4px 16px; font-size: 15px; line-height: 1.8; color: var(--ink-muted); }
+
+.sd-script { font-size: 16px; }
+.sd-script-label { font-size: 13px; font-weight: 700; color: var(--primary); }
+.sd-paper > p { font-size: 15px; }
+.sd-check { margin-top: 32px; color: var(--ink-muted); }
+.sd-end { padding-top: 0; padding-bottom: 48px; }
+
+.sd-end .p-page-date { margin: 4px 0 0; }

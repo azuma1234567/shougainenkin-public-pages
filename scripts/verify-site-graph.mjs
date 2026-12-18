@@ -4,7 +4,7 @@
  *
  *   node scripts/verify-site-graph.mjs http://localhost:3205
  *
- * 1  sitemap の全 URL が / から3クリック以内
+ * 1  sitemap の全 URL が、2つの入口(/ と /shougainenkin)のどちらかから3クリック以内
  * 2  ハブ・誤解・コラム・道具が、ナビと一覧ページ以外から2本以上リンクされている
  * 3  孤立 URL(被リンク0)が無い
  * 4  ヘッダー8項目とフッター4区分が指示書の表と一致・古い区分名が残っていない
@@ -37,14 +37,14 @@ const failures = (number, label) => {
 /* 頭は2種類(2026-12-18 サイト刷新。components/SiteHeader.tsx)。「SOS」のボタン(.site-sos)は数えない */
 const HEADER = {
   "/": [["/check", "セルフチェック"], ["/soudan", "相談・受診"], ["/kizuki", "アプリ"]],
-  "/columns": [["/shinsei", "申請の流れ"], ["/#tools-heading", "無料のツール"], ["/columns", "コラム"], ["/app", "アプリ"]],
+  "/columns": [["/shinsei", "申請の流れ"], ["/shougainenkin#tools", "無料のツール"], ["/columns", "コラム"], ["/app", "アプリ"]],
 };
 /* 足は下書きの3つのリンクだけ */
 const FOOTER = ["/about", "/support", "/terms"];
 const OLD_LABELS = ["探す", "読む", "道具", "悩みから", "病気から", "状況から"];
-const APP_BANNER_URLS = ["/", "/app", "/dougu/mitate", "/dougu/kingaku", "/dougu/shorui", "/dougu/madoguchi", "/dougu/moushitatesho", "/dougu/kougin", "/dougu/koushin"];
+const APP_BANNER_URLS = ["/shougainenkin", "/app", "/dougu/mitate", "/dougu/kingaku", "/dougu/shorui", "/dougu/madoguchi", "/dougu/moushitatesho", "/dougu/kougin", "/dougu/koushin"];
 /* 被リンクを数えるとき、入口として除く一覧ページ(検査2)。 */
-const LIST_PAGES = new Set(["/", "/byoki", "/joukyou", "/nayami", "/okane", "/erabu", "/gokai", "/columns"]);
+const LIST_PAGES = new Set(["/", "/shougainenkin", "/byoki", "/joukyou", "/nayami", "/okane", "/erabu", "/gokai", "/columns"]);
 
 /* ---------- sitemap ---------- */
 const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
@@ -83,11 +83,13 @@ for (const url of urls) {
   pages.set(url, { status: response.status, html, root, links: [...links], bodyLinks });
 }
 
-/* ---------- 1. / から3クリック以内 ---------- */
-const depth = new Map([["/", 0]]);
+/* ---------- 1. 2つの入口から3クリック以内 ----------
+   2026-12-18 のサイト刷新で、障害年金は別の入口(/shougainenkin)になった。トップからは、いちばん下の枠だけでつながる。 */
+const ENTRANCES = ["/", "/shougainenkin"];
+const depth = new Map(ENTRANCES.map((url) => [url, 0]));
 {
-  const { check, finish } = failures(1, "sitemap の全 URL が / から3クリック以内");
-  let frontier = ["/"];
+  const { check, finish } = failures(1, "sitemap の全 URL が、2つの入口(/ と /shougainenkin)のどちらかから3クリック以内");
+  let frontier = ENTRANCES;
   while (frontier.length > 0) {
     const next = [];
     for (const url of frontier) {
@@ -140,7 +142,7 @@ const isContent = (url) => /^\/(byoki|joukyou|nayami|okane|erabu)\/|^\/gokai\/|^
     const got = nav.querySelectorAll("a").filter((a) => !a.classNames.includes("site-sos"))
       .map((a) => [a.getAttribute("href"), a.textContent.trim()]);
     check(JSON.stringify(got) === JSON.stringify(expected), `ヘッダー(${url}): ${JSON.stringify(got)}`);
-    check(nav.querySelectorAll("a.site-sos").length === 1, `ヘッダー(${url}): SOS のボタンが1つではない`);
+    check(pages.get(url).root.querySelectorAll(".site-header a.site-sos").length === 1, `ヘッダー(${url}): SOS のボタンが1つではない`);
     items = items.concat(got);
   }
   const root = pages.get("/").root;
@@ -248,7 +250,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
   /* 2026-12-18 の頭(2種類)。区画に当たらないページ(病気別など)は、どれにも付かない(null) */
   const cases = [
     ["/check", "/check"], ["/check/utsu", "/check"], ["/kizuki", "/kizuki"], ["/shinsei", "/shinsei"],
-    ["/dougu/kingaku", "/#tools-heading"], ["/columns/nofu-yoken", "/columns"], ["/app", "/app"], ["/byoki/tenkan", null],
+    ["/dougu/kingaku", "/shougainenkin#tools"], ["/columns/nofu-yoken", "/columns"], ["/app", "/app"], ["/byoki/tenkan", null],
   ];
   let ok = 0;
   for (const [url, expected] of cases) {
@@ -267,7 +269,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 {
   const { check, finish } = failures(9, "390px で横スクロールが無い");
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const targets = ["/", "/okane", "/columns/nofu-yoken", "/byoki/utsu-soukyoku"];
+  const targets = ["/", "/shougainenkin", "/soudan", "/check", "/okane", "/columns/nofu-yoken", "/byoki/utsu-soukyoku"];
   let ok = 0;
   for (const url of targets) {
     const page = await context.newPage();

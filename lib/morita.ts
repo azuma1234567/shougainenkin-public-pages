@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, OG_IMAGE } from "@/lib/seo";
+import { TOP_ROOT } from "@/lib/entrance";
 
 /* 森田療法の区画 /morita/(docs/claude-code-morita-2026-10-06-instructions.md §2)。
    columns(lib/columns.ts)とは独立。cluster・hubs・COLUMNS には入れない。
@@ -142,7 +143,7 @@ export function moritaShortTitle(a: MoritaArticleMeta): string {
 
 /* パンくず。ハブは トップ > 森田療法、記事は トップ > 森田療法 > 記事名(区画名は出さない)。 */
 export function moritaBreadcrumbTrail(a: MoritaArticleMeta): { name: string; path: string }[] {
-  const trail = [{ name: "トップ", path: "/" }, { name: "森田療法", path: "/morita" }];
+  const trail = [TOP_ROOT, { name: "森田療法", path: "/morita" }];
   if (a.group !== "hub") trail.push({ name: a.title, path: moritaPath(a) });
   return trail;
 }

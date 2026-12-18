@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { NENKIN_PATH, NENKIN_TOOLS_HREF } from "@/lib/entrance";
 
 /* サイトの頭は2種類(2026-12-18 サイト刷新。design/site-2026-12/ の下書きと Flow.html)。
    - 「こころチェック」の頭: トップ、/check とその下、相談・受診(/soudan)、/kizuki、運営者情報・お問い合わせ・規約など
    - 「障害年金申請サポート」の頭: 障害年金のページ全部(コラム・ツール・病気別など)と /app
-   どちらも右はしに「SOS、辛くて今すぐ相談する」を置き、連絡先の一覧(/soudan#sos)へつなぐ。 */
+   どちらにも「SOS、辛くて今すぐ相談する」を置き、連絡先の一覧(/soudan#sos)へつなぐ。
+   スマホの幅では、どのページも2段(1段目: サイト名と SOS、2段目: メニュー)。ハンバーガーメニューにはしない。
+   広い画面では、スマホを先に作ったページ(トップ・相談・受診)は2段のまま、ほかのページは1段。 */
 
 export type HeaderKind = "kokoro" | "nenkin";
 
 /* こころチェックの頭を出すページ。ここに無いページは、すべて障害年金の頭 */
 const KOKORO_PATHS = ["/check", "/soudan", "/kizuki", "/about", "/support", "/privacy", "/terms", "/tokushoho", "/ads", "/quality"];
+
+/* 中身が1列・最大幅 720 のページ。広い画面でも、頭は2段・最大幅 720 のまま */
+const NARROW_PATHS = ["/", "/soudan"];
 
 export function headerKind(pathname: string): HeaderKind {
   if (pathname === "/") return "kokoro";
@@ -34,10 +40,10 @@ const HEADERS = {
   nenkin: {
     name: "障害年金申請サポート",
     /* 障害年金の頭のサイト名は、障害年金の入口へつなぐ(トップへはつながない) */
-    home: "/",
+    home: NENKIN_PATH,
     items: [
       { href: "/shinsei", label: "申請の流れ", match: ["/shinsei"] },
-      { href: "/#tools-heading", label: "無料のツール", match: ["/dougu"] },
+      { href: NENKIN_TOOLS_HREF, label: "無料のツール", match: ["/dougu"] },
       { href: "/columns", label: "コラム", match: ["/columns"] },
       { href: "/app", label: "アプリ", match: ["/app"] },
     ],
@@ -48,13 +54,24 @@ export default function SiteHeader() {
   const pathname = usePathname() ?? "/";
   const kind = headerKind(pathname);
   const header = HEADERS[kind];
-  const isTop = pathname === "/";
+  const narrow = NARROW_PATHS.includes(pathname);
+  /* せまい幅では「SOS、辛くて」と「今すぐ相談する」の間で折り返す */
+  const sos = (
+    <Link className="site-sos" href={SOS_HREF}>
+      <span>
+        <span className="site-sos-part"><b>SOS</b>、辛くて</span>
+        <span className="site-sos-part">今すぐ相談する</span>
+      </span>
+    </Link>
+  );
   return (
-    <header className={`site-header site-header-${kind}${isTop ? " is-top" : ""}`}>
+    <header className={`site-header site-header-${kind}${narrow ? " is-narrow" : ""}`}>
       <div className="site-header-inner">
         <Link href={header.home} className="site-title">
           {header.name}
         </Link>
+        {/* 見える順とキーボードで進む順をそろえる: 2段の頭では SOS が先、1段の頭では SOS がいちばん右 */}
+        {narrow ? sos : null}
         <nav className="site-nav" aria-label="サイト内メニュー">
           {header.items.map((item) => {
             const current = item.match.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -64,10 +81,8 @@ export default function SiteHeader() {
               </Link>
             );
           })}
-          <Link className="site-sos" href={SOS_HREF}>
-            <b>SOS</b>、辛くて今すぐ相談する
-          </Link>
         </nav>
+        {narrow ? null : sos}
       </div>
     </header>
   );

@@ -13,10 +13,7 @@ assert.doesNotMatch(data.ninchishou.source, /## 結論を分けた実例/);
 assert.match(data.ninchishou.source, /## 見られているのは、この3つ/);
 assert.match(data.kanzou.source, /## 評価の物差し/);
 
-const home = readFileSync(resolve(root, "app/page.tsx"), "utf8");
-const order = ["utsu-soukyoku","tekiou-fuan","hattatsu","tougou","chiteki","tenkan","ninchishou","koujinou","izon","jinzou-touseki","tounyou","shinzou","gan","kanzou","kokyuuki","ketsueki","shitai","shikaku","choukaku","gengo","nanbyou"];
-let cursor = 0;
-for (const slug of order) { const next = home.indexOf(`/byoki/${slug}`, cursor); assert.ok(next >= cursor, `一覧順: ${slug}`); cursor = next + slug.length; }
+/* 病気の並びの検査(前のトップの一覧)は、2026-12-18 のサイト刷新でトップから一覧が無くなったので外した。一覧は /byoki にある */
 
 const cases = JSON.parse(readFileSync(resolve(root, "data/saiketsu-cases-2026-08-26.json"), "utf8")).cases.filter((item) => item.verified && !item.excluded);
 const queries = { koujinou:"高次脳機能障害", izon:"依存症", kokyuuki:"呼吸器", ketsueki:"血液", shikaku:"眼", choukaku:"聴覚", gengo:"言語", nanbyou:"その他" };

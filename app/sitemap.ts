@@ -26,6 +26,9 @@ function dateFor(path: string): string {
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     "/",
+    // 障害年金の入口と、相談・受診(2026-12-18 サイト刷新)
+    "/shougainenkin",
+    "/soudan",
     "/hajimete",
     "/shinsei",
     "/byoki/utsu-soukyoku",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { APP_LEGAL_VERSION, APP_PRIVACY_SECTIONS } from "@/lib/app-legal";
 import { SITE_NAME } from "@/lib/constants";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { NENKIN_ROOT } from "@/lib/entrance";
 
 const DESCRIPTION =
   `iPhoneアプリ「${SITE_NAME}」のプライバシーポリシーです。記録の端末内保存、AI機能で送信する情報、送信先、同意について説明します。`;
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const breadcrumb = breadcrumbJsonLd([
-  { name: "トップ", path: "/" },
+  NENKIN_ROOT,
   { name: "アプリのプライバシーポリシー", path: "/app/privacy" },
 ]);
 
