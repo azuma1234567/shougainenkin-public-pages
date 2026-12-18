@@ -116,9 +116,9 @@ export default function HajimetePage() {
           <SectionHeader title="障害年金ってなに？ — 1分でわかる説明" />
           <Card className="p-card-lg">
             <p style={{ fontSize: 15.5, lineHeight: 2.1 }}>
-              病気やけがのせいで、生活や仕事がむずかしくなったときに、<strong style={{ color: "#0273ad" }}>国から定期的に受け取れるお金</strong>です。
+              病気やけがのせいで、生活や仕事がむずかしくなったときに、<strong style={{ color: "var(--primary)" }}>国から定期的に受け取れるお金</strong>です。
             </p>
-            <div className="p-grid" style={{ gap: 8, borderTop: "1px solid #ecf4fa", paddingTop: 14 }}>
+            <div className="p-grid" style={{ gap: 8, borderTop: "1px solid var(--primary-wash)", paddingTop: 14 }}>
               <p className="p-card-copy"><CheckIcon size={16} /> 「年金」という名前ですが、<strong>高齢者だけのものではありません</strong>。20代でも30代でも受け取れます。</p>
               <p className="p-card-copy"><CheckIcon size={16} /> うつ病や発達障害など、<strong>心の病気も対象</strong>です。新しく受け取り始める人の<strong>70.3%が精神の障害</strong>です。</p>
               <p className="p-card-copy"><CheckIcon size={16} /> これまで保険料を納めてきた人（または20歳前に障害を負った人）のための、<strong>制度上の正当な権利</strong>です。申請は甘えではありません。</p>
@@ -201,14 +201,14 @@ export default function HajimetePage() {
           </Card>
           <div className="p-primary-panel p-grid" style={{ gap: 14 }}>
             <h2 style={{ fontSize: 20 }}>最初の一歩は、ひとつだけ</h2>
-            <p className="p-card-copy" style={{ color: "#dbeefa" }}>
+            <p className="p-card-copy" style={{ color: "var(--primary-wash)" }}>
               「その症状で、いちばん最初に病院へ行ったのはいつだったか」を思い出してみてください。手がかりになるもの:
             </p>
-            <ul className="p-list" style={{ color: "#dbeefa" }}>
+            <ul className="p-list" style={{ color: "var(--primary-wash)" }}>
               {clues.map((clue) => <li key={clue}>{clue}</li>)}
             </ul>
             <Link href="/columns/shoshinbi-wakaranai">初診日の思い出し方ガイドへ →</Link>
-            <p className="p-source" style={{ color: "#a8d4ee" }}>思い出せた範囲でメモしておくだけで、次に進めます。</p>
+            <p className="p-source" style={{ color: "var(--primary-tint)" }}>思い出せた範囲でメモしておくだけで、次に進めます。</p>
           </div>
         </div>
       </section>
@@ -217,7 +217,7 @@ export default function HajimetePage() {
         <div className="p-container">
           <SectionHeader title="これだけ知っていれば読めます — 4つの言葉" lead="サイト内でこの言葉が出てきたら、いつでもここに戻れます。" href="/yougo" linkLabel="用語をもっと見る" />
           <div className="p-grid p-grid-4">
-            {terms.map(([title, copy]) => <Card key={title}><h3 className="p-card-title" style={{ color: "#0273ad" }}>{title}</h3><p className="p-card-copy">{copy}</p></Card>)}
+            {terms.map(([title, copy]) => <Card key={title}><h3 className="p-card-title" style={{ color: "var(--primary)" }}>{title}</h3><p className="p-card-copy">{copy}</p></Card>)}
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 /* 森田療法の区画(/morita/)。columns.css を読み込んだ上での差分だけ(docs/claude-code-morita-2026-10-06-instructions.md §1)。
    色は app/design-tokens.css のトークン。意味の色(--warn)は左罫線にだけ使う。 */
-.morita-safety { margin: 0 0 24px; padding: 14px 18px; border-left: 4px solid var(--warn); border-radius: 0 8px 8px 0; background: var(--paper-card); font-size: 17px; line-height: 1.85; }
+.morita-safety { margin: 0 0 24px; padding: 14px 18px; border-left: 4px solid var(--warn); border-radius: 0 var(--radius) var(--radius) 0; background: var(--paper-card); font-size: 17px; line-height: 1.85; }
 .morita-safety p { margin: 0.35em 0; }
 .morita-safety-title { font-weight: 700; color: var(--platform-heading); }
 .morita-safety a { color: var(--primary-deep); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }

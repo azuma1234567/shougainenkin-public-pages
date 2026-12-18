@@ -1,7 +1,7 @@
 /*
  * デザイントークン(docs/design-system.md)。意味で命名し、実体名(--green など)は使わない。
- * 第1段(2026-10-06)では定義だけで、公開ページの描画は変えない。旧名は globals.css / platform.css の :root で
- * このトークンのエイリアスとして残している(--green: var(--primary) など)。値を変えるのは第2段。
+ * 旧名は globals.css / platform.css の :root で、このトークンのエイリアスとして残している(--green: var(--primary) など)。
+ * 2026-12-18 のサイト刷新で値を緑の系統に入れ替え、各 CSS に直に書いてあった色もここへ寄せた。
  *
  * 色数の上限(docs/design-system.md §2-1): 無彩色 + primary 3 段 + 意味色 3 + mark 1。これ以外の hex を増やさない
  * (scripts/prelaunch-check.mjs B-11 が globals.css の hex 直書きの数を見張る)。
@@ -9,32 +9,60 @@
 :root {
   color-scheme: light;
 
-  /* ---- 無彩色(文字・地・罫線) ---- */
-  --ink: #1e3a4d;          /* 本文文字 */
-  --ink-muted: #4a6a80;    /* 補足・メタ情報 */
-  --ink-faint: #6e8ba0;    /* 日付・件数などのさらに薄い文字 */
-  --paper: #f7fbfe;        /* ページの地 */
-  --paper-deep: #eef6fc;   /* 帯・箱の地(結論の箱・表の見出し行・引用) */
-  --paper-card: #ffffff;   /* カードの地 */
-  --line: #dcebf5;         /* 罫線 */
-  --line-strong: #cfe6f5;  /* 強い罫線(表の区切り・h2 の下線) */
+  /* 2026-12-18 サイト刷新(design/site-2026-12/README.md「共通の決まり」)で、青から緑に入れ替えた。
+     全ページの色はこの :root だけで決まる。旧名(--green など)は globals.css / platform.css でこのトークンを指す。 */
 
-  /* ---- サイトの 1 色 ---- */
-  --primary: #0273ad;      /* リンク・左罫。白地とのコントラスト 5.17:1、--paper と 4.97:1、--paper-deep と 4.74:1(いずれも 4.5:1 以上) */
-  --primary-deep: #015d8c; /* hover・FAQ の Q・見出し寄りの濃い青 */
-  --primary-wash: #e3f2fc; /* 薄い地(チップ・表の見出し行・次に読む) */
+  /* ---- 無彩色(文字・地・罫線) ---- */
+  --ink: #22332b;          /* 本文文字。--paper と 12.4:1 */
+  --ink-muted: #52665b;    /* うすい文字。白と 6.2:1、--paper と 5.7:1、--paper-deep と 5.3:1 */
+  --ink-faint: #52665b;    /* 日付・件数。4.5:1 を割らないよう --ink-muted と同じ値 */
+  --paper: #f4f8f3;        /* ページの地 */
+  --paper-deep: #e6f0e8;   /* 交互の帯・箱の地(結論の箱・表の見出し行・引用) */
+  --paper-card: #ffffff;   /* 枠(カード)の地 */
+  --line: #d5e3d8;         /* 罫線 */
+  --line-strong: #b9cfbf;  /* 強い罫線(表の区切り・h2 の下線・入力欄) */
+
+  /* ---- サイトの 1 色(緑) ---- */
+  --primary: #2f6b4f;      /* ボタン・リンク。白と 6.3:1、--paper と 5.9:1、--paper-deep と 5.4:1 */
+  --primary-deep: #1f4a36; /* hover・見出し寄りの濃い緑 */
+  --primary-wash: #eaf3ec; /* 薄い地(チップ・表の見出し行・次に読む) */
+  --primary-tint: #dceadf; /* 動画の置き場など、少し濃い薄緑 */
+  --line-input: #8da597;   /* 入力欄・小さなボタンの枠(白と 2.7:1) */
+  --chart-3: #6fa487;      /* グラフの3段目(/suuji) */
+  --chart-4: #a9cdb5;      /* グラフの4段目 */
 
   /* ---- 強調の地(マーカー) ---- */
-  --mark: rgba(2, 132, 199, 0.13);
+  --mark: rgba(47, 107, 79, 0.14);
+
+  /* ---- 補助の色(下書きの「アプリで使えます」の札・説明の枠)。--accent は globals.css の旧名と重なるので --teal ---- */
+  --teal: #0f5f5b;
+  --teal-wash: #ddf1ee;
 
   /* ---- 意味色(装飾には使わない。裁決の容認/棄却の札・期限の警告・エラーだけ) ---- */
   --ok: #067647;
   --warn: #8b6a1f;
-  --danger: #b3261e;
+  --danger: #a32a1d;        /* 赤い字。白と 7.2:1 */
+  --danger-strong: #c0392b; /* 注意の色(目安をこえたとき)。ここは緑にしない */
+  --danger-wash: #fdecea;   /* うすい赤 */
+  --danger-line: #edb8b1;   /* うすい赤の枠 */
 
-  /* ---- 書体(値は現行どおり。本文はシステムゴシック) ---- */
-  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
-  /* --font-display(見出しの明朝)は app/layout.tsx の next/font が html に注入する。globals.css の :root に代替値がある。 */
+  /* ---- メーター(結果)と質問票の色(README) ---- */
+  --meter-1: #8cc79a;
+  --meter-2: #cbd870;
+  --meter-3: #f4be4f;
+  --meter-4: #ec8a3c;
+  --meter-5: #c0392b;
+  --q-stress: #d9694a;
+  --q-stress-wash: #fbe6de;
+  --q-phq: #4f78b8;
+  --q-phq-wash: #e2eaf6;
+  --q-gad: #8a63c2;
+  --q-gad-wash: #ece4f7;
+
+  /* ---- 書体(2026-12-18)。見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700、本文は Noto Sans JP。
+     --font-noto-serif / --font-noto-sans は app/layout.tsx の next/font/local が html に注入する(サイトに出る文字だけのサブセット)。 ---- */
+  --font-body: var(--font-noto-sans, "Noto Sans JP"), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  --font-display: var(--font-noto-serif, "Noto Serif JP"), "Hiragino Mincho ProN", "Yu Mincho", serif;
 
   /* ---- 型スケール 6 段(第2段で globals.css の font-size をこれに寄せる。今はまだ参照されていない) ---- */
   --text-body: 17px;
@@ -59,18 +87,19 @@
   --space-7: 64px;
   --space-8: 96px;
 
-  /* ---- 角丸・影(現行の値をそのまま) ---- */
-  --radius-sm: 8px;
-  --radius: 10px;
-  --radius-lg: 12px;
-  --shadow-xs: 0 1px 1px rgba(20, 66, 94, 0.04);
-  --shadow-sm: 0 1px 3px rgba(20, 66, 94, 0.06);
-  --shadow-md: 0 2px 6px rgba(20, 66, 94, 0.07);
-  --shadow-lg: 0 4px 14px -4px rgba(20, 66, 94, 0.12);
+  /* ---- 角丸・影(2026-12-18 の下書き: 枠もボタンも角 8、小さな札と SOS のボタンは角 6。丸いのは点と再生ボタンだけ) ---- */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 8px;
+  --button-height: 56px;
+  --shadow-xs: 0 1px 1px rgba(34, 51, 43, 0.04);
+  --shadow-sm: 0 1px 3px rgba(34, 51, 43, 0.06);
+  --shadow-md: 0 2px 6px rgba(34, 51, 43, 0.07);
+  --shadow-lg: 0 4px 14px -4px rgba(34, 51, 43, 0.12);
 
   /* ---- 行長・横の余白(現行どおり) ---- */
   --content: 42rem;
-  --gutter: 1.25rem;
+  --gutter: 24px;
 
   /* ---- 動き(時間は 3 つだけ。イージングは 1 つ) ---- */
   --ease: cubic-bezier(0.22, 0.72, 0.3, 1);

@@ -48,8 +48,8 @@ export async function gokaiOgImage(misconception: string, truth: string) {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#f7fbfe",
-          color: "#14425e",
+          background: "#f4f8f3",
+          color: "#22332b",
           fontFamily: FONT_FAMILY,
           padding: "44px",
         }}
@@ -61,7 +61,7 @@ export async function gokaiOgImage(misconception: string, truth: string) {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            border: "4px solid #0273ad",
+            border: "4px solid #2f6b4f",
             borderRadius: "28px",
             background: "#ffffff",
             padding: "46px 56px",
@@ -69,7 +69,7 @@ export async function gokaiOgImage(misconception: string, truth: string) {
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
-            <div style={{ fontSize: 26, fontWeight: 700, color: "#0273ad" }}>よくある誤解</div>
+            <div style={{ fontSize: 26, fontWeight: 700, color: "#2f6b4f" }}>よくある誤解</div>
             <div
               style={{
                 fontSize: misconceptionFontSize(misconception.length),
@@ -85,19 +85,19 @@ export async function gokaiOgImage(misconception: string, truth: string) {
               style={{
                 display: "flex",
                 alignItems: "flex-start",
-                borderLeft: "6px solid #0284c7",
-                background: "#eef6fc",
+                borderLeft: "6px solid #2f6b4f",
+                background: "#e6f0e8",
                 borderRadius: "0 14px 14px 0",
                 padding: "20px 24px",
                 fontSize: truthFontSize(truth.length),
                 lineHeight: 1.62,
-                color: "#14425e",
+                color: "#22332b",
               }}
             >
-              <span style={{ flexShrink: 0, whiteSpace: "nowrap", fontWeight: 700, color: "#0273ad", marginRight: "16px" }}>本当は</span>
+              <span style={{ flexShrink: 0, whiteSpace: "nowrap", fontWeight: 700, color: "#2f6b4f", marginRight: "16px" }}>本当は</span>
               <span style={{ flex: 1, minWidth: 0 }}>{truth}</span>
             </div>
-            <div style={{ display: "flex", justifyContent: "flex-end", fontSize: 24, fontWeight: 700, color: "#0273ad" }}>
+            <div style={{ display: "flex", justifyContent: "flex-end", fontSize: 24, fontWeight: 700, color: "#2f6b4f" }}>
               {SITE_NAME}
             </div>
           </div>

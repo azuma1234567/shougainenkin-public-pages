@@ -27,7 +27,7 @@ function loadFonts() {
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ width: "100%", height: "100%", display: "flex", background: "#f7fbfe", color: "#14425e", fontFamily: FONT_FAMILY, padding: "44px" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", background: "#f4f8f3", color: "#22332b", fontFamily: FONT_FAMILY, padding: "44px" }}>
       <div
         style={{
           width: "100%",
@@ -35,7 +35,7 @@ function Frame({ children }: { children: React.ReactNode }) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          border: "4px solid #0273ad",
+          border: "4px solid #2f6b4f",
           borderRadius: "28px",
           background: "#ffffff",
           padding: "50px 60px",
@@ -43,7 +43,7 @@ function Frame({ children }: { children: React.ReactNode }) {
         }}
       >
         {children}
-        <div style={{ display: "flex", alignSelf: "flex-start", padding: "14px 28px", borderRadius: "999px", background: "#eef6fc", color: "#015d8c", fontSize: 34, fontWeight: 700 }}>
+        <div style={{ display: "flex", alignSelf: "flex-start", padding: "14px 28px", borderRadius: "999px", background: "#e6f0e8", color: "#1f4a36", fontSize: 34, fontWeight: 700 }}>
           {OG.promise}
         </div>
       </div>
@@ -59,9 +59,9 @@ export async function checkOgImage(kind: CheckKind) {
     (
       <Frame>
         <div style={{ display: "flex", flexDirection: "column", gap: "26px" }}>
-          <div style={{ fontSize: 32, fontWeight: 700, color: "#0273ad" }}>{HUB.h1}</div>
+          <div style={{ fontSize: 32, fontWeight: 700, color: "#2f6b4f" }}>{HUB.h1}</div>
           <div style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.25 }}>{page.cardName}</div>
-          <div style={{ fontSize: 48, fontWeight: 700, color: "#015d8c" }}>{page.time}</div>
+          <div style={{ fontSize: 48, fontWeight: 700, color: "#1f4a36" }}>{page.time}</div>
         </div>
       </Frame>
     ),
@@ -81,7 +81,7 @@ export async function checkHubOgImage() {
             {CHECK_KINDS.map((kind) => (
               <div key={kind} style={{ display: "flex", alignItems: "baseline", gap: "24px", fontSize: 38 }}>
                 <span style={{ fontWeight: 700 }}>{PAGES[kind].cardName}</span>
-                <span style={{ color: "#015d8c" }}>{PAGES[kind].time}</span>
+                <span style={{ color: "#1f4a36" }}>{PAGES[kind].time}</span>
               </div>
             ))}
           </div>

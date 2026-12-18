@@ -1,12 +1,14 @@
-// 見出し用フォント(Zen Old Mincho 600/700・Zen Kaku Gothic New 500/700)を、サイトの見出しに出る文字だけの
-// woff2 に作り直す(docs/perf-fonts-2026-09-15-instructions.md §1)。
+// サイトの2書体を、サイトに出る文字だけの woff2 に作り直す(docs/perf-fonts-2026-09-15-instructions.md §1 の方法)。
 //
 //   npm run build:fonts
 //
-// 元フォント: Google Fonts の GitHub(OFL)から scripts/fonts-src/ に置く(.gitignore 済み。無ければこのスクリプトが取りに行く)。
-// 出力: public/fonts/*.woff2 4本と、入れた文字の一覧 public/fonts/charset.txt。
-// 本文の文字は入れない(本文はシステムフォント)。見出しに無い文字が出たときはシステムフォントに落ちる。
-// 見出しの文字が増えたら再実行する。scripts/verify-fonts.mjs が「見出しに出る文字がすべて charset.txt にある」ことを見る。
+// 2026-12-18 サイト刷新(design/site-2026-12/README.md): 見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700、本文は Noto Sans JP。
+// 元フォント: Google Fonts の GitHub(OFL)の可変フォントを scripts/fonts-src/ に置く(.gitignore 済み。無ければこのスクリプトが取りに行く)。
+// 出力:
+//   public/fonts/noto-serif-jp-700.woff2 … 見出しの文字だけ。可変フォントから 700 を切り出す
+//   public/fonts/noto-sans-jp.woff2      … 本文の文字(ソースの文字列に出る字すべて)。400〜700 の可変のまま1本(400・500・700 を使う)
+//   public/fonts/charset-serif.txt / charset-sans.txt … 入れた文字の一覧。scripts/verify-fonts.mjs がこれと実際の表示をくらべる
+// 文字が増えたら再実行する。入っていない字はシステムフォントに落ちる。
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -17,11 +19,10 @@ const outDir = resolve(root, "public/fonts");
 mkdirSync(srcDir, { recursive: true });
 mkdirSync(outDir, { recursive: true });
 
+/* [元の可変フォント, 出力, 文字の集合, 太さ(fonttools varLib.instancer の指定)] */
 const FONTS = [
-  ["zenoldmincho/ZenOldMincho-SemiBold.ttf", "zen-old-mincho-600.woff2", "mincho"],
-  ["zenoldmincho/ZenOldMincho-Bold.ttf", "zen-old-mincho-700.woff2", "mincho"],
-  ["zenkakugothicnew/ZenKakuGothicNew-Medium.ttf", "zen-kaku-gothic-new-500.woff2", "gothic"],
-  ["zenkakugothicnew/ZenKakuGothicNew-Bold.ttf", "zen-kaku-gothic-new-700.woff2", "gothic"],
+  ["notoserifjp/NotoSerifJP[wght].ttf", "noto-serif-jp-700.woff2", "serif", "wght=700"],
+  ["notosansjp/NotoSansJP[wght].ttf", "noto-sans-jp.woff2", "sans", "wght=400:700"],
 ];
 const GOOGLE_FONTS_RAW = "https://raw.githubusercontent.com/google/fonts/main/ofl/";
 
@@ -110,28 +111,71 @@ for (let c = 0xff10; c <= 0xff19; c++) chars.add(String.fromCharCode(c));
 add("「」『』（）、。・…→←↑↓％〜～！？：；｜＆＋－＝＊＃＠￥°※々〆〇①②③④⑤⑥⑦⑧⑨⑩“”‘’〈〉《》【】［］－―‐−–—・￥¥×÷≒≠≧≦≥≤≪≫√∞℃");
 });
 note("固定の集合(英数字・かな・約物・両方)", n);
+/* 頭のサイト名(2種類) */
+both(() => add("こころチェック障害年金申請サポート"));
 mincho.delete(" "); gothic.delete(" ");
+/* 見出しは1書体(明朝)にまとめたので、2つの集合を合わせる */
+const serif = new Set([...mincho, ...gothic]);
+/* 記事・ハブ・森田療法の原稿の、見出し行(# 〜 ######)・太字だけの行(小見出し)・FAQ の質問の行(h3 で描く) */
+{
+  const before = serif.size;
+  const addLine = (line) => {
+    if (!/^\s*(#{1,6}\s|(\*\*)?Q[.．:：]?\s?)/.test(line) && !/^\s*\*\*.+\*\*\s*$/.test(line) && !/"(q|question|h3|h2|heading|title)"?\s*:/.test(line) && !/^\s*(q|question|h3|h2|heading|title)\s*:/.test(line)) return;
+    for (const ch of line) if (!/\s/.test(ch)) serif.add(ch);
+  };
+  for (const dir of ["docs/columns-rewrite-2026-09-03/articles", "content"]) {
+    for (const f of walk(resolve(root, dir), (p) => /\.(tsx?|json|mdx?)$/.test(p))) {
+      for (const line of readFileSync(f, "utf8").replace(/\\n/g, "\n").split("\n")) addLine(line);
+    }
+  }
+  for (const f of walk(resolve(root, "data/hubs"), (p) => p.endsWith(".json"))) {
+    for (const line of (JSON.parse(readFileSync(f, "utf8")).source ?? "").split("\n")) addLine(line);
+  }
+  /* 森田療法の原稿は、見出しが配列の1要素目にあるので、全文の漢字を入れる(10本だけで、増えるのは少し) */
+  for (const f of walk(resolve(root, "content/morita"), (p) => p.endsWith(".ts"))) for (const ch of readFileSync(f, "utf8")) if (/\p{Script=Han}/u.test(ch)) serif.add(ch);
+  sources.push(["原稿の見出し行と FAQ の質問", serif.size - before]);
+}
+
+/* ---------- 本文の文字: ソースに出る字すべて(コメントは除く) ---------- */
+const sans = new Set(serif);
+for (const ch of "©®™±²³§¶·") sans.add(ch);
+const BODY_DIRS = ["app", "components", "lib", "data", "content", "docs/columns-rewrite-2026-09-03/articles"];
+const stripComments = (text) => text.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1");
+for (const dir of BODY_DIRS) {
+  if (!existsSync(resolve(root, dir))) continue;
+  for (const f of walk(resolve(root, dir), (p) => /\.(tsx?|mjs|json|mdx?|txt)$/.test(p))) {
+    const raw = readFileSync(f, "utf8");
+    const text = /\.(tsx?|mjs)$/.test(f) ? stripComments(raw) : raw;
+    for (const ch of text) if (ch.codePointAt(0) >= 0x2000 && !/\s/.test(ch)) sans.add(ch);
+  }
+}
+for (const ch of [...sans]) if (ch.codePointAt(0) > 0xffff && !/\p{Script=Han}/u.test(ch)) sans.delete(ch); /* 絵文字などは書体に無いので入れない */
 
 const toText = (set) => [...set].sort((a, b) => a.codePointAt(0) - b.codePointAt(0)).join("");
-const charsets = { mincho: toText(mincho), gothic: toText(gothic) };
-/* charset.txt は2書体の和(何が入っているかの一覧)。書体ごとの集合は charset-mincho.txt / charset-gothic.txt。verify:fonts は書体ごとに見る */
-writeFileSync(join(outDir, "charset.txt"), toText(new Set([...mincho, ...gothic])) + "\n");
-writeFileSync(join(outDir, "charset-mincho.txt"), charsets.mincho + "\n");
-writeFileSync(join(outDir, "charset-gothic.txt"), charsets.gothic + "\n");
+const charsets = { serif: toText(serif), sans: toText(sans) };
+writeFileSync(join(outDir, "charset-serif.txt"), charsets.serif + "\n");
+writeFileSync(join(outDir, "charset-sans.txt"), charsets.sans + "\n");
 
-/* ---------- サブセットを作る ---------- */
-const pyftsubset = process.env.PYFTSUBSET ?? (existsSync(`${process.env.HOME}/.local/bin/pyftsubset`) ? `${process.env.HOME}/.local/bin/pyftsubset` : "pyftsubset");
+/* ---------- サブセットを作る(文字を減らしてから太さを切り出すと速い) ---------- */
+const bin = (name) => process.env[name.toUpperCase()] ?? (existsSync(`${process.env.HOME}/.local/bin/${name}`) ? `${process.env.HOME}/.local/bin/${name}` : name);
+const pyftsubset = bin("pyftsubset");
+const fonttools = bin("fonttools");
 const results = [];
-for (const [remote, out, set] of FONTS) {
-  const src = join(srcDir, remote.split("/").pop());
+for (const [remote, out, set, axes] of FONTS) {
+  const src = join(srcDir, remote);
+  mkdirSync(resolve(src, ".."), { recursive: true });
   if (!existsSync(src)) {
     console.log(`取得: ${GOOGLE_FONTS_RAW}${remote}`);
-    execFileSync("curl", ["-sfL", "-o", src, `${GOOGLE_FONTS_RAW}${remote}`]);
+    execFileSync("curl", ["-sfL", "-o", src, `${GOOGLE_FONTS_RAW}${remote.replace("[", "%5B").replace("]", "%5D")}`]);
   }
+  const subset = join(srcDir, `${out}.subset.ttf`);
+  const instanced = join(srcDir, `${out}.instanced.ttf`);
   const target = join(outDir, out);
-  execFileSync(pyftsubset, [src, `--text-file=${join(outDir, `charset-${set}.txt`)}`, "--flavor=woff2", `--output-file=${target}`, "--layout-features=kern,palt,liga,vert,vrt2", "--no-hinting", "--desubroutinize", "--name-IDs=0,1,2,4,6,13,14"]);
+  execFileSync(pyftsubset, [src, `--text-file=${join(outDir, `charset-${set}.txt`)}`, `--output-file=${subset}`, "--layout-features=kern,liga,calt,ccmp,locl", "--no-hinting", "--name-IDs=0,1,2,4,6,13,14"]);
+  execFileSync(fonttools, ["varLib.instancer", subset, axes, "-o", instanced, "-q"]);
+  execFileSync(fonttools, ["ttLib.woff2", "compress", "-o", target, instanced]);
   results.push([out, statSync(target).size]);
 }
 
-console.log(`文字数 明朝 ${charsets.mincho.length} / ゴシック ${charsets.gothic.length}(増分の内訳: ${sources.map(([l, c]) => `${l} +${c}`).join(" / ")})`);
-for (const [out, size] of results) console.log(`${out}: ${(size / 1024).toFixed(1)} KB${size > 150 * 1024 ? "  ← 150KB 超" : ""}`);
+console.log(`文字数 見出し ${charsets.serif.length} / 本文 ${charsets.sans.length}(見出しの増分の内訳: ${sources.map(([l, c]) => `${l} +${c}`).join(" / ")})`);
+for (const [out, size] of results) console.log(`${out}: ${(size / 1024).toFixed(1)} KB`);

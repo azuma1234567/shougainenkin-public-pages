@@ -2,9 +2,10 @@
 .yt-lite-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-lg); background: var(--ink); }
 .yt-lite-frame a, .yt-lite-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
 .yt-lite-frame img { width: 100%; height: 100%; object-fit: cover; }
-.yt-lite-play { position: absolute; top: 50%; left: 50%; width: 64px; height: 44px; transform: translate(-50%, -50%); border-radius: 12px; background: rgba(0, 0, 0, 0.7); }
-.yt-lite-play::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-40%, -50%); border: 10px solid transparent; border-left: 16px solid #fff; border-right: 0; }
-.yt-lite-frame a:hover .yt-lite-play { background: #c00; }
+/* 再生ボタンは、下書き(design/site-2026-12)の緑の丸。丸いまま残すのは、点とこのボタンだけ */
+.yt-lite-play { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--primary); }
+.yt-lite-play::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-35%, -50%); border: 7px solid transparent; border-left: 11px solid #fff; border-right: 0; }
+.yt-lite-frame a:hover .yt-lite-play { background: var(--primary-deep); }
 .yt-lite figcaption { margin-top: 6px; font-size: var(--text-sm); line-height: 1.6; }
 .yt-grid { display: grid; gap: var(--space-3); margin: var(--space-3) 0; }
 @media (min-width: 761px) { .yt-grid { grid-template-columns: repeat(2, 1fr); } }

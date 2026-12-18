@@ -84,7 +84,7 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="platform">
-      <header className="p-page-hero" style={{ background: "#f7fbfe", paddingBottom: 28 }}>
+      <header className="p-page-hero" style={{ background: "var(--paper)", paddingBottom: 28 }}>
         <div className="p-container">
           <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: "結論が変わった実例" }]} currentPath="/jitsurei" />
           <h1>結論が変わった実例</h1>
@@ -161,7 +161,7 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
               <p className="p-source">収録{SAIKETSU_COUNTS.all}件のうち、容認・一部容認は{SAIKETSU_COUNTS.accepted}件です。</p>
               <p className="p-note" style={{ marginTop: 8 }}><strong>この割合は、申請全体の支給割合ではありません。</strong>公開されている裁決から集めたものです。「審査請求すれば6割通る」という意味にはなりません。申請全体では、令和6年度に新しく決まった146,225件のうち非該当は18,982件（13.0%）でした。</p>
             </div>
-            <div className="p-card" style={{ background: "#eef6fc", borderColor: "#d7e9f5" }}>
+            <div className="p-card" style={{ background: "var(--paper-deep)", borderColor: "var(--line)" }}>
               <h2 style={{ fontSize: 13.5 }}>不支給の通知を受け取った方へ</h2>
               <p className="p-card-copy">不服申立てには期限があります（通知を知った日の翌日から3か月）。まずは選択肢を確認してください。</p>
               <Link className="p-card-link" href="/nayami/fushikyu">「不支給と言われたとき」を読む →</Link>

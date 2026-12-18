@@ -85,7 +85,7 @@ function PercentBar({ label, cell, scale = 100 }: { label: string; cell: StatCel
 
 export default function SuujiPage() {
   const renewalDonut = {
-    background: `conic-gradient(#0284c7 0 ${latestRenewal["継続"].pct}%, #38a8dc ${latestRenewal["継続"].pct}% ${latestRenewal["継続"].pct + latestRenewal["増額改定"].pct}%, #8fc9e7 ${latestRenewal["継続"].pct + latestRenewal["増額改定"].pct}% ${latestRenewal["継続"].pct + latestRenewal["増額改定"].pct + latestRenewal["減額改定"].pct}%, #c5dfea 0)`,
+    background: `conic-gradient(var(--primary) 0 ${latestRenewal["継続"].pct}%, var(--chart-3) ${latestRenewal["継続"].pct}% ${latestRenewal["継続"].pct + latestRenewal["増額改定"].pct}%, var(--chart-4) ${latestRenewal["継続"].pct + latestRenewal["増額改定"].pct}% ${latestRenewal["継続"].pct + latestRenewal["増額改定"].pct + latestRenewal["減額改定"].pct}%, var(--line-strong) 0)`,
   } as CSSProperties;
 
   return (

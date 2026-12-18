@@ -18,8 +18,8 @@ export function columnOgImage(title: string) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#f7fbfe",
-          color: "#14425e",
+          background: "#f4f8f3",
+          color: "#22332b",
           fontFamily: "sans-serif",
           padding: "54px",
         }}
@@ -31,7 +31,7 @@ export function columnOgImage(title: string) {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            border: "4px solid #0273ad",
+            border: "4px solid #2f6b4f",
             borderRadius: "28px",
             padding: "64px 70px",
           }}
@@ -57,10 +57,10 @@ export function columnOgImage(title: string) {
                 width: "56px",
                 height: "8px",
                 borderRadius: "8px",
-                background: "#0284c7",
+                background: "#2f6b4f",
               }}
             />
-            <div style={{ fontSize: 32, color: "#0273ad", fontWeight: 700 }}>
+            <div style={{ fontSize: 32, color: "#2f6b4f", fontWeight: 700 }}>
               {SITE_NAME}
             </div>
           </div>

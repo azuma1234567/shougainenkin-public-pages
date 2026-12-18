@@ -12,27 +12,28 @@ import {
 import { OG_IMAGE } from "@/lib/seo";
 import { ADSENSE_CLIENT, ADSENSE_ENABLED } from "@/lib/ads";
 
-/* 見出し用の2書体は、見出しに出る文字だけの自前サブセット(public/fonts/。scripts/build-font-subset.mjs で生成)。
-   next/font/google は subsets: ["latin"] でも日本語の unicode-range 分割を 100 本以上読みに行き、LCP を数十秒に
-   していた(docs/perf-fonts-2026-09-15-instructions.md)。見出しの文字が増えたら npm run build:fonts。
+/* 2書体とも、サイトに出る文字だけの自前サブセット(public/fonts/。scripts/build-font-subset.mjs で生成。npm run build:fonts)。
+   next/font/google は日本語の unicode-range 分割を 100 本以上読みに行き、LCP を数十秒にしていた(docs/perf-fonts-2026-09-15-instructions.md)。
+   2026-12-18 サイト刷新(design/site-2026-12/README.md): 見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700、本文は Noto Sans JP。
    charset に無い文字は font-family の後続(システムフォント)に落ちる。scripts/verify-fonts.mjs が見張る。 */
 
-// 見出し専用の明朝体(.platform でないコラム記事・法務ページの h1・h2 用。CSS は 700 しか使わないので 700 だけ読む)。
-// preload はしない: トップ・ハブなど 120 ページの h1 はゴシックで、明朝を先に落とすと LCP の邪魔になる(2026-09-15 の計測)。
-const zenOldMincho = localFont({
-  src: [{ path: "../public/fonts/zen-old-mincho-700.woff2", weight: "700", style: "normal" }],
-  display: "swap",
-  preload: false,
-  variable: "--font-display",
-});
-
-// 情報プラットフォームの見出し用ゴシック。h1 に使う 700 だけを読み、これを preload する
-// (next/font/local の preload は src 全部に効くので、500 を入れると2本先読みになる。500 は kingaku の表1か所だけなので 700 の面で描く)。
-const zenKakuGothic = localFont({
-  src: [{ path: "../public/fonts/zen-kaku-gothic-new-700.woff2", weight: "700", style: "normal" }],
+// 見出し用の明朝。700 だけを読み、h1 が LCP になるページが多いので preload する。
+const notoSerifJP = localFont({
+  src: [{ path: "../public/fonts/noto-serif-jp-700.woff2", weight: "700", style: "normal" }],
   display: "swap",
   preload: true,
-  variable: "--font-platform-heading",
+  adjustFontFallback: false,
+  variable: "--font-noto-serif",
+});
+
+// 本文のゴシック。400・500・700 を使うので、400〜700 の可変フォント1本にした(3本に分けるより軽い)。
+// 大きいので preload はしない(先に読むと見出しと CSS の邪魔になる)。swap なので、届くまではシステムフォントで出る。
+const notoSansJP = localFont({
+  src: [{ path: "../public/fonts/noto-sans-jp.woff2", weight: "400 700", style: "normal" }],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  variable: "--font-noto-sans",
 });
 
 export const metadata: Metadata = {
@@ -67,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={`${zenOldMincho.variable} ${zenKakuGothic.variable}`}
+      className={`${notoSerifJP.variable} ${notoSansJP.variable}`}
     >
       <body>
         {/* AdSense のサイト所有権確認用。広告ユニットはまだ置いていない

@@ -34,18 +34,13 @@ const failures = (number, label) => {
 };
 
 /* ---------- 指示書 §1・§2 の表 ---------- */
-const HEADER = [
-  ["/hajimete", "はじめての方へ"], ["/shinsei", "申請の流れ"], ["/byoki", "病気別"],
-  ["/joukyou", "状況別"], ["/nayami", "困りごと別"], ["/okane", "お金"],
-  ["/jitsurei", "実例と数字"], ["/columns", "コラム"],
-];
-const FOOTER = [
-  /* /morita は 2026-10-06 の森田療法の区画(docs/claude-code-morita-2026-10-06-instructions.md §7) */
-  ["病気・状況・困りごと別", ["/byoki", "/joukyou", "/nayami", "/dougu/mitate", "/erabu", "/morita"]],
-  ["申請の進め方", ["/hajimete", "/shinsei", "/dougu/shorui", "/dougu/madoguchi", "/dougu/moushitatesho", "/gokai", "/columns", "/yougo", "/jukyuugo"]],
-  ["お金と数字", ["/dougu/kingaku", "/okane", "/jitsurei", "/suuji"]],
-  ["このサイトについて", ["/about", "/quality", "/support", "/privacy", "/terms", "/ads", "/app", "/app/terms"]],
-];
+/* 頭は2種類(2026-12-18 サイト刷新。components/SiteHeader.tsx)。「SOS」のボタン(.site-sos)は数えない */
+const HEADER = {
+  "/": [["/check", "セルフチェック"], ["/soudan", "相談・受診"], ["/kizuki", "アプリ"]],
+  "/columns": [["/shinsei", "申請の流れ"], ["/#tools-heading", "無料のツール"], ["/columns", "コラム"], ["/app", "アプリ"]],
+};
+/* 足は下書きの3つのリンクだけ */
+const FOOTER = ["/about", "/support", "/terms"];
 const OLD_LABELS = ["探す", "読む", "道具", "悩みから", "病気から", "状況から"];
 const APP_BANNER_URLS = ["/", "/app", "/dougu/mitate", "/dougu/kingaku", "/dougu/shorui", "/dougu/madoguchi", "/dougu/moushitatesho", "/dougu/kougin", "/dougu/koushin"];
 /* 被リンクを数えるとき、入口として除く一覧ページ(検査2)。 */
@@ -138,17 +133,20 @@ const isContent = (url) => /^\/(byoki|joukyou|nayami|okane|erabu)\/|^\/gokai\/|^
 
 /* ---------- 4. ヘッダーとフッター ---------- */
 {
-  const { check, finish } = failures(4, "ヘッダー8項目・フッター4区分が指示書の表と一致");
+  const { check, finish } = failures(4, "頭(2種類)と足のリンクが components/SiteHeader.tsx・SiteFooter.tsx の表と一致");
+  let items = [];
+  for (const [url, expected] of Object.entries(HEADER)) {
+    const nav = pages.get(url).root.querySelector(".site-nav");
+    const got = nav.querySelectorAll("a").filter((a) => !a.classNames.includes("site-sos"))
+      .map((a) => [a.getAttribute("href"), a.textContent.trim()]);
+    check(JSON.stringify(got) === JSON.stringify(expected), `ヘッダー(${url}): ${JSON.stringify(got)}`);
+    check(nav.querySelectorAll("a.site-sos").length === 1, `ヘッダー(${url}): SOS のボタンが1つではない`);
+    items = items.concat(got);
+  }
   const root = pages.get("/").root;
-  const nav = root.querySelector(".site-nav-desktop");
-  const items = nav.querySelectorAll("a").filter((a) => !a.classNames.includes("site-app-link"))
-    .map((a) => [a.getAttribute("href"), a.textContent.trim()]);
-  check(JSON.stringify(items) === JSON.stringify(HEADER), `ヘッダー: ${JSON.stringify(items)}`);
-  const sections = root.querySelectorAll(".footer-links section").map((section) => [
-    section.querySelector("h2").textContent.trim(),
-    section.querySelectorAll("a").map((a) => a.getAttribute("href")),
-  ]);
-  check(JSON.stringify(sections) === JSON.stringify(FOOTER), `フッター: ${JSON.stringify(sections)}`);
+  const footer = root.querySelectorAll(".footer-links a").map((a) => a.getAttribute("href"));
+  check(JSON.stringify(footer) === JSON.stringify(FOOTER), `フッター: ${JSON.stringify(footer)}`);
+  const sections = [];
   /* 古い区分名が、ヘッダー・フッターの区分名に残っていないこと。
      トップの区分見出し(.p-find-title)は 09-05 午後の刷新(f38114e)の部品で、
      復元(docs/restore-2026-09-05-instructions.md)で外したので見ない。 */
@@ -247,18 +245,18 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 {
   const { check, finish } = failures(8, "ヘッダーの aria-current が正しく付く");
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  /* 2026-12-18 の頭(2種類)。区画に当たらないページ(病気別など)は、どれにも付かない(null) */
   const cases = [
-    ["/hajimete", "/hajimete"], ["/shinsei", "/shinsei"], ["/byoki/tenkan", "/byoki"],
-    ["/joukyou/gakusei", "/joukyou"], ["/nayami/fushikyu", "/nayami"], ["/okane/ikura", "/okane"],
-    ["/jitsurei", "/jitsurei"], ["/columns/nofu-yoken", "/columns"], ["/dougu/kingaku", "/okane"],
+    ["/check", "/check"], ["/check/utsu", "/check"], ["/kizuki", "/kizuki"], ["/shinsei", "/shinsei"],
+    ["/dougu/kingaku", "/#tools-heading"], ["/columns/nofu-yoken", "/columns"], ["/app", "/app"], ["/byoki/tenkan", null],
   ];
   let ok = 0;
   for (const [url, expected] of cases) {
     const page = await context.newPage();
     await page.goto(`${origin}${url}`, { waitUntil: "networkidle" });
     /* aria-current はサーバーで付くが、水和の途中で一瞬外れることがある。付くまで待つ。 */
-    await page.waitForFunction(() => document.querySelector('.site-nav-desktop a[aria-current="page"]') !== null, null, { timeout: 5000 }).catch(() => {});
-    const current = await page.evaluate(() => document.querySelector('.site-nav-desktop a[aria-current="page"]')?.getAttribute("href") ?? null);
+    if (expected) await page.waitForFunction(() => document.querySelector('.site-nav a[aria-current="page"]') !== null, null, { timeout: 5000 }).catch(() => {});
+    const current = await page.evaluate(() => document.querySelector('.site-nav a[aria-current="page"]')?.getAttribute("href") ?? null);
     if (current === expected) ok += 1;
     check(current === expected, `${url}: ${current} ≠ ${expected}`);
     await page.close();

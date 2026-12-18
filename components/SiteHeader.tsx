@@ -2,93 +2,72 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SITE_NAME } from "@/lib/constants";
 
-/* 9項目 + 無料アプリ。柱(申請の流れ)を前に、区分名はすべて名詞にそろえる。
-   docs/site-structure-2026-09-05-instructions.md §1。
-   先頭の「セルフチェック」(/check)は 2026-12-18 に足した。 */
-const NAV_ITEMS = [
-  { href: "/check", label: "セルフチェック" },
-  { href: "/hajimete", label: "はじめての方へ" },
-  { href: "/shinsei", label: "申請の流れ" },
-  { href: "/byoki", label: "病気別" },
-  { href: "/joukyou", label: "状況別" },
-  { href: "/nayami", label: "困りごと別" },
-  { href: "/okane", label: "お金" },
-  { href: "/jitsurei", label: "実例と数字" },
-  { href: "/columns", label: "コラム" },
-];
+/* サイトの頭は2種類(2026-12-18 サイト刷新。design/site-2026-12/ の下書きと Flow.html)。
+   - 「こころチェック」の頭: トップ、/check とその下、相談・受診(/soudan)、/kizuki、運営者情報・お問い合わせ・規約など
+   - 「障害年金申請サポート」の頭: 障害年金のページ全部(コラム・ツール・病気別など)と /app
+   どちらも右はしに「SOS、辛くて今すぐ相談する」を置き、連絡先の一覧(/soudan#sos)へつなぐ。 */
 
-/* いまどの区画にいるか。道具は申請の流れの下に置くが、金額の計算だけはお金に寄せる。 */
-export function currentNavHref(pathname: string): string | null {
-  if (pathname === "/check" || pathname.startsWith("/check/")) return "/check";
-  if (pathname === "/dougu/kingaku" || pathname.startsWith("/okane")) return "/okane";
-  if (pathname.startsWith("/dougu")) return "/shinsei";
-  if (pathname.startsWith("/shinsei")) return "/shinsei";
-  if (pathname.startsWith("/hajimete")) return "/hajimete";
-  if (pathname.startsWith("/byoki")) return "/byoki";
-  if (pathname.startsWith("/joukyou")) return "/joukyou";
-  if (pathname.startsWith("/nayami")) return "/nayami";
-  if (pathname.startsWith("/columns")) return "/columns";
-  if (pathname.startsWith("/jitsurei") || pathname.startsWith("/suuji")) return "/jitsurei";
-  return null;
+export type HeaderKind = "kokoro" | "nenkin";
+
+/* こころチェックの頭を出すページ。ここに無いページは、すべて障害年金の頭 */
+const KOKORO_PATHS = ["/check", "/soudan", "/kizuki", "/about", "/support", "/privacy", "/terms", "/tokushoho", "/ads", "/quality"];
+
+export function headerKind(pathname: string): HeaderKind {
+  if (pathname === "/") return "kokoro";
+  return KOKORO_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`)) ? "kokoro" : "nenkin";
 }
 
-function BookIcon() {
-  return (
-    <svg
-      className="site-mark"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </svg>
-  );
-}
+/* 連絡先の一覧(相談・受診のページの #sos)。今すぐ話せる場所と、18歳までの方の窓口 */
+export const SOS_HREF = "/soudan#sos";
 
-function NavigationLinks({ current }: { current: string | null }) {
-  return (
-    <>
-      {NAV_ITEMS.map((item) => (
-        <Link aria-current={current === item.href ? "page" : undefined} key={item.href} href={item.href}>
-          {item.label}
-        </Link>
-      ))}
-    </>
-  );
-}
+const HEADERS = {
+  kokoro: {
+    name: "こころチェック",
+    home: "/",
+    items: [
+      { href: "/check", label: "セルフチェック", match: ["/check"] },
+      { href: "/soudan", label: "相談・受診", match: ["/soudan"] },
+      { href: "/kizuki", label: "アプリ", match: ["/kizuki"] },
+    ],
+  },
+  nenkin: {
+    name: "障害年金申請サポート",
+    /* 障害年金の頭のサイト名は、障害年金の入口へつなぐ(トップへはつながない) */
+    home: "/",
+    items: [
+      { href: "/shinsei", label: "申請の流れ", match: ["/shinsei"] },
+      { href: "/#tools-heading", label: "無料のツール", match: ["/dougu"] },
+      { href: "/columns", label: "コラム", match: ["/columns"] },
+      { href: "/app", label: "アプリ", match: ["/app"] },
+    ],
+  },
+} as const;
 
 export default function SiteHeader() {
-  const current = currentNavHref(usePathname() ?? "/");
+  const pathname = usePathname() ?? "/";
+  const kind = headerKind(pathname);
+  const header = HEADERS[kind];
+  const isTop = pathname === "/";
   return (
-    <header className="site-header">
+    <header className={`site-header site-header-${kind}${isTop ? " is-top" : ""}`}>
       <div className="site-header-inner">
-        <Link
-          href="/"
-          className="site-title"
-          aria-label={`${SITE_NAME} トップページ`}
-        >
-          <BookIcon />
-          <span className="site-title-text">{SITE_NAME}</span>
+        <Link href={header.home} className="site-title">
+          {header.name}
         </Link>
-        <nav className="site-nav site-nav-desktop" aria-label="サイト内メニュー">
-          <NavigationLinks current={current} />
-          <Link className="site-app-link" href="/app">無料アプリ</Link>
+        <nav className="site-nav" aria-label="サイト内メニュー">
+          {header.items.map((item) => {
+            const current = item.match.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+            return (
+              <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined}>
+                {item.label}
+              </Link>
+            );
+          })}
+          <Link className="site-sos" href={SOS_HREF}>
+            <b>SOS</b>、辛くて今すぐ相談する
+          </Link>
         </nav>
-        <details className="site-mobile-menu">
-          <summary>メニュー</summary>
-          <nav aria-label="モバイルメニュー">
-            <NavigationLinks current={current} />
-            <Link href="/support">サポート</Link>
-            <Link href="/app">無料アプリ</Link>
-          </nav>
-        </details>
       </div>
     </header>
   );
