@@ -1,8 +1,9 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdLabel from "@/components/AdLabel";
 import Motion from "@/components/kz/Motion";
-import { Breakable, rise } from "@/components/kz/Parts";
+import { Breakable, Chevron, EndBox, rise, StepCard } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import { TOOLS } from "@/data/dougu";
@@ -22,6 +23,13 @@ const DESCRIPTION = "通院していて、仕事や生活に支障が続いて�
 
 export const metadata: Metadata = pageMetadata({ showAppBanner: true, title: TITLE, description: DESCRIPTION, path: NENKIN_PATH, absoluteTitle: true });
 
+/* まず、知りたいことから。1と2はツール、3は、はじめての方へのページ */
+const STEPS = [
+  { href: TOOLS.mitate.path, feel: "「自分は、もらえるのだろうか」", title: "等級の目安をしらべる", text: "いまの生活のようすから、当てはまりそうな等級の目安を見ます。", go: "しらべる" },
+  { href: TOOLS.kingaku.path, feel: "「いくら、もらえるのだろうか」", title: "金額を計算する", text: "加入していた年金と等級から、年金の額の目安を出します。", go: "計算する" },
+  { href: "/hajimete", feel: "「何から、始めればいいのか」", title: "はじめての方へ", text: "申請の流れを、最初から順に案内します。", go: "読む" },
+];
+
 /* いまの段階。行き先は、その段階の「やり方」の記事 */
 const STAGES = [
   ["初診日を確かめる", "/columns/shoshinbi-wakaranai"],
@@ -32,11 +40,12 @@ const STAGES = [
   ["結果が届いたあとのこと", "/jukyuugo"],
 ] as const;
 
+/* 2つに分けてあるものは、その所で改行する */
 const FREE_TOOLS = [
-  ["申立書をつくる", TOOLS.moushitatesho.path],
-  ["必要書類をしらべる", TOOLS.shorui.path],
-  ["等級の目安をしらべる", TOOLS.mitate.path],
-  ["金額を計算する", TOOLS.kingaku.path],
+  [["申立書をつくる"], TOOLS.moushitatesho.path],
+  [["必要書類をしらべる"], TOOLS.shorui.path],
+  [["自分はあてはまるか", "等級を調べる"], TOOLS.mitate.path],
+  [["もらえる金額を", "計算する"], TOOLS.kingaku.path],
 ] as const;
 
 const TOPICS = [
@@ -66,21 +75,18 @@ const jsonLd = {
 
 export default function Page() {
   return (
-    <div className="kz kz-wide" data-yougo-skip="">
+    <div className="kz kz-narrow" data-yougo-skip="">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Motion />
 
       <section>
-        <div className="kz-box nk-hero">
-          <div className="nk-hero-text">
-            <h1 {...rise(0, true)}><Breakable text="障害年金申請をサポート" at="障害年金申請を" /></h1>
-            <p>通院していて、仕事や生活に支障が続いているときに使える制度です。お金の不安をへらして、治療に集中できるように。申請する手順を紹介いたします。</p>
-            <div className={`nk-buttons ${rise(1, true).className}`} style={rise(1, true).style}>
-              <Link className="kz-button" href="/hajimete">はじめての方へ</Link>
-              <Link className="kz-button kz-button-outline" href="/shinsei">申請の流れ</Link>
-            </div>
+        <div className="kz-box kz-entry">
+          <h1 {...rise(0, true)}><Breakable text="障害年金申請をサポート" at="障害年金申請を" /></h1>
+          <p>通院していて、仕事や生活に支障が続いているときに使える制度です。お金の不安をへらして、治療に集中できるように。申請する手順を紹介いたします。</p>
+          <h2 className={`kz-h2-plain kz-choose ${rise(1, true).className}`} style={rise(1, true).style}>まず、知りたいことから</h2>
+          <div className="kz-stack">
+            {STEPS.map((step, i) => <StepCard key={step.href} n={i + 1} i={i + 2} now {...step} />)}
           </div>
-          <div className="nk-video"><VideoCard video={VIDEO_CARDS.nenkin} i={2} now /></div>
         </div>
       </section>
 
@@ -89,20 +95,26 @@ export default function Page() {
           <h2 className={`kz-h2 ${rise().className}`}><Breakable text="いまの段階を選びましょう" at="いまの段階を" /></h2>
           <div className="nk-stages">
             {STAGES.map(([label, href], i) => (
-              <Link key={href} className={`kz-stage ${rise(i + 1).className}`} style={rise(i + 1).style} href={href}><span>{i + 1}</span>{label}</Link>
+              <Link key={href} className={`kz-stage ${rise(i + 1).className}`} style={rise(i + 1).style} href={href}><span className="kz-stage-n">{i + 1}</span><span className="kz-stage-text">{label}</span><Chevron /></Link>
             ))}
           </div>
-          <h2 id="tools" className={`nk-tools-title ${rise().className}`}>無料のツール</h2>
-          <div className="nk-tools">
-            {FREE_TOOLS.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+          <h2 id="tools" className={`kz-h2-plain kz-choose ${rise().className}`}>無料のツール</h2>
+          <div className="nk-grid">
+            {FREE_TOOLS.map(([lines, href], i) => (
+              <Link key={href} className={`kz-tool ${rise(i + 1).className}`} style={rise(i + 1).style} href={href}><span>{lines.map((line, n) => <Fragment key={line}>{n > 0 ? <br /> : null}{line}</Fragment>)}</span></Link>
+            ))}
           </div>
         </div>
       </section>
 
       <section>
+        <div className="kz-box"><VideoCard video={VIDEO_CARDS.nenkin} /></div>
+      </section>
+
+      <section className="kz-band">
         <div className="kz-box">
           <h2 className={`kz-h2 ${rise().className}`}>知りたいことから、さがす</h2>
-          <div className="nk-topics">
+          <div className="nk-grid nk-topics">
             {TOPICS.map(([title, text, href], i) => (
               <Link key={href} className={`kz-topic ${rise(i + 1).className}`} style={rise(i + 1).style} href={href}><b>{title}</b><span>{text}</span></Link>
             ))}
@@ -114,15 +126,9 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="bridge" className="kz-band">
+      <section id="bridge">
         <div className="kz-box nk-bridge">
-          <div className="nk-bridge-text">
-            <h2 {...rise()}>いまの状態を、数字で確かめる</h2>
-            <p>通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。</p>
-          </div>
-          <div className={`nk-bridge-button ${rise(1).className}`} style={rise(1).style}>
-            <Link className="kz-button kz-button-outline" href="/check">セルフチェックをする</Link>
-          </div>
+          <EndBox title="いまの状態を、数字で確かめる" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" />
           <PageDate updated={SITEMAP_STATIC_DATES[NENKIN_PATH]} />
         </div>
       </section>

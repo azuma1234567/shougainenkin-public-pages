@@ -139,11 +139,9 @@ if (origin) {
   }
   if (html.includes("執筆メモ")) failures.push({ label: "執筆メモ", expected: "not rendered", actual: "rendered" });
 
-  const top = await fetch(`${origin.replace(/\/$/, "")}/`);
-  const topHtml = await top.text();
-  expect("/ status", top.status, 200);
-  for (const text of ["10.6%", "144,107件", "1.0%", "208,177件", "85件"]) {
-    if (!topHtml.includes(text)) failures.push({ label: `トップ表示 ${text}`, expected: "rendered from data", actual: "missing" });
+  /* 2026-12-18 のサイト刷新で、トップはセルフチェックの入口になり、統計の数字は置かなくなった。数字は /suuji で確かめる(上の本文表示) */
+  for (const text of ["10.6%", "1.0%"]) {
+    if (!html.includes(text)) failures.push({ label: `本文表示 ${text}`, expected: "rendered from data", actual: "missing" });
   }
 }
 

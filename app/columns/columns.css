@@ -12,6 +12,7 @@
 .column-body p { margin: 0 0 1.2em; line-height: 1.85; }
 .column-body h2 { margin: 2.4em 0 1em; padding: 0 0 0 14px; border: 0; border-left: 4px solid var(--platform-primary); }
 .column-body h3 { margin: 1.7em 0 .65em; font-size: 19px; }
+.column-body h4 { margin: 1.6em 0 .5em; font-size: 17px; font-weight: 700; line-height: 1.6; }
 .column-body strong { color: inherit; }
 .column-body .column-inline-card { display: block; margin: 1.2em 0; padding: 14px 18px; border-left: 4px solid var(--jc-accent, var(--platform-primary)); border-radius: 0 var(--radius) var(--radius) 0; background: var(--jc-hover, var(--platform-band)); color: var(--platform-heading); font-weight: 700; text-decoration: none; }
 .column-body .column-inline-card:hover { text-decoration: underline; }

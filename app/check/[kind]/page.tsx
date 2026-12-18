@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumb, PageDate } from "@/components/platform/Platform";
+import { Breakable, rise, Shield } from "@/components/kz/Parts";
+import { PageDate } from "@/components/platform/Platform";
 import CheckTool from "@/components/tools/CheckTool";
 import { MEASURES, STRESS_METER } from "@/data/check/questions";
-import { CHECK_UPDATED, FOLD, HUB, PAGES } from "@/data/check/texts";
+import { CHECK_UPDATED, FOLD, HUB, PAGES, TOOL } from "@/data/check/texts";
 import { CHECK_KINDS, isCheckKind, type CheckKind } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
 import { checkMetadata } from "@/lib/check-seo";
 import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import "@/components/kz/kz.css";
 import "../check.css";
 
 type Props = { params: Promise<{ kind: string }> };
@@ -77,31 +79,42 @@ function jsonLdFor(kind: CheckKind) {
   };
 }
 
+/* せまい画面で、題名を折り返してよい所 */
+const H1_BREAK: Record<CheckKind, string> = { stress: "こころの", utsu: "うつの症状の", fuan: "不安の症状の" };
+
 function bandsFor(kind: CheckKind) {
   return kind === "stress" ? STRESS_METER.bands : MEASURES[kind].bands;
 }
 
+/* 質問のページ(2026-12-18 サイト刷新。design/site-2026-12/Question.html)。
+   質問の上(題名と質問票の枠)と、下(点数の見かた・質問票について・よくある質問)は、サーバーで作って CheckTool に渡す。
+   結果が出ている間は、どちらも出さない。下書きにパンくずの表示は無いので、構造化データだけに入れている。 */
 export default async function Page({ params }: Props) {
   const { kind } = await params;
   if (!isCheckKind(kind)) notFound();
   const page = PAGES[kind];
 
-  return (
-    <div className="platform ck-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(kind)) }} />
-      <header className="dougu-hero">
-        <div className="p-container ck-width">
-          <Breadcrumb items={[{ href: "/", label: "トップ" }, { href: "/check", label: HUB.h1 }, { label: page.h1 }]} currentPath={page.path} jsonLd={false} />
-          <h1>{page.h1}</h1>
-          <p className="ck-lead">{page.lead}</p>
+  const intro = (
+    <section>
+      <div className="kz-box ck-top">
+        <p className="ck-meta">{TOOL.meta.replace("{時間}", page.time)}</p>
+        <h1 {...rise(0, true)}><Breakable text={page.h1} at={H1_BREAK[kind]} /></h1>
+        <p className="kz-muted ck-lead">{page.lead}</p>
+        <div className={`kz-trust ${rise(1, true).className}`} style={rise(1, true).style}>
+          <Shield />
+          <span>
+            <b>{page.trust.name}</b>：{page.trust.text}<Link href="/check#trust">{TOOL.trustMore} →</Link>
+          </span>
         </div>
-      </header>
+      </div>
+    </section>
+  );
 
-      <main className="p-container ck-width ck-main">
-        <CheckTool kind={kind} />
-
-        {/* 説明は、道具の下に折りたたんで置く(開かなくても、文はページの中にある)。 */}
-        <section className="ck-section ck-folds" aria-label={page.aboutTitle}>
+  /* 説明は、質問の下に折りたたんで置く(開かなくても、文はページの中にある)。 */
+  const after = (
+    <section>
+      <div className="kz-box ck-foot">
+        <section className="ck-folds" aria-label={page.aboutTitle}>
           <details>
             <summary>{FOLD.read}</summary>
             <p>{page.readLead}</p>
@@ -144,12 +157,18 @@ export default async function Page({ params }: Props) {
             </dl>
           </details>
         </section>
-
         <p className="ck-back">
           <Link href="/check">{FOLD.back}</Link>
         </p>
         <PageDate updated={CHECK_UPDATED} />
-      </main>
+      </div>
+    </section>
+  );
+
+  return (
+    <div className="kz kz-narrow ck-page" data-yougo-skip="">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(kind)) }} />
+      <CheckTool kind={kind} intro={intro} after={after} />
     </div>
   );
 }

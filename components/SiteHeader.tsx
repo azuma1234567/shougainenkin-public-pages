@@ -9,7 +9,7 @@ import { NENKIN_PATH, NENKIN_TOOLS_HREF } from "@/lib/entrance";
    - 「障害年金申請サポート」の頭: 障害年金のページ全部(コラム・ツール・病気別など)と /app
    どちらにも「SOS、辛くて今すぐ相談する」を置き、連絡先の一覧(/soudan#sos)へつなぐ。
    スマホの幅では、どのページも2段(1段目: サイト名と SOS、2段目: メニュー)。ハンバーガーメニューにはしない。
-   広い画面では、スマホを先に作ったページ(トップ・相談・受診)は2段のまま、ほかのページは1段。 */
+   広い画面では、スマホを先に作った1列のページ(下の NARROW_PATHS)は2段のまま、ほかのページは1段。 */
 
 export type HeaderKind = "kokoro" | "nenkin";
 
@@ -17,7 +17,7 @@ export type HeaderKind = "kokoro" | "nenkin";
 const KOKORO_PATHS = ["/check", "/soudan", "/kizuki", "/about", "/support", "/privacy", "/terms", "/tokushoho", "/ads", "/quality"];
 
 /* 中身が1列・最大幅 720 のページ。広い画面でも、頭は2段・最大幅 720 のまま */
-const NARROW_PATHS = ["/", "/soudan"];
+const NARROW_PATHS = ["/", "/soudan", "/check", "/check/stress", "/check/utsu", "/check/fuan", NENKIN_PATH];
 
 export function headerKind(pathname: string): HeaderKind {
   if (pathname === "/") return "kokoro";

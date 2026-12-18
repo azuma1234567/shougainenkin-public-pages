@@ -57,8 +57,8 @@ export function StepCard({ n, href, feel, title, text, go, i = 0, now = false }:
 }
 
 /* 左に点や印を置ける、1行のカード */
-export function RowLink({ href, mark, title, note, external = false, i = 0 }: { href: string; mark?: ReactNode; title: string; note?: string; external?: boolean; i?: number }) {
-  const motion = rise(i);
+export function RowLink({ href, mark, title, note, external = false, i = 0, now = false }: { href: string; mark?: ReactNode; title: string; note?: string; external?: boolean; i?: number; now?: boolean }) {
+  const motion = rise(i, now);
   const body = (
     <>
       {mark}
@@ -70,14 +70,14 @@ export function RowLink({ href, mark, title, note, external = false, i = 0 }: { 
   return external ? <a href={href} rel="noopener" {...props}>{body}</a> : <Link href={href} {...props}>{body}</Link>;
 }
 
-/* 下の枠(アプリの案内・障害年金の案内) */
-export function EndBox({ title, text, href, go, plain = false, i = 0 }: { title: string; text: string; href: string; go: string; plain?: boolean; i?: number }) {
-  const motion = rise(i);
+/* 下の枠(アプリの案内・障害年金の案内)。checkLink は、押された数だけを数える印(lib/check-track.ts) */
+export function EndBox({ title, text, href, go, plain = false, i = 0, now = false, checkLink }: { title: string; text: string; href: string; go: string; plain?: boolean; i?: number; now?: boolean; checkLink?: string }) {
+  const motion = rise(i, now);
   return (
     <div className={`kz-card kz-end${plain ? " kz-card-plain" : ""} ${motion.className}`} style={motion.style}>
       <h2 className="kz-h2-plain">{title}</h2>
       <p>{text}</p>
-      <Link className="kz-go kz-end-go" href={href}>{go} →</Link>
+      <Link className="kz-go kz-end-go" href={href} data-check-link={checkLink}>{go} →</Link>
     </div>
   );
 }

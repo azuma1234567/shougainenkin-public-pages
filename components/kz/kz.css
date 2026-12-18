@@ -1,8 +1,7 @@
-/* 2026-12-18 サイト刷新の新しいページ(トップ・/check・/soudan・/shougainenkin)の部品。
+/* 2026-12-18 サイト刷新の新しいページ(トップ・/check とその下・/soudan・/shougainenkin)の部品。
    数字(大きさ・すきま・角・線)は design/site-2026-12/ の下書きの style="..." のとおり。色は app/design-tokens.css。
    .kz        : 画面の幅いっぱいの地
-   .kz-narrow : 中身が1列・最大幅 720(トップ・/soudan)。スマホの幅が先
-   .kz-wide   : 最大幅 1040(/check・/shougainenkin) */
+   .kz-narrow : 中身が1列・最大幅 720。スマホの幅が先で、広い画面でも同じ1列(頭と足も同じ幅にする印。app/globals.css) */
 
 .kz {
   width: 100vw;
@@ -15,6 +14,8 @@
   line-height: 1.8;
 }
 .kz :where(h1, h2, h3, p, ul, li, dl, dt, dd, figure) { margin: 0; padding: 0; border: 0; }
+/* 中身は、どの文も枠の幅いっぱいまで使う(サイト共通の、1行の長さの決まりを外す) */
+.kz :is(p, li, h1, h2, h3) { max-width: none; }
 .kz :where(h1, h2, h3) {
   color: var(--ink);
   font-family: var(--font-display);
@@ -29,21 +30,27 @@
 .kz :where(strong, b) { color: inherit; }
 .kz svg { flex-shrink: 0; }
 
+/* 画面の上のはしの細い「読んだ所」の線(app/globals.css)は、記事のためのもの。ここでは出さない */
+body:has(.kz)::after { content: none; }
+
 .kz-band { background: var(--paper-deep); }
-/* 下書きの最大幅(720・1040)は、左右の余白を入れない幅。ここは余白をふくむ幅(760・1088)で書く */
+/* 下書きの最大幅(720)は、左右の余白を入れない幅。ここは余白をふくむ幅(760)で書く */
 .kz-box { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
-.kz-wide .kz-box { max-width: 1088px; padding: 64px 24px; }
+/* 入口のページ(/check・/soudan・/shougainenkin)のいちばん上 */
+.kz-entry { padding-top: 32px; padding-bottom: 36px; }
+.kz-entry h1 { font-size: 30px; line-height: 1.5; }
+.kz-entry h1 + p { margin-top: 10px; color: var(--ink-muted); }
 
 .kz-muted { color: var(--ink-muted); }
 .kz-note { font-size: 13px; color: var(--ink-muted); }
 .kz-go { font-weight: 700; color: var(--primary); }
 .kz-h2 { font-size: 24px; line-height: 1.5; }
-.kz-wide .kz-h2 { font-size: 28px; line-height: 1.45; }
 /* 下の2つの枠と「いまの気持ちに近いものを」の見出しは、下書きではゴシック */
 .kz .kz-h2-plain { font-family: var(--font-body); font-size: 17px; }
+.kz .kz-choose { margin: 28px 0 12px; }
 
 /* ---- ボタン(高さ 56・角 8) ---- */
-.kz a.kz-button {
+.kz :is(a, button).kz-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,10 +66,9 @@
   text-align: center;
   text-decoration: none;
 }
-.kz a.kz-button:hover { background: var(--primary-deep); border-color: var(--primary-deep); }
-.kz-wide a.kz-button { padding-inline: 28px; font-size: 16px; }
-.kz a.kz-button-outline { border-color: var(--line-strong); background: var(--paper-card); color: var(--ink); font-size: 16px; }
-.kz a.kz-button-outline:hover { border-color: var(--primary); background: var(--primary-wash); }
+.kz :is(a, button).kz-button:hover { background: var(--primary-deep); border-color: var(--primary-deep); }
+.kz :is(a, button).kz-button-outline { border-color: var(--line-strong); background: var(--paper-card); color: var(--ink); font-size: 16px; }
+.kz :is(a, button).kz-button-outline:hover { border-color: var(--primary); background: var(--primary-wash); }
 
 /* ---- 枠 ---- */
 .kz-card { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
@@ -82,7 +88,7 @@
   color: var(--ink);
   text-decoration: none;
 }
-.kz a.kz-row:hover, .kz a.kz-step:hover, .kz a.kz-topic:hover, .kz a.kz-stage:hover { border-color: var(--primary); }
+.kz a.kz-row:hover, .kz a.kz-step:hover, .kz a.kz-topic:hover, .kz a.kz-stage:hover, .kz a.ckh-card:hover { border-color: var(--primary); }
 .kz-row-text { flex: 1; min-width: 0; font-weight: 700; line-height: 1.5; }
 .kz-row-text small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
 .kz-dot { flex-shrink: 0; width: 12px; height: 12px; border-radius: 50%; }
@@ -121,16 +127,16 @@
 .kz-trust svg { margin-top: 4px; }
 .kz-trust a { font-weight: 700; }
 /* 文の中の小さなリンク: 見た目はそのままで、押せる範囲だけを上下に広げて 44 以上にする */
-.kz .kz-trust a, .kz .ckh-trustline a, .kz .sd-check a, .kz a.kz-tag { position: relative; }
-.kz .kz-trust a::after, .kz .ckh-trustline a::after, .kz .sd-check a::after, .kz a.kz-tag::after { content: ""; position: absolute; inset: -15px 0; }
-.kz-tag { display: inline-block; padding: 2px 10px; border-radius: var(--radius-sm); background: var(--teal-wash); color: var(--teal); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.kz .kz-trust a, .kz .sd-check a, .kz a.kz-tag { position: relative; }
+.kz .kz-trust a::after, .kz .sd-check a::after, .kz a.kz-tag::after { content: ""; position: absolute; inset: -15px 0; }
+.kz-tag { display: inline-block; padding: 2px 10px; border-radius: var(--radius-sm); background: var(--paper-deep); color: var(--primary); font-size: 12px; font-weight: 700; white-space: nowrap; }
 
 .kz-date { margin-top: 20px; font-size: 13px; color: var(--ink-muted); }
 
 /* ---- 動き(README「動き」) ----
    下から 14 上がりながら出る。0.5秒、同じかたまりの中で 0.07秒ずつ遅らせる(最大 0.56秒)。--i が順番。
    .kz-now: 開いたときに見えている所。CSS だけで動く。
-   .is-in : 下のほうの部品。画面に入ったときに1回だけ、components/kz/Motion.tsx が付ける。
+   .is-in : 開いたときに画面の外にある部品。画面に入ったときに1回だけ、components/kz/Motion.tsx が付ける。
    どの部品も、はじめから見えている(隠した状態から始めない)。動きを減らす設定では、何も動かさない。 */
 @media (prefers-reduced-motion: no-preference) {
   .kz-rise.kz-now, .kz-rise.is-in {

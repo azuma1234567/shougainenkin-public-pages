@@ -124,6 +124,12 @@ export function prepareHubSource(source: string): string {
     .join("\n");
 }
 
+/* 原稿の1行目の「## リード(直答)」は、書くときの目印。画面には出さない(2026-12-18)。
+   原稿(data/hubs/*.json)には残す: scripts/verify-hub-content.mjs が、この目印の下の1文目の長さを確かめている。 */
+export function hubBody(source: string): string {
+  return source.replace(/^## リード\(直答\)\n+/, "");
+}
+
 export function getHubContent(path: string): HubContent | null {
   const item = HUB_CONTENT[path];
   if (!item) return null;

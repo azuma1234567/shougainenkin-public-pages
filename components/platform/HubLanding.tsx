@@ -4,7 +4,7 @@ import { PLACEMENTS, visiblePlacements } from "@/data/dougu";
 import HubGokai from "@/components/platform/HubGokai";
 import Link from "next/link";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
-import { getHubContent } from "@/lib/hub-content";
+import { getHubContent, hubBody } from "@/lib/hub-content";
 import { hubJsonLd } from "@/lib/hub-jsonld";
 import { hubColumnSlugs, type HubDefinition, HUBS } from "@/lib/hubs";
 import { COLUMNS, type Column } from "@/lib/columns";
@@ -90,14 +90,12 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <header className="p-page-hero"><div className="p-container hub-reading-width"><Breadcrumb items={crumbs} currentPath={hub.path} jsonLd={false} /><h1>{content.title}</h1><PageDate updated={content.dateModified} /></div></header>
     <article className="p-container hub-reading-width hub-content" {...(hub.kind === "erabu" ? { "data-yougo-skip": "" } : {})}>
+      {/* 道具カードは本文の前に置く。ハブ本文(data/hubs/*.json)は触らない。 */}
+      {visiblePlacements(PLACEMENTS.hubs[hub.path]).length ? <DouguCards placements={PLACEMENTS.hubs[hub.path]} variant="hub" /> : null}
       <MarkdownArticle
-        source={content.source}
+        source={hubBody(content.source)}
         appCtaSlug={`hub-${hub.path.split("/").filter(Boolean).join("-")}`}
         faqAccordion
-        /* 道具カードはリードの直後に差し込む。ハブ本文(data/hubs/*.json)は触らない。 */
-        leadNotice={visiblePlacements(PLACEMENTS.hubs[hub.path]).length
-          ? <DouguCards key="dougu" placements={PLACEMENTS.hubs[hub.path]} variant="hub" />
-          : undefined}
       />
       {hub.kind !== "erabu" ? <HubGokai hubPath={hub.path} /> : null}
       {siblingLinks[hub.path]?.length ? <nav className="hub-sibling-links" aria-label="関連する病名ハブ">

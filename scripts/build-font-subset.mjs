@@ -1,13 +1,12 @@
-// サイトの2書体を、サイトに出る文字だけの woff2 に作り直す(docs/perf-fonts-2026-09-15-instructions.md §1 の方法)。
+// 見出しの書体を、サイトの見出しに出る文字だけの woff2 に作り直す(docs/perf-fonts-2026-09-15-instructions.md §1 の方法)。
 //
 //   npm run build:fonts
 //
-// 2026-12-18 サイト刷新(design/site-2026-12/README.md): 見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700、本文は Noto Sans JP。
+// 2026-12-18 サイト刷新(design/site-2026-12/README.md): 見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700。本文は端末の書体を使うので、作らない。
 // 元フォント: Google Fonts の GitHub(OFL)の可変フォントを scripts/fonts-src/ に置く(.gitignore 済み。無ければこのスクリプトが取りに行く)。
 // 出力:
 //   public/fonts/noto-serif-jp-700.woff2 … 見出しの文字だけ。可変フォントから 700 を切り出す
-//   public/fonts/noto-sans-jp.woff2      … 本文の文字(ソースの文字列に出る字すべて)。400〜700 の可変のまま1本(400・500・700 を使う)
-//   public/fonts/charset-serif.txt / charset-sans.txt … 入れた文字の一覧。scripts/verify-fonts.mjs がこれと実際の表示をくらべる
+//   public/fonts/charset-serif.txt       … 入れた文字の一覧。scripts/verify-fonts.mjs がこれと実際の表示をくらべる
 // 文字が増えたら再実行する。入っていない字はシステムフォントに落ちる。
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -22,7 +21,6 @@ mkdirSync(outDir, { recursive: true });
 /* [元の可変フォント, 出力, 文字の集合, 太さ(fonttools varLib.instancer の指定)] */
 const FONTS = [
   ["notoserifjp/NotoSerifJP[wght].ttf", "noto-serif-jp-700.woff2", "serif", "wght=700"],
-  ["notosansjp/NotoSansJP[wght].ttf", "noto-sans-jp.woff2", "sans", "wght=400:700"],
 ];
 const GOOGLE_FONTS_RAW = "https://raw.githubusercontent.com/google/fonts/main/ofl/";
 
@@ -136,25 +134,9 @@ const serif = new Set([...mincho, ...gothic]);
   sources.push(["原稿の見出し行と FAQ の質問", serif.size - before]);
 }
 
-/* ---------- 本文の文字: ソースに出る字すべて(コメントは除く) ---------- */
-const sans = new Set(serif);
-for (const ch of "©®™±²³§¶·") sans.add(ch);
-const BODY_DIRS = ["app", "components", "lib", "data", "content", "docs/columns-rewrite-2026-09-03/articles"];
-const stripComments = (text) => text.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1");
-for (const dir of BODY_DIRS) {
-  if (!existsSync(resolve(root, dir))) continue;
-  for (const f of walk(resolve(root, dir), (p) => /\.(tsx?|mjs|json|mdx?|txt)$/.test(p))) {
-    const raw = readFileSync(f, "utf8");
-    const text = /\.(tsx?|mjs)$/.test(f) ? stripComments(raw) : raw;
-    for (const ch of text) if (ch.codePointAt(0) >= 0x2000 && !/\s/.test(ch)) sans.add(ch);
-  }
-}
-for (const ch of [...sans]) if (ch.codePointAt(0) > 0xffff && !/\p{Script=Han}/u.test(ch)) sans.delete(ch); /* 絵文字などは書体に無いので入れない */
-
 const toText = (set) => [...set].sort((a, b) => a.codePointAt(0) - b.codePointAt(0)).join("");
-const charsets = { serif: toText(serif), sans: toText(sans) };
+const charsets = { serif: toText(serif) };
 writeFileSync(join(outDir, "charset-serif.txt"), charsets.serif + "\n");
-writeFileSync(join(outDir, "charset-sans.txt"), charsets.sans + "\n");
 
 /* ---------- サブセットを作る(文字を減らしてから太さを切り出すと速い) ---------- */
 const bin = (name) => process.env[name.toUpperCase()] ?? (existsSync(`${process.env.HOME}/.local/bin/${name}`) ? `${process.env.HOME}/.local/bin/${name}` : name);
@@ -183,5 +165,5 @@ for (const [remote, out, set, axes] of FONTS) {
   results.push([out, statSync(target).size]);
 }
 
-console.log(`文字数 見出し ${charsets.serif.length} / 本文 ${charsets.sans.length}(見出しの増分の内訳: ${sources.map(([l, c]) => `${l} +${c}`).join(" / ")})`);
+console.log(`文字数 見出し ${charsets.serif.length}(増分の内訳: ${sources.map(([l, c]) => `${l} +${c}`).join(" / ")})`);
 for (const [out, size] of results) console.log(`${out}: ${(size / 1024).toFixed(1)} KB`);

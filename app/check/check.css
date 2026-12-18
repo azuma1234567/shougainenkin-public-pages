@@ -1,134 +1,248 @@
-/* セルフチェック(/check)の見た目。色と余白は app/design-tokens.css のトークンを使う。
-   メーターの色だけは、アプリと同じ色を data/check/questions.ts から受け取る。 */
-.ck-page { color: var(--ink); }
-.ck-width { max-width: 46rem; }
-.ck-main { padding-top: var(--space-4); padding-bottom: var(--space-7); }
-.ck-lead { margin: 10px 0 0; line-height: 1.8; }
-.ck-section { margin-top: var(--space-6); }
-.ck-section h2 { margin: 0 0 var(--space-2); font-size: var(--text-h2); line-height: var(--leading-heading); }
-.ck-section p { line-height: var(--leading-body); }
-.ck-source { font-size: var(--text-sm); color: var(--ink-muted); }
+/* 3つのチェックの、質問のページと結果(/check/stress・/check/utsu・/check/fuan)。
+   数字は design/site-2026-12/ の Question・Result・Result_low・Result_stress.html の style のとおり。
+   色は app/design-tokens.css。メーターの色だけは、アプリと同じ色を data/check/questions.ts から受け取る。 */
 
+/* ---- 質問の上 ---- */
+.ck-top { padding-top: 32px; padding-bottom: 20px; }
+.ck-meta { margin-bottom: 6px; font-size: 14px; color: var(--ink-muted); }
+.ck-top h1 { font-size: 28px; line-height: 1.5; }
+.ck-lead { margin-top: 10px; }
+.ck-top .kz-trust { margin-top: 16px; }
+.ck-top .kz-trust a { display: inline-block; white-space: nowrap; }
+.ck-work { padding-top: 0; padding-bottom: 20px; }
 
-/* 点数の見かたの表 */
-.ck-bands { width: 100%; border-collapse: collapse; margin: var(--space-2) 0; }
-.ck-bands th, .ck-bands td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; font-size: var(--text-sm); }
-.ck-bands th { width: 9em; font-weight: 600; }
-.ck-bands i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
+/* ---- 進み具合(画面の上に貼りつく) ---- */
+.ck-progress { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--paper-deep); }
+.ck-progress-inner { max-width: 760px; margin: 0 auto; padding: 10px 20px; }
+.ck-progress-text { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; }
+.ck-progress-bar { margin-top: 6px; height: 8px; overflow: hidden; border-radius: var(--radius-sm); background: var(--paper-card); }
+.ck-progress-bar i { display: block; height: 8px; background: var(--primary); transform: scaleX(var(--done)); transform-origin: left; }
 
-/* よくある質問 */
-.ck-faq dt { margin-top: var(--space-3); font-weight: 700; color: var(--primary-deep); }
-.ck-faq dd { margin: 6px 0 0; line-height: var(--leading-body); }
-
-/* 道具 */
-.ck-tool { margin-top: var(--space-3); }
-.ck-privacy { margin: 0 0 var(--space-3); padding: 10px 14px; border-radius: var(--radius); background: var(--primary-wash); font-size: var(--text-sm); }
-.ck-group { margin-top: var(--space-4); }
-.ck-group h3 { margin: 0; font-size: var(--text-h3); }
-.ck-group-lead { margin: 6px 0 var(--space-2); font-weight: 600; line-height: 1.7; }
-.ck-q { margin: 0 0 var(--space-3); padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--paper-card); min-width: 0; }
-.ck-q.is-missing { border-color: var(--warn); box-shadow: 0 0 0 2px var(--mark); }
+/* ---- 質問 ---- */
+.ck-questions { padding-top: 20px; padding-bottom: 48px; }
+.ck-group + .ck-group { margin-top: 36px; }
+.ck-group h2 { margin-bottom: 4px; font-size: 21px; line-height: 1.5; }
+.ck-group-lead { margin-bottom: 14px; font-weight: 700; }
+.ck-cards { display: flex; flex-direction: column; gap: 12px; }
+.ck-q { min-width: 0; margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); scroll-margin-top: 80px; }
+/* 答えていない質問(「結果を見る」を押したあと) */
+.ck-q[data-missing] { border-color: var(--warn); box-shadow: 0 0 0 2px var(--mark); }
 /* legend はふつう枠の線の上に乗る。float にすると枠の中に入る(後ろの要素は clear で下に置く)。 */
 .ck-q legend { display: block; float: left; width: 100%; padding: 0; }
 .ck-q legend + * { clear: both; }
-.ck-q-no { display: block; font-size: var(--text-note); color: var(--ink-faint); }
-.ck-q-text { display: block; font-size: var(--text-body); font-weight: 700; line-height: 1.6; }
-.ck-q-who { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: var(--radius-sm); background: var(--primary-wash); font-size: var(--text-sm); font-weight: 700; color: var(--primary-deep); }
-.ck-q-lead { margin: 6px 0 0; font-size: var(--text-sm); color: var(--ink-muted); }
-.ck-choices { display: grid; gap: 8px; margin-top: var(--space-2); }
-@media (min-width: 761px) { .ck-choices { grid-template-columns: repeat(2, 1fr); } }
-.ck-choices-2 { grid-template-columns: repeat(2, 1fr); }
-.ck-choices label { position: relative; display: block; cursor: pointer; }
-.ck-choices input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.ck-choices label > span { display: block; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); font-size: var(--text-sm); line-height: 1.5; transition: background var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease); }
-.ck-choices label > span small { display: block; margin-top: 2px; font-size: var(--text-note); color: var(--ink-faint); }
-.ck-choices label:hover > span { border-color: var(--primary); }
-.ck-choices input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
-.ck-choices label.is-on > span { border-color: var(--primary); background: var(--primary-wash); font-weight: 700; color: var(--primary-deep); }
-.ck-choices label.ck-skip > span { border-style: dashed; color: var(--ink-muted); }
-.ck-care { margin-top: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--paper-deep); font-size: var(--text-sm); line-height: 1.8; }
-.ck-care p { margin: 0; }
-.ck-care b { display: block; }
-.ck-care-note { margin-top: 8px !important; color: var(--ink-muted); }
-.ck-contacts { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
-@media (min-width: 761px) { .ck-contacts { grid-template-columns: repeat(2, 1fr); } }
-.ck-contacts a { display: block; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); color: inherit; text-decoration: none; }
-.ck-contacts b { display: block; font-size: var(--text-sm); }
-.ck-tel { display: block; font-size: var(--text-h3); font-weight: 700; color: var(--primary); }
-.ck-contact-note { display: block; font-size: var(--text-note); color: var(--ink-faint); }
-.ck-young { margin: var(--space-2) 0 0 !important; font-size: var(--text-sm); font-weight: 700; }
-.ck-missing { margin: 0 0 var(--space-2); font-weight: 700; color: var(--warn); }
-.ck-submit, .ck-print, .ck-app-button { display: inline-block; min-height: var(--button-height); padding: 14px 28px; border: 0; border-radius: var(--radius); background: var(--primary); color: var(--paper-card); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.ck-submit { width: 100%; }
-.ck-submit:hover, .ck-print:hover, .ck-app-button:hover { background: var(--primary-deep); }
-/* App Store のボタンは a なので、サイト共通の .platform a(リンクの青)が文字の色に勝ってしまい、地と同じ青で文字が見えなかった。ここで白に戻す。 */
-.platform a.ck-app-button, .platform a.ck-app-button:hover { color: var(--paper-card); text-decoration: none; }
-.ck-reset { margin-top: var(--space-3); padding: 0; border: 0; background: none; color: var(--primary); font: inherit; text-decoration: underline; cursor: pointer; }
+.ck-q-no { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--primary); }
+.ck-q-text { display: block; font-size: 17px; font-weight: 700; line-height: 1.6; }
+.ck-q-who { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: var(--radius-sm); background: var(--paper-deep); font-size: 14px; font-weight: 700; color: var(--primary); }
+.ck-q-lead { padding-top: 2px; font-size: 14px; color: var(--ink-muted); }
 
-/* 結果 */
-.ck-result { margin-top: var(--space-6); padding: var(--space-4) var(--space-3); border: 2px solid var(--primary); border-radius: var(--radius-lg); background: var(--paper-card); scroll-margin-top: 80px; }
-.ck-result h2 { margin: 0; font-size: var(--text-h2); }
-.ck-result h3 { margin: 0 0 6px; font-size: var(--text-h3); }
-.ck-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: var(--space-2) 0 0; }
-.ck-score b { font-size: 56px; line-height: 1; color: var(--ink); }
-.ck-score span { color: var(--ink-muted); }
-.ck-score em { margin-left: auto; padding: 4px 14px; border: 2px solid; border-radius: var(--radius-sm); font-style: normal; font-weight: 700; }
-.ck-meter { position: relative; margin-top: 34px; }
-.ck-meter-you { position: absolute; top: -26px; transform: translateX(-50%); font-size: var(--text-note); font-weight: 700; white-space: nowrap; }
-.ck-meter-you::after { content: ""; display: block; width: 0; height: 0; margin: 2px auto 0; border: 6px solid transparent; border-top-color: var(--ink); border-bottom: 0; }
-.ck-meter-bar { position: relative; display: flex; height: 16px; overflow: hidden; border-radius: var(--radius-sm); }
-.ck-meter-bar span { height: 100%; }
-.ck-meter-guide { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
-.ck-meter-ends { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: var(--text-note); color: var(--ink-muted); }
-.ck-note { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--ink-muted); }
-.ck-over { margin-top: var(--space-3); padding: var(--space-2) var(--space-3); border-left: 4px solid var(--danger); border-radius: var(--radius-sm); background: var(--paper-deep); }
-.ck-over b { color: var(--danger); }
-.ck-over p { margin: 4px 0 0; line-height: 1.8; }
-.ck-under { margin: var(--space-3) 0 0; font-weight: 700; color: var(--ok); }
-.ck-list { margin-top: var(--space-4); }
-.ck-list ul { margin: 0; padding-left: 1.3em; line-height: 1.9; }
-.ck-cause { margin-top: var(--space-2); }
-.ck-cause-head { display: flex; justify-content: space-between; font-size: var(--text-sm); }
-.ck-cause-bar { height: 10px; margin-top: 4px; overflow: hidden; border-radius: var(--radius-sm); background: var(--line); }
-.ck-cause-bar span { display: block; height: 100%; background: var(--primary); }
-.ck-cause p { margin: 4px 0 0; font-size: var(--text-sm); color: var(--warn); }
-.ck-next { margin-top: var(--space-4); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--paper-deep); }
-.ck-next h4 { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
-.ck-next p { margin: 0 0 8px; line-height: 1.8; }
-.ck-next > ul { margin: 0; padding-left: 1.3em; line-height: 1.9; }
-.ck-disclaimer { margin: var(--space-3) 0 0; font-size: var(--text-note); color: var(--ink-faint); }
-.ck-actions { margin-top: var(--space-4); }
-.ck-actions p { margin: 8px 0 0; font-size: var(--text-note); color: var(--ink-muted); }
-/* シェア(印刷のボタンの下)。印刷のボタンより目立たせない */
-.ck-share { margin-top: var(--space-3); }
-.ck-share-button, .ck-share-ways a, .ck-share-ways button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--button-height); padding: 10px 22px; border: 1px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); color: var(--primary); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.ck-share-button:hover, .ck-share-ways a:hover, .ck-share-ways button:hover { background: var(--paper-deep); }
-.ck-share-ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.ck-share-failed input { display: block; width: 100%; margin-top: 6px; padding: 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
-.ck-app { margin-top: var(--space-4); padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
-.ck-app p { margin: 0 0 var(--space-2); font-size: var(--text-sm); line-height: 1.8; }
-.ck-app p.ck-app-more { margin: var(--space-2) 0 0; }
-.ck-more { margin-top: var(--space-4); }
-.ck-more ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ck-more a { display: flex; justify-content: space-between; gap: 8px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); color: inherit; text-decoration: none; }
-.ck-more a b { color: var(--primary-deep); }
-.ck-more a span { font-size: var(--text-note); color: var(--ink-faint); }
-
-/* 印刷: 結果だけを出す(題名の部分・質問・ボタン・サイトの頭と足・更新日は出さない)。 */
-@media print {
-  .ck-noprint, .ck-page .ck-section, .ck-page .dougu-hero, .ck-page .ck-back, .ck-page .p-page-date, .site-header, .site-footer, header.site-header, footer { display: none !important; }
-  /* 画面では外枠をサイトの頭の下へ少しもぐらせている(.platform の上の余白がマイナス)。頭を消す印刷では、そのぶん結果の上の線が紙の外に出るので戻す。 */
-  .ck-page.platform { margin-top: 0 !important; }
-  .ck-result { margin: 0; border: 1px solid #000; }
-  /* 「18歳までの方」の見出しだけがページの下に残り、番号が次のページに分かれないようにする */
-  .ck-young-group { break-inside: avoid; }
-  .ck-meter-bar span, .ck-cause-bar span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* 答えのボタン(高さ 56・2列) */
+.ck-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 14px; }
+.ck-choices label { position: relative; display: flex; cursor: pointer; }
+.ck-choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; scroll-margin-top: 90px; }
+.ck-choices label > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 6px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-card);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
 }
+.ck-choices small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--ink-muted); }
+.ck-choices label:hover > span { border-color: var(--primary); }
+.ck-choices input:focus-visible + span, .ck-skip input:focus-visible + span { outline: 3px solid var(--primary); outline-offset: 2px; }
+.ck-choices label.is-on > span { border-color: var(--primary); background: var(--primary); color: #fff; font-weight: 700; }
+.ck-choices label.is-on small { color: #fff; }
 
-/* 折りたたみ(点数の見かた・この質問票について・よくある質問) */
-.ck-folds details { border-bottom: 1px solid var(--line-strong); }
-.ck-folds details:first-child { border-top: 1px solid var(--line-strong); }
-.ck-folds summary { padding: 16px 4px; font-weight: 700; cursor: pointer; }
-.ck-folds details > *:not(summary) { margin-left: 4px; margin-right: 4px; }
-.ck-folds details[open] { padding-bottom: var(--space-3); }
-.ck-back { margin-top: var(--space-4); }
+/* うつの9問目の下の枠 */
+.ck-care { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--paper); font-size: 14px; line-height: 1.7; }
+.ck-skip { position: relative; display: inline-block; cursor: pointer; }
+.ck-skip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ck-skip span, .ck-care-link { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ck-skip span { display: inline-flex; align-items: center; gap: 4px; }
+.ck-skip.is-on span { padding: 0 8px; border-radius: var(--radius-sm); background: var(--primary); color: #fff; text-decoration: none; }
+.kz .ck-care-link { position: relative; padding: 0; border: 0; background: none; font-size: inherit; line-height: inherit; cursor: pointer; }
+/* 見た目はそのままで、押せる範囲だけを広げて 44 以上にする。2つの行がとなりあうので、上と下に分けて広げる */
+.ck-skip::after, .ck-care-link::after { content: ""; position: absolute; right: -6px; left: -6px; cursor: pointer; }
+.ck-skip input { z-index: 1; }
+.ck-skip { --reach: 21px; }
+.ck-skip input { top: calc(var(--reach) * -1); height: calc(100% + var(--reach)); }
+.ck-care-link::after { top: 0; bottom: -21px; }
+.ck-care-open { margin-top: 12px; }
+.ck-care-open .sos-list { margin-top: 10px; }
+.ck-young-title { margin-top: 14px; font-weight: 700; }
+
+.ck-missing { margin-top: 20px; font-weight: 700; color: var(--warn); }
+.kz button.ck-submit { width: 100%; margin-top: 24px; cursor: pointer; font-family: inherit; }
+.ck-privacy { margin-top: 10px; font-size: 13px; color: var(--ink-muted); text-align: center; }
+
+/* ---- 質問の下(折りたたみ) ---- */
+.ck-foot { padding-top: 0; padding-bottom: 48px; }
+.ck-folds { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.ck-folds details + details { border-top: 1px solid var(--line); }
+.ck-folds summary { padding: 14px 20px; font-weight: 700; cursor: pointer; }
+.ck-folds details > *:not(summary) { margin-right: 20px; margin-left: 20px; }
+.ck-folds details[open] { padding-bottom: 20px; }
+.ck-folds p { font-size: 15px; }
+.ck-folds p + p { margin-top: 10px; }
+.ck-folds .ck-source { font-size: 13px; color: var(--ink-muted); }
+.ck-folds .ck-source a { display: inline-block; padding: 11px 0; }
+.ck-bands { width: calc(100% - 40px); margin-top: 10px; margin-bottom: 10px; border-collapse: collapse; }
+.ck-bands th, .ck-bands td { padding: 8px 10px; border-bottom: 1px solid var(--line); background: none; font-size: 14px; text-align: left; }
+.ck-bands th { width: 9em; font-weight: 600; }
+.ck-bands i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
+.ck-faq dt { font-size: 15px; font-weight: 700; }
+.ck-faq div + div { margin-top: 18px; }
+.ck-faq dd { margin-top: 4px; font-size: 15px; }
+.ck-back { margin-top: 12px; }
+.ck-back a { display: inline-block; padding: 8px 0; }
+.ck-foot .p-page-date { margin: 4px 0 0; }
+
+/* ---- 結果: 点数 ---- */
+.ck-result-top { padding-top: 28px; padding-bottom: 24px; }
+.ck-kicker { font-size: 14px; color: var(--ink-muted); }
+.ck-result-top h1 { margin: 4px 0 16px; font-size: 26px; line-height: 1.5; }
+.ck-result-top h1:focus { outline: none; }
+.ck-score-label { font-size: 14px; color: var(--ink-muted); text-align: center; }
+.ck-meter { width: 280px; max-width: 100%; margin: 20px auto 0; }
+.ck-meter svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ck-meter-guide { fill: var(--danger); font-size: 14.86px; font-weight: 700; }
+.ck-meter-needle { transform-origin: 160px 160px; }
+.ck-meter-ends { display: flex; justify-content: space-between; padding: 0 6px; font-size: 13px; color: var(--ink-muted); }
+.ck-score { margin-top: 4px; line-height: 1.2; text-align: center; }
+.ck-score b { display: inline-block; font-size: 60px; font-weight: 700; color: var(--primary); }
+.ck-score-unit { font-size: 20px; font-weight: 700; }
+.ck-score-range { font-size: 14px; color: var(--ink-muted); }
+.ck-step-text { margin-top: 10px; font-size: 18px; font-weight: 700; text-align: center; }
+/* 「です。」だけが次の行に落ちないように、読点の所で折り返す */
+.ck-step-stress { font-size: 17px; word-break: keep-all; text-wrap: balance; }
+.ck-step-text em { font-style: normal; color: var(--primary); }
+.is-over .ck-score b, .is-over .ck-step-text em { color: var(--danger); }
+.ck-steps { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+.ck-steps span { flex: 1 1 0; padding: 8px 2px; border-radius: var(--radius-sm); color: #3d5046; font-size: 12px; text-align: center; white-space: nowrap; }
+.ck-steps .is-on { padding: 6px 2px; border: 2px solid var(--ink); color: var(--ink); font-size: 13px; font-weight: 700; }
+.ck-step-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--ink-muted); }
+.ck-score-note { margin-top: 10px; text-align: center; }
+
+/* 赤い帯(目安をこえたとき)と、緑の線の枠(こえないとき) */
+.ck-over, .ck-under { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; padding: 16px 18px; border-radius: var(--radius); }
+.ck-over { background: var(--danger-strong); color: #fff; }
+.ck-over svg { margin-top: 3px; }
+.ck-over-title { font-size: 19px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.ck-over-text { font-size: 14px; font-weight: 700; line-height: 1.7; }
+.ck-under { border: 1px solid var(--primary); background: var(--paper-card); }
+.ck-under svg { margin-top: 2px; }
+.ck-under-title { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.ck-under-text { font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+
+/* ---- 結果: 次の一歩 ---- */
+.ck-next-box { padding-top: 0; padding-bottom: 24px; }
+.ck-next { padding: 20px; border: 2px solid var(--danger-strong); border-radius: var(--radius); background: var(--danger-wash); }
+.ck-next-label { font-size: 14px; font-weight: 700; color: var(--danger); }
+.ck-next h2 { margin: 2px 0 4px; font-size: 23px; line-height: 1.5; color: var(--danger); }
+.ck-next-text { margin-bottom: 14px; font-size: 14px; }
+.kz a.ck-next-card { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #e3b3ad; border-radius: var(--radius); background: var(--paper-card); color: var(--ink); text-decoration: none; }
+.kz a.ck-next-card:hover { border-color: var(--danger-strong); }
+.ck-next-card > span { flex: 1; min-width: 0; }
+.ck-next-card small { display: block; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+.ck-next-card b { display: block; font-size: 17px; line-height: 1.5; }
+.ck-next-card svg { color: var(--danger); }
+.kz a.ck-next-card:first-child { border-color: var(--danger-strong); background: var(--danger-strong); color: #fff; }
+.kz a.ck-next-card:first-child:hover { background: var(--danger); }
+.ck-next-card:first-child small, .ck-next-card:first-child svg { color: #fff; }
+.ck-young { margin-top: 2px; margin-bottom: -10px; font-size: 14px; }
+.kz .ck-young a { display: inline-block; padding: 10px 0; color: var(--danger); text-decoration-color: currentColor; }
+
+/* ---- 結果: そのまま見せられるもの ---- */
+.ck-show { padding-top: 32px; padding-bottom: 32px; }
+.ck-show h2 { font-size: 20px; line-height: 1.5; }
+.ck-data { margin-top: 12px; }
+.ck-low > .ck-data:first-child { margin-top: 0; }
+.kz .ck-data h3 { font-family: var(--font-body); font-size: 16px; }
+.ck-data-note { margin-top: 2px; font-size: 13px; color: var(--ink-muted); }
+.ck-list { margin-top: 10px; font-size: 15px; line-height: 1.7; }
+.ck-list li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ck-list li::before { content: ""; flex-shrink: 0; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: var(--primary); }
+.is-over .ck-list li::before { background: var(--danger-strong); }
+.ck-list li:last-child { padding-bottom: 0; }
+.ck-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ck-chips li { padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-deep); font-size: 15px; font-weight: 700; }
+.is-over .ck-chips li { border-color: #e3b3ad; background: var(--danger-wash); color: var(--danger); }
+.ck-causes { display: flex; flex-direction: column; gap: 18px; margin-top: 14px; }
+.ck-cause-head { display: flex; justify-content: space-between; font-size: 15px; }
+.ck-cause-head span { color: var(--ink-muted); }
+.ck-cause-bar { margin-top: 6px; height: 12px; overflow: hidden; border-radius: var(--radius-sm); background: var(--paper-deep); }
+.ck-cause-bar i { display: block; height: 12px; background: var(--primary); transform-origin: left; }
+.ck-cause p { margin-top: 6px; font-size: 14px; font-weight: 700; }
+/* 多めの棒と言葉を赤くするのは、目安をこえたときだけ。こえないときは、だいだい色 */
+.is-high .ck-cause-bar i { background: #ec8a3c; }
+.is-over .is-high .ck-cause-bar i { background: var(--danger-strong); }
+.is-over .is-high p { color: var(--danger); }
+
+/* ---- 結果: ボタンと、その下 ---- */
+.ck-actions { margin-top: 10px; }
+.ck-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kz .ck-actions button { cursor: pointer; font-family: inherit; }
+.kz .ck-actions .kz-button { font-size: 17px; }
+.ck-actions .kz-note { margin-top: 8px; }
+.ck-share-ways { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; margin-top: 10px; }
+.kz .ck-share-ways .kz-button { padding: 10px 4px; font-size: 15px; white-space: nowrap; }
+.ck-share-failed { margin-top: 10px; font-size: 14px; }
+.ck-share-failed input { display: block; width: 100%; margin-top: 6px; padding: 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
+.ck-after { padding-top: 32px; padding-bottom: 40px; }
+.ck-about { line-height: 1.8; }
+.ck-after .ck-about, .ck-low .ck-about, .ck-others { margin-top: 16px; }
+.ck-low { padding-top: 8px; padding-bottom: 40px; }
+.ck-boxes { display: flex; flex-direction: column; gap: 12px; }
+.ck-boxes .kz-end { margin-top: 0; }
+.ck-data + .ck-boxes { margin-top: 12px; }
+.ck-low .ck-actions { margin-top: 16px; }
+.ck-again { margin-top: 12px; text-align: center; }
+.kz .ck-again button { min-height: 44px; padding: 10px; border: 0; background: none; color: var(--primary); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---- 動き(README「動き」) ----
+   どれも CSS だけ。はじめから見えているものを、動きの間だけ手前の形から始める。動きを減らす設定では、何も動かさない。
+   針の回りはじめの角度(--from)は、点数から components/tools/CheckMeter.tsx が計算する。 */
+@media (prefers-reduced-motion: no-preference) {
+  .ck-progress-bar i { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .ck-choices .is-on > span { animation: ck-pop 0.25s ease-out; }
+  .ck-meter-band { stroke-dasharray: 1; animation: ck-draw 0.35s linear backwards; animation-delay: calc(0.3s + var(--i) * 0.12s); }
+  .ck-meter-needle { animation: ck-needle 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards; }
+  .ck-score b { animation: ck-in 0.6s ease-out 1.6s backwards; }
+  .kz-now .ck-cause-bar i, .is-in .ck-cause-bar i { animation: ck-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s backwards; }
+}
+@keyframes ck-pop { from { transform: scale(0.92); } }
+@keyframes ck-draw { from { stroke-dashoffset: 1; } }
+@keyframes ck-needle { from { transform: rotate(var(--from)); } }
+@keyframes ck-in { from { opacity: 0; } }
+@keyframes ck-grow { from { transform: scaleX(0); } }
+
+/* ---- 印刷: 点数・目安・見せられる一覧・質問票の説明だけを、1枚に出す ---- */
+@media print {
+  .ck-noprint, .site-header, .site-footer, .ck-ask, .ck-top, .ck-work, .ck-foot { display: none !important; }
+  .ck-page, .ck-page * { animation: none !important; transition: none !important; }
+  .ck-page { width: auto; margin: 0; background: #fff; }
+  .ck-page .kz-band { background: none; }
+  .ck-page .kz-box { max-width: none; padding: 0 0 8px; }
+  /* A4 の1枚に収まるように、メーターと点数を少し小さくする */
+  .ck-result-top h1 { margin: 0 0 8px; font-size: 22px; }
+  .ck-page .kz-card { padding: 10px 18px; }
+  .ck-meter { width: 190px; margin-top: 12px; }
+  .ck-score b { font-size: 38px; }
+  .ck-step-text { margin-top: 4px; }
+  .ck-steps, .ck-data, .ck-over, .ck-under, .ck-after .ck-about, .ck-low .ck-about { margin-top: 8px; }
+  .ck-over, .ck-under, .ck-about { padding: 10px 16px; }
+  .ck-list { margin-top: 4px; font-size: 13px; line-height: 1.6; }
+  .ck-list li { padding: 3px 0; }
+  .ck-about { font-size: 12px; line-height: 1.5; }
+  .ck-result * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ck-score-card, .ck-over, .ck-under, .ck-data, .ck-about { break-inside: avoid; }
+  .ck-show h2 { break-after: avoid; }
+}

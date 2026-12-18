@@ -1,39 +1,17 @@
 "use client";
 
-/* セルフチェックの道具(ストレス・うつ・不安で共通)。
-   文は data/check/texts.ts、質問は data/check/questions.ts、計算は lib/check.ts。
-   答えは state の中だけに置く。送信も保存もしない(ページを閉じると消える)。 */
-import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
-import {
-  MEASURES,
-  MEASURE_CHOICES,
-  MEASURE_GUIDE,
-  MEASURE_STEM,
-  STRESS_CAUSE_RANGE,
-  STRESS_ITEMS,
-  STRESS_METER,
-  STRESS_SECTIONS,
-  UTSU_OPTIONAL_INDEX,
-  type Band,
-} from "@/data/check/questions";
-import YouTubeLite from "@/components/YouTubeLite";
-import CheckShare from "@/components/tools/CheckShare";
-import { trackCheckComplete, type CheckLink } from "@/lib/check-track";
-import { PAGE_VIDEOS } from "@/data/videos";
-import { APP_CTA, CONTACTS, CONTACTS_TITLE, CONTACTS_YOUNG, CONTACTS_YOUNG_TITLE, PAGES, RESULT, TOOL } from "@/data/check/texts";
-import {
-  CHECK_KINDS,
-  bandOf,
-  causeHigh,
-  meterPercent,
-  shownItems,
-  stressOver,
-  stressTotals,
-  strongReactions,
-  type CheckKind,
-} from "@/lib/check";
-import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
+/* セルフチェックの道具(ストレス・うつ・不安で共通)。2026-12-18 サイト刷新(design/site-2026-12/Question.html)。
+   文は data/check/texts.ts、質問は data/check/questions.ts、計算は lib/check.ts、結果は CheckResult.tsx。
+   答えは state の中だけに置く。送信も保存もしない(ページを閉じると消える)。
+   intro: 質問の上(題名と、質問票の枠)、after: 質問の下(点数の見かた・よくある質問など)。どちらも、結果が出ている間は出さない。 */
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Motion from "@/components/kz/Motion";
+import { rise } from "@/components/kz/Parts";
+import CheckResult from "@/components/tools/CheckResult";
+import { MEASURES, MEASURE_CHOICES, MEASURE_STEM, STRESS_ITEMS, STRESS_SECTIONS, UTSU_OPTIONAL_INDEX } from "@/data/check/questions";
+import { CONTACTS, CONTACTS_YOUNG, CONTACTS_YOUNG_TITLE, TOOL } from "@/data/check/texts";
+import type { CheckKind } from "@/lib/check";
+import { trackCheckComplete } from "@/lib/check-track";
 
 type Question = {
   id: string;
@@ -41,7 +19,6 @@ type Question = {
   who?: string;
   choices: { label: string; value: number }[];
   optional?: boolean;
-  care?: boolean;
 };
 type Group = { name?: string; lead: string; questions: Question[] };
 
@@ -51,10 +28,7 @@ function buildGroups(kind: CheckKind, work: boolean): Group[] {
     return [
       {
         lead: MEASURE_STEM,
-        questions: m.items.map((text, i) => {
-          const optional = kind === "utsu" && i === UTSU_OPTIONAL_INDEX;
-          return { id: `${kind}-${i}`, text, choices: [...MEASURE_CHOICES], optional, care: optional };
-        }),
+        questions: m.items.map((text, i) => ({ id: `${kind}-${i}`, text, choices: [...MEASURE_CHOICES], optional: kind === "utsu" && i === UTSU_OPTIONAL_INDEX })),
       },
     ];
   }
@@ -73,80 +47,10 @@ function buildGroups(kind: CheckKind, work: boolean): Group[] {
   }));
 }
 
-function Contacts({ list }: { list: { name: string; tel: string; note: string }[] }) {
-  return (
-    <ul className="ck-contacts">
-      {list.map((c) => (
-        <li key={c.tel}>
-          <a href={`tel:${c.tel.replaceAll("-", "")}`}>
-            <b>{c.name}</b>
-            <span className="ck-tel">{c.tel}</span>
-            <span className="ck-contact-note">{c.note}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CARD = rise(0, true);
 
-/* 相談先(4つ)と、そのすぐ下に18歳までの方の相談先(2つ)。アプリの SOS の画面と同じ並び。 */
-function ContactList() {
-  return (
-    <>
-      <Contacts list={CONTACTS} />
-      <div className="ck-young-group">
-        <p className="ck-young">{CONTACTS_YOUNG_TITLE}</p>
-        <Contacts list={CONTACTS_YOUNG} />
-      </div>
-    </>
-  );
-}
-
-function Meter({ bands, min, max, total, guide, less, more }: { bands: Band[]; min: number; max: number; total: number; guide: number; less: string; more: string }) {
-  const span = max - min;
-  return (
-    <div className="ck-meter" aria-hidden="true">
-      <div className="ck-meter-you" style={{ left: `${meterPercent(total, min, max)}%` }}>
-        <span>{RESULT.you}</span>
-      </div>
-      <div className="ck-meter-bar">
-        {bands.map((b, i) => {
-          /* 区切りの幅。となりの区切りとの境目を、点と点のまん中に置く。 */
-          const from = i === 0 ? min : b.min - 0.5;
-          const to = i === bands.length - 1 ? max : b.max + 0.5;
-          return <span key={b.name} style={{ width: `${((to - from) / span) * 100}%`, background: b.color }} />;
-        })}
-        <i className="ck-meter-guide" style={{ left: `${meterPercent(guide - 0.5, min, max)}%` }} />
-      </div>
-      <div className="ck-meter-ends">
-        <span>{less}</span>
-        <span>{RESULT.guide.replace("{点}", String(guide))}</span>
-        <span>{more}</span>
-      </div>
-    </div>
-  );
-}
-
-function CauseBar({ label, score, note }: { label: string; score: number; note?: string }) {
-  const { min, max } = STRESS_CAUSE_RANGE;
-  return (
-    <div className="ck-cause">
-      <div className="ck-cause-head">
-        <span>{label}</span>
-        <b>
-          {score}
-          {RESULT.point}
-        </b>
-      </div>
-      <div className="ck-cause-bar" aria-hidden="true">
-        <span style={{ width: `${meterPercent(score, min, max)}%` }} />
-      </div>
-      {note ? <p>{note}</p> : null}
-    </div>
-  );
-}
-
-export default function CheckTool({ kind }: { kind: CheckKind }) {
+export default function CheckTool({ kind, intro, after }: { kind: CheckKind; intro: ReactNode; after: ReactNode }) {
   const isStress = kind === "stress";
   /* ストレスだけ、はじめに「仕事をしているか」を聞く。null は、まだ選んでいない。 */
   const [work, setWork] = useState<boolean | null>(isStress ? null : true);
@@ -154,17 +58,25 @@ export default function CheckTool({ kind }: { kind: CheckKind }) {
   const [skipped, setSkipped] = useState<Record<string, boolean>>({});
   const [shown, setShown] = useState(false);
   const [tried, setTried] = useState(false);
-  const resultRef = useRef<HTMLElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const groups = useMemo(() => (work === null ? [] : buildGroups(kind, work)), [kind, work]);
   const questions = useMemo(() => groups.flatMap((g) => g.questions), [groups]);
   const isDone = (q: Question) => answers[q.id] !== undefined || (q.optional === true && skipped[q.id] === true);
   const missing = questions.filter((q) => !isDone(q));
+  const answered = questions.filter((q) => answers[q.id] !== undefined).length;
+  const done = questions.length - missing.length;
+
+  /* 結果は、質問と入れかわりで、ページのいちばん上から出る。読み上げも結果の見出しから始まるようにする */
+  useEffect(() => {
+    if (!shown) return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    resultRef.current?.querySelector("h1")?.focus({ preventScroll: true });
+  }, [shown]);
 
   function choose(q: Question, value: number) {
     setAnswers((prev) => ({ ...prev, [q.id]: value }));
     setSkipped((prev) => ({ ...prev, [q.id]: false }));
-    setShown(false);
   }
   function skip(q: Question) {
     setAnswers((prev) => {
@@ -173,26 +85,22 @@ export default function CheckTool({ kind }: { kind: CheckKind }) {
       return next;
     });
     setSkipped((prev) => ({ ...prev, [q.id]: true }));
-    setShown(false);
   }
   function chooseWork(value: boolean) {
     setWork(value);
     setAnswers({});
     setSkipped({});
-    setShown(false);
     setTried(false);
   }
   function submit() {
     setTried(true);
     if (missing.length > 0) {
-      document.getElementById(missing[0].id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById(missing[0].id)?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
       return;
     }
     setShown(true);
     /* 計測は「どのチェックか」だけ。点数や答えは送らない(lib/check-track.ts) */
     trackCheckComplete(kind);
-    /* 結果が描かれてから、そこへ動かす。 */
-    requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
   function reset() {
     setWork(isStress ? null : true);
@@ -200,261 +108,180 @@ export default function CheckTool({ kind }: { kind: CheckKind }) {
     setSkipped({});
     setShown(false);
     setTried(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  if (shown && work !== null) {
+    return (
+      <div ref={resultRef}>
+        <CheckResult kind={kind} work={work} answers={questions.map((q) => answers[q.id])} onAgain={reset} />
+        <Motion within=".ck-result" />
+      </div>
+    );
   }
 
   const numberOf = new Map(questions.map((q, i) => [q.id, i + 1]));
+  const total = questions.length;
+  const progressText = TOOL.progress.replace("{全部}", String(total)).replace("{答えた数}", String(answered));
 
   return (
     <div className="ck-tool">
-      <p className="ck-privacy ck-noprint">{TOOL.privacy}</p>
+      {intro}
 
       {isStress ? (
-        <fieldset className="ck-q ck-work ck-noprint">
-          <legend>
-            <span className="ck-q-text">{TOOL.workTitle}</span>
-          </legend>
-          <p className="ck-q-lead">{TOOL.workLead}</p>
-          <div className="ck-choices ck-choices-2">
-            {[
-              { value: true, label: TOOL.workYes, note: TOOL.workYesNote },
-              { value: false, label: TOOL.workNo, note: TOOL.workNoNote },
-            ].map((o) => (
-              <label key={o.label} className={work === o.value ? "is-on" : undefined}>
-                <input type="radio" name="ck-work" checked={work === o.value} onChange={() => chooseWork(o.value)} />
-                <span>
-                  {o.label}
-                  <small>{o.note}</small>
-                </span>
-              </label>
-            ))}
+        <section>
+          <div className="kz-box ck-work">
+            <fieldset className={`ck-q ${CARD.className}`}>
+              <legend>
+                <span className="ck-q-text">{TOOL.workTitle}</span>
+              </legend>
+              <p className="ck-q-lead">{TOOL.workLead}</p>
+              <div className="ck-choices">
+                {[
+                  { value: true, label: TOOL.workYes, note: TOOL.workYesNote },
+                  { value: false, label: TOOL.workNo, note: TOOL.workNoNote },
+                ].map((o) => (
+                  <Choice key={o.label} name="ck-work" label={o.label} note={o.note} on={work === o.value} onChange={() => chooseWork(o.value)} />
+                ))}
+              </div>
+            </fieldset>
           </div>
-        </fieldset>
+        </section>
       ) : null}
+      <Motion within=".ck-page" />
 
       {work !== null ? (
         <form
-          className="ck-form ck-noprint"
+          className="ck-ask"
           onSubmit={(e) => {
             e.preventDefault();
             submit();
           }}
         >
-          {groups.map((group) => (
-            <section key={group.lead} className="ck-group">
-              {group.name ? <h3>{group.name}</h3> : null}
-              <p className="ck-group-lead">{group.lead}</p>
-              {group.questions.map((q) => {
-                const number = numberOf.get(q.id) ?? 0;
-                const isMissing = tried && !isDone(q);
-                return (
-                  <fieldset key={q.id} id={q.id} className={`ck-q${isMissing ? " is-missing" : ""}`}>
-                    <legend>
-                      <span className="ck-q-no">{TOOL.questionLabel.replace("{番号}", String(number))}</span>
-                      <span className="ck-q-text">{q.text}</span>
-                      {q.who ? <span className="ck-q-who">{q.who}</span> : null}
-                    </legend>
-                    {q.care ? (
-                      <div className="ck-care">
-                        <p>
-                          <b>{TOOL.careTitle}</b>
-                          {TOOL.careText}
-                        </p>
-                        <ContactList />
-                        <p className="ck-care-note">{TOOL.skipNote}</p>
+          {/* 進み具合。画面の上に貼りつく */}
+          <div className="ck-progress">
+            <div className="ck-progress-inner">
+              <div className="ck-progress-text">
+                <span>{progressText}</span>
+                <span>{TOOL.remaining.replace("{残り}", String(missing.length))}</span>
+              </div>
+              <div className="ck-progress-bar" role="progressbar" aria-label={TOOL.progressLabel} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
+                <i style={{ "--done": done / total } as CSSProperties} />
+              </div>
+            </div>
+          </div>
+
+          <div className="kz-box ck-questions">
+            {groups.map((group) => (
+              <section key={group.lead} className="ck-group">
+                {group.name ? <h2>{group.name}</h2> : null}
+                <p className="ck-group-lead">{group.lead}</p>
+                <div className="ck-cards">
+                  {group.questions.map((q, n) => (
+                    <fieldset key={q.id} id={q.id} className={`ck-q ${CARD.className}`} style={rise(n < 3 ? n : 0, true).style} data-missing={tried && !isDone(q) ? "" : undefined}>
+                      <legend>
+                        <span className="ck-q-no">{TOOL.questionLabel.replace("{全部}", String(total)).replace("{番号}", String(numberOf.get(q.id) ?? 0))}</span>
+                        <span className="ck-q-text">{q.text}</span>
+                        {q.who ? <span className="ck-q-who">{q.who}</span> : null}
+                      </legend>
+                      <div className="ck-choices">
+                        {q.choices.map((c) => (
+                          <Choice key={c.label} name={q.id} label={c.label} on={answers[q.id] === c.value} onChange={() => choose(q, c.value)} />
+                        ))}
                       </div>
-                    ) : null}
-                    <div className="ck-choices">
-                      {q.choices.map((c) => (
-                        <label key={c.label} className={answers[q.id] === c.value ? "is-on" : undefined}>
-                          <input type="radio" name={q.id} checked={answers[q.id] === c.value} onChange={() => choose(q, c.value)} />
-                          <span>{c.label}</span>
-                        </label>
-                      ))}
-                      {q.optional ? (
-                        <label className={`ck-skip${skipped[q.id] ? " is-on" : ""}`}>
-                          <input type="radio" name={q.id} checked={skipped[q.id] === true} onChange={() => skip(q)} />
-                          <span>{TOOL.skip}</span>
-                        </label>
-                      ) : null}
-                    </div>
-                  </fieldset>
-                );
-              })}
-            </section>
-          ))}
-          {tried && missing.length > 0 ? (
-            <p className="ck-missing" role="alert">
-              {TOOL.missing.replace("{数}", String(missing.length))}
-            </p>
-          ) : null}
-          <button type="submit" className="ck-submit">
-            {TOOL.submit}
-          </button>
+                      {q.optional ? <Care name={q.id} skipped={skipped[q.id] === true} onSkip={() => skip(q)} strong={(answers[q.id] ?? 0) > 0} /> : null}
+                    </fieldset>
+                  ))}
+                </div>
+              </section>
+            ))}
+            {tried && missing.length > 0 ? (
+              <p className="ck-missing" role="alert">
+                {TOOL.missing.replace("{数}", String(missing.length))}
+              </p>
+            ) : null}
+            <button type="submit" className={`kz-button ck-submit ${CARD.className}`}>
+              {TOOL.submit}
+            </button>
+            <p className="ck-privacy">{TOOL.privacy[0]}<br />{TOOL.privacy[1]}</p>
+          </div>
+          {/* ストレスは、仕事の質問に答えてから質問が出るので、そのあとで見はじめる */}
+          {isStress ? <Motion key={String(work)} within=".ck-ask" /> : null}
         </form>
       ) : null}
 
-      {shown && work !== null ? (
-        <section ref={resultRef} className="ck-result" aria-live="polite" aria-labelledby="ck-result-title">
-          <h2 id="ck-result-title">{RESULT.title[kind]}</h2>
-          {isStress ? <StressResult work={work} answers={questions.map((q) => answers[q.id])} /> : <MeasureResult kind={kind} answers={questions.map((q) => answers[q.id])} />}
-          <p className="ck-disclaimer">{RESULT.disclaimer}</p>
+      {after}
+    </div>
+  );
+}
 
-          <div className="ck-actions ck-noprint">
-            <button type="button" className="ck-print" onClick={() => window.print()}>
-              {RESULT.print}
-            </button>
-            <p>{RESULT.printNote}</p>
-            <CheckShare kind={kind} />
-          </div>
+/* 答えのボタン(高さ 56・2列)。中身はラジオボタンなので、キーボードでも選べる */
+function Choice({ name, label, note, on, onChange }: { name: string; label: string; note?: string; on: boolean; onChange: () => void }) {
+  return (
+    <label className={on ? "is-on" : undefined}>
+      <input type="radio" name={name} checked={on} onChange={onChange} />
+      <span>
+        {on ? <Check /> : null}
+        <span>
+          {label}
+          {note ? <small>{note}</small> : null}
+        </span>
+      </span>
+    </label>
+  );
+}
 
-          <div className="ck-app ck-noprint">
-            <h3>{APP_CTA.title}</h3>
-            <p>{APP_CTA.text}</p>
-            <a className="ck-app-button" href={KIZUKI_APP.checkStoreUrl} rel="noopener">
-              {APP_CTA.button}
-            </a>
-            <p className="ck-app-more">
-              <Link href={KIZUKI_PATH} data-check-link={`check_result_${kind}` satisfies CheckLink}>{APP_CTA.more}</Link>
-            </p>
-          </div>
+function Check() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">
+      <path d="M3.5 9.5 L7.5 13 L14.5 5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
-          <div className="ck-more ck-noprint">
-            <h3>{RESULT.moreTitle}</h3>
-            <ul>
-              {CHECK_KINDS.filter((k) => k !== kind).map((k) => (
-                <li key={k}>
-                  <Link href={PAGES[k].path}>
-                    <b>{PAGES[k].cardName}</b>
-                    <span>{PAGES[k].time}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <button type="button" className="ck-reset" onClick={reset}>
-              {TOOL.reset}
-            </button>
-          </div>
-        </section>
+/* うつの9問目の下の枠。「答えずに進む」(答えの4つと同じ組の、5つめの選び方)と、相談の窓口。
+   窓口は、言葉を押すとその場で開く(ほかのページへ移ると、答えが消えるため)。1点以上の答えを選んだときは、押さなくても開く(strong)。 */
+function Care({ name, skipped, onSkip, strong }: { name: string; skipped: boolean; onSkip: () => void; strong: boolean }) {
+  const [open, setOpen] = useState(false);
+  const show = open || strong;
+  return (
+    <div className="ck-care">
+      <p>
+        {TOOL.skipNote}
+        <label className={`ck-skip${skipped ? " is-on" : ""}`}>
+          <input type="radio" name={name} checked={skipped} onChange={onSkip} />
+          <span>{skipped ? <Check /> : null}{TOOL.skip}</span>
+        </label>
+      </p>
+      <p>
+        {TOOL.careBefore}
+        <button type="button" className="ck-care-link" aria-expanded={show} onClick={() => setOpen(!show)}>{TOOL.careLink}</button>
+        {TOOL.careAfter}
+      </p>
+      {show ? (
+        <div className="ck-care-open">
+          <p><b>{TOOL.careTitle}</b><br />{TOOL.careText}</p>
+          <Contacts list={CONTACTS} />
+          <p className="ck-young-title">{CONTACTS_YOUNG_TITLE}</p>
+          <Contacts list={CONTACTS_YOUNG} />
+        </div>
       ) : null}
     </div>
   );
 }
 
-function NextStep({ over }: { over: boolean }) {
+function Contacts({ list }: { list: { name: string; tel: string; note: string }[] }) {
   return (
-    <div className={`ck-next${over ? " is-over" : ""}`}>
-      <h3>{over ? RESULT.nextOverTitle : RESULT.nextUnderTitle}</h3>
-      <p>{over ? RESULT.nextOverText : RESULT.nextUnderText}</p>
-      <ul>
-        {RESULT.consultLinks.map((l) => (
-          <li key={l.url}>
-            <a href={l.url} rel="noopener">
-              {l.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      {over ? (
-        <>
-          <h4>{CONTACTS_TITLE}</h4>
-          <ContactList />
-        </>
-      ) : null}
-      {/* 運営者の動画(data/videos.ts)。印刷には出さない */}
-      {PAGE_VIDEOS.checkConsult.map((video) => (
-        <div key={video.id} className="yt-single ck-noprint">
-          <YouTubeLite id={video.id} title={video.title} thumb={video.thumb} />
-        </div>
+    <ul className="sos-list">
+      {list.map((c) => (
+        <li key={c.tel}>
+          <a href={`tel:${c.tel.replaceAll("-", "")}`}>
+            <b>{c.name}</b>
+            <span className="sos-tel">{c.tel}</span>
+            <span className="sos-note">{c.note}</span>
+          </a>
+        </li>
       ))}
-    </div>
-  );
-}
-
-function MeasureResult({ kind, answers }: { kind: "utsu" | "fuan"; answers: (number | undefined)[] }) {
-  const m = MEASURES[kind];
-  const total = answers.reduce<number>((t, a) => t + (a ?? 0), 0);
-  const band = bandOf(m.bands, total);
-  const over = total >= MEASURE_GUIDE;
-  const q9Skipped = kind === "utsu" && answers[UTSU_OPTIONAL_INDEX] === undefined;
-  /* 一覧に出す質問(アプリと同じ決まり。うつの9問目は出さない)。lib/check.ts の shownItems。 */
-  const shown = shownItems(kind, answers);
-  return (
-    <>
-      <p className="ck-score">
-        <span>{RESULT.yourScore}</span>
-        <b>{total}</b>
-        <span>
-          {RESULT.point} / {m.max}
-          {RESULT.point}
-        </span>
-        <em style={{ borderColor: band.color }}>{band.name}</em>
-      </p>
-      <Meter bands={m.bands} min={0} max={m.max} total={total} guide={MEASURE_GUIDE} less={RESULT.less.measure} more={RESULT.more.measure} />
-      {q9Skipped ? <p className="ck-note">{RESULT.q9Skipped}</p> : null}
-      {over ? (
-        <div className="ck-over">
-          <b>{RESULT.overTitle}</b>
-          <p>{RESULT.overText.replace("{質問票}", m.code).replace("{点}", String(total))}</p>
-        </div>
-      ) : (
-        <p className="ck-under">{RESULT.underText}</p>
-      )}
-      {shown ? (
-        <div className="ck-list">
-          <h3>{shown.level === 3 ? RESULT.nearly : RESULT.half}</h3>
-          <ul>{shown.items.map((i) => <li key={i}>{m.items[i]}</li>)}</ul>
-        </div>
-      ) : null}
-      {shown ? <p className="ck-note">{RESULT.tellNote}</p> : null}
-      <NextStep over={over} />
-    </>
-  );
-}
-
-function StressResult({ work, answers }: { work: boolean; answers: (number | undefined)[] }) {
-  const values = answers.map((a) => a ?? 1);
-  const totals = stressTotals(work, values);
-  const over = stressOver(totals);
-  const band = bandOf(STRESS_METER.bands, totals.b);
-  const reactionItems = STRESS_ITEMS.filter((item) => item.section === "b");
-  const strong = strongReactions(work, values).map((i) => reactionItems[i].text);
-  return (
-    <>
-      <p className="ck-score">
-        <span>{RESULT.yourScore}</span>
-        <b>{totals.b}</b>
-        <span>
-          {RESULT.point} / {STRESS_METER.max}
-          {RESULT.point}
-        </span>
-        <em style={{ borderColor: band.color }}>{band.name}</em>
-      </p>
-      <Meter bands={STRESS_METER.bands} min={STRESS_METER.min} max={STRESS_METER.max} total={totals.b} guide={STRESS_METER.guide} less={RESULT.less.stress} more={RESULT.more.stress} />
-      <p className="ck-note">{RESULT.stressLevel.replace("{段階}", band.name)}</p>
-      {over ? (
-        <div className="ck-over">
-          <b>{RESULT.stressOverTitle}</b>
-          <p>{over === "reaction" ? RESULT.stressOverReaction : RESULT.stressOverCause}</p>
-        </div>
-      ) : (
-        <p className="ck-under">{RESULT.stressUnder}</p>
-      )}
-      {strong.length > 0 ? (
-        <div className="ck-list">
-          <h3>{RESULT.strongTitle}</h3>
-          <ul>{strong.map((t) => <li key={t}>{t}</li>)}</ul>
-          <p className="ck-note">{RESULT.strongNote}</p>
-        </div>
-      ) : null}
-      {totals.a !== null && totals.c !== null ? (
-        <div className="ck-list">
-          <h3>{RESULT.causeTitle}</h3>
-          <CauseBar label={RESULT.load} score={totals.a} note={causeHigh(totals.a) ? RESULT.loadHigh : undefined} />
-          <CauseBar label={RESULT.support} score={totals.c} note={causeHigh(totals.c) ? RESULT.supportLow : undefined} />
-        </div>
-      ) : null}
-      <NextStep over={over !== null} />
-    </>
+    </ul>
   );
 }

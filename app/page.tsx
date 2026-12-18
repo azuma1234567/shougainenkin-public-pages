@@ -3,27 +3,30 @@ import Link from "next/link";
 import Motion from "@/components/kz/Motion";
 import { Breakable, EndBox, RowLink, rise, Shield, StepCard, Tick } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
-import { PAGES } from "@/data/check/texts";
+import { OG, PAGES } from "@/data/check/texts";
 import { VIDEO_CARDS } from "@/data/videos";
 import { CHECK_KINDS } from "@/lib/check";
+import { checkMetadata } from "@/lib/check-seo";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { NENKIN_PATH } from "@/lib/entrance";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
-import { ABOUT_PUBLISHER_ID, organizationJsonLd, pageMetadata } from "@/lib/seo";
+import { ABOUT_PUBLISHER_ID, organizationJsonLd } from "@/lib/seo";
 
 /* トップ = こころチェックの入口(2026-12-18 サイト刷新。design/site-2026-12/Top.html)。
    「早く気づいて、相談し、受診して、回復する」ためのページ。言葉は下書きのまま(1字も変えない)。
    前のトップの障害年金の中身は、障害年金の入口(/shougainenkin)へ移した。ここからは、いちばん下の枠だけでつなぐ。 */
 
-/* 題名と説明文は、セルフチェックのページとして書き直す案を運営者に見せてから入れかえる。それまでは前のまま。 */
-const TITLE = "障害年金申請サポート｜社労士に頼まず自分で申請する人の、初診日・診断書・申立書の進め方";
-const DESCRIPTION = "障害年金を自分で申請する人のための無料サイト。初診日の探し方、診断書で見られる7項目、申立書をスマホで作って印刷する機能、不支給85件の公開裁決例まで、公的資料の根拠つきで案内します。";
+/* 題名と説明文(2026-12-18 運営者が決めたもの)。題名は「ストレスチェック」を区切らずに入れる。 */
+const TITLE = "無料ストレスチェック・うつ・不安のセルフチェック｜こころチェック";
+const DESCRIPTION = "眠れない、前は楽しかったことが楽しくない。そんな日が続いていたら、まず数字で確かめてみませんか。ストレス・うつ・不安を、1つ約1〜4分で測れます。無料・アカウント登録不要。無料で相談できる場所と、受診の準備も案内します。点数は診断ではありません。";
 
-export const metadata: Metadata = pageMetadata({
+/* SNS で共有したときの絵は、セルフチェックの入口(/check)と同じもの。
+   サイト共通の絵(app/opengraph-image.tsx)は障害年金のものなので、ここで上書きする。 */
+export const metadata: Metadata = checkMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: "/",
-  absoluteTitle: true,
+  image: { url: "/check/opengraph-image", width: 1200, height: 630, alt: OG.alt },
 });
 
 const SIGNS = [
@@ -114,7 +117,7 @@ export default function HomePage() {
 
       <section>
         <div className="kz-box">
-          <h2 className={`kz-h2 ${rise().className}`}>測ったあとも、ひとりにしません</h2>
+          <h2 className={`kz-h2 ${rise().className}`}>測ったあとできること</h2>
           <p className="kz-muted top-sub">自分の段階は...</p>
           <div className="kz-stack">
             {STEPS.map((step, i) => <StepCard key={step.href} n={i + 1} i={i + 1} {...step} />)}

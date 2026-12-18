@@ -12,9 +12,10 @@ import {
 import { OG_IMAGE } from "@/lib/seo";
 import { ADSENSE_CLIENT, ADSENSE_ENABLED } from "@/lib/ads";
 
-/* 2書体とも、サイトに出る文字だけの自前サブセット(public/fonts/。scripts/build-font-subset.mjs で生成。npm run build:fonts)。
+/* 読みこむ書体は、見出しの Noto Serif JP だけ。サイトに出る文字だけの自前サブセット(public/fonts/。scripts/build-font-subset.mjs で生成。npm run build:fonts)。
    next/font/google は日本語の unicode-range 分割を 100 本以上読みに行き、LCP を数十秒にしていた(docs/perf-fonts-2026-09-15-instructions.md)。
-   2026-12-18 サイト刷新(design/site-2026-12/README.md): 見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700、本文は Noto Sans JP。
+   2026-12-18 サイト刷新(design/site-2026-12/README.md): 見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700。
+   本文は、重さをへらすため、端末の書体(app/design-tokens.css の --font-body)にした。
    charset に無い文字は font-family の後続(システムフォント)に落ちる。scripts/verify-fonts.mjs が見張る。 */
 
 // 見出し用の明朝。700 だけを読み、h1 が LCP になるページが多いので preload する。
@@ -24,16 +25,6 @@ const notoSerifJP = localFont({
   preload: true,
   adjustFontFallback: false,
   variable: "--font-noto-serif",
-});
-
-// 本文のゴシック。400・500・700 を使うので、400〜700 の可変フォント1本にした(3本に分けるより軽い)。
-// 大きいので preload はしない(先に読むと見出しと CSS の邪魔になる)。swap なので、届くまではシステムフォントで出る。
-const notoSansJP = localFont({
-  src: [{ path: "../public/fonts/noto-sans-jp.woff2", weight: "400 700", style: "normal" }],
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-  variable: "--font-noto-sans",
 });
 
 export const metadata: Metadata = {
@@ -66,10 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ja"
-      className={`${notoSerifJP.variable} ${notoSansJP.variable}`}
-    >
+    <html lang="ja" className={notoSerifJP.variable}>
       <body>
         {/* AdSense のサイト所有権確認用。広告ユニットはまだ置いていない
             (自動広告も管理画面で OFF のまま)。開示の文面は lib/ads.ts の

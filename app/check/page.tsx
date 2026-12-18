@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Motion from "@/components/kz/Motion";
-import { Breakable, rise, Shield } from "@/components/kz/Parts";
+import { Breakable, EndBox, rise, Shield } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import { CHECK_UPDATED, HUB, PAGES, TRUST } from "@/data/check/texts";
@@ -45,33 +45,32 @@ const jsonLd = {
 };
 
 /* セルフチェックの入口(2026-12-18 サイト刷新。design/site-2026-12/Check.html)。文は data/check/texts.ts。
+   スマホの幅が先の1列。3つのチェックは、気持ちの言葉から選ぶカード(カード全体が押せる)。
    下書きにパンくずの表示は無いので、構造化データだけに入れている。 */
 export default function Page() {
   return (
-    <div className="kz kz-wide" data-yougo-skip="">
+    <div className="kz kz-narrow" data-yougo-skip="">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Motion />
 
       <section>
-        <div className="kz-box ckh-hero">
+        <div className="kz-box kz-entry">
           <h1 {...rise(0, true)}><Breakable text={HUB.h1} at="こころの" /></h1>
-          <p className="ckh-lead">{HUB.lead}<br />{HUB.terms}</p>
-          <div className={`ckh-trustline ${rise(1, true).className}`} style={rise(1, true).style}>
-            <Shield color="var(--teal)" />
-            <span>{HUB.trustText}</span>
-            <a href="#trust">{HUB.trustLink} →</a>
-          </div>
+          <p>{HUB.lead}</p>
+          <p className="ckh-terms">{HUB.terms}</p>
+          <h2 className={`kz-h2-plain kz-choose ${rise(1, true).className}`} style={rise(1, true).style}>{HUB.chooseTitle}</h2>
           <div className="ckh-cards">
             {CHECK_KINDS.map((kind, i) => {
               const page = PAGES[kind];
               const motion = rise(i + 2, true);
               return (
-                <div key={kind} className={`ckh-card ${motion.className}`} style={motion.style}>
+                <Link key={kind} href={page.path} className={`ckh-card ${motion.className}`} style={motion.style}>
                   <span className={`ckh-time ckh-time-${kind}`}><i className={`kz-dot-${kind}`} aria-hidden="true" />{page.time}</span>
-                  <h2>{page.cardName}</h2>
-                  <p>{page.cardText}</p>
-                  <Link className="kz-button" href={page.path} aria-label={`${page.cardName}を${HUB.cardButton}`}>{HUB.cardButton}</Link>
-                </div>
+                  <span className="ckh-feel">{HUB.feel[kind]}</span>
+                  <h3>{page.cardName}</h3>
+                  <span className="ckh-text">{page.cardText}</span>
+                  <span className="ckh-go">{HUB.cardButton}</span>
+                </Link>
               );
             })}
           </div>
@@ -79,17 +78,15 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="story">
-        <div className="kz-box ckh-story">
-          <div className="ckh-video"><VideoCard video={VIDEO_CARDS.check} /></div>
-          <div className="ckh-story-text">
-            <h2 {...rise(1)}>{HUB.storyTitle}</h2>
-            <p className="kz-muted">{HUB.storyText}</p>
-          </div>
+      <section id="story" className="kz-band">
+        <div className="kz-box">
+          <h2 className={`kz-h2 ${rise().className}`}>{HUB.storyTitle}</h2>
+          <p className="kz-muted ckh-story">{HUB.storyText}</p>
+          <VideoCard video={VIDEO_CARDS.check} i={1} />
         </div>
       </section>
 
-      <section id="trust" className="kz-band">
+      <section id="trust">
         <div className="kz-box">
           <h2 className={`kz-h2 ${rise().className}`}>{TRUST.title}</h2>
           <p className="kz-muted ckh-trust-lead">{TRUST.lead}</p>
@@ -97,14 +94,14 @@ export default function Page() {
             {TRUST.sheets.map((sheet, i) => {
               const motion = rise(i + 1);
               return (
-                <div key={sheet.name} className={`ckh-sheet ${motion.className}`} style={motion.style}>
+                <div key={sheet.name} className={`kz-card ckh-sheet ${motion.className}`} style={motion.style}>
                   <div className="ckh-sheet-name">
                     <h3>{sheet.name}</h3>
                     {sheet.appOnly ? <span className="kz-tag">{TRUST.appTag}</span> : null}
                   </div>
                   <p className="ckh-sheet-about">{sheet.about}</p>
                   <ul>
-                    {sheet.points.map((point) => <li key={point}><Shield color="var(--teal)" /><span>{point}</span></li>)}
+                    {sheet.points.map((point) => <li key={point}><Shield /><span>{point}</span></li>)}
                   </ul>
                   {sheet.extra ? <p className="ckh-sheet-small">{sheet.extra}</p> : null}
                   <p className="ckh-sheet-small">{sheet.source}</p>
@@ -118,13 +115,7 @@ export default function Page() {
 
       <section id="next">
         <div className="kz-box ckh-next">
-          <div className="ckh-next-text">
-            <h2 {...rise()}>{HUB.nextTitle}</h2>
-            <p className="kz-muted">{HUB.nextText}</p>
-          </div>
-          <div className={`ckh-next-button ${rise(1).className}`} style={rise(1).style}>
-            <Link className="kz-button kz-button-outline" href="/soudan#soudan">{HUB.nextButton}</Link>
-          </div>
+          <EndBox title={HUB.nextTitle} text={HUB.nextText} href="/soudan#soudan" go={HUB.nextButton} />
           <PageDate updated={CHECK_UPDATED} />
         </div>
       </section>

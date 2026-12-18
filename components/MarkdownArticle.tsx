@@ -8,8 +8,15 @@ import { TOOLS } from "@/data/dougu";
 import { COLUMN_SOURCE_LINKS } from "@/components/ColumnFooter";
 
 function sourceContent(text: string): ReactNode[] {
-  // 最長の資料名から完全一致で選ぶ。短い「初診日」などは引用符内の資料名だけ。
   const nodes: ReactNode[] = [];
+  // 原稿で [資料名](住所) と書いてある所は、そのリンクを先に作る(目印の文字を画面に出さない)。
+  const written = /\[[^\]]+\]\([^)]+\)/.exec(text);
+  if (written) {
+    const after = written.index + written[0].length;
+    nodes.push(...sourceContent(text.slice(0, written.index)), ...inlineContent(written[0], `written-${text.length}`), ...sourceContent(text.slice(after)));
+    return nodes.map((node, i) => (isValidElement(node) ? cloneElement(node, { key: `part-${i}` }) : node));
+  }
+  // 最長の資料名から完全一致で選ぶ。短い「初診日」などは引用符内の資料名だけ。
   let rest = text;
   while (rest) {
     const candidates = COLUMN_SOURCE_LINKS.map(ref => ({ ref, index: rest.indexOf(ref.label) }))
@@ -321,6 +328,12 @@ export default function MarkdownArticle({
       continue;
     }
 
+    if (line.startsWith("#### ")) {
+      blocks.push(<h4 key={`h4-${index}`}>{inlineContent(line.slice(5))}</h4>);
+      index += 1;
+      continue;
+    }
+
     if (line.startsWith("### ")) {
       const text = line.slice(4);
       if (text.startsWith("出典")) sourcesHeadingIndex = blocks.length;
@@ -405,6 +418,7 @@ export default function MarkdownArticle({
         (columnStyle && (next.startsWith("→ ") || /^\*\*Q[.．]/.test(next))) ||
         next.startsWith("## ") ||
         next.startsWith("### ") ||
+        next.startsWith("#### ") ||
         next.startsWith(">") ||
         next.startsWith("- ") ||
         /^\d+\.\s/.test(next) ||

@@ -84,10 +84,10 @@ export default function Page() {
       </div>
 
       <section>
-        <div className="kz-box sd-hero">
+        <div className="kz-box kz-entry">
           <h1 {...rise(0, true)}><Breakable text={DRAFT.h1} at="相談する・" /></h1>
-          <p className="kz-muted">{DRAFT.lead}</p>
-          <h2 className={`kz-h2-plain ${rise(1, true).className}`} style={rise(1, true).style}>{DRAFT.chooseTitle}</h2>
+          <p>{DRAFT.lead}</p>
+          <h2 className={`kz-h2-plain kz-choose ${rise(1, true).className}`} style={rise(1, true).style}>{DRAFT.chooseTitle}</h2>
           <div className="kz-stack">
             {DRAFT.cards.map((card, i) => <StepCard key={card.href} n={i + 1} i={i + 2} now {...card} />)}
           </div>

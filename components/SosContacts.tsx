@@ -23,7 +23,7 @@ export default function SosContacts() {
     <section id="sos" className="sos" aria-labelledby="sos-title">
       <h2 id="sos-title">{CONTACTS_TITLE}</h2>
       <List list={CONTACTS} />
-      <h3>{CONTACTS_YOUNG_TITLE}</h3>
+      <h3 id="sos-young">{CONTACTS_YOUNG_TITLE}</h3>
       <List list={CONTACTS_YOUNG} />
     </section>
   );

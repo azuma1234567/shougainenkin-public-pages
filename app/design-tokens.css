@@ -6,6 +6,12 @@
  * 色数の上限(docs/design-system.md §2-1): 無彩色 + primary 3 段 + 意味色 3 + mark 1。これ以外の hex を増やさない
  * (scripts/prelaunch-check.mjs B-11 が globals.css の hex 直書きの数を見張る)。
  */
+
+/* Windows の游ゴシックは、ふつうの太さだと細くてかすれて見えるので、中くらい(Medium)を本文に使う。
+   local() は端末に入っている書体を名前で指すだけで、何も読みこまない。 */
+@font-face { font-family: "Yu Gothic Site"; font-weight: 400 500; src: local("Yu Gothic Medium"), local("YuGothic-Medium"); }
+@font-face { font-family: "Yu Gothic Site"; font-weight: 600 700; src: local("Yu Gothic Bold"), local("YuGothic-Bold"); }
+
 :root {
   color-scheme: light;
 
@@ -59,9 +65,10 @@
   --q-gad: #8a63c2;
   --q-gad-wash: #ece4f7;
 
-  /* ---- 書体(2026-12-18)。見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700、本文は Noto Sans JP。
-     --font-noto-serif / --font-noto-sans は app/layout.tsx の next/font/local が html に注入する(サイトに出る文字だけのサブセット)。 ---- */
-  --font-body: var(--font-noto-sans, "Noto Sans JP"), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  /* ---- 書体(2026-12-18)。見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700。
+     --font-noto-serif は app/layout.tsx の next/font/local が html に注入する(サイトに出る文字だけのサブセット)。
+     本文は読みこまず、端末の書体を使う: iPhone・Mac はヒラギノ、Windows は游ゴシック(下の @font-face)、Android は端末の標準(Noto)。 ---- */
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Site", "Yu Gothic", YuGothic, Meiryo, system-ui, sans-serif;
   --font-display: var(--font-noto-serif, "Noto Serif JP"), "Hiragino Mincho ProN", "Yu Mincho", serif;
 
   /* ---- 型スケール 6 段(第2段で globals.css の font-size をこれに寄せる。今はまだ参照されていない) ---- */

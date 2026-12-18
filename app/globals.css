@@ -127,7 +127,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  /* 本文は Noto Sans JP(2026-12-18。下書きと同じく、字間は詰めない) */
+  /* 本文は端末の書体(2026-12-18。下書きと同じく、字間は詰めない) */
   font-family: var(--font-body);
   line-height: 1.85;
   min-height: 100dvh;
@@ -546,7 +546,7 @@ strong {
   gap: 20px 40px;
 }
 
-/* 中身が1列・最大幅 720 のページ(トップ・相談・受診)では、足も同じ幅の1列にする */
+/* 中身が1列・最大幅 720 のページ(.kz-narrow)では、足も同じ幅の1列にする */
 body:has(.kz-narrow) .site-footer-inner {
   max-width: 760px;
   padding: 32px 20px;

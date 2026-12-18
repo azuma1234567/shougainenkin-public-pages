@@ -19,16 +19,14 @@ const VIDEOS = {
 export const VIDEO_NOTE = "個人の体験です。再生すると、YouTubeに接続します。";
 
 /* ページごとの動画 */
-export const PAGE_VIDEOS: Record<"about" | "checkConsult" | "kizuki", Video[]> = {
+export const PAGE_VIDEOS: Record<"about" | "kizuki", Video[]> = {
   /* /about の「運営者が話している動画」 */
   about: [VIDEOS.FY1ZFfIi1Ww, VIDEOS["oz-lND4fLCo"]],
-  /* /check の3つのチェックの結果の「相談」の枠の中(印刷には出さない) */
-  checkConsult: [VIDEOS["QgR1x-ZYFOA"]],
   /* /kizuki(アプリの紹介)の「作った人から」の下 */
   kizuki: [VIDEOS.lubJSGs24m0],
 };
 
-/* 2026-12-18 サイト刷新の4ページに出す、枠つきの動画。題名・札・説明は design/site-2026-12/ の下書きのまま
+/* 2026-12-18 サイト刷新のページに出す、枠つきの動画。題名・札・説明は design/site-2026-12/ の下書きのまま
    (題名は、YouTube の題名から【】の所を除いたもの)。 */
 export type VideoCard = Video & { label: string; text: string };
 const CHECK_VIDEO: VideoCard = {
@@ -47,6 +45,13 @@ export const VIDEO_CARDS = {
     title: "人の目が気になって足を運ぶのが重かった精神科病院",
     label: "受診を迷うときに・当事者の話",
     text: "放っておくと、どうなっていくのか。運営者が、受診するまでの話をしております。",
+  },
+  /* 3つのチェックの結果(目安をこえたときだけ。印刷には出さない) */
+  result: {
+    ...VIDEOS.lubJSGs24m0,
+    title: "自分でも思いがけないところで（親に）伝わってしまった話",
+    label: "結果を見たあとに・当事者の話",
+    text: "心療内科に行くのが重かった運営者が、足を運ぶきっかけになった話です。",
   },
   /* 障害年金の入口(/shougainenkin) */
   nenkin: {
