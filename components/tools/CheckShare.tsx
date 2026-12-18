@@ -48,10 +48,6 @@ export default function CheckShare({ kind }: { kind: CheckKind }) {
   return (
     <div className="ck-share">
       <button type="button" className="ck-share-button" aria-expanded={open} onClick={share}>
-        {/* 下書き(VResult)の「この結果をシェアする」の印 */}
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B2E27" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" />
-        </svg>
         {SHARE.button}
       </button>
       {open ? (
