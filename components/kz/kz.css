@@ -30,8 +30,8 @@
 .kz :where(strong, b) { color: inherit; }
 .kz svg { flex-shrink: 0; }
 
-/* 画面の上のはしの細い「読んだ所」の線(app/globals.css)は、記事のためのもの。ここでは出さない */
-body:has(.kz)::after { content: none; }
+/* 画面の上のはしの細い「読んだ所」の線(app/globals.css)は、記事のためのもの。記事のページ(.kz-article)のほかでは出さない */
+body:has(.kz:not(.kz-article))::after { content: none; }
 
 .kz-band { background: var(--paper-deep); }
 /* 下書きの最大幅(720)は、左右の余白を入れない幅。ここは余白をふくむ幅(760)で書く */
@@ -148,6 +148,11 @@ body:has(.kz)::after { content: none; }
 @keyframes kz-up { from { opacity: 0; transform: translateY(14px); } }
 /* 開いてすぐ見える大見出しは、うすくしない(うすいあいだは「まだ出ていない」と数えられ、表示が遅くなる)。14px 上がるだけ */
 @keyframes kz-up-h1 { from { transform: translateY(14px); } }
+
+/* 折りたたみ(details)は、印刷のときは全部開く。ふつうは components/kz/PrintOpen.tsx が開く。JavaScript が動かないときのための指定 */
+@media print {
+  .kz details::details-content { content-visibility: visible; block-size: auto; }
+}
 
 /* ---- 下の枠(アプリの案内・障害年金の案内) ---- */
 .kz-end + .kz-end { margin-top: 12px; }

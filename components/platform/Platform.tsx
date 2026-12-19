@@ -34,7 +34,8 @@ export function TopicIcon() {
 // currentPath が無いときは最後の項目を JSON-LD から落とす(item 無しの ListItem は出さない)。
 // href の無い中間項目も JSON-LD からは落とす。
 // コラム記事は lib/columns.ts の columnJsonLd が BreadcrumbList を持つので、そちらでは使わない。
-export function Breadcrumb({ items, currentPath, jsonLd = true }: { items: { href?: string; label: string }[]; currentPath?: string; jsonLd?: boolean }) {
+// separator は項目のあいだの印。記事の型(components/article)では、コラムのパンくずと同じ「＞」にする。
+export function Breadcrumb({ items, currentPath, jsonLd = true, separator = " / " }: { items: { href?: string; label: string }[]; currentPath?: string; jsonLd?: boolean; separator?: string }) {
   const jsonLdItems = items.flatMap((item, index) => {
     if (item.href) return [{ name: item.label, path: item.href }];
     if (index === items.length - 1 && currentPath) return [{ name: item.label, path: currentPath }];
@@ -45,7 +46,7 @@ export function Breadcrumb({ items, currentPath, jsonLd = true }: { items: { hre
       <nav className="p-breadcrumb" aria-label="パンくずリスト">
         {items.map((item, index) => (
           <span key={`${item.label}-${index}`}>
-            {index > 0 && " / "}
+            {index > 0 && separator}
             {item.href ? <Link href={item.href}>{item.label}</Link> : item.label}
           </span>
         ))}

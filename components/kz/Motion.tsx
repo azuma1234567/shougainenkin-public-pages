@@ -7,10 +7,11 @@
      はじめから .kz-now が付いていて、CSS だけで動く。
    - .kz-now でも、開いたときに画面の外にあったものは、印を付けなおして、画面に入ったときに動かす。
    - 「視差効果を減らす」のとき、JavaScript が動かないときは、何もしない(はじめから全部見えている)。
-   within: あとから出てくる所(チェックの質問・結果)だけを見るときの、その所の名前(CSS のセレクタ) */
+   within: あとから出てくる所(チェックの質問・結果)だけを見るときの、その所の名前(CSS のセレクタ)
+   also: 原稿から作られる部品(記事の本文の見出し・枠・表)のように、.kz-rise を書いておけない所の名前。入ったときに付ける */
 import { useEffect } from "react";
 
-export default function Motion({ within = "" }: { within?: string }) {
+export default function Motion({ within = "", also = "" }: { within?: string; also?: string }) {
   useEffect(() => {
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let first = true;
@@ -20,13 +21,13 @@ export default function Motion({ within = "" }: { within?: string }) {
           if (first) entry.target.classList.remove("kz-now");
           continue;
         }
-        if (!first) entry.target.classList.add("is-in");
+        if (!first) entry.target.classList.add("kz-rise", "is-in");
         observer.unobserve(entry.target);
       }
       first = false;
     });
-    for (const el of document.querySelectorAll(`${within} .kz-rise:not(.is-in)`)) observer.observe(el);
+    for (const el of document.querySelectorAll(`${within} .kz-rise:not(.is-in)${also ? `, ${also}` : ""}`)) observer.observe(el);
     return () => observer.disconnect();
-  }, [within]);
+  }, [within, also]);
   return null;
 }

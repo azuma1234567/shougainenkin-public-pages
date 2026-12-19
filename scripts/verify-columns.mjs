@@ -54,7 +54,7 @@ for (const a of articles) {
   for (const a of articles) {
     check(a.lead.length >= 3 && a.lead.length <= 5, a.slug);
     check(readFileSync(`content/columns/${a.slug}.ts`, "utf8") === generatedColumn(a), `${a.slug}: 生成結果に差異`);
-    const lead = documents.get(a.slug).querySelectorAll(".column-conclusion p").map(p => p.textContent);
+    const lead = documents.get(a.slug).querySelectorAll(".ar-conclusion p").map(p => p.textContent);
     check(JSON.stringify(lead) === JSON.stringify(a.lead), `${a.slug}: 結論の表示`);
   }
   finish();

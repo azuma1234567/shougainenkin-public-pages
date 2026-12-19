@@ -20,7 +20,9 @@ assert.doesNotMatch(data["hiyou-souba"].source, /[1-9][0-9０-９,，]*\s*(?:万
 assert.doesNotMatch(data.erabikata.source, /\/senmonka/, "選び方ページから掲載ページへ誘導しない");
 assert.doesNotMatch(data["fushikyu-no-ato"].source, /\[?結論が変わった実例を見る\]?\(\/jitsurei\)/, "実例案内は非リンク");
 
-const css = readFileSync(resolve(root, "app/platform.css"), "utf8");
-assert.match(css, /\.hub-content \.article-table-figure\.is-wide td[^}]+grid-template-columns/s, "意思決定表はモバイルで縦積み");
+/* 2026-12-19: 記事の表は、どのページも枠の中で横に送る(design/site-2026-12/Article.html)。前はスマホで縦積みだった */
+const css = readFileSync(resolve(root, "components/article/article.css"), "utf8");
+assert.match(css, /\.kz-article \.article-table-wrap \{[^}]*overflow-x: auto/s, "意思決定表は枠の中で横に送る");
+assert.match(css, /\.article-table-figure\.is-wide table \{[^}]*min-width/s, "3列以上の表は、つぶさずに横に送る");
 
-console.log("Verified 4 decision pages: 5 total, one next-step link each, neutral costs/selection, mobile stacked tables.");
+console.log("Verified 4 decision pages: 5 total, one next-step link each, neutral costs/selection, tables scroll inside their frame.");

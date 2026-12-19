@@ -1,0 +1,174 @@
+/* 記事のページの型(2026-12-19。design/site-2026-12/Article.html)。コラム・ハブ・よくある誤解・森田療法で共通。
+   数字(大きさ・すきま・角・線)は下書きの style のとおり。色は app/design-tokens.css。components/kz/kz.css の上に重ねる。 */
+
+.kz-article { overflow-wrap: anywhere; }
+/* 記事の見出しは長いので、文節で折り返す(できないブラウザでは、枠の幅いっぱいで折り返す) */
+.kz.kz-article :where(h1, h2, h3) { word-break: normal; word-break: auto-phrase; line-break: strict; scroll-margin-top: 1rem; }
+.kz-article :where(a):not([class]) { text-underline-offset: 3px; }
+
+/* ---- いちばん上: パンくず・h1・日付・結論・目次 ---- */
+.kz-article .ar-top { padding-top: 32px; padding-bottom: 28px; }
+.ar-top h1 { font-size: 26px; line-height: 1.5; }
+.kz-article .ar-date, .kz-article .p-page-date { margin-top: 8px; font-size: 13px; color: var(--ink-muted); }
+.kz-article .breadcrumb, .kz-article .p-breadcrumb { margin: 0 0 10px; font-size: 13px; line-height: 1.8; color: var(--ink-muted); }
+.kz-article .breadcrumb ol { display: block; margin: 0; padding: 0; list-style: none; }
+.kz-article .breadcrumb li { display: inline; }
+.kz-article .breadcrumb li + li::before { content: "＞"; margin: 0 4px; }
+/* 見た目は小さな文字のまま、押せる所だけ上下に広げて 44 以上にする */
+.kz-article :is(.breadcrumb, .p-breadcrumb) a { position: relative; display: inline; min-height: 0; color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; }
+.kz-article :is(.breadcrumb, .p-breadcrumb) a::after { content: ""; position: absolute; inset: -11px 0; }
+.ar-quote { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; font-size: 15px; color: var(--ink-muted); }
+.kz .ar-quote { margin-bottom: 8px; }
+
+.ar-conclusion { margin-top: 20px; padding: 20px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
+.kz-article .ar-conclusion h2 { font-family: var(--font-body); font-size: 14px; line-height: 1.8; color: var(--primary); }
+.ar-conclusion p { line-height: 1.8; }
+.kz-article .ar-conclusion p { margin-top: 12px; }
+.kz-article .ar-conclusion h2 + p { margin-top: 6px; font-weight: 700; }
+/* 太字の文の中の太字を、さらに太くしない */
+.kz-article :is(.ar-conclusion, .column-body, .hub-content) strong { font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .ar-conclusion.kz-rise.kz-now { animation-name: kz-up-h1; } }
+.kz-article .ar-jump { margin-top: 12px; }
+.ar-jump a { display: inline-block; padding: 8px 0; }
+
+.article-toc { margin-top: 14px; border-block: 1px solid var(--line); }
+.article-toc summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 4px; font-weight: 700; line-height: 1.8; cursor: pointer; list-style: none; }
+.article-toc summary::-webkit-details-marker { display: none; }
+.article-toc summary > span { flex: 1; min-width: 0; }
+.article-toc small { display: block; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ink-muted); }
+.article-toc .kz-chevron { transform: rotate(90deg); }
+.article-toc[open] .kz-chevron { transform: rotate(-90deg); }
+.article-toc ol { margin: 0; padding: 0 4px 16px 1.9em; list-style: decimal; }
+.article-toc li::marker { color: var(--ink-muted); font-size: 14px; }
+.article-toc li a { display: block; padding: 8px 0; line-height: 1.75; }
+
+/* ---- 本文。16px・行間 1.8・1行は全角 36 字まで。表と枠は、幅いっぱい ---- */
+.kz-article .ar-text { padding-top: 8px; padding-bottom: 36px; }
+.ar-text :is(h2, h3, h4) { color: var(--ink); }
+.kz-article .ar-text :is(p, ul, ol) { max-width: 36em; }
+.kz-article .ar-text p { margin-top: 16px; }
+.kz-article .ar-text :is(h2, h3, h4) + :is(p, ul, ol) { margin-top: 12px; }
+.kz-article .ar-text h2 { margin-top: 36px; font-size: 22px; line-height: 1.5; }
+.kz-article .ar-text h3, .kz-article .ar-text h4 { margin-top: 28px; font-family: var(--font-body); font-size: 18px; line-height: 1.6; }
+.kz-article .ar-text h4 { margin-top: 20px; margin-bottom: 0; font-size: 16px; font-weight: 700; }
+.kz-article .ar-text > :first-child > h2:first-child { margin-top: 0; padding-top: 4px; }
+.kz-article .ar-text :is(ul, ol) { margin: 14px 0 0; padding-left: 1.5em; }
+.kz-article .ar-text ul { list-style: disc; }
+.kz-article .ar-text li { margin-top: 8px; }
+.ar-text li::marker { color: var(--primary); }
+.ar-text :is(p, li, td) a:not([class]) { font-weight: 500; }
+
+/* よくある質問。開いたまま出す(文と構造化データを変えない) */
+.kz-article .ar-text .faq-question { margin: 28px 0 0; color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.kz-article .ar-text .faq-question + p { margin: 8px 0 0; line-height: 1.8; }
+
+/* 注意や大事な点の枠。左の色線は使わず、うすい緑の面で分ける */
+.kz-article :is(blockquote, .gokai-case, .gokai-ask p, .morita-safety) { margin: 16px 0 0; padding: 16px 18px; border: 0; border-radius: var(--radius); background: var(--paper-deep); font-size: 15px; line-height: 1.8; }
+.kz-article .ar-text .gokai-ask p { margin-top: 12px; max-width: none; }
+.kz-article .ar-text :is(blockquote, .gokai-case) p { max-width: none; margin-top: 8px; }
+.kz-article .ar-text :is(blockquote, .gokai-case) p:first-child { margin-top: 0; }
+
+/* ほかのページや道具へのカード */
+.kz-article .ar-text .column-inline-card { display: block; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); color: var(--primary); font-weight: 700; line-height: 1.6; text-decoration: none; }
+.kz-article .ar-text .column-inline-card:hover { border-color: var(--primary); color: var(--primary-deep); }
+.kz-article .ar-text .column-inline-card + .column-inline-card { margin-top: 8px; }
+.kz-article .mt-column-card { margin: 16px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.kz-article .mt-column-card + .mt-column-card { margin-top: 12px; }
+.mt-column-card strong { font-size: 17px; }
+.kz-article .ar-text .mt-column-card p { max-width: none; margin: 4px 0; font-size: 14px; color: var(--ink-muted); }
+.kz-article .mt-column-card a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+/* 道具のカードのすぐ下から本文が始まるとき */
+.kz-article .ar-text > .mt-column-card + :is(.column-body, .hub-content) > h2:first-child { margin-top: 32px; }
+.kz-article .ar-text .app-cta { margin: 24px 0 0; padding: 20px; border-color: var(--line); border-radius: var(--radius); }
+.kz-article .ar-text .app-cta-title { margin: 0; color: var(--ink); }
+.kz-article .ar-text .app-cta-title + p { margin-top: 6px; }
+.kz-article .ar-text .affiliate-notice { margin: 16px 0 0; }
+
+.kz-article .article-card { margin: 16px 0 0; padding: 18px 20px; border-color: var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.kz-article .article-card > :first-child { margin-top: 0; }
+.kz-article .ar-text .article-checklist { max-width: none; padding-left: 0; list-style: none; }
+.kz-article .ar-text .article-checklist li { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 1.8; }
+.kz-article .ar-text .article-checklist li:last-child { border-bottom: 0; }
+.kz-article .ar-text .article-qmemo ol { max-width: none; }
+
+/* 表。枠の中で、横に送る。2列の表は画面の幅に収まるので、送らない */
+.kz-article .article-table-figure { max-width: 100%; min-width: 0; margin: 16px 0 0; }
+.kz-article .ar-text .article-table-hint { margin: 0 0 6px; font-size: 13px; color: var(--ink-muted); }
+.kz-article .article-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); box-shadow: none; }
+.kz-article .article-table-wrap table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+.kz-article .article-table-figure.is-wide table { min-width: 520px; }
+.kz-article .article-table-wrap :is(th, td) { min-width: 7.5em; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.kz-article .article-table-wrap th { background: var(--paper-deep); color: var(--ink); font-family: inherit; font-weight: 700; letter-spacing: 0; }
+.kz-article .article-table-wrap tbody tr:last-child > * { border-bottom: 0; }
+
+/* 出典と参考リンク。小さな文字で、本文と分ける(文・リンク・確認日はそのまま) */
+.kz-article .ar-text :is(h2[data-yougo-skip], .gokai-sources h2, .references h2) { font-family: var(--font-body); font-size: 16px; }
+.kz-article .ar-text :is(h2[data-yougo-skip] ~ :is(p, ul, ol), .gokai-sources :is(p, ul), .references :is(ul, p)) { max-width: none; font-size: 13px; line-height: 1.7; color: var(--ink-muted); }
+.kz-article .references h2 { margin-top: 28px; }
+.kz-article .references ul { padding-left: 1.5em; }
+.kz-article .references li { padding-left: 0; }
+.kz-article .references li::before { content: none; }
+
+/* ---- 緑の帯: 次に読む・2つの枠 ---- */
+.kz-article .ar-next { padding-top: 32px; padding-bottom: 48px; }
+.ar-next > * + * { margin-top: 28px; }
+.kz-article .ar-next :is(section, .hub-gokai-head) > h2 { font-size: 20px; line-height: 1.5; }
+.kz .ar-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.ar-rows .kz-row { padding: 14px 16px; }
+.ar-rows .kz-row small { font-size: 12px; }
+.ar-next > .ar-boxes { margin-top: 20px; }
+.kz-article .ar-parent { margin-top: 20px; font-size: 15px; }
+.ar-parent a { font-weight: 700; }
+.kz-article .column-theme-block { margin-top: 28px; padding: 0; border: 0; background: none; }
+.kz-article .column-theme-title { margin: 0 0 8px; font-size: 14px; }
+.kz-article .column-theme-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.kz-article :is(.column-theme-links, .hub-sibling-links) a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); color: var(--primary); font-size: 15px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+.kz-article :is(.column-theme-links, .hub-sibling-links) a:hover { border-color: var(--primary); }
+.kz-article .hub-sibling-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; border: 0; }
+.kz-article .hub-gokai-head { align-items: center; }
+.kz-article .hub-gokai { display: block; margin-top: 28px; padding: 0; border: 0; }
+.kz-article .hub-gokai .p-more { display: inline-flex; align-items: center; min-height: 44px; }
+.kz-article .hub-gokai-list { gap: 8px; margin-top: 12px; }
+.kz-article .hub-gokai-card { padding: 14px 16px; border-color: var(--line); }
+.kz-article .hub-gokai-card:hover { border-color: var(--primary); }
+.kz-article .sr-find-link { margin-top: 20px; font-size: 16px; }
+
+/* ---- 印刷 ----
+   折りたたみは全部開く(components/kz/PrintOpen.tsx)。緑の帯の枠は、紙では使わないので出さない */
+@media print {
+  .kz-article { background: none; font-size: 14px; line-height: 1.65; }
+  .kz-article .kz-box { max-width: none; }
+  .kz-article .ar-text :is(p, ul, ol) { max-width: none; }
+  .kz-article .ar-text p { margin-top: 10px; }
+  .kz-article .ar-text li { margin-top: 3px; }
+  .kz-article .ar-text h2 { margin-top: 24px; font-size: 18px; }
+  .kz-article .ar-text h3 { margin-top: 16px; font-size: 15px; }
+  .kz-article .article-table-wrap table { font-size: 12.5px; }
+  .kz-article .article-toc li a { padding: 1px 0; }
+  .kz-article .article-toc summary { min-height: 0; padding: 8px 4px; }
+  .kz-article .ar-next { padding-top: 8px; padding-bottom: 8px; }
+  .ar-boxes { display: none; }
+  .kz-article :is(h2, h3) { break-after: avoid; }
+  .kz-article :is(.article-table-figure, blockquote, .gokai-case) { break-inside: avoid; }
+  .kz-article .article-table-wrap { overflow: visible; }
+}
+
+/* 角形2号封筒の見本(components/EnvelopeSample.tsx)。縦横の比は角形2号と同じ 240:332。 */
+.ar-text .envelope-sample { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; gap: 16px; margin: 16px 0 0; padding: 16px 12px; border-radius: var(--radius); background: var(--paper-deep); }
+.ar-text .envelope-sample p { margin: 0; line-height: 1.4; }
+.ar-text .envelope-label { font-size: 13px; font-weight: 700; text-align: center; color: var(--ink); }
+.ar-text .envelope-paper { position: relative; container-type: inline-size; aspect-ratio: 240 / 332; margin-top: 8px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper-card); font-size: 13px; overflow-wrap: normal; }
+/* 幅320pxの端末では紙が小さいので、そこだけ文字を縮める。375px以上は13px */
+.ar-text .envelope-paper p { font-size: clamp(11px, 9cqw, 13px); }
+.ar-text .envelope-zip { white-space: nowrap; }
+.ar-text .envelope-address, .ar-text .envelope-name, .ar-text .envelope-stamp { writing-mode: vertical-rl; white-space: nowrap; }
+.ar-text .envelope-paper > .envelope-zip { position: absolute; top: 5%; right: 6%; }
+.ar-text .envelope-paper > .envelope-address { position: absolute; top: 18%; right: 9%; }
+.ar-text .envelope-paper > .envelope-name { position: absolute; top: 18%; left: 50%; transform: translateX(-50%); font-size: clamp(14px, 10.4cqw, 17px); font-weight: 700; }
+/* 朱書きの赤。飾りではなく「赤い字で書く」ことを示すので、意味色の --danger を使う */
+.ar-text .envelope-stamp { position: absolute; left: 7%; bottom: 5%; padding: 6px 3px; border: 1px solid var(--danger); color: var(--danger); font-weight: 700; }
+.ar-text .envelope-back::before { content: ""; display: block; height: 11%; border-bottom: 1px solid var(--line-strong); background: var(--paper-deep); }
+.ar-text .envelope-sender { position: absolute; left: 7%; bottom: 5%; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 8px; }
+.ar-text .envelope-sender .envelope-zip { grid-column: 1 / -1; }
+.ar-text .envelope-sender .envelope-address { order: 2; }
+.ar-text .envelope-sender .envelope-name { order: 1; align-self: end; font-size: 15px; font-weight: 700; }

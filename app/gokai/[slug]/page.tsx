@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
-import GokaiBody from "@/components/platform/GokaiBody";
+import { GokaiNext, GokaiSection } from "@/components/platform/GokaiBody";
+import ArticleToc from "@/components/ArticleToc";
+import { headingId } from "@/components/MarkdownArticle";
+import { ArticleEnd, ArticlePage, rise } from "@/components/article/ArticleParts";
 import { GOKAI, GOKAI_UPDATED } from "@/data/gokai";
 import { GOKAI_BODIES, GOKAI_BODIES_UPDATED } from "@/data/gokai-bodies";
 import { gokaiCardBySlug } from "@/lib/gokai";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { NENKIN_CRUMB } from "@/lib/entrance";
-import CheckFootBox from "@/components/CheckFootBox";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -60,23 +62,28 @@ export default async function GokaiDetailPage({ params }: Props) {
       ...(faqs.length > 0 ? [{ "@type": "FAQPage", mainEntity: faqs }] : []),
     ],
   };
+  /* 原稿の節の順は、結論 → … → よくある質問 → 次に読む → 出典。「次に読む」だけを、いちばん下の緑の帯へ送る */
+  const truth = body.sections.find((section) => section.heading === "結論");
+  const next = body.sections.find((section) => section.heading === "次に読む");
+  const rest = body.sections.filter((section) => section !== truth && section !== next);
   return (
-    <div className="platform gokai-detail-page">
+    <ArticlePage className="gokai-detail">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <header className="p-page-hero gokai-detail-hero">
-        <div className="p-container gokai-reading-width">
-          <Breadcrumb items={[NENKIN_CRUMB, { href: "/gokai", label: "よくある誤解" }, { label: card.category }]} currentPath={`/gokai/${card.slug}`} />
-          <span className="p-label">よくある誤解</span>
-          <p className="gokai-detail-quote">{card.misconception}</p>
-          <h1>{body.title}</h1>
-          <PageDate updated={GOKAI_BODIES_UPDATED} checked={body.checkedOn} />
-        </div>
-      </header>
-      <article className="p-container gokai-reading-width gokai-detail">
-        <GokaiBody body={body} />
-        <Link className="gokai-back" href="/gokai">よくある誤解の一覧へ戻る</Link>
-        <CheckFootBox />
-      </article>
-    </div>
+      <div className="kz-box ar-top">
+        <Breadcrumb items={[NENKIN_CRUMB, { href: "/gokai", label: "よくある誤解" }, { label: card.category }]} currentPath={`/gokai/${card.slug}`} separator=" ＞ " />
+        <p className="ar-quote"><span className="kz-tag">よくある誤解</span><span>{card.misconception}</span></p>
+        <h1 {...rise(0, true)}>{body.title}</h1>
+        <PageDate updated={GOKAI_BODIES_UPDATED} checked={body.checkedOn} />
+        {truth ? <GokaiSection section={truth} /> : null}
+        <ArticleToc headings={rest.map(({ heading }) => ({ id: headingId(heading), text: heading }))} />
+      </div>
+      <div className="kz-box ar-text">
+        {rest.map((section) => <GokaiSection key={section.heading} section={section} />)}
+      </div>
+      <ArticleEnd>
+        {next ? <GokaiNext section={next} /> : null}
+        <p className="ar-parent"><Link className="gokai-back" href="/gokai">よくある誤解の一覧へ戻る</Link></p>
+      </ArticleEnd>
+    </ArticlePage>
   );
 }

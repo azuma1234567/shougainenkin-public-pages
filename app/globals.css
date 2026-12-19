@@ -47,54 +47,13 @@
   --font-platform-heading: var(--font-display);
 }
 
-/* 記事本文は変えず、目次直後に棚割り上の親ハブを示す。 */
-.column-theme-block {
-  margin: 18px 0 28px;
-  padding: 16px 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--paper);
-}
-
-.column-theme-title {
-  margin: 0 0 10px;
-  color: var(--ink-muted);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.column-theme-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.column-theme-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 11px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: #fff;
-  color: var(--primary);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.4;
-  text-decoration: none;
-}
-
+/* 記事が属するテーマの中の「主テーマ」(components/ColumnThemeBlock.tsx)。枠は components/article/article.css */
 .column-theme-primary {
   color: var(--ink-muted);
   font-size: 13px;
   font-weight: 600;
 }
 
-@media (max-width: 480px) {
-  .column-theme-block { padding: 14px; }
-  .column-theme-links { display: grid; }
-  .column-theme-links a { border-radius: var(--radius); }
-}
 
 * {
   box-sizing: border-box;
@@ -910,50 +869,6 @@ body:has(.kz-narrow) .footer-about-text { margin-top: 6px; }
   color: var(--text-muted);
 }
 
-/* ---- 記事の目次 ---- */
-
-.article-toc {
-  background-color: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  padding: 0.9rem 1.2rem;
-  margin: 1.5rem 0 2rem;
-}
-
-.article-toc summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--green-dark);
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-}
-
-.article-toc summary::-webkit-details-marker {
-  display: none;
-}
-
-.article-toc summary::before {
-  content: "▸";
-  color: var(--green);
-}
-
-.article-toc[open] summary::before {
-  content: "▾";
-}
-
-.article-toc ol {
-  margin: 0.6rem 0 0.2rem;
-  padding-left: 1.5rem;
-}
-
-.article-toc li {
-  margin: 0.4rem 0;
-  font-size: 17px;
-}
-
 /* ---- コラム ---- */
 
 .column-list {
@@ -1044,61 +959,7 @@ body:has(.kz-narrow) .footer-about-text { margin-top: 6px; }
   margin: 0.5rem auto 0;
 }
 
-.references ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.references li {
-  margin: 0.5rem 0;
-  padding-left: 1.4rem;
-  position: relative;
-}
-
-.references li::before {
-  content: "→";
-  position: absolute;
-  left: 0;
-  color: var(--green);
-}
-
-.references .small-note {
-  margin-top: 0.75rem;
-}
-
-.related-columns ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.related-columns li {
-  background-color: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-sm);
-  padding: 0.8rem 1.1rem;
-  margin: 0.6rem 0;
-}
-
-.related-columns a {
-  font-weight: 700;
-}
-
 /* ---- トピッククラスタ(柱ページ)の導線 ---- */
-
-/* 記事末尾に置く、親テーマへの1行の導線。柱ページが公開されるまで出ない。 */
-.cluster-parent {
-  margin: 2.25rem 0 0;
-  padding: 0.85rem 1.1rem;
-  background-color: var(--green-softer);
-  border-left: 3px solid var(--green);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 17px;
-  line-height: 1.85;
-}
-
-.cluster-parent a {
-  font-weight: 700;
-}
 
 /* コラム一覧「テーマから探す」の中身(.guide-index-group の内側)。 */
 .cluster-lead {

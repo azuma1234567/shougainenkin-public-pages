@@ -1,17 +1,18 @@
-import MarkdownArticle from "@/components/MarkdownArticle";
+import ArticleToc from "@/components/ArticleToc";
+import MarkdownArticle, { articleHeadings } from "@/components/MarkdownArticle";
+import { ArticleEnd, ArticlePage, Conclusion, NextRows, rise } from "@/components/article/ArticleParts";
 import { DouguCards } from "@/components/platform/DouguCard";
-import { PLACEMENTS, visiblePlacements } from "@/data/dougu";
+import { PLACEMENTS } from "@/data/dougu";
 import HubGokai from "@/components/platform/HubGokai";
 import Link from "next/link";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
-import { getHubContent, hubBody } from "@/lib/hub-content";
+import { getHubContent, hubParts } from "@/lib/hub-content";
 import { hubJsonLd } from "@/lib/hub-jsonld";
 import { hubColumnSlugs, type HubDefinition, HUBS } from "@/lib/hubs";
 import { COLUMNS, type Column } from "@/lib/columns";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { SHOW_LISTINGS } from "@/lib/ads";
 import { NENKIN_CRUMB } from "@/lib/entrance";
-import CheckFootBox from "@/components/CheckFootBox";
 
 /* 「社労士を探す」への導線を末尾に出すハブ(docs/claude-code-sharoushi-list-2026-09-16-instructions.md §4-3)。
    SHOW_LISTINGS が true のときだけ。本文の途中には入れない。これ以外のハブ・47記事には置かない。 */
@@ -86,27 +87,36 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
      そのあとに hub の relatedSlugs を足す(2026-09-08)。重複は1枚、存在しない slug と未公開の記事は出さない。
      1ハブの上限は8枚(超える分は relatedSlugs の後ろから落とす)。 */
   const themeColumns = relatedColumnsOfHub(hub);
-  return <div className={`platform hub-landing${hub.kind === "erabu" ? " hub-erabu" : ""}`}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    <header className="p-page-hero"><div className="p-container hub-reading-width"><Breadcrumb items={crumbs} currentPath={hub.path} jsonLd={false} /><h1>{content.title}</h1><PageDate updated={content.dateModified} /></div></header>
-    <article className="p-container hub-reading-width hub-content" {...(hub.kind === "erabu" ? { "data-yougo-skip": "" } : {})}>
-      {/* 道具カードは本文の前に置く。ハブ本文(data/hubs/*.json)は触らない。 */}
-      {visiblePlacements(PLACEMENTS.hubs[hub.path]).length ? <DouguCards placements={PLACEMENTS.hubs[hub.path]} variant="hub" /> : null}
-      <MarkdownArticle
-        source={hubBody(content.source)}
-        appCtaSlug={`hub-${hub.path.split("/").filter(Boolean).join("-")}`}
-        faqAccordion
-      />
-      {hub.kind !== "erabu" ? <HubGokai hubPath={hub.path} /> : null}
-      {siblingLinks[hub.path]?.length ? <nav className="hub-sibling-links" aria-label="関連する病名ハブ">
-        {siblingLinks[hub.path].map((path) => <Link key={path} href={path}>{siblingLabels[path] ?? HUBS.find((item) => item.path === path)?.shortLabel ?? path} →</Link>)}
-      </nav> : null}
-      {themeColumns.length > 0 ? <section className="related-columns hub-theme-columns">
-        <h2>このテーマの記事</h2>
-        <ul>{themeColumns.map((column) => <li key={column.slug}><Link href={`/columns/${column.slug}`}>{column.title}</Link></li>)}</ul>
-      </section> : null}
-      {SHOW_LISTINGS && SHAROUSHI_LINK_HUBS.has(hub.path) ? <p className="sr-find-link">相談先を探す → <Link href="/sharoushi">社労士を探す</Link></p> : null}
-      <CheckFootBox />
-    </article>
-  </div>;
+  /* 原稿のはじめの「リード(直答)」は、緑の線の枠「この記事の結論」に入れる(文はそのまま) */
+  const { lead, body } = hubParts(content.source);
+  const appCtaSlug = `hub-${hub.path.split("/").filter(Boolean).join("-")}`;
+  const siblings = siblingLinks[hub.path] ?? [];
+  return (
+    <ArticlePage className="hub-landing" skipYougo={hub.kind === "erabu"}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <div className="kz-box ar-top">
+        <Breadcrumb items={crumbs} currentPath={hub.path} jsonLd={false} separator=" ＞ " />
+        <h1 {...rise(0, true)}>{content.title}</h1>
+        <PageDate updated={content.dateModified} />
+        <Conclusion><MarkdownArticle source={lead} appCtaSlug={appCtaSlug} faqAccordion /></Conclusion>
+        <ArticleToc headings={articleHeadings(body, { faqAccordion: true })} />
+      </div>
+      <div className="kz-box ar-text">
+        {/* 道具カードは本文の前に置く。ハブ本文(data/hubs/*.json)は触らない。 */}
+        <DouguCards placements={PLACEMENTS.hubs[hub.path]} variant="hub" />
+        <div className="hub-content"><MarkdownArticle source={body} appCtaSlug={appCtaSlug} faqAccordion /></div>
+      </div>
+      <ArticleEnd>
+        {themeColumns.length > 0 ? <section className="hub-theme-columns">
+          <h2>このテーマの記事</h2>
+          <NextRows rows={themeColumns.map((column) => ({ href: `/columns/${column.slug}`, title: column.title, note: column.category }))} />
+        </section> : null}
+        {hub.kind !== "erabu" ? <HubGokai hubPath={hub.path} /> : null}
+        {siblings.length ? <nav className="hub-sibling-links" aria-label="関連する病名ハブ">
+          {siblings.map((path) => <Link key={path} href={path}>{siblingLabels[path] ?? HUBS.find((item) => item.path === path)?.shortLabel ?? path} →</Link>)}
+        </nav> : null}
+        {SHOW_LISTINGS && SHAROUSHI_LINK_HUBS.has(hub.path) ? <p className="sr-find-link">相談先を探す → <Link href="/sharoushi">社労士を探す</Link></p> : null}
+      </ArticleEnd>
+    </ArticlePage>
+  );
 }

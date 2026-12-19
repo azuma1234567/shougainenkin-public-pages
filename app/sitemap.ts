@@ -5,7 +5,7 @@ import { PUBLISHED_CONTENT_HUBS } from "@/lib/hubs";
 import { GOKAI } from "@/data/gokai";
 import { GOKAI_BODIES_UPDATED } from "@/data/gokai-bodies";
 import { HUB_CONTENT } from "@/lib/hub-content";
-import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
+import { articleSitemapDate, SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
 import { SHOW_LISTINGS } from "@/lib/ads";
 import { PREFECTURES_47 } from "@/data/sharoushi/prefectures";
 import { latestUpdated, OFFICES, officesForPref } from "@/lib/sharoushi";
@@ -18,7 +18,8 @@ import { MORITA_ARTICLES, moritaPath } from "@/lib/morita";
 /* 日付の出どころが無いまま new Date(undefined) にすると Invalid Date になり、
    ビルドが「/sitemap.xml の prerender に失敗」とだけ言って理由が分からない。ここで落とす。 */
 function dateFor(path: string): string {
-  const date = HUB_CONTENT[path]?.dateModified ?? SITEMAP_STATIC_DATES[path];
+  const hub = HUB_CONTENT[path];
+  const date = hub ? articleSitemapDate(hub.dateModified) : SITEMAP_STATIC_DATES[path];
   if (!date) throw new Error(`sitemap: ${path} の lastModified が無い。lib/sitemap-static-dates.ts に足すこと`);
   return date;
 }
@@ -77,18 +78,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const columnPages: MetadataRoute.Sitemap = COLUMNS_BY_DATE.map((column) => ({
     url: `${SITE_URL}/columns/${column.slug}`,
-    lastModified: new Date(column.dateModified),
+    lastModified: new Date(articleSitemapDate(column.dateModified)),
   }));
 
   const gokaiPages: MetadataRoute.Sitemap = GOKAI.map((card) => ({
     url: `${SITE_URL}/gokai/${card.slug}`,
-    lastModified: new Date(GOKAI_BODIES_UPDATED),
+    lastModified: new Date(articleSitemapDate(GOKAI_BODIES_UPDATED)),
   }));
 
   const existing = new Set(staticPages.map((item) => item.url));
   const hubPages: MetadataRoute.Sitemap = PUBLISHED_CONTENT_HUBS
     .filter((hub) => !existing.has(`${SITE_URL}${hub.path}`))
-    .map((hub) => ({ url: `${SITE_URL}${hub.path}`, lastModified: new Date(HUB_CONTENT[hub.path].dateModified) }));
+    .map((hub) => ({ url: `${SITE_URL}${hub.path}`, lastModified: new Date(dateFor(hub.path)) }));
   /* 社労士を探す(docs/claude-code-sharoushi-list-2026-09-16-instructions.md §4-4)。SHOW_LISTINGS が true のときだけ。
      lastmod は事務所が updatedAt、都道府県は配下の最大、一覧は全体の最大(0件なら checkedOn)。 */
   const sharoushiPages: MetadataRoute.Sitemap = SHOW_LISTINGS
@@ -99,6 +100,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
   /* 森田療法の区画(docs/claude-code-morita-2026-10-06-instructions.md §7)。ハブも記事も lib/morita.ts の dateModified。 */
-  const moritaPages: MetadataRoute.Sitemap = MORITA_ARTICLES.map((a) => ({ url: `${SITE_URL}${moritaPath(a)}`, lastModified: new Date(a.dateModified) }));
+  const moritaPages: MetadataRoute.Sitemap = MORITA_ARTICLES.map((a) => ({ url: `${SITE_URL}${moritaPath(a)}`, lastModified: new Date(articleSitemapDate(a.dateModified)) }));
   return [...staticPages, ...hubPages, ...gokaiPages, ...columnPages, ...moritaPages, ...sharoushiPages];
 }

@@ -1,13 +1,15 @@
-/* 森田療法の区画(/morita/)。columns.css を読み込んだ上での差分だけ(docs/claude-code-morita-2026-10-06-instructions.md §1)。
-   色は app/design-tokens.css のトークン。意味の色(--warn)は左罫線にだけ使う。 */
-.morita-safety { margin: 0 0 24px; padding: 14px 18px; border-left: 4px solid var(--warn); border-radius: 0 var(--radius) var(--radius) 0; background: var(--paper-card); font-size: 17px; line-height: 1.85; }
-.morita-safety p { margin: 0.35em 0; }
-.morita-safety-title { font-weight: 700; color: var(--platform-heading); }
-.morita-safety a { color: var(--primary-deep); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.morita-cards { display: grid; gap: 14px; margin: 1.2em 0 1.6em; padding: 0; list-style: none; }
-.morita-cards li { margin: 0; }
+/* 森田療法の区画(/morita/)だけの部品。記事の型は components/article/article.css(2026-12-19)。 */
+.kz-article .morita-safety { margin-top: 14px; }
+.kz-article .morita-safety p { margin-top: 4px; }
+.kz-article .morita-safety-title { margin-top: 0; font-weight: 700; }
+.morita-safety a { white-space: nowrap; }
+.kz-article .ar-text .morita-cards { display: grid; gap: 8px; max-width: none; margin-top: 16px; padding: 0; list-style: none; }
+.kz-article .ar-text .morita-cards li { margin: 0; }
 .morita-cards .hub-card { height: 100%; }
+.kz-article .morita-cards .hub-card p { max-width: none; margin: 0; }
+.kz-article .morita-cards .hub-card h3 { margin: 0; }
 /* 症状別 4 枚(2026-10-06 に shintai を追加)。2 列 × 2 段 */
-@media (min-width: 640px) { .morita-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.morita-author { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 15px; line-height: 1.85; }
-.morita-author p { margin: 0.5em 0; }
+@media (min-width: 640px) { .kz-article .ar-text .morita-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.morita-author { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 14px; }
+.kz-article .ar-text .morita-author p { max-width: none; margin-top: 4px; }
+.morita-author a { display: inline-block; padding: 8px 0; }

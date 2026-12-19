@@ -104,10 +104,12 @@ function inlineContent(text: string, keyPrefix = "inline"): ReactNode[] {
 //
 // 記号(:「」、— など)は落とし、英数字・ひらがな・カタカナ・漢字だけを残す。
 // カタカナの長音符(ー)は語の一部なので残す。
-function headingId(text: string): string {
-  return text
-    .replace(/\*\*(.+?)\*\*/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+function plainText(text: string): string {
+  return text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
+export function headingId(text: string): string {
+  return plainText(text)
     .replace(
       /[^0-9A-Za-zぁ-ゖァ-ヺー一-鿿ｦ-ﾟ\s-]/g,
       "",
@@ -130,13 +132,7 @@ function isTableDivider(line: string): boolean {
   return cells.length > 1 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
 }
 
-export default function MarkdownArticle({
-  source,
-  appCtaSlug,
-  faqAccordion = false,
-  columnStyle = false,
-  leadNotice,
-}: {
+type ArticleProps = {
   source: string;
   appCtaSlug: string;
   faqAccordion?: boolean;
@@ -144,9 +140,31 @@ export default function MarkdownArticle({
   // リード(本文の最初のブロック)の直後に差し込む注記。
   // アフィリエイト広告の表示に使う。景表法が求める「目立つ位置」がここ。
   leadNotice?: ReactNode;
-}) {
+};
+
+/* 目次(components/ArticleToc.tsx)に出す、本文の h2 */
+export type ArticleHeading = { id: string; text: string };
+
+/* 原稿の h2 を、本文と同じ id で取り出す。目次をはじめから HTML に入れるために、本文とは別に先に呼ぶ。
+   id の付け方は本文と1つの所(buildArticle)で決めているので、ずれない。 */
+export function articleHeadings(source: string, style: Pick<ArticleProps, "faqAccordion" | "columnStyle"> = {}): ArticleHeading[] {
+  return buildArticle({ source, appCtaSlug: "", ...style }).headings;
+}
+
+export default function MarkdownArticle(props: ArticleProps) {
+  return buildArticle(props).node;
+}
+
+function buildArticle({
+  source,
+  appCtaSlug,
+  faqAccordion = false,
+  columnStyle = false,
+  leadNotice,
+}: ArticleProps): { node: ReactElement; headings: ArticleHeading[] } {
   const lines = source.replace(/\r\n/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
+  const headings: ArticleHeading[] = [];
   const cardStack: { start: number; variant?: string }[] = [];
   let index = 0;
   // 出典ブロックは用語辞典の自動リンク対象外にするため、見出しの位置を覚えておく。
@@ -286,7 +304,7 @@ export default function MarkdownArticle({
 
       // 3列以上の表はスマホで横スクロールが必要になる。切れていることが
       // 分からないため、注記を添えたうえでスクロール領域をキーボード操作可能にする。
-      // コラムの2列の表は画面の幅に収まるので(app/columns/columns.css)、スクロール領域にしない。
+      // コラムの2列の表は画面の幅に収まるので(components/article/article.css)、スクロール領域にしない。
       const isWide = headers.length >= 3;
       const scrollRegion = isWide || !columnStyle
         ? { role: "region", "aria-label": "表(横にスクロールできます)", tabIndex: 0 }
@@ -349,8 +367,10 @@ export default function MarkdownArticle({
     if (line.startsWith("## ")) {
       const text = line.slice(3);
       if (text.startsWith("出典")) sourcesHeadingIndex = blocks.length;
+      const id = uniqueHeadingId(text, `heading-${index}`);
+      headings.push({ id, text: plainText(text) });
       blocks.push(
-        <h2 key={`h2-${index}`} id={uniqueHeadingId(text, `heading-${index}`)}>
+        <h2 key={`h2-${index}`} id={id}>
           {inlineContent(text)}
         </h2>,
       );
@@ -448,9 +468,9 @@ export default function MarkdownArticle({
     if (sourcesHeadingIndex >= 1) sourcesHeadingIndex += 1;
   }
 
-  if (sourcesHeadingIndex < 0) return <>{blocks}</>;
+  if (sourcesHeadingIndex < 0) return { node: <>{blocks}</>, headings };
   // 出典見出し以降のブロックに印を付け、用語辞典の自動リンクを走らせない。
-  return (
+  const node = (
     <>
       {blocks.map((block, blockIndex) =>
         blockIndex >= sourcesHeadingIndex && isValidElement(block)
@@ -461,4 +481,5 @@ export default function MarkdownArticle({
       )}
     </>
   );
+  return { node, headings };
 }

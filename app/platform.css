@@ -18,9 +18,7 @@
   --platform-faint: var(--ink-faint);
   --platform-border: var(--line);
   --platform-border-soft: var(--line);
-  /* 2026-10-06 デザインシステム第2段 候補 6: 未定義のまま参照されていた 4 つを定義(docs/design-system.md §3)。
-     それまで .hub-content の h2/h3・FAQ の summary は宣言が無効で本文色を継承し、引用は左罫も地も付かず、
-     .hub-sibling-links a も本文色だった。 */
+  /* 2026-10-06 に定義した別名(docs/design-system.md §3) */
   --platform-navy: var(--platform-heading);
   --platform-blue: var(--primary);
   --platform-blue-soft: var(--paper-deep);
@@ -57,18 +55,6 @@
 .hub-decision-next p { margin: 0; color: var(--primary-wash); }
 
 .hub-reading-width { max-width: 900px; }
-.hub-content { padding-block: 48px 72px; }
-.hub-content h2 { margin: 56px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--line-strong); color: var(--platform-navy); font-size: var(--text-h1); }
-.hub-content h3 { margin: 32px 0 12px; color: var(--platform-navy); font-size: 19px; }
-.hub-content p, .hub-content li { color: var(--platform-text); line-height: 1.85; }
-.hub-content p + p, .hub-content ul + p, .hub-content ol + p { margin-top: 18px; }
-.hub-content ul, .hub-content ol { margin: 16px 0 20px; padding-left: 1.5em; }
-.hub-content blockquote { margin: 24px 0; padding: 18px 20px; border-left: 4px solid var(--platform-blue); background: var(--platform-blue-soft); }
-.hub-content .article-table-figure { margin: 24px 0; }
-/* 2026-10-13 候補 12: 開閉(details)をやめた。見た目は globals.css の .faq-question(1 系統)に任せる */
-.hub-faq-item { margin: 0; }
-.hub-sibling-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--platform-border); }
-.hub-sibling-links a { display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; color: var(--platform-blue); font-weight: 700; text-decoration: none; }
 
 /* /suuji: 公的統計を、本文と同じ空色系トークンで読むための専用レイアウト。 */
 .suuji-hero { background: var(--platform-bg); }
@@ -136,26 +122,6 @@
 .suuji-sources ul { padding-left: 1.3em; }
 .suuji-sources li { margin-top: 10px; color: var(--platform-subtle); font-size: 15px; line-height: 1.85; }
 @media (max-width: 600px) {
-  .hub-content { padding-block: 32px 56px; }
-  .hub-content h2 { margin-top: 44px; }
-  .hub-content .article-table-figure.is-wide .article-table-hint { display: none; }
-  .hub-content .article-table-figure.is-wide .article-table-wrap { overflow: visible; }
-  .hub-content .article-table-figure.is-wide table, .hub-content .article-table-figure.is-wide thead, .hub-content .article-table-figure.is-wide tbody, .hub-content .article-table-figure.is-wide tr, .hub-content .article-table-figure.is-wide th, .hub-content .article-table-figure.is-wide td { display: block; width: 100%; min-width: 0; }
-  .hub-content .article-table-figure.is-wide thead { display: none; }
-  .hub-content .article-table-figure.is-wide tr { margin: 12px 0; border: 1px solid var(--platform-border); border-radius: var(--radius); overflow: hidden; }
-  .hub-content .article-table-figure.is-wide td { display: grid; grid-template-columns: minmax(92px, 34%) 1fr; gap: 12px; border-right: 0; }
-  .hub-content .article-table-figure.is-wide td::before { color: var(--platform-meta); font-size: 13px; font-weight: 700; content: attr(data-label); }
-  .hub-content .article-table-figure.is-epilepsy-scale .article-table-wrap { overflow: visible; }
-  .hub-content .article-table-figure.is-epilepsy-scale table,
-  .hub-content .article-table-figure.is-epilepsy-scale thead,
-  .hub-content .article-table-figure.is-epilepsy-scale tbody,
-  .hub-content .article-table-figure.is-epilepsy-scale tr,
-  .hub-content .article-table-figure.is-epilepsy-scale th,
-  .hub-content .article-table-figure.is-epilepsy-scale td { display: block; width: 100%; min-width: 0; }
-  .hub-content .article-table-figure.is-epilepsy-scale thead { display: none; }
-  .hub-content .article-table-figure.is-epilepsy-scale tr { margin: 12px 0; border: 1px solid var(--platform-border); border-radius: var(--radius); overflow: hidden; }
-  .hub-content .article-table-figure.is-epilepsy-scale td { border-right: 0; }
-  .hub-content .article-table-figure.is-epilepsy-scale td::before { display: block; margin-bottom: 4px; color: var(--platform-meta); font-size: 13px; font-weight: 700; content: attr(data-label); }
   .suuji-content { padding-block: 4px 52px; }
   .suuji-section { padding-block: 32px; }
   .suuji-stat-grid { grid-template-columns: 1fr; }
@@ -588,7 +554,7 @@
 }
 
 /* よくある誤解 */
-.gokai-hero, .gokai-detail-hero { padding-block: 38px 32px; }
+.gokai-hero { padding-block: 38px 32px; }
 .gokai-content { display: grid; gap: 24px; padding-block: 38px 72px; }
 .gokai-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px; border: 1px solid var(--platform-border); border-radius: var(--radius); background: #fff; }
 .gokai-filters a { min-height: 38px; display: inline-flex; align-items: center; padding: 7px 15px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--platform-link); font-size: 13px; text-decoration: none; }
@@ -604,29 +570,9 @@
 .gokai-card p { color: var(--platform-muted); font-size: 13px; line-height: 1.85; }
 .gokai-card p b, .hub-gokai-card b { display: inline-flex; margin-right: 8px; padding: 2px 7px; border-radius: 5px; background: var(--paper-deep); color: var(--platform-link); font-size: 13px; font-weight: 700; vertical-align: 1px; }
 .gokai-empty { padding: 28px; border-radius: var(--radius); background: var(--platform-band); color: var(--platform-muted); text-align: center; }
-.gokai-reading-width { max-width: 760px; }
-.gokai-detail-hero .p-label { display: inline-flex; width: fit-content; margin-top: 24px; }
-.gokai-detail-hero h1 { margin-top: 10px; font-size: var(--text-h1); line-height: 1.4; }
-.gokai-detail { display: grid; gap: 26px; padding-block: 42px 72px; color: var(--platform-text); }
-.gokai-detail h2 { color: var(--platform-heading); font-size: 15px; }
-.gokai-detail p { margin-top: 10px; font-size: 15px; line-height: 1.85; }
-.gokai-truth { padding: 24px 26px; border-left: 4px solid var(--platform-primary); border-radius: 0 var(--radius) var(--radius) 0; background: var(--platform-band); }
-.gokai-truth h2 { color: var(--platform-link); }
-.gokai-truth p { color: var(--platform-heading); font-size: 17px; line-height: 1.85; }
-.gokai-block { padding-top: 22px; border-top: 1px solid var(--platform-border); }
-.gokai-check ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
-.gokai-check li { font-size: 15px; line-height: 1.85; }
-.gokai-ask p { padding: 12px 14px; border-left: 3px solid var(--platform-primary, var(--platform-primary)); background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; margin: 0; }
-.gokai-figure p { margin: 0; }
-.gokai-next { display: grid; gap: 9px; padding-top: 22px; border-top: 1px solid var(--platform-border); }
-.gokai-next a, .gokai-back { color: var(--platform-link); font-size: 13px; font-weight: 700; }
-.gokai-sources { padding-top: 22px; border-top: 1px solid var(--platform-border); }
-.gokai-sources ul { margin-top: 9px; padding-left: 1.2em; }
-.gokai-sources li { margin-top: 6px; color: var(--platform-meta); font-size: 13px; line-height: 1.85; }
 
 /* 各ハブの「よくある誤解」欄 */
 .hub-gokai { display: grid; gap: 14px; margin-top: 48px; }
-.hub-content .hub-gokai { padding-top: 34px; border-top: 1px solid var(--platform-border); }
 .hub-gokai-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .hub-gokai-head h2 { color: var(--platform-heading); font-size: 19px; }
 .hub-gokai-list { display: grid; gap: 10px; }
@@ -641,9 +587,6 @@
   .gokai-filters a { min-height: 42px; padding-inline: 14px; }
   .gokai-grid { grid-template-columns: 1fr; }
   .gokai-card { padding: 19px 18px; }
-  .gokai-detail { padding-block: 32px 56px; }
-  .gokai-truth { padding: 19px 18px; }
-  .gokai-truth p { font-size: 17px; }
   .hub-gokai-card { padding: 16px 15px; }
 }
 

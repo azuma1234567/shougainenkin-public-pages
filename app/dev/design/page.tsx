@@ -14,7 +14,8 @@ import { gokaiCardBySlug } from "@/lib/gokai";
 import { SAIKETSU_CASES } from "@/lib/saiketsu";
 import { pageMetadata } from "@/lib/seo";
 import shinsatsuSource, { lead as shinsatsuLead } from "@/content/columns/shinsatsu-mae-memo";
-import "@/app/columns/columns.css";
+import { articleHeadings } from "@/components/MarkdownArticle";
+import { ArticlePage, Conclusion, NextRows } from "@/components/article/ArticleParts";
 
 /* 部品の見本ページ(docs/design-system.md §2-4、docs/design-system-2026-10-06-instructions.md §3-2)。
    いまの CSS がどう見えるかを、実データで 1 か所に並べる。公開ページではないので noindex・sitemap 外
@@ -86,7 +87,7 @@ export default function DesignSamplePage() {
         @media (min-width: 640px) { .ds-grid-2 { grid-template-columns: 1fr 1fr; } }
       `}</style>
 
-      <article className="column-article ds-page">
+      <ArticlePage className="ds-page"><div className="kz-box ar-text">
         <Breadcrumb current="部品の見本" showColumns={false} />
         <h1>部品の見本(デザインシステム 第1段)</h1>
         <p className="meta-line">運営者向け。noindex。docs/design-system.md の §2-4 と対応。描かれているのは本番と同じクラス・同じ CSS。</p>
@@ -113,25 +114,18 @@ export default function DesignSamplePage() {
         </ul>
 
         <h2 className="ds-h">結論の箱(lead) — {column.title.split(/\s*—\s*/)[0]}</h2>
-        <Note>記事の冒頭。地 --paper-deep、角丸 12px。実物は content/columns の lead(実在の記事 {COLUMN_SLUG})。</Note>
-        <section className="column-conclusion" aria-labelledby="ds-conclusion-heading">
-          <h2 id="ds-conclusion-heading">この記事の結論</h2>
-          {shinsatsuLead.map((line, index) => <p key={index}>{line}</p>)}
-        </section>
+        <Note>記事の冒頭。緑の線 2px・地は白・角 8px。実物は content/columns の lead(実在の記事 {COLUMN_SLUG})。</Note>
+        <Conclusion>{shinsatsuLead.map((line, index) => <p key={index}>{line}</p>)}</Conclusion>
 
         <h2 className="ds-h">次に読む 1 本</h2>
-        <Note>結論の箱の直後に 1 行。hover で矢印が 4px 右へ動くのは第2段。</Note>
+        <Note>記事のいちばん下の緑の帯に、行のリンクで出す(2026-12-19)。</Note>
         {next && (
-          <p className="column-next">
-            <span className="column-next-label">次に読む</span>
-            <span aria-hidden="true"> → </span>
-            <Link href={`/columns/${next.slug}`}>{next.title.split(/\s*—\s*/)[0]}</Link>
-          </p>
+          <NextRows rows={[{ href: `/columns/${next.slug}`, title: next.title.split(/\s*—\s*/)[0], note: next.category }]} />
         )}
 
         <h2 className="ds-h">目次(ArticleToc)</h2>
-        <Note>article の h2 から自動生成。このページでは見本の見出しが並ぶ。</Note>
-        <ArticleToc />
+        <Note>本文の h2 から自動で作る。はじめは閉じている。見本は実在の記事 {COLUMN_SLUG} の見出し。</Note>
+        <ArticleToc headings={articleHeadings(shinsatsuSource, { columnStyle: true })} />
 
         <h2 className="ds-h">表(横スクロール)</h2>
         <Note>見出し行の地 --paper-deep(現行 --green-pale)。数字の右寄せ・tabular は第2段。</Note>
@@ -191,7 +185,7 @@ export default function DesignSamplePage() {
         <div className="column-body">
           <div className="gokai-case"><p><CaseLead lead={caseBlock.lead} caseId={caseBlock.caseId} /> — {caseBlock.text.replace(/\*\*/g, "")}</p></div>
         </div>
-      </article>
+      </div></ArticlePage>
 
       <div className="platform ds-page">
         <div className="p-container">

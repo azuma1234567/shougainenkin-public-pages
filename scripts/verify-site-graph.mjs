@@ -186,7 +186,7 @@ const isContent = (url) => /^\/(byoki|joukyou|nayami|okane|erabu)\/|^\/gokai\/|^
       }
     }
     const shown = page.root.querySelectorAll(".breadcrumb li, .p-breadcrumb span")
-      .map((el) => el.textContent.replace(/^\s*\/\s*/, "").trim()).filter(Boolean);
+      .map((el) => el.textContent.replace(/^\s*[/＞]\s*/, "").trim()).filter(Boolean);
     const ld = lists[0].itemListElement.map((entry) => entry.name);
     if (shown.length > 0) check(JSON.stringify(shown) === JSON.stringify(ld), `${url}: 表示 ${shown.join(">")} ≠ JSON-LD ${ld.join(">")}`);
   }
@@ -305,7 +305,7 @@ await browser.close();
 
 /* ---------- 11. 「次に読む」の送り先 ---------- */
 {
-  /* docs/site-audit-2026-10-05.md §5-2。コラム 57 本の結論の箱の直後に「次に読む → 記事」が 1 本あり、
+  /* docs/site-audit-2026-10-05.md §5-2。コラム 57 本に「次に読む」が 1 本あり(2026-12-19 から、記事の下の緑の帯の先頭)、
      送り先が sitemap にある別のコラムを指していること。 */
   const { check, finish } = failures(11, "「次に読む 1 本」が全コラムにあり、実在する別のコラムを指す");
   let ok = 0, total = 0;

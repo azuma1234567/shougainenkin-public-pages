@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { getColumn, parentPillar, relatedColumns } from "@/lib/columns";
+import { NextRows } from "@/components/article/ArticleParts";
+import ColumnThemeBlock from "@/components/ColumnThemeBlock";
+import { getColumn, parentPillar, relatedColumns, type Column } from "@/lib/columns";
 import { siblingSlugs } from "@/lib/hubs";
 import { SHORUI_URLS } from "@/data/shorui";
 
@@ -69,64 +71,59 @@ export const COLUMN_SOURCE_LINKS: Reference[] = [
   { label: "障害厚生年金を受けられるとき", href: SHORUI_URLS.kouseiSeikyuu },
 ].sort((a, b) => b.label.length - a.label.length);
 
-// 記事末尾に置く「参考リンク」「このテーマの全体像」「あわせて読みたい」。
-export default function ColumnFooter({
-  currentSlug,
-  relatedSlugs,
-  references = [NENKIN_REFERENCES.seido],
-}: {
-  currentSlug: string;
-  relatedSlugs?: string[];
-  references?: Reference[];
-}) {
+// 本文の出典のあとに置く「参考リンク」。
+export function ColumnReferences({ references }: { references: Reference[] }) {
+  if (references.length === 0) return null;
+  return (
+    <section className="references">
+      <h2>参考リンク</h2>
+      <ul>
+        {references.map((reference) => (
+          <li key={reference.href}>
+            <a href={reference.href} target="_blank" rel="noopener">
+              {reference.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="small-note">
+        制度の正式な情報・最新の様式は、日本年金機構のホームページおよび
+        年金事務所でご確認ください。
+      </p>
+    </section>
+  );
+}
+
+/* 「次に読む」の表示名。title の「 — 」以降(副題)は落として 1 行に収める(app/columns/page.tsx の shortTitle と同じ規則)。 */
+const shortTitle = (title: string) => title.split(/\s*—\s*/)[0];
+
+const columnRow = (c: Column, title = c.title) => ({ href: `/columns/${c.slug}`, title, note: c.category });
+
+/* 記事末尾の緑の帯に置く「次に読む」「特に関係が近い記事」「あわせて読みたい」「この記事が属するテーマ」。
+   次に読む 1 本(docs/site-audit-2026-10-05.md §2・§5-2)は、記事ごとに lib/columns.ts の nextSlug で手で選び、無ければ relatedSlugs の先頭。
+   2026-12-19 までは結論のすぐ下の 1 行だった(検査は .column-next の中のリンクが 1 本であることを見る)。
+   すぐ上に出した記事は、下の一覧でくり返さない。 */
+export function ColumnNext({ column, relatedSlugs }: { column: Column; relatedSlugs: string[] }) {
+  const nextSlug = column.nextSlug ?? relatedSlugs[0];
+  const siblings = siblingSlugs(column.slug).filter((slug) => slug !== nextSlug).map(getColumn);
+  const shown = new Set([nextSlug, ...siblings.map((c) => c.slug)]);
   // 記事ごとに手で選んだ relatedSlugs を先頭に、足りない分を同じクラスタの記事で補う。
-  const others = relatedColumns(currentSlug, relatedSlugs);
+  const others = relatedColumns(column.slug, relatedSlugs).filter((c) => !shown.has(c.slug));
   // 親(柱)ページへの導線。柱ページが未公開の間はnullで、何も表示しない。
-  const pillar = parentPillar(getColumn(currentSlug));
-  const siblings = siblingSlugs(currentSlug).map(getColumn);
+  const pillar = parentPillar(column);
   return (
     <>
-      {references.length > 0 && (
-        <section className="references">
-          <h2>参考リンク</h2>
-          <ul>
-            {references.map((reference) => (
-              <li key={reference.href}>
-                <a href={reference.href} target="_blank" rel="noopener">
-                  {reference.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="small-note">
-            制度の正式な情報・最新の様式は、日本年金機構のホームページおよび
-            年金事務所でご確認ください。
-          </p>
-        </section>
-      )}
+      {nextSlug && <section className="column-next"><h2>次に読む</h2><NextRows rows={[columnRow(getColumn(nextSlug), shortTitle(getColumn(nextSlug).title))]} /></section>}
+      {siblings.length > 0 && <section><h2>特に関係が近い記事</h2><NextRows rows={siblings.map((c) => columnRow(c))} /></section>}
+      {others.length > 0 && <section><h2>あわせて読みたい</h2><NextRows rows={others.map((c) => columnRow(c))} /></section>}
+      <ColumnThemeBlock column={column} />
       {pillar && (
-        <p className="cluster-parent">
+        <p className="ar-parent">
           このテーマの全体像は「
           <Link href={pillar.pillarPath}>{pillar.label}</Link>
           」にまとめています。
         </p>
       )}
-      {siblings.length > 0 && (
-        <section className="related-columns column-siblings">
-          <h2>特に関係が近い記事</h2>
-          <ul>{siblings.map((column) => <li key={column.slug}><Link href={`/columns/${column.slug}`}>{column.title}</Link></li>)}</ul>
-        </section>
-      )}
-      <section className="related-columns">
-        <h2>あわせて読みたい</h2>
-        <ul>
-          {others.map((c) => (
-            <li key={c.slug}>
-              <Link href={`/columns/${c.slug}`}>{c.title}</Link>
-            </li>
-          ))}
-        </ul>
-      </section>
     </>
   );
 }

@@ -110,10 +110,12 @@ export function verifyBodyHtml(html, slug) {
   assert.deepEqual(faq.mainEntity, body.sections.flatMap(section => section.blocks).filter(block => block.type === "faq").map(block => ({
     "@type": "Question", name: block.q, acceptedAnswer: { "@type": "Answer", text: block.a },
   })));
-  const sections = dom.querySelectorAll("article.gokai-detail > section");
+  /* 2026-12-19: 「次に読む」の節だけ、出典のあと(いちばん下の緑の帯)へ送る。ほかは原稿の順のまま */
+  const order = [...body.sections.filter(section => section.heading !== "次に読む"), ...body.sections.filter(section => section.heading === "次に読む")];
+  const sections = dom.querySelectorAll("article.gokai-detail section");
   assert.ok(sections.map(section => section.textContent).join("").replace(/\s/g, "").length >= 1500, `${slug}: 表示本文1,500字以上`);
-  assert.deepEqual(sections.map(section => section.querySelector("h2").textContent), body.sections.map(section => section.heading), `${slug}: 原稿の節順序`);
-  body.sections.forEach((section, index) => {
+  assert.deepEqual(sections.map(section => section.querySelector("h2").textContent), order.map(section => section.heading), `${slug}: 節の順序`);
+  order.forEach((section, index) => {
     const rendered = sections[index];
     if (["出典", "同じ状況の人が、どうなったか"].includes(section.heading)) assert.ok(rendered.hasAttribute("data-yougo-skip"));
     const expected = section.blocks.map(block => {

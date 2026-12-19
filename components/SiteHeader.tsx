@@ -18,6 +18,8 @@ const KOKORO_PATHS = ["/check", "/soudan", "/kizuki", "/about", "/support", "/pr
 
 /* 中身が1列・最大幅 720 のページ。広い画面でも、頭は2段・最大幅 720 のまま */
 const NARROW_PATHS = ["/", "/soudan", "/check", "/check/stress", "/check/utsu", "/check/fuan", "/about", "/kizuki", NENKIN_PATH];
+/* 記事のページ(コラム・病気別などのハブ・よくある誤解・森田療法)も同じ。components/article/ArticleParts.tsx の型 */
+const ARTICLE_PATH = /^\/(?:(?:columns|byoki|nayami|joukyou|okane|erabu|jukyuugo|gokai)\/[^/]+|morita(?:\/.*)?)$/;
 
 export function headerKind(pathname: string): HeaderKind {
   if (pathname === "/") return "kokoro";
@@ -54,7 +56,7 @@ export default function SiteHeader() {
   const pathname = usePathname() ?? "/";
   const kind = headerKind(pathname);
   const header = HEADERS[kind];
-  const narrow = NARROW_PATHS.includes(pathname);
+  const narrow = NARROW_PATHS.includes(pathname) || ARTICLE_PATH.test(pathname);
   /* せまい幅では「SOS、辛くて」と「今すぐ相談する」の間で折り返す */
   const sos = (
     <Link className="site-sos" href={SOS_HREF}>

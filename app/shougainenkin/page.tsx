@@ -128,7 +128,7 @@ export default function Page() {
 
       <section id="bridge">
         <div className="kz-box nk-bridge">
-          <EndBox title="いまの状態を、数字で確かめる" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" />
+          <EndBox title="いまの状態を、数字に落とし込む" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" />
           <PageDate updated={SITEMAP_STATIC_DATES[NENKIN_PATH]} />
         </div>
       </section>

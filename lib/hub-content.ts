@@ -130,6 +130,13 @@ export function hubBody(source: string): string {
   return source.replace(/^## リード\(直答\)\n+/, "");
 }
 
+/* 画面では、はじめの「リード(直答)」の段落(最初の ## の前まで)を結論の枠に、残りを本文に分けて出す。文は変えない */
+export function hubParts(source: string): { lead: string; body: string } {
+  const text = hubBody(source);
+  const at = text.search(/^## /m);
+  return at < 0 ? { lead: text, body: "" } : { lead: text.slice(0, at), body: text.slice(at) };
+}
+
 export function getHubContent(path: string): HubContent | null {
   const item = HUB_CONTENT[path];
   if (!item) return null;
