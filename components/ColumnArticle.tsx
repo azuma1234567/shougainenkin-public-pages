@@ -55,7 +55,9 @@ export default function ColumnArticle({
             {formatDate(column.dateModified)}
           </time>
         </p>
-        {column.lead && <Conclusion>{column.lead.map((line, index) => <p key={index}>{line}</p>)}</Conclusion>}
+        {column.lead && (
+          <Conclusion count={column.lead.length - 1} first={<p>{column.lead[0]}</p>} more={column.lead.slice(1).map((line, index) => <p key={index}>{line}</p>)} />
+        )}
         {column.jumpLink && (
           /* 素の <a href="#…"> ではなく next/link を使う(理由は components/ArticleToc.tsx) */
           <p className="ar-jump"><Link href={`#${column.jumpLink.hash}`}>{column.jumpLink.label}</Link></p>

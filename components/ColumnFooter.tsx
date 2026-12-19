@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NextRows } from "@/components/article/ArticleParts";
+import { NextRead, NextRows } from "@/components/article/ArticleParts";
 import ColumnThemeBlock from "@/components/ColumnThemeBlock";
 import { getColumn, parentPillar, relatedColumns, type Column } from "@/lib/columns";
 import { siblingSlugs } from "@/lib/hubs";
@@ -97,7 +97,7 @@ export function ColumnReferences({ references }: { references: Reference[] }) {
 /* 「次に読む」の表示名。title の「 — 」以降(副題)は落として 1 行に収める(app/columns/page.tsx の shortTitle と同じ規則)。 */
 const shortTitle = (title: string) => title.split(/\s*—\s*/)[0];
 
-const columnRow = (c: Column, title = c.title) => ({ href: `/columns/${c.slug}`, title, note: c.category });
+const columnRow = (c: Column) => ({ href: `/columns/${c.slug}`, title: c.title, note: c.category });
 
 /* 記事末尾の緑の帯に置く「次に読む」「特に関係が近い記事」「あわせて読みたい」「この記事が属するテーマ」。
    次に読む 1 本(docs/site-audit-2026-10-05.md §2・§5-2)は、記事ごとに lib/columns.ts の nextSlug で手で選び、無ければ relatedSlugs の先頭。
@@ -113,7 +113,7 @@ export function ColumnNext({ column, relatedSlugs }: { column: Column; relatedSl
   const pillar = parentPillar(column);
   return (
     <>
-      {nextSlug && <section className="column-next"><h2>次に読む</h2><NextRows rows={[columnRow(getColumn(nextSlug), shortTitle(getColumn(nextSlug).title))]} /></section>}
+      {nextSlug && <NextRead className="column-next" rows={[{ href: `/columns/${nextSlug}`, title: shortTitle(getColumn(nextSlug).title) }]} />}
       {siblings.length > 0 && <section><h2>特に関係が近い記事</h2><NextRows rows={siblings.map((c) => columnRow(c))} /></section>}
       {others.length > 0 && <section><h2>あわせて読みたい</h2><NextRows rows={others.map((c) => columnRow(c))} /></section>}
       <ColumnThemeBlock column={column} />

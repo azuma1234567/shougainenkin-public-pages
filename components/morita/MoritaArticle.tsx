@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import ArticleToc from "@/components/ArticleToc";
 import Breadcrumb from "@/components/Breadcrumb";
 import MarkdownArticle, { articleHeadings } from "@/components/MarkdownArticle";
-import { ArticleEnd, ArticlePage, Conclusion, NextRows, rise } from "@/components/article/ArticleParts";
+import { ArticleEnd, ArticlePage, Conclusion, NextRead, rise } from "@/components/article/ArticleParts";
 import MoritaSafetyNote from "@/components/morita/MoritaSafetyNote";
 import { formatDate } from "@/lib/columns";
 import { getMoritaArticle, moritaJsonLd, moritaPath, moritaShortTitle, type MoritaArticleMeta } from "@/lib/morita";
@@ -12,7 +12,7 @@ import { TOP_ROOT } from "@/lib/entrance";
 
 /* 森田療法の記事(ColumnArticle の森田版。docs/claude-code-morita-2026-10-06-instructions.md §5)。
    使わないもの: ColumnFooter(年金の参考リンク)・DouguCards・AppCta・AdLabel・ColumnThemeBlock・社労士導線。
-   いちばん下の2つの枠(次のステップ・セルフチェック)は、どの記事にも同じものを出す(2026-12-19 の指示)。
+   いちばん下の枠は、セルフチェックだけを出す。年金へ進む「次のステップ」は出さない(2026-12-19 の指示。2026-10-06 の決まりのとおり)。
    参照した資料名や URL の一覧は出さない(内部記録 docs/morita-2026-10-06/sources-internal.md のみ)。 */
 export default function MoritaArticle({
   article,
@@ -58,7 +58,7 @@ export default function MoritaArticle({
           公開日: <time dateTime={article.datePublished}>{formatDate(article.datePublished)}</time>
           {" "}/ 最終確認日: <time dateTime={article.dateModified}>{formatDate(article.dateModified)}</time>
         </p>
-        <Conclusion>{lead.map((line, index) => <p key={index}>{line}</p>)}</Conclusion>
+        <Conclusion count={lead.length - 1} first={<p>{lead[0]}</p>} more={lead.slice(1).map((line, index) => <p key={index}>{line}</p>)} />
         <MoritaSafetyNote />
         <ArticleToc headings={headings} />
       </div>
@@ -77,13 +77,8 @@ export default function MoritaArticle({
         </aside>
       </div>
 
-      <ArticleEnd>
-        {related.length > 0 && (
-          <section>
-            <h2>次に読む</h2>
-            <NextRows rows={related.map((a) => ({ href: moritaPath(a), title: moritaShortTitle(a) }))} />
-          </section>
-        )}
+      <ArticleEnd nenkin={false}>
+        <NextRead rows={related.map((a) => ({ href: moritaPath(a), title: moritaShortTitle(a) }))} />
       </ArticleEnd>
     </ArticlePage>
   );

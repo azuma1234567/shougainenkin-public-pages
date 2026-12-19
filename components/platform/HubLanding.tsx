@@ -89,6 +89,7 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
   const themeColumns = relatedColumnsOfHub(hub);
   /* 原稿のはじめの「リード(直答)」は、緑の線の枠「この記事の結論」に入れる(文はそのまま) */
   const { lead, body } = hubParts(content.source);
+  const [leadFirst, ...leadMore] = lead.split(/\n\s*\n/).map((block) => block.trim()).filter((block) => block && block !== "---");
   const appCtaSlug = `hub-${hub.path.split("/").filter(Boolean).join("-")}`;
   const siblings = siblingLinks[hub.path] ?? [];
   return (
@@ -98,7 +99,7 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
         <Breadcrumb items={crumbs} currentPath={hub.path} jsonLd={false} separator=" ＞ " />
         <h1 {...rise(0, true)}>{content.title}</h1>
         <PageDate updated={content.dateModified} />
-        <Conclusion><MarkdownArticle source={lead} appCtaSlug={appCtaSlug} faqAccordion /></Conclusion>
+        <Conclusion count={leadMore.length} first={<MarkdownArticle source={leadFirst} appCtaSlug={appCtaSlug} faqAccordion />} more={<MarkdownArticle source={leadMore.join("\n\n")} appCtaSlug={appCtaSlug} faqAccordion />} />
         <ArticleToc headings={articleHeadings(body, { faqAccordion: true })} />
       </div>
       <div className="kz-box ar-text">

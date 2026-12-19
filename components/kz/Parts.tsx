@@ -70,6 +70,16 @@ export function RowLink({ href, mark, title, note, external = false, i = 0, now 
   return external ? <a href={href} rel="noopener" {...props}>{body}</a> : <Link href={href} {...props}>{body}</Link>;
 }
 
+/* 折りたたみ(押すと開く行)。中の文は、はじめから HTML に入っている。印刷のときは全部開く(components/kz/PrintOpen.tsx) */
+export function Fold({ title, note, children, open = false, className = "", id }: { title: ReactNode; note?: ReactNode; children: ReactNode; open?: boolean; className?: string; id?: string }) {
+  return (
+    <details className={`kz-fold ${className}`.trim()} open={open || undefined} id={id}>
+      <summary><span>{title}{note ? <small>{note}</small> : null}</span><Chevron /></summary>
+      <div className="kz-fold-body">{children}</div>
+    </details>
+  );
+}
+
 /* 下の枠(アプリの案内・障害年金の案内)。checkLink は、押された数だけを数える印(lib/check-track.ts) */
 export function EndBox({ title, text, href, go, plain = false, i = 0, now = false, checkLink }: { title: string; text: string; href: string; go: string; plain?: boolean; i?: number; now?: boolean; checkLink?: string }) {
   const motion = rise(i, now);

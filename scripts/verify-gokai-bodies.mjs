@@ -112,6 +112,8 @@ export function verifyBodyHtml(html, slug) {
   })));
   /* 2026-12-19: 「次に読む」の節だけ、出典のあと(いちばん下の緑の帯)へ送る。ほかは原稿の順のまま */
   const order = [...body.sections.filter(section => section.heading !== "次に読む"), ...body.sections.filter(section => section.heading === "次に読む")];
+  /* 段階Aの追記: 結論の2つ目からは折りたたみ、「次に読む」の1本目は大きな枠。新しく足した「結論のつづき（あと○つ）」と「読む」のボタンだけを外して、原稿とくらべる */
+  for (const part of dom.querySelectorAll("article.gokai-detail .ar-conclusion summary, article.gokai-detail .ar-nextbox .kz-button")) part.remove();
   const sections = dom.querySelectorAll("article.gokai-detail section");
   assert.ok(sections.map(section => section.textContent).join("").replace(/\s/g, "").length >= 1500, `${slug}: 表示本文1,500字以上`);
   assert.deepEqual(sections.map(section => section.querySelector("h2").textContent), order.map(section => section.heading), `${slug}: 節の順序`);
@@ -123,7 +125,7 @@ export function verifyBodyHtml(html, slug) {
       if (block.type === "link") return isPublishedInternalPath(block.href) ? `${section.heading !== "次に読む" ? "→ " : ""}${block.label}` : "";
       return blockText(block);
     }).join("");
-    const actual = rendered.childNodes.slice(1).map(node => node.textContent).join("");
+    const actual = rendered.textContent.slice(rendered.querySelector("h2").textContent.length);
     assert.equal(actual.replace(/\s/g, ""), stripBold(expected).replace(/\s/g, ""), `${slug}/${section.heading}: 表示本文の全字一致（空白・記法除く）`);
     for (const block of section.blocks.filter(block => block.type === "case")) {
       const item = SAIKETSU_CASES.find(item => item.id === block.caseId);

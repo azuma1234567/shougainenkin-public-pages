@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
-import { EndBox, RowLink, rise } from "@/components/kz/Parts";
+import Link from "next/link";
+import { EndBox, Fold, RowLink, rise } from "@/components/kz/Parts";
+import ArticleBar from "@/components/article/ArticleBar";
 import Motion from "@/components/kz/Motion";
 import PrintOpen from "@/components/kz/PrintOpen";
 import "./article.css";
 
-/* 記事のページの型(2026-12-19。design/site-2026-12/Article.html)。
+/* 記事のページの型(2026-12-19。design/site-2026-12/Article.html と、ArticleFull.html の「結論のつづき」「次に読む」の枠・下の帯)。
    コラム・病気別などのハブ・よくある誤解・森田療法の記事が、同じ部品で同じ順に並べる。
-   上から: パンくず → h1 → 日付 → 結論 → 目次 → 本文(よくある質問・出典まで) → 緑の帯(次に読む・2つの枠)。
+   上から: パンくず → h1 → 日付 → 結論 → 目次 → 本文(よくある質問・出典まで) → 緑の帯(次に読む・枠) → 下に貼りつく帯。
    記事の文は、ここには書かない。 */
 
 /* 本文の中で、画面に入ったときに動かす所。枠・表・見出しだけで、文の段落は動かさない */
@@ -20,19 +22,27 @@ export function ArticlePage({ children, className = "", skipYougo = false }: { c
   return (
     <article className={`kz kz-narrow kz-article ${className}`.trim()} {...(skipYougo ? { "data-yougo-skip": "" } : {})}>
       {children}
+      <ArticleBar />
       <Motion also={MOVING} />
       <PrintOpen />
     </article>
   );
 }
 
-/* 緑の線の枠「この記事の結論」。開いたときに見えている所なので、うすくはせず、上がるだけ(表示を遅くしない) */
-export function Conclusion({ children }: { children: ReactNode }) {
+/* 結論の2つ目から。折りたたむだけで、文は全部 HTML に入っている */
+export function ConclusionMore({ count, children }: { count: number; children: ReactNode }) {
+  return count > 0 ? <Fold title={`結論のつづき（あと${count}つ）`}>{children}</Fold> : null;
+}
+
+/* 緑の線の枠「この記事の結論」。はじめの1つ(first)だけを出し、のこり(more)は折りたたむ。
+   開いたときに見えている所なので、うすくはせず、上がるだけ(表示を遅くしない) */
+export function Conclusion({ first, more, count }: { first: ReactNode; more?: ReactNode; count: number }) {
   const motion = rise(1, true);
   return (
     <section className={`ar-conclusion ${motion.className}`} style={motion.style} aria-labelledby="ar-conclusion-heading">
       <h2 id="ar-conclusion-heading">この記事の結論</h2>
-      {children}
+      {first}
+      <ConclusionMore count={count}>{more}</ConclusionMore>
     </section>
   );
 }
@@ -48,15 +58,33 @@ export function NextRows({ rows }: { rows: NextRow[] }) {
   );
 }
 
-/* 緑の帯。次に読む記事のあとに、どの記事にも同じ2つの枠を出す */
-export function ArticleEnd({ children }: { children?: ReactNode }) {
+/* 「次に読む」。はじめの1本を、緑の線の大きな枠とボタンで出す。2本目から(誤解・森田療法)は、その下に行で出す */
+export function NextRead({ rows, className, headingId }: { rows: NextRow[]; className?: string; headingId?: string }) {
+  const [first, ...others] = rows;
+  if (!first) return null;
+  const motion = rise();
+  return (
+    <section className={className}>
+      <div className={`ar-nextbox ${motion.className}`} style={motion.style} data-yougo-skip="">
+        <h2 className="kz-h2-plain" id={headingId}>次に読む</h2>
+        <p id="ar-next-title">{first.title}</p>
+        <Link className="kz-button" href={first.href} aria-labelledby="ar-next-title ar-next-go"><span id="ar-next-go">読む</span></Link>
+      </div>
+      {others.length > 0 ? <NextRows rows={others} /> : null}
+    </section>
+  );
+}
+
+/* 緑の帯。次に読む記事のあとに、どの記事にも同じ枠を出す。
+   nenkin={false}: 年金へ進む「次のステップ」を出さない(森田療法の区画。2026-10-06 の決まり) */
+export function ArticleEnd({ children, nenkin = true }: { children?: ReactNode; nenkin?: boolean }) {
   return (
     <div className="kz-band">
       <div className="kz-box ar-next">
         {children}
         <div className="ar-boxes" data-yougo-skip="">
-          <EndBox title="次のステップ" text="今現在、自分は申請のどの段階にいるか確かめてみましょう。" href="/shinsei" go="申請の流れを見る" />
-          <EndBox title="いまの状態を、数字に落とし込む" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" i={1} />
+          {nenkin ? <EndBox title="次のステップ" text="今現在、自分は申請のどの段階にいるか確かめてみましょう。" href="/shinsei" go="申請の流れを見る" /> : null}
+          <EndBox title="いまの状態を、数字に落とし込む" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" i={nenkin ? 1 : 0} />
         </div>
       </div>
     </div>

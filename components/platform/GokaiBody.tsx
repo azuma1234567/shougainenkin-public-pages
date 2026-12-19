@@ -3,7 +3,7 @@ import type { GokaiBlock, GokaiBody as Body } from "@/data/gokai-bodies";
 import { isPublishedInternalPath } from "@/lib/gokai";
 import CaseLead from "@/components/platform/CaseLead";
 import { headingId } from "@/components/MarkdownArticle";
-import { NextRows } from "@/components/article/ArticleParts";
+import { ConclusionMore, NextRead } from "@/components/article/ArticleParts";
 
 // 原稿の文字列は保持し、承認された **太字** だけを要素へ変換する。
 function Inline({ text }: { text: string }) {
@@ -37,13 +37,16 @@ export function GokaiSection({ section }: { section: Body["sections"][number] })
     <section className={sectionClasses[section.heading]}
       data-yougo-skip={section.heading === "出典" || section.heading === "同じ状況の人が、どうなったか" ? true : undefined}>
       <h2 id={headingId(section.heading)}>{section.heading}</h2>
-      {section.blocks.map((block, i) => <Block key={i} block={block} arrow />)}
+      {section.heading === "結論" ? <>
+        <Block block={section.blocks[0]} arrow />
+        <ConclusionMore count={section.blocks.length - 1}>{section.blocks.slice(1).map((block, i) => <Block key={i} block={block} arrow />)}</ConclusionMore>
+      </> : section.blocks.map((block, i) => <Block key={i} block={block} arrow />)}
     </section>
   );
 }
 
-/* 「次に読む」の節は、緑の帯の中に、行のリンクで出す */
+/* 「次に読む」の節は、緑の帯の中に出す。1本目は大きな枠、のこりは行のリンク */
 export function GokaiNext({ section }: { section: Body["sections"][number] }) {
   const rows = section.blocks.flatMap((block) => block.type === "link" && isPublishedInternalPath(block.href) ? [{ href: block.href, title: block.label }] : []);
-  return <section><h2 id={headingId(section.heading)}>{section.heading}</h2><NextRows rows={rows} /></section>;
+  return <NextRead rows={rows} headingId={headingId(section.heading)} />;
 }

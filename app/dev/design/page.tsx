@@ -15,7 +15,7 @@ import { SAIKETSU_CASES } from "@/lib/saiketsu";
 import { pageMetadata } from "@/lib/seo";
 import shinsatsuSource, { lead as shinsatsuLead } from "@/content/columns/shinsatsu-mae-memo";
 import { articleHeadings } from "@/components/MarkdownArticle";
-import { ArticlePage, Conclusion, NextRows } from "@/components/article/ArticleParts";
+import { ArticlePage, Conclusion, NextRead } from "@/components/article/ArticleParts";
 
 /* 部品の見本ページ(docs/design-system.md §2-4、docs/design-system-2026-10-06-instructions.md §3-2)。
    いまの CSS がどう見えるかを、実データで 1 か所に並べる。公開ページではないので noindex・sitemap 外
@@ -115,12 +115,12 @@ export default function DesignSamplePage() {
 
         <h2 className="ds-h">結論の箱(lead) — {column.title.split(/\s*—\s*/)[0]}</h2>
         <Note>記事の冒頭。緑の線 2px・地は白・角 8px。実物は content/columns の lead(実在の記事 {COLUMN_SLUG})。</Note>
-        <Conclusion>{shinsatsuLead.map((line, index) => <p key={index}>{line}</p>)}</Conclusion>
+        <Conclusion count={shinsatsuLead.length - 1} first={<p>{shinsatsuLead[0]}</p>} more={shinsatsuLead.slice(1).map((line, index) => <p key={index}>{line}</p>)} />
 
         <h2 className="ds-h">次に読む 1 本</h2>
         <Note>記事のいちばん下の緑の帯に、行のリンクで出す(2026-12-19)。</Note>
         {next && (
-          <NextRows rows={[{ href: `/columns/${next.slug}`, title: next.title.split(/\s*—\s*/)[0], note: next.category }]} />
+          <NextRead rows={[{ href: `/columns/${next.slug}`, title: next.title.split(/\s*—\s*/)[0] }]} />
         )}
 
         <h2 className="ds-h">目次(ArticleToc)</h2>

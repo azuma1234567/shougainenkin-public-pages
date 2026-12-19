@@ -28,17 +28,18 @@
 /* 太字の文の中の太字を、さらに太くしない */
 .kz-article :is(.ar-conclusion, .column-body, .hub-content) strong { font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) { .ar-conclusion.kz-rise.kz-now { animation-name: kz-up-h1; } }
+/* 結論のつづき(折りたたみ)。下の線は、枠の線があるので出さない */
+.ar-conclusion .kz-fold { margin-top: 12px; border-bottom: 0; }
+.ar-conclusion .kz-fold > summary { padding: 10px 0; }
+.ar-conclusion .kz-fold[open] > summary { padding-bottom: 4px; }
+.ar-conclusion .kz-fold:not([open]) { margin-bottom: -10px; }
+.ar-conclusion .kz-fold-body { padding: 0; }
+.kz-article .ar-conclusion .kz-fold-body > p:first-child { margin-top: 0; }
 .kz-article .ar-jump { margin-top: 12px; }
 .ar-jump a { display: inline-block; padding: 8px 0; }
 
-.article-toc { margin-top: 14px; border-block: 1px solid var(--line); }
-.article-toc summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 4px; font-weight: 700; line-height: 1.8; cursor: pointer; list-style: none; }
-.article-toc summary::-webkit-details-marker { display: none; }
-.article-toc summary > span { flex: 1; min-width: 0; }
-.article-toc small { display: block; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ink-muted); }
-.article-toc .kz-chevron { transform: rotate(90deg); }
-.article-toc[open] .kz-chevron { transform: rotate(-90deg); }
-.article-toc ol { margin: 0; padding: 0 4px 16px 1.9em; list-style: decimal; }
+.article-toc { margin-top: 14px; scroll-margin-top: 8px; }
+.article-toc ol { margin: 0; padding: 0 0 0 1.9em; list-style: decimal; }
 .article-toc li::marker { color: var(--ink-muted); font-size: 14px; }
 .article-toc li a { display: block; padding: 8px 0; line-height: 1.75; }
 
@@ -113,6 +114,11 @@
 /* ---- 緑の帯: 次に読む・2つの枠 ---- */
 .kz-article .ar-next { padding-top: 32px; padding-bottom: 48px; }
 .ar-next > * + * { margin-top: 28px; }
+/* 「次に読む」の大きな枠 */
+.ar-nextbox { padding: 20px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
+.kz-article .ar-nextbox h2 { font-size: 14px; line-height: 1.8; color: var(--primary); }
+.kz .ar-nextbox p { margin: 4px 0 14px; font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.5; word-break: auto-phrase; }
+.kz .ar-nextbox + .ar-rows { margin-top: 8px; }
 .kz-article .ar-next :is(section, .hub-gokai-head) > h2 { font-size: 20px; line-height: 1.5; }
 .kz .ar-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .ar-rows .kz-row { padding: 14px 16px; }
@@ -134,6 +140,14 @@
 .kz-article .hub-gokai-card:hover { border-color: var(--primary); }
 .kz-article .sr-find-link { margin-top: 20px; font-size: 16px; }
 
+/* ---- 下に貼りつく帯。記事の終わり(足の上)で止まる ---- */
+.ar-bar { position: sticky; z-index: 20; bottom: 0; border-top: 1px solid var(--line); background: var(--paper-card); }
+.ar-bar > div { display: flex; gap: 10px; max-width: 760px; margin: 0 auto; padding: 8px 20px calc(8px + env(safe-area-inset-bottom, 0px)); }
+.kz .ar-bar-link { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+.kz .ar-bar-link:hover { border-color: var(--primary); }
+/* Tab で動いたときに、選んだ所が帯の下にかくれないようにする */
+html:has(.ar-bar) { scroll-padding-bottom: 72px; }
+
 /* ---- 印刷 ----
    折りたたみは全部開く(components/kz/PrintOpen.tsx)。緑の帯の枠は、紙では使わないので出さない */
 @media print {
@@ -146,7 +160,8 @@
   .kz-article .ar-text h3 { margin-top: 16px; font-size: 15px; }
   .kz-article .article-table-wrap table { font-size: 12.5px; }
   .kz-article .article-toc li a { padding: 1px 0; }
-  .kz-article .article-toc summary { min-height: 0; padding: 8px 4px; }
+  .kz-article .kz-fold > summary { min-height: 0; padding: 8px 4px; }
+  .ar-bar, .ar-conclusion .kz-fold > summary { display: none; }
   .kz-article .ar-next { padding-top: 8px; padding-bottom: 8px; }
   .ar-boxes { display: none; }
   .kz-article :is(h2, h3) { break-after: avoid; }
