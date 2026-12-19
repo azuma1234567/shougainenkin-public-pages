@@ -59,14 +59,14 @@ check(2, "共通6件が最初から出て、7問とも飛ばせる。役所の�
     src(TOOL).replace(/\/\*[\s\S]*?\*\//g, " ")].join("\n");
   for (const w of ["本来請求", "事後重症", "遡及"]) assert.ok(!screen.includes(w), `画面に「${w}」がある`);
   assert.ok(!/<h2 id="sr-q">質問<\/h2>/.test(src(TOOL)), "見出しが「質問」のまま");
-  assert.match(src(TOOL), /<h2 id="sr-q">あなたの場合に足すもの<\/h2>/, "見出しが「あなたの場合に足すもの」でない");
+  assert.match(src(TOOL), /<h2 id="sr-q">自分の場合に足すもの<\/h2>/, "見出しが「自分の場合に足すもの」でない");
   assert.match(src(TOOL), />答えを消す</, "「答えを消す」が無い");
   for (const q of SHORUI_QUESTIONS) assert.ok(!/^\d/.test(q.t), `質問に番号が残っている: ${q.t}`);
-  // A-5-5 回答で足された行に「あなたの場合」の印がある
+  // A-5-5 回答で足された行に「自分の場合」の印がある
   assert.match(src(TOOL), /const added = !d\.always;/, "足された行を見分けていない");
-  assert.match(src(TOOL), /<span className="sr-mine">あなたの場合<\/span>/, "「あなたの場合」の印が無い");
-  assert.match(src("app/globals.css"), /\.sr-added\{background:#e8f4fc\}/, "足された行の薄い primary 背景が無い");
-  return `共通6件: ${always.join(" / ")} / 質問は番号なし7問・見出しは「あなたの場合に足すもの」・本来請求/事後重症/遡及は画面に無い`;
+  assert.match(src(TOOL), /<span className="sr-mine">自分の場合<\/span>/, "「自分の場合」の印が無い");
+  assert.match(src("app/globals.css"), /\.sr-added\{background:var\(--primary-wash\)\}/, "足された行の薄い primary 背景が無い");
+  return `共通6件: ${always.join(" / ")} / 質問は番号なし7問・見出しは「自分の場合に足すもの」・本来請求/事後重症/遡及は画面に無い`;
 });
 
 // 3. §4 の分岐が全部動く(7パターン)
@@ -178,7 +178,7 @@ check(8, "A4 2枚以内・チェック欄が書き込める箱・持ち物と窓
   assert.match(css, /@page\{size:A4 portrait;margin:14mm\}/, "A4の指定が無い");
   assert.match(css, /\.sr-printhead\{display:block/, "印刷用の見出しが出ない");
   assert.match(css, /\.sr-doc input\{display:none!important\}/, "印刷で input を隠していない");
-  assert.match(css, /\.sr-box::before\{content:"";[^}]*border:1px solid #333/, "::before の枠線で箱を描いていない");
+  assert.match(css, /\.sr-box::before\{content:"";[^}]*border:1px solid var\(--ink\)/, "::before の枠線で箱を描いていない");
   assert.match(css, /\.sr-doc input:checked\+\.sr-box::before\{content:"\\2713"/, "チェック済みの印が無い");
   assert.ok(!/\.sr-box::before\{[^}]*background/.test(css), "箱を背景色で描いている(背景グラフィックをオフにすると消える)");
   assert.match(css, /\.sr-doc\{padding:6px 2px;break-inside:avoid/, "項目に break-inside: avoid が無い");

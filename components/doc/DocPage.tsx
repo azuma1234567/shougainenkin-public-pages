@@ -1,14 +1,14 @@
 import { Children, cloneElement, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 import Link from "next/link";
-import { Fold, rise } from "@/components/kz/Parts";
+import { Fold, rise, Tick } from "@/components/kz/Parts";
 import PrintOpen from "@/components/kz/PrintOpen";
 import { Breadcrumb } from "@/components/platform/Platform";
 import "./doc.css";
 
 /* 文書のページの型(2026-12-19。design/site-2026-12/ の Doc.html・Terms.html)。
    規約・プライバシーポリシー・広告掲載・情報の作り方・特定商取引法の表記が、同じ並びで使う。
-   上から: パンくず → h1 → (切りかえ) → 最終更新日 → ほかの版への案内 → 目次(折りたたみ) → 本文。
-   本文は折りたたまず、全部見せる。文はここには書かない。動くのは h1 だけ。 */
+   上から: パンくず → h1 → (切りかえ) → 最終更新日 → ほかの版への案内 → 大事な点 → 目次(折りたたみ) → 本文。
+   本文は折りたたまず、全部見せる。動くのは h1 だけ。 */
 
 type Heading = { id: string; text: string; sub: boolean };
 
@@ -30,6 +30,20 @@ function collect(children: ReactNode, toc: Heading[]): ReactNode {
   });
 }
 
+/* 「大事な点だけ、先に」。出すのは、そのページの本文にある文だけ。
+   本文を直して文が合わなくなったら、ビルドで止める(古い約束が枠にだけ残るのを防ぐ) */
+function KeyPoints({ points, body }: { points: string[]; body: string }) {
+  const flat = (text: string) => text.replace(/\s+/g, "");
+  for (const point of points) if (!flat(body).includes(flat(point))) throw new Error(`「大事な点だけ、先に」の文が、本文にありません: ${point}`);
+  return (
+    <section className="doc-points" aria-labelledby="doc-points" data-yougo-skip="">
+      <h2 id="doc-points">大事な点だけ、先に</h2>
+      <ul className="kz-checks">{points.map((point) => <li key={point}><Tick /><span>{point}</span></li>)}</ul>
+      <p>全文は下にあります。</p>
+    </section>
+  );
+}
+
 /* 利用規約とプライバシーポリシーの切りかえ(Terms.html)。どちらも別々のページへのリンク */
 const TABS = [
   { href: "/terms", label: "利用規約" },
@@ -38,7 +52,7 @@ const TABS = [
 
 const TOP = [{ href: "/", label: "トップ" }];
 
-export default function DocPage({ title, crumb, parents = TOP, tab, meta = [], guide, children }: {
+export default function DocPage({ title, crumb, parents = TOP, tab, meta = [], guide, points, children }: {
   title: string;
   /* パンくずの、このページの名前(構造化データと同じ) */
   crumb: string;
@@ -49,6 +63,8 @@ export default function DocPage({ title, crumb, parents = TOP, tab, meta = [], g
   meta?: ReactNode[];
   /* ほかの版への案内など */
   guide?: ReactNode;
+  /* 大事な点だけ、先に。本文の文のまま */
+  points?: string[];
   children: ReactNode;
 }) {
   const toc: Heading[] = [];
@@ -66,6 +82,7 @@ export default function DocPage({ title, crumb, parents = TOP, tab, meta = [], g
         ) : null}
         {meta.map((line, i) => <p className="doc-meta" key={i}>{line}</p>)}
         {guide ? <aside className="doc-guide">{guide}</aside> : null}
+        {points ? <KeyPoints points={points} body={textOf(children)} /> : null}
         {toc.length > 0 ? (
           <nav className="doc-toc" aria-label="目次" data-yougo-skip="">
             <Fold title="目次" note={articles > 0 ? `全${articles}条` : undefined}>

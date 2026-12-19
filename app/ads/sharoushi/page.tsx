@@ -53,6 +53,11 @@ export default function AdsSharoushiPage() {
         crumb="社労士事務所の掲載のご案内"
         parents={[{ href: "/", label: "トップ" }, { href: "/ads", label: "広告掲載について" }]}
         meta={[<>最終更新日: {SITE_LEGAL_UPDATED}{SHAROUSHI_APPLY_OPEN && <> ／ 現在の掲載料: 無料</>}</>]}
+        points={[
+          "現在、掲載料は無料です。",
+          "順位づけをしません。",
+          "紹介料・成果報酬はありません。",
+        ]}
       >
       <p>
         「{SITE_NAME}」は、障害年金の申請を考えている人とその家族が読むサイトです。読者は、申請の流れ、必要書類、診断書の頼み方、自分で申請するか専門家に頼むかを、このサイトで確認してから相談先を探します。

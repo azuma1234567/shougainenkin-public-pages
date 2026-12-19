@@ -7,10 +7,13 @@ const pages = [
   "joukyou-65sai-ijou", "joukyou-shufu-mushoku", "joukyou-gakusei",
   "joukyou-kazoku-ga-tetsudau", "joukyou-seikatsu-hogo", "okane-zeikin", "okane-chousei",
 ];
+/* 「→」で始まる次の一歩の本数。65歳以上のページは、本文の途中にも行き先があるので6本。ほかの6ページは1本(2026-12-19) */
+const nextSteps = { "joukyou-65sai-ijou": 6 };
 for (const name of pages) {
   const item = JSON.parse(readFileSync(resolve(root, `data/hubs/${name}.json`), "utf8"));
   assert.doesNotMatch(item.source, /執筆メモ|codexへの確認依頼|codex向け|x-research|@[A-Za-z0-9_]+/, `${name}: 非公開メモを除外`);
-  assert.equal([...item.source.matchAll(/→[^\n]*\((\/[^)]+)\)/g)].length, 1, `${name}: 次の一歩を1本表示`);
+  const steps = nextSteps[name] ?? 1;
+  assert.equal([...item.source.matchAll(/→[^\n]*\((\/[^)]+)\)/g)].length, steps, `${name}: 次の一歩を${steps}本表示`);
   assert.match(item.source, /## 出典\n- /, `${name}: 出典を表示`);
 }
 

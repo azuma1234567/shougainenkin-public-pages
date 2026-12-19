@@ -30,7 +30,15 @@ export default function QualityPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      <DocPage title="情報の作り方" crumb="情報の作り方">
+      <DocPage
+        title="情報の作り方"
+        crumb="情報の作り方"
+        points={[
+          "事実の出典にするのは、日本年金機構・厚生労働省・法令(e-Gov)・社会保険審査会の公開裁決の4つだけです。",
+          "判定と予測は書きません。",
+          "検査に通らないものは公開しません。",
+        ]}
+      >
       <h2>出典の決まり</h2>
       <p>
         事実の出典にするのは、日本年金機構・厚生労働省・法令(e-Gov)・社会保険審査会の公開裁決の4つだけです。
@@ -41,6 +49,7 @@ export default function QualityPage() {
       <p>
         各ページの末尾に、資料の名前と確認日を置いています。確認日が古くなったページは、年度改定のある毎年4月にまとめて見直します。
       </p>
+      <p>医師や社会保険労務士による監修は受けていません。</p>
 
       <h2>数字の決まり</h2>
       <p>

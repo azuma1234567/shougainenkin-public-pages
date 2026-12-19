@@ -29,7 +29,16 @@ export default function AdsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      <DocPage title="広告掲載について" crumb="広告掲載について" meta={[<>最終更新日: {SITE_LEGAL_UPDATED}</>]}>
+      <DocPage
+        title="広告掲載について"
+        crumb="広告掲載について"
+        meta={[<>最終更新日: {SITE_LEGAL_UPDATED}</>]}
+        points={[
+          "運営者は、掲載枠に「広告」または「PR」の表示を付けます。",
+          "掲載の順序、見せ方、掲載枠の位置やデザインは運営者が決めます。",
+          "運営者は、閲覧者の個人情報を広告主へ提供しません。",
+        ]}
+      >
       <h2>掲載のご案内</h2>
 
       <p>

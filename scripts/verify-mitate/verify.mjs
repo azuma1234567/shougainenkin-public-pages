@@ -168,7 +168,7 @@ check(10, "結果画面に目安表の全体が出て、該当セルが強調さ
   assert.match(page, /<MitateTool><StaticBody \/><\/MitateTool>/, "静的本文を children で渡していない");
   assert.match(src(TOOL), /\{children\}/, "MitateTool が children を描いていない");
   // 名前: <title> / h1 / パンくず / 道具カード
-  assert.match(page, /title: "等級の目安をしらべる｜/, "<title> が「等級の目安をしらべる」で始まらない");
+  assert.match(page, /title: "障害年金の等級の目安をしらべる｜/, "<title> が「障害年金の等級の目安をしらべる」で始まらない");
   assert.match(src(TOOL), /<h1 id="mi-intro-title">等級の目安をしらべる<\/h1>/, "h1 が「等級の目安をしらべる」でない");
   assert.match(page, /\{ label: "等級の目安をしらべる" \}/, "パンくずの名前が違う");
   assert.match(src("data/dougu.ts"), /path: "\/dougu\/mitate", name: "等級の目安をしらべる"/, "道具カードの名前が違う");

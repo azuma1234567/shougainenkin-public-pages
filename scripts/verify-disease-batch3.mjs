@@ -35,7 +35,7 @@ assert.match(data.choukaku.source, /第2節 聴覚の障害、第4節 平衡機�
 assert.match(data.gengo.source, /第5節 そしゃく・嚥下機能の障害、第6節 音声又は言語機能の障害/);
 
 const landing = readFileSync(resolve(root, "components/platform/HubLanding.tsx"), "utf8");
-const expected = [["ninchishou","koujinou"],["koujinou","ninchishou"],["koujinou","gengo"],["gengo","koujinou"],["koujinou","shitai"],["kanzou","gan"],["gan","kanzou"],["ketsueki","gan"],["gan","ketsueki"],["kokyuuki","shinzou"],["shikaku","tounyou"],["choukaku","gengo"],["nanbyou","shitai"]];
+const expected = [["ninchishou","koujinou"],["koujinou","ninchishou"],["koujinou","gengo"],["gengo","koujinou"],["koujinou","nanbyou"],["kanzou","gan"],["gan","kanzou"],["ketsueki","gan"],["gan","ketsueki"],["kokyuuki","shinzou"],["shikaku","tounyou"],["choukaku","gengo"],["nanbyou","shitai"]];
 for (const [from,to] of expected) { const start = landing.indexOf(`"/byoki/${from}": [`); const block = landing.slice(start, landing.indexOf("],", start)); assert.ok(start >= 0 && block.includes(`"/byoki/${to}"`), `兄弟リンク ${from}→${to}`); }
 
 const origin = process.env.VERIFY_ORIGIN;

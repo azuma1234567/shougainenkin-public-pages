@@ -20,6 +20,12 @@
 .doc-tabs a:focus-visible { outline-offset: -4px; }
 .doc-tabs a[aria-current]:focus-visible { outline-color: #fff; }
 
+/* 大事な点だけ、先に */
+.doc-points { margin-top: 20px; padding: 18px 20px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
+.kz-doc .doc-points h2 { margin: 0; font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: var(--primary); }
+.kz-doc .doc-points .kz-checks { margin-top: 8px; }
+.doc-points > p { margin-top: 10px; font-size: 14px; color: var(--ink-muted); }
+
 .doc-toc { margin-top: 14px; }
 .doc-toc ol { margin: 0; padding: 0; list-style: none; }
 .doc-toc a { display: block; padding: 8px 0; line-height: 1.75; }

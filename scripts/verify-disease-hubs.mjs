@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { HUBS } from "../lib/hubs.ts";
 
 const root = process.cwd();
 const origin = process.argv[2] ?? "http://localhost:3100";
@@ -48,12 +49,16 @@ const expectedSiblings = [
   ["/byoki/tounyou", "/byoki/jinzou-touseki"], ["/byoki/jinzou-touseki", "/byoki/tounyou"],
   ["/byoki/shinzou", "/byoki/shitai"], ["/byoki/chiteki", "/byoki/hattatsu"], ["/byoki/hattatsu", "/byoki/chiteki"],
 ];
+/* 2026-12-19: 「関連する病気は、決めた1本だけ」をやめて、「決めた1本が入っている」に。行き先は、公開中の病気のページ全部を認める */
+const siblings = new Map([...siblingBlock.matchAll(/"(\/byoki\/[^"]+)": \[([^\]]*)\]/g)].map(([, from, list]) => [from, [...list.matchAll(/"([^"]+)"/g)].map((match) => match[1])]));
 for (const [from, to] of expectedSiblings) {
-  if (!siblingBlock.includes(`"${from}": ["${to}"]`)) failures.push(`兄弟リンク不足: ${from} -> ${to}`);
+  if (!siblings.get(from)?.includes(to)) failures.push(`兄弟リンク不足: ${from} -> ${to}`);
 }
-const siblingPaths = [...siblingBlock.matchAll(/"(\/byoki\/[^"]+)"/g)].map((match) => match[1]);
-const allowedSiblingPaths = new Set(expectedSiblings.flat());
-if (siblingPaths.some((path) => !allowedSiblingPaths.has(path))) failures.push("兄弟リンクに指定外の病名ハブあり");
+const publishedDiseases = new Set(HUBS.filter((hub) => hub.kind === "byoki" && hub.published).map((hub) => hub.path));
+for (const [from, list] of siblings) {
+  for (const path of [from, ...list]) if (!publishedDiseases.has(path)) failures.push(`兄弟リンクに、公開していない病名ハブあり: ${from} -> ${path}`);
+  if (list.includes(from)) failures.push(`兄弟リンクが自分をさしている: ${from}`);
+}
 
 if (failures.length) {
   console.error(JSON.stringify({ counts, failures }, null, 2));
