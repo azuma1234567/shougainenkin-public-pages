@@ -90,6 +90,7 @@
 .kz-article .ar-text .article-checklist li { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 1.8; }
 .kz-article .ar-text .article-checklist li:last-child { border-bottom: 0; }
 .kz-article .ar-text .article-qmemo ol { max-width: none; }
+.kz-article .ar-text .ar-squares { padding-left: 1.4em; list-style: none; text-indent: -1.4em; }
 
 /* 表。枠の中で、横に送る。2列の表は画面の幅に収まるので、送らない */
 .kz-article .article-table-figure { max-width: 100%; min-width: 0; margin: 16px 0 0; }

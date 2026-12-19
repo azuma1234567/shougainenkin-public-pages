@@ -403,7 +403,8 @@ function buildArticle({
         index += 1;
       }
       blocks.push(
-        <ul key={`ul-${index}`}>
+        /* 原稿が「- □ …」のチェックの一覧は、□ が印になるので「・」を重ねない */
+        <ul key={`ul-${index}`} className={items.every((item) => item.startsWith("□")) ? "ar-squares" : undefined}>
           {items.map((item, itemIndex) => (
             <li key={itemIndex}>{columnStyle && sourcesHeadingIndex >= 0 ? sourceContent(item) : inlineContent(item)}</li>
           ))}
