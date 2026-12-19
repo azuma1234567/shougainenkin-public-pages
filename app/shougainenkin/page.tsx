@@ -7,6 +7,7 @@ import { Breakable, Chevron, EndBox, rise, StepCard } from "@/components/kz/Part
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import { TOOLS } from "@/data/dougu";
+import { SHINSEI_STEPS } from "@/data/shinsei-steps";
 import { VIDEO_CARDS } from "@/data/videos";
 import { SHOW_LISTINGS } from "@/lib/ads";
 import { SITE_URL } from "@/lib/constants";
@@ -29,16 +30,6 @@ const STEPS = [
   { href: TOOLS.kingaku.path, feel: "「いくら、もらえるのだろうか」", title: "金額を計算する", text: "加入していた年金と等級から、年金の額の目安を出します。", go: "計算する" },
   { href: "/hajimete", feel: "「何から、始めればいいのか」", title: "はじめての方へ", text: "申請の流れを、最初から順に案内します。", go: "読む" },
 ];
-
-/* いまの段階。行き先は、その段階の「やり方」の記事 */
-const STAGES = [
-  ["初診日を確かめる", "/columns/shoshinbi-wakaranai"],
-  ["診断書を頼む", "/columns/shindansho-tanomikata"],
-  ["申立書を書く", "/columns/moushitatesho-kakikata"],
-  ["書類をそろえて事務所に提出", "/columns/teishutsusaki-yuusou"],
-  ["結果を待つあいだにできること", "/columns/shinsei-kikan"],
-  ["結果が届いたあとのこと", "/jukyuugo"],
-] as const;
 
 /* 2つに分けてあるものは、その所で改行する */
 const FREE_TOOLS = [
@@ -93,9 +84,10 @@ export default function Page() {
       <section className="kz-band">
         <div className="kz-box">
           <h2 className={`kz-h2 ${rise().className}`}><Breakable text="いまの段階を選びましょう" at="いまの段階を" /></h2>
-          <div className="nk-stages">
-            {STAGES.map(([label, href], i) => (
-              <Link key={href} className={`kz-stage ${rise(i + 1).className}`} style={rise(i + 1).style} href={href}><span className="kz-stage-n">{i + 1}</span><span className="kz-stage-text">{label}</span><Chevron /></Link>
+          {/* 申請の流れ(/shinsei)と同じ8つ。名前も同じものを使い、行き先は、その段階 */}
+          <div className="kz-stages nk-stages">
+            {SHINSEI_STEPS.map((step, i) => (
+              <Link key={step.id} className={`kz-stage ${rise(i + 1).className}`} style={rise(i + 1).style} href={`/shinsei#${step.id}`}><span className="kz-stage-n">{i + 1}</span><span className="kz-stage-text">{step.title}</span><Chevron /></Link>
             ))}
           </div>
           <h2 id="tools" className={`kz-h2-plain kz-choose ${rise().className}`}>無料のツール</h2>

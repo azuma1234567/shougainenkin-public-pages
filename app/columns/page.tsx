@@ -1,27 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumb, PageDate } from "@/components/platform/Platform";
+import { Chevron, Fold, RowLink } from "@/components/kz/Parts";
+import { ListPage, ListTop } from "@/components/list/ListParts";
+import { PageDate } from "@/components/platform/Platform";
 import SiteSearch from "@/components/platform/SiteSearch";
-import { CATEGORY_ANCHORS, CATEGORY_ORDER, COLUMNS, columnsInCategory, type Column, type ColumnCategory } from "@/lib/columns";
+import { CATEGORY_ANCHORS, CATEGORY_ORDER, COLUMNS, columnsInCategory, WORRY_SHORTCUTS, type Column, type ColumnCategory } from "@/lib/columns";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_SEARCH_ITEMS } from "@/lib/site-search-items";
-import { NENKIN_CRUMB, NENKIN_ROOT } from "@/lib/entrance";
+import { NENKIN_ROOT } from "@/lib/entrance";
 
-/*
-  2026-09-02 コラム一覧の再設計。
-  前の版の問題:
-  - 47本が1列で並び、ページが15画面ぶんの縦スクロールになっていた
-  - 「段階から探す」の大きなカード9枚と、その下のカテゴリ9節が二重になっていた
-  - 47本が全部同じ重さで、実測で読まれている記事(上位3本で全クリックの67%)の手がかりが無かった
-  - カードに更新日が無く、タイトルは副題まで全部表示で2〜3行
-  - 検索が無い
-  - 「テーマ別まとめ」が最下部にあり、誰も到達しない
-  直し方:
-  - 検索を最上部に。段階の目次はチップ1〜2行に圧縮し、追従させる
-  - 「まず読まれている3本」を実測データで置く
-  - カードは2列(モバイル1列)。短いタイトル(metaTitle)・1行説明・更新日
-  - 末尾は「記事ではなく状況から探す」で、ハブの一覧へ
-*/
+/* コラム一覧(2026-12-19。design/site-2026-12/Columns.html)。
+   上から: 検索 → いま困っていることから(8つ) → 段階から → まず読まれている3本 → 段階ごとの記事の一覧(折りたたみ) → 記事で探しにくいときは。
+   記事は全部 HTML に入っている。「段階から」の札を押すと、その段階の折りたたみが開く(components/kz/HashOpen.tsx)。 */
 
 const DESCRIPTION =
   "申請の段階ごとの疑問に、47本のコラムで答えます。初診日、納付要件、診断書、申立書、不支給後の選択肢まで。検索と段階の目次から探せます。";
@@ -40,6 +30,14 @@ const WORRIES = [
   ["さかのぼって請求したい", "/nayami/sokyuu"],
   ["働きながら申請したい", "/joukyou/hatarakinagara"],
   ["いくらもらえる?", "/okane/ikura"],
+] as const;
+
+const HUB_PAGES = [
+  ["病気から探す", "/byoki"],
+  ["困りごと別", "/nayami"],
+  ["状況から探す", "/joukyou"],
+  ["よくある誤解", "/gokai"],
+  ["結論が変わった実例", "/jitsurei"],
 ] as const;
 
 const CATEGORY_COPY: Record<ColumnCategory, string> = {
@@ -68,18 +66,19 @@ function fmtDate(value: string): string {
   return `${y}年${Number(m)}月${Number(d)}日`;
 }
 
-function ArticleCard({ column, featured = false }: { column: Column; featured?: boolean }) {
+function ArticleRow({ column, withCategory = false }: { column: Column; withCategory?: boolean }) {
   const sub = subTitle(column);
   return (
     <li>
-      <Link className={`columns-card${featured ? " is-featured" : ""}`} data-column-slug={column.slug} href={`/columns/${column.slug}`}>
-        <span className="columns-card-meta">
-          <span className="columns-card-cat">{column.category}</span>
-          <time dateTime={column.dateModified}>更新 {fmtDate(column.dateModified)}</time>
-        </span>
-        <strong className="columns-card-title">{shortTitle(column)}</strong>
-        {sub ? <span className="columns-card-sub">{sub}</span> : null}
-        <span className="columns-card-desc">{column.description}</span>
+      <Link className="kz-row ls-row" data-column-slug={column.slug} href={`/columns/${column.slug}`}>
+        <div className="kz-row-text">
+          {withCategory ? <span className="kz-tag">{column.category}</span> : null}
+          <h3>{shortTitle(column)}</h3>
+          {sub ? <p>{sub}</p> : null}
+          <p className="ls-desc">{column.description}</p>
+          <small><time dateTime={column.dateModified}>更新 {fmtDate(column.dateModified)}</time></small>
+        </div>
+        <Chevron />
       </Link>
     </li>
   );
@@ -88,82 +87,64 @@ function ArticleCard({ column, featured = false }: { column: Column; featured?: 
 export default function ColumnsPage() {
   const mostRead = MOST_READ.map((slug) => COLUMNS.find((column) => column.slug === slug)).filter((c): c is Column => Boolean(c));
   return (
-    <div className="platform columns-page">
+    <ListPage className="columns-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
 
-      <header className="p-page-hero columns-hero">
-        <div className="p-container columns-width">
-          <Breadcrumb items={[NENKIN_CRUMB, { label: "コラム" }]} currentPath="/columns" jsonLd={false} />
-          <h1>コラム</h1>
-          <p className="p-page-intro">申請の段階ごとの疑問に、1記事ずつ答えています。全{COLUMNS.length}本。言葉で探すか、段階から探してください。</p>
+      <section>
+        <ListTop crumbs={[{ label: "コラム" }]} path="/columns" jsonLd={false} h1="コラム" lead="申請の段階ごとに疑問に詳しくお答えします。">
           <PageDate updated={COLUMNS.map((column) => column.dateModified).sort().at(-1) ?? "2026-09-02"} />
-          <div className="columns-search"><SiteSearch items={SITE_SEARCH_ITEMS} /></div>
-        </div>
-      </header>
-
-      <nav className="columns-toc" aria-label="段階から探す">
-        <div className="p-container columns-width columns-toc-inner">
-          <span className="columns-toc-label">段階から</span>
-          {CATEGORY_ORDER.map((category) => (
-            <a href={`#${CATEGORY_ANCHORS[category]}`} key={category}>
-              {category}<b>{columnsInCategory(category).length}</b>
-            </a>
-          ))}
-        </div>
-      </nav>
-
-      <div className="p-container columns-width columns-content">
-        <section className="columns-block" aria-labelledby="columns-mostread-heading">
-          <div className="columns-block-head">
-            <h2 id="columns-mostread-heading">まず読まれている3本</h2>
-            <p>実際に検索から読まれている順です。書類の実務で詰まった人が来ています。</p>
-          </div>
-          <ul className="columns-grid columns-grid-3">
-            {mostRead.map((column) => <ArticleCard column={column} featured key={column.slug} />)}
+          <div className="ls-search"><SiteSearch items={SITE_SEARCH_ITEMS} /></div>
+          <h2 className="kz-h2-plain kz-choose" id="columns-worries-heading">いま困っていることから</h2>
+          <ul className="ls-rows">
+            {WORRY_SHORTCUTS.map(({ label, slug }, i) => <li key={slug}><RowLink href={`/columns/${slug}`} title={label} i={i} now /></li>)}
           </ul>
-        </section>
+        </ListTop>
+      </section>
 
-        <section className="columns-block" aria-labelledby="columns-worries-heading">
-          <div className="columns-block-head">
-            <h2 id="columns-worries-heading">記事ではなく、いま困っていることから</h2>
-            <p>悩みごとの入口は、関係する記事をまとめて置いています。</p>
-          </div>
-          <nav className="columns-worry-chips" aria-label="よくある悩み">
-            {WORRIES.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+      <section className="kz-band">
+        <div className="kz-box">
+          <h2 className="kz-h2" id="columns-stage-heading">段階から</h2>
+          <nav className="ls-chips" aria-labelledby="columns-stage-heading">
+            {CATEGORY_ORDER.map((category) => (
+              <a href={`#${CATEGORY_ANCHORS[category]}`} key={category}>{category}<b>{columnsInCategory(category).length}</b></a>
+            ))}
           </nav>
-        </section>
-
-        <div className="columns-category-sections">
-          {CATEGORY_ORDER.map((category) => {
-            const items = columnsInCategory(category);
-            return (
-              <section className="columns-category" key={category} aria-labelledby={CATEGORY_ANCHORS[category]}>
-                <div className="columns-block-head">
-                  <h2 id={CATEGORY_ANCHORS[category]}>{category}<span className="columns-count">{items.length}本</span></h2>
-                  <p>{CATEGORY_COPY[category]}</p>
-                </div>
-                <ul className="columns-grid">
-                  {items.map((column) => <ArticleCard column={column} key={column.slug} />)}
-                </ul>
-              </section>
-            );
-          })}
         </div>
+      </section>
 
-        <section className="columns-block columns-tail" aria-labelledby="columns-tail-heading">
-          <div className="columns-block-head">
-            <h2 id="columns-tail-heading">記事で探しにくいときは</h2>
-            <p>病気・悩み・状況ごとに、関係する記事と実例をまとめたページがあります。</p>
+      <section>
+        <div className="kz-box">
+          <h2 className="kz-h2" id="columns-mostread-heading">まず読まれている3本</h2>
+          <p className="ls-note">実際に検索から読まれている順です。書類の実務で詰まった人が来ています。</p>
+          <ul className="ls-rows">{mostRead.map((column) => <ArticleRow column={column} withCategory key={column.slug} />)}</ul>
+
+          <div className="ls-folds columns-folds">
+            {CATEGORY_ORDER.map((category) => {
+              const items = columnsInCategory(category);
+              return (
+                <Fold key={category} note={CATEGORY_COPY[category]} title={<h2 id={CATEGORY_ANCHORS[category]}>{category} <span className="ls-count">{items.length}本</span></h2>}>
+                  <ul className="ls-rows">{items.map((column) => <ArticleRow column={column} key={column.slug} />)}</ul>
+                </Fold>
+              );
+            })}
           </div>
-          <nav className="columns-worry-chips" aria-label="まとめページ">
-            <Link href="/byoki">病気から探す</Link>
-            <Link href="/nayami">困りごと別</Link>
-            <Link href="/joukyou">状況から探す</Link>
-            <Link href="/gokai">よくある誤解</Link>
-            <Link href="/jitsurei">結論が変わった実例</Link>
+        </div>
+      </section>
+
+      <section className="kz-band">
+        <div className="kz-box ls-end">
+          <h2 className="kz-h2-plain" id="columns-tail-heading">記事で探しにくいときは</h2>
+          <p className="ls-note">病気・悩み・状況ごとに、関係する記事と実例をまとめたページがあります。</p>
+          <nav className="ls-grid" aria-label="まとめページ">
+            {HUB_PAGES.map(([label, href]) => <Link className="kz-tool" href={href} key={href}>{label}</Link>)}
           </nav>
-        </section>
-      </div>
-    </div>
+          <div className="ls-folds">
+            <Fold title={<h2>記事ではなく、いま困っていることから</h2>} note="悩みごとの入口は、関係する記事をまとめて置いています。">
+              <nav className="ls-chips ls-chips-first" aria-label="よくある悩み">{WORRIES.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+            </Fold>
+          </div>
+        </div>
+      </section>
+    </ListPage>
   );
 }

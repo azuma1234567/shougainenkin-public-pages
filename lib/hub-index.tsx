@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Breadcrumb, PageDate } from "@/components/platform/Platform";
+import { ListEnd, ListPage, ListTop } from "@/components/list/ListParts";
+import { PageDate } from "@/components/platform/Platform";
 import HubIndexList, { type HubCard, type HubGroup } from "@/components/platform/HubIndexList";
 import MarkdownArticle from "@/components/MarkdownArticle";
 import { DouguCards } from "@/components/platform/DouguCard";
@@ -12,7 +13,6 @@ import { AMOUNTS_2026 } from "@/data/amounts";
 import { latestHubCheckedDate, prepareHubSource } from "@/lib/hub-content";
 import { PUBLISHED_CONTENT_HUBS } from "@/lib/hubs";
 import { pageMetadata } from "@/lib/seo";
-import { NENKIN_CRUMB } from "@/lib/entrance";
 
 type Kind = "byoki" | "nayami" | "joukyou" | "okane" | "erabu" | "jukyuugo";
 
@@ -38,14 +38,10 @@ type IndexSpec = {
   timeline?: { when: string; what: string; label: string; href: string }[];
   /** true のとき、道具カードとハブカードの一覧を年表の直後(markdown の前)に描き、下には描かない(/jukyuugo だけ) */
   listFirst?: boolean;
-  /** 年表の後に置く段落(原稿の文) */
-  notes?: { heading: string; paragraphs: string[] };
   /** 幹のハブ以外に並べるカード(既存ページ) */
   extraCards?: { path: string; label: string; hint: string }[];
   /** 次の一歩(原稿の箇条書き) */
   nextSteps?: string[];
-  /** 出典(原稿の箇条書き) */
-  sources?: string[];
   tail?: { text: string; href: string; label: string };
 };
 
@@ -274,6 +270,12 @@ function caseCount(filter?: string): number {
   return SAIKETSU_CASES.filter((item) => terms.some((term) => item.shobyo.includes(term))).length;
 }
 
+/* 「見つからないときは」の枠。/byoki は、今までの文(tail)をそのまま入れる。/nayami は、行き先が自分のページにならないようにする。ほかは下書きの文(ListEnd) */
+const FIND_BOX: Partial<Record<Kind, { text: string; href: string; go: string; tail?: true }>> = {
+  byoki: { text: HUB_INDEX.byoki.tail!.text, href: HUB_INDEX.byoki.tail!.href, go: HUB_INDEX.byoki.tail!.label, tail: true },
+  nayami: { text: "いまの状況からも探せます。", href: "/joukyou", go: HUB_INDEX.joukyou.title },
+};
+
 const anchorOf = (label: string, index: number) => `group-${index + 1}`;
 
 export function renderHubIndex(kind: Kind) {
@@ -344,45 +346,53 @@ export function renderHubIndex(kind: Kind) {
     },
   };
 
+  const list = (
+    <>
+      {spec.tools ? <DouguCards placements={[...spec.tools]} variant="hub" /> : null}
+      <HubIndexList groups={groups} filterable={filterable} foldRest={kind === "byoki"} />
+    </>
+  );
+
   return (
-    <div className="platform hub-index">
+    <ListPage className="hub-index">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <header className="p-page-hero">
-        <div className="p-container">
-          <Breadcrumb items={[NENKIN_CRUMB, { label: spec.title }]} currentPath={`/${kind}`} />
-          <h1>{spec.h1}</h1>
-          <p className="p-hero-copy hub-index-lead">{spec.lead}</p>
-          <p className="hub-index-count">
+      <section>
+        <ListTop crumbs={[{ label: spec.title }]} path={`/${kind}`} h1={spec.h1} lead={spec.lead}>
+          <div className="ls-facts">
             <PageDate updated={latestHubCheckedDate(kind)} />
-            <span>{total}{kind === "byoki" ? "の病気" : "ページ"}</span>
-          </p>
-          {spec.hint ? (Array.isArray(spec.hint) ? spec.hint : [spec.hint]).map((text, index) => <p className="hub-index-hint" key={index}>{inlineLinks(text)}</p>) : null}
-          {groups.length > 1 && groups[0].label ? (
-            <nav className="hub-index-chips" aria-label="分類へ移動">
-              {groups.map((group) => (
-                <a className="hub-index-chip" href={`#${group.anchor}`} key={group.anchor}>
-                  {group.label} <b>{group.items.length}</b>
-                </a>
-              ))}
-            </nav>
+            <span className="ls-count">{total}{kind === "byoki" ? "の病気" : "ページ"}</span>
+          </div>
+          {spec.hint ? (Array.isArray(spec.hint) ? spec.hint : [spec.hint]).map((text, index) => <p className="kz-note ls-hint" key={index}>{inlineLinks(text)}</p>) : null}
+          {spec.listFirst ? null : list}
+          {spec.body ? (
+            <div className="ls-how">
+              <h2>このページの使い方</h2>
+              {spec.body.map((paragraph, index) => <p key={index}>{inlineLinks(paragraph)}</p>)}
+            </div>
           ) : null}
-        </div>
-      </header>
+          {spec.nextSteps ? (
+            <div className="ls-how">
+              <h2>次の一歩</h2>
+              <ul className="ls-bullets">{spec.nextSteps.map((step, index) => <li key={index}>{inlineLinks(step)}</li>)}</ul>
+            </div>
+          ) : null}
+        </ListTop>
+      </section>
 
       {spec.timeline ? (
-        <section className="p-section" style={{ paddingBottom: 0 }} aria-labelledby="timeline-heading">
-          <div className="p-container">
-            <h2 className="hub-index-h2" id="timeline-heading">年金証書が届いてから、何が起きるか</h2>
-            <ol className="p-timeline">
+        <section className="kz-band">
+          <div className="kz-box">
+            <h2 className="kz-h2" id="timeline-heading">年金証書が届いてから、何が起きるか</h2>
+            <ol className="ls-timeline" aria-labelledby="timeline-heading">
               {spec.timeline.map((item, index) => (
-                <li className="p-timeline-item" key={item.when + index}>
-                  <span className="p-timeline-when">{item.when}</span>
-                  <span className="p-timeline-what">{inlineLinks(item.what)}</span>
-                  <Link className="p-timeline-link" href={item.href}>{item.label} →</Link>
+                <li key={item.when + index}>
+                  <b>{item.when}</b>
+                  <span>{inlineLinks(item.what)}</span>
+                  <Link className="ls-more" href={item.href}>{item.label} →</Link>
                 </li>
               ))}
             </ol>
@@ -391,63 +401,24 @@ export function renderHubIndex(kind: Kind) {
       ) : null}
 
       {spec.listFirst ? (
-        <section className="p-section" style={{ paddingBottom: 0 }} aria-labelledby="list-heading">
-          <div className="p-container">
-            <h2 className="hub-index-h2" id="list-heading">受給が始まってからの5ページ</h2>
-            {spec.tools ? <DouguCards className="hub-index-tool" placements={[...spec.tools]} variant="hub" /> : null}
-            <HubIndexList groups={groups} filterable={filterable} />
+        <section>
+          <div className="kz-box">
+            <h2 className="kz-h2" id="list-heading">受給が始まってからの5ページ</h2>
+            {list}
           </div>
         </section>
       ) : null}
 
+      {/* 長い本文は、記事と同じ形で読む(components/article/article.css) */}
       {spec.markdown ? (
-        <article className="p-container hub-reading-width hub-content hub-index-markdown">
-          <MarkdownArticle source={prepareHubSource(spec.markdown)} appCtaSlug={`hub-${kind}`} faqAccordion />
+        <article className="kz-article ls-article">
+          <div className="kz-box ar-text"><div className="hub-content"><MarkdownArticle source={prepareHubSource(spec.markdown)} appCtaSlug={`hub-${kind}`} faqAccordion /></div></div>
         </article>
       ) : null}
 
-      {spec.notes ? (
-        <section className="p-section" style={{ paddingBottom: 0 }} aria-labelledby="notes-heading">
-          <div className="p-container">
-            <h2 className="hub-index-h2" id="notes-heading">{spec.notes.heading}</h2>
-            {spec.notes.paragraphs.map((paragraph, index) => <p className="hub-index-note-p" key={index}>{inlineLinks(paragraph)}</p>)}
-          </div>
-        </section>
-      ) : null}
-
-      {/* listFirst で一覧を上に出したハブは、下に描くものが無ければこの節ごと出さない(空の余白を残さない) */}
-      {spec.listFirst && !spec.body && !spec.nextSteps && !spec.sources && !spec.tail ? null : (
-      <section className="p-section">
-        <div className="p-container">
-          {spec.tools && !spec.listFirst ? <DouguCards className="hub-index-tool" placements={[...spec.tools]} variant="hub" /> : null}
-          {spec.listFirst ? null : <HubIndexList groups={groups} filterable={filterable} />}
-
-          {spec.body ? (
-            <div className="hub-index-how">
-              <h2>このページの使い方</h2>
-              {spec.body.map((paragraph, index) => <p key={index}>{inlineLinks(paragraph)}</p>)}
-            </div>
-          ) : null}
-
-          {spec.nextSteps ? (
-            <div className="hub-index-how">
-              <b>次の一歩</b>
-              <ul className="p-list">{spec.nextSteps.map((step, index) => <li key={index}>{inlineLinks(step)}</li>)}</ul>
-            </div>
-          ) : null}
-
-          {spec.sources ? (
-            <p className="p-source hub-index-sources">出典: {spec.sources.join(" ／ ")}</p>
-          ) : null}
-
-          {spec.tail ? (
-            <p className="p-note hub-index-tail">
-              {spec.tail.text} <Link href={spec.tail.href}>{spec.tail.label} →</Link>
-            </p>
-          ) : null}
-        </div>
-      </section>
-      )}
-    </div>
+      <ListEnd find={FIND_BOX[kind]}>
+        {spec.tail && !FIND_BOX[kind]?.tail ? <p className="kz-note">{spec.tail.text} <Link href={spec.tail.href}>{spec.tail.label} →</Link></p> : null}
+      </ListEnd>
+    </ListPage>
   );
 }

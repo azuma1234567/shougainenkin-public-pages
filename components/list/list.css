@@ -1,0 +1,197 @@
+/* 一覧のページの型(design/site-2026-12/ の Hub.html・Columns.html・Hajimete.html・Shinsei.html)。components/kz/kz.css の上に重ねる。 */
+
+/* 見出しは、文節で折り返す(できないブラウザでは、枠の幅いっぱいで折り返す) */
+.kz.kz-list :where(h1, h2, h3) { word-break: normal; word-break: auto-phrase; line-break: strict; }
+.kz-list :where([id]) { scroll-margin-top: 16px; }
+.kz-list .ls-top > p:not(.p-page-date):not(.kz-note) { margin-top: 10px; color: var(--ink-muted); }
+.kz-list .p-page-date { margin: 8px 0 0; font-size: 13px; color: var(--ink-muted); }
+.ls-end { padding-top: 32px; padding-bottom: 48px; }
+.ls-end > .kz-note { margin-bottom: 16px; font-size: 15px; }
+.kz-list .kz-h2 + p { margin-top: 10px; }
+.kz-list .p-source { max-width: none; margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--ink-muted); }
+.kz-list .kz-fold > summary h2, .kz-list .kz-fold > summary h3 { font: inherit; }
+.kz-list .kz-fold-body > * + * { margin-top: 12px; }
+.ls-folds { margin-top: 20px; }
+.ls-bullets { padding-left: 1.3em; }
+.kz .ls-bullets { list-style: disc; }
+.kz .ls-bullets li { margin-top: 8px; font-size: 15px; }
+.ls-bullets li::marker { color: var(--primary); }
+.kz a.ls-more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
+
+/* 行のリンクの一覧 */
+.kz .ls-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; list-style: none; padding: 0; }
+.kz a.kz-row.ls-row { padding: 14px 16px; }
+.kz-list .ls-row h3 { font: inherit; word-break: normal; }
+.ls-row p { margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.7; color: var(--ink-muted); }
+/* 記事の説明は、2行まで見せる(文は全部 HTML に入っている) */
+.ls-row .ls-desc { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ls-row .kz-row-text small { font-size: 12px; line-height: 1.7; }
+.ls-row .kz-tag { margin-bottom: 4px; }
+
+/* 「本当は」の印(よくある誤解) */
+.ls-truth { margin-right: 8px; padding: 1px 7px; border-radius: var(--radius-sm); background: var(--primary-wash); color: var(--primary); font-size: 12px; }
+
+/* 絞り込み・検索の欄(高さ 56・角 8) */
+.ls-filter { margin-top: 16px; }
+.ls-filter label { display: block; font-size: 14px; font-weight: 700; }
+.ls-filter input { display: block; width: 100%; min-height: 56px; margin-top: 6px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font: inherit; font-size: 16px; }
+.ls-filter input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.ls-empty { margin-top: 20px; }
+
+/* 札のリンク(高さ 44・角 6) */
+.ls-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.kz .ls-chips a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); color: var(--ink); font-size: 15px; line-height: 1.5; text-decoration: none; }
+.kz .ls-chips a:hover { border-color: var(--primary); }
+.kz .ls-chips a.is-active { border-color: var(--primary); background: var(--primary); color: #fff; }
+.ls-chips b { color: var(--primary); }
+
+.ls-chips-first { margin-top: 0; }
+.ls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+/* サイト内検索(/columns) */
+.ls-search { margin-top: 16px; }
+.kz-list .p-search-wrap { width: 100%; }
+.kz-list .p-search { min-height: 56px; padding: 5px 5px 5px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); box-shadow: none; }
+.kz-list .p-search-input { font-size: 16px; }
+.columns-folds { margin-top: 32px; }
+
+/* 一覧の、分類ごとのかたまり */
+.ls-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.ls-group-head small, .ls-count { font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.ls-note { font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+.ls-how { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+.ls-how h2 { font-size: 20px; line-height: 1.5; }
+.ls-how p { margin-top: 12px; font-size: 15px; }
+
+.ls-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 8px; }
+.kz-list .ls-facts .p-page-date { margin: 0; }
+.kz .ls-hint { margin-top: 10px; font-size: 15px; }
+.ls-hint a { font-weight: 700; }
+.ls-group > .ls-note, .kz-fold-body > .ls-note { margin-top: 8px; }
+.ls-group-fold { margin-top: 20px; }
+.ls-group-fold ~ .ls-group-fold { margin-top: 0; }
+.ls-top > .mt-column-card { margin-top: 20px; }
+/* 年表(/jukyuugo) */
+.kz .ls-timeline { margin-top: 14px; padding: 0; border-bottom: 1px solid var(--line); list-style: none; }
+.ls-timeline li { display: flex; flex-direction: column; align-items: flex-start; padding: 14px 0 6px; border-top: 1px solid var(--line); }
+.ls-timeline b { color: var(--primary); }
+.ls-timeline span { font-size: 15px; }
+.kz .ls-article { padding-top: 8px; }
+
+/* 枠(説明のカード) */
+.ls-card { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.ls-card h3 { font-size: 19px; line-height: 1.5; }
+.ls-card > * + * { margin-top: 10px; }
+.ls-card .kz-tag { margin-bottom: 4px; }
+.ls-card .kz-tag + h3 { margin-top: 0; }
+.ls-card p { font-size: 15px; }
+.ls-strong { font-weight: 700; }
+.ls-strong span { display: inline-block; font-weight: 400; }
+.kz .ls-card p.ls-strong { font-size: 18px; line-height: 1.6; }
+.ls-card p.ls-sub { font-size: 14px; color: var(--ink-muted); }
+.kz .ls-tip { padding: 12px 16px; border-radius: var(--radius); background: var(--paper-deep); font-size: 14px; line-height: 1.8; }
+.kz-band .kz-box > .ls-tip { background: var(--paper-card); }
+.ls-first { padding: 20px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
+.ls-first h2 { font-size: 22px; line-height: 1.5; }
+.ls-first > * + * { margin-top: 10px; }
+.kz-list .ls-first .kz-button { margin-top: 16px; }
+
+/* 道具への入口(/hajimete の2枚・段階の中の1枚) */
+.kz-list .jc-set { margin-top: 14px; }
+.kz-list :is(.jc-set, .jc-row) { grid-template-columns: 1fr; gap: 8px; }
+.kz .jc { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); box-shadow: none; color: var(--ink); text-decoration: none; }
+.kz .jc:hover { border-color: var(--primary); background: var(--primary-wash); }
+.kz .jc-q { font-size: 20px; line-height: 1.5; color: var(--primary); }
+.kz .jc-what { font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+.kz .jc-time { background: var(--paper-deep); color: var(--primary); }
+.kz .dougu-band-card { display: block; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); text-decoration: none; }
+.kz .dougu-band-card:hover { border-color: var(--primary); background: var(--primary-wash); }
+.kz .dougu-band-card b { display: block; color: var(--primary); line-height: 1.6; }
+.kz .dougu-band-card span { display: block; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+
+/* ---- /hajimete ---- */
+.kz-list .hj-gap { margin-top: 16px; }
+.hj-what { margin-top: 16px; }
+.hj-terms { margin: 14px 0 4px; border-bottom: 1px solid var(--line); }
+.hj-terms div { padding: 12px 0; border-top: 1px solid var(--line); }
+.hj-terms dt { font-weight: 700; color: var(--primary); }
+.kz-list .hub-gokai { margin-top: 28px; }
+.kz .hj-ready { margin-bottom: 20px; }
+
+/* ---- /shinsei ---- */
+.kz .ss-list { padding: 0; list-style: none; margin-top: 20px; }
+.kz a.kz-stage[aria-current="step"] { border-color: var(--primary); background: var(--primary); color: #fff; }
+.kz-stage[aria-current="step"] .kz-stage-n { color: #fff; }
+.ss-open { padding: 2px 8px; border-radius: var(--radius-sm); background: var(--paper-card); color: var(--primary); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ss-head { display: flex; align-items: baseline; gap: 12px; }
+.ss-head span:first-child { font-family: var(--font-display); font-size: 34px; font-weight: 700; line-height: 1; color: var(--primary); }
+.ss-head span:last-child { font-size: 14px; font-weight: 700; color: var(--primary); }
+.shinsei-step-card { scroll-margin-top: 8px; }
+.shinsei-step-card > summary { min-height: 56px; padding: 14px 0; border-top: 1px solid var(--line); font-weight: 700; cursor: pointer; }
+.ss-lead { font-weight: 700; }
+.ss-body > h2 + p, .ss-body > p + p { margin-top: 10px; }
+.ss-box { margin-top: 10px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.ss-body > p + .ss-box { margin-top: 16px; }
+.kz .ss-box h3 { font-family: var(--font-body); font-size: 16px; }
+.ss-box .kz-checks { margin-top: 8px; border-bottom: 0; }
+.ss-box .kz-checks li:last-child { padding-bottom: 0; }
+.ss-body > .dougu-band-card { margin-top: 10px; }
+.ss-body > .ls-folds { margin-top: 16px; }
+.kz-list .ss-body > .kz-button { margin-top: 20px; }
+/* 段階は、開いているものだけを出す。ほかの段階へは、上の8つの行と「次へ」のボタンから行く(StepPicker.tsx)。
+   JavaScript が動かないとき・この指定を知らないブラウザでは、閉じた段階も、押すと開く行としてならぶ */
+@media screen and (scripting: enabled) {
+  .shinsei-step-card:not([open]), .shinsei-step-card > summary { display: none; }
+}
+.ss-stop { margin-top: 16px; }
+.ss-choice { display: grid; gap: 10px; }
+.shinsei-page .article-table-wrap table { min-width: 560px; }
+.ss-app > * + * { margin-top: 10px; }
+.ls-faq { margin-top: 40px; }
+.ls-faq + .ls-folds { margin-top: 12px; }
+
+/* ---- 長い中身のページ(/jitsurei・/suuji・/yougo・/jukyuugo)。中の部品は今のまま、1列と、この型の余白・線にそろえる ---- */
+.kz-list .js-howto { padding-top: 0; }
+.kz-list .p-grid-2, .kz-list .p-database-layout { grid-template-columns: minmax(0, 1fr); }
+.kz-list .p-card { padding: 20px; border-color: var(--line); box-shadow: none; }
+.kz-list .p-card h2 { font-family: var(--font-body); }
+.kz-list :is(.p-card-copy, .p-case-summary, .p-list) { font-size: 15px; line-height: 1.8; }
+.kz-list .p-list { padding-left: 1.3em; list-style: disc; }
+.kz-list .p-list li { margin-top: 6px; }
+.kz-list .p-list li::marker { color: var(--primary); }
+.kz-list .p-note { padding: 12px 16px; background: var(--paper-deep); }
+.kz-list .p-chip { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); color: var(--ink); text-decoration: none; }
+.kz-list .p-chip:hover { border-color: var(--primary); }
+.kz-list .p-chip.is-active { border-color: var(--primary); background: var(--primary); color: #fff; }
+.kz-list .p-filter-panel { padding: 16px 20px; border-color: var(--line); box-shadow: none; }
+.kz-list .p-filter-row { display: block; }
+.kz-list .p-filter-label { display: block; padding: 0 0 8px; }
+.kz-list :is(.suuji-content, .yougo-content) { display: block; padding-block: 0 48px; }
+.kz-list .suuji-section { padding-block: 32px; border-color: var(--line); }
+.kz-list .suuji-section:first-child { padding-top: 0; }
+.kz-list :is(.suuji-section, .suuji-sources) > h2 { margin-bottom: 14px; font-size: 22px; line-height: 1.5; }
+.kz-list .suuji-section > p { margin-top: 16px; }
+.kz-list .suuji-chart-note { margin-top: 16px; }
+.kz-list .suuji-legend { margin-top: 16px; }
+.kz-list .suuji-links a { text-decoration: none; }
+.kz-list .suuji-check-card { margin: 20px 0; padding: 18px 20px; border: 0; border-radius: var(--radius); background: var(--paper-deep); }
+.kz-list .suuji-check-card p { margin-bottom: 14px; }
+.kz-list .suuji-sources { padding-top: 32px; }
+.kz-list .suuji-sources ul { padding-left: 1.3em; list-style: disc; }
+.kz-list .yougo-content > * + * { margin-top: 24px; }
+.kz-list .yougo-index { border-color: var(--line); background: var(--paper-card); }
+.kz-list :is(.yougo-tabs, .yougo-kana) :is(a, span[aria-disabled]) { min-height: 44px; text-decoration: none; }
+.kz-list .yougo-term { border-color: var(--line); }
+.kz-list .yougo-paraphrase { padding: 12px 16px; border: 0; border-radius: var(--radius); background: var(--paper-deep); }
+.kz-list .yougo-note { padding: 12px 16px; border: 1px solid var(--line); background: transparent; }
+
+@media print {
+  .kz-list { background: none; font-size: 14px; line-height: 1.65; }
+  .kz-list .kz-band { background: none; }
+  .kz-list .kz-box { max-width: none; padding-block: 12px; }
+  .kz-list .kz-fold > summary { min-height: 0; padding: 8px 0; }
+  .kz-list .kz-button, .ss-list .ss-open, .ls-filter { display: none; }
+  .shinsei-step-card { display: block; padding-top: 12px; }
+  .shinsei-step-card > summary { display: none; }
+  .kz-list :is(h2, h3) { break-after: avoid; }
+  .kz-list :is(.ls-card, .ss-box, .ls-row) { break-inside: avoid; }
+}

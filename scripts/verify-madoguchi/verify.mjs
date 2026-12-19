@@ -27,10 +27,8 @@ const codeOf = (pref, name) => municipalitiesOf(pref).find((m) => m.name === nam
 check(1, "/shinsei の申請の流れから /dougu/madoguchi へ行ける", () => {
   assert.ok(existsSync(PAGE), `${PAGE} が無い`);
   // /shinsei の8ステップの中に、この道具への導線がある
-  // (2026-09-06: トップの StepFlow はカードの href、/shinsei のステップカードは DouguCards で道具へリンクする)
-  const flow = src("components/platform/StepFlow.tsx");
-  assert.match(flow, /PLACEMENTS\.shinseiSteps\[stepId\]/, "申請の流れが道具の配置を読んでいない");
-  assert.match(flow, /href=\{card\.href\}/, "ステップから道具へリンクしていない");
+  // (2026-12-19: 横並びの StepFlow は使い終えて消した。8つのステップは data/shinsei-steps.ts、道具は DouguCards で出す)
+  assert.match(src("components/platform/ShinseiRestyled.tsx"), /SHINSEI_STEPS\.map\(/, "8つのステップを並べていない");
   assert.match(src("components/platform/ShinseiRestyled.tsx"), /<DouguCards placements=\{PLACEMENTS\.shinseiSteps\[step\.id\]\} variant="grid" \/>/, "/shinsei のステップカードが道具を出していない");
   const steps = Object.entries(PLACEMENTS.shinseiSteps)
     .filter(([, list]) => (list ?? []).some((x) => x.tool === "madoguchi")).map(([id]) => id);

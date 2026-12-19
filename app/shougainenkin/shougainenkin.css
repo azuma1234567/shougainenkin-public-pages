@@ -1,12 +1,7 @@
 /* 障害年金の入口(/shougainenkin)。数字は design/site-2026-12/Nenkin.html の style のとおり */
-.nk-stages { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-.kz a.kz-stage { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); text-decoration: none; }
-.kz-stage-n { width: 20px; font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1; color: var(--primary); }
-.kz-stage-text { flex: 1; min-width: 0; font-weight: 700; }
+.nk-stages { margin-top: 16px; }
 
 .nk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.kz a.kz-tool { display: flex; align-items: center; justify-content: center; min-height: var(--button-height); padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font-size: 15px; font-weight: 700; text-align: center; text-decoration: none; }
-.kz a.kz-tool:hover { border-color: var(--primary); background: var(--primary-wash); }
 
 .nk-topics { margin-top: 16px; }
 .kz a.kz-topic { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); text-decoration: none; }

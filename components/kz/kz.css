@@ -96,6 +96,17 @@ body:has(.kz:not(.kz-article))::after { content: none; }
 .kz-dot-utsu { background: var(--q-phq); }
 .kz-dot-fuan { background: var(--q-gad); }
 
+/* 番号つきの段階の行(障害年金の入口・申請の流れ) */
+.kz-stages { display: flex; flex-direction: column; gap: 8px; }
+.kz a.kz-stage { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); text-decoration: none; }
+.kz-stage-n { width: 20px; font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1; color: var(--primary); }
+.kz-stage-text { flex: 1; min-width: 0; font-weight: 700; }
+.kz-stages .kz-stage .kz-chevron { margin-left: auto; }
+
+/* 2列にならべる、短い名前のボタン(無料のツール・まとめページ) */
+.kz a.kz-tool { display: flex; align-items: center; justify-content: center; min-height: var(--button-height); padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font-size: 15px; font-weight: 700; text-align: center; text-decoration: none; }
+.kz a.kz-tool:hover { border-color: var(--primary); background: var(--primary-wash); }
+
 /* 折りたたみ(押すと開く行)。続けて並べると、線は1本ずつになる */
 .kz-fold { border-block: 1px solid var(--line); }
 .kz-fold + .kz-fold { border-top: 0; }

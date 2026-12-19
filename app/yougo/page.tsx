@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumb } from "@/components/platform/Platform";
+import { ListEnd, ListPage, ListTop } from "@/components/list/ListParts";
 import YougoAnchorLanding from "@/components/YougoAnchorLanding";
 import YougoCopyLink from "@/components/YougoCopyLink";
 import { YOUGO, YOUGO_CATEGORIES, type YougoCategory, type YougoEntry } from "@/data/yougo";
 import { SITE_URL } from "@/lib/constants";
 import { isPublishedRelatedPath, kanaGroup, YOUGO_KANA_GROUPS } from "@/lib/yougo";
 import { pageMetadata } from "@/lib/seo";
-import { NENKIN_CRUMB } from "@/lib/entrance";
 
 // 用語辞典は1ページに40語(docs/codex-phase2-yougo-revision-2026-09-02.md)。
 // 各語は <section id="<slug>"> で、/yougo#<slug> で直接飛べる。
@@ -79,18 +78,14 @@ function TermCard({ item }: { item: YougoEntry }) {
 
 export default function YougoPage() {
   return (
-    <div className="platform yougo-page">
+    <ListPage className="yougo-page" hashOpen={false}>
       <YougoAnchorLanding />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetJsonLd()).replace(/</g, "\\u003c") }} />
-      <header className="p-page-hero yougo-hero">
-        <div className="p-container yougo-reading-width">
-          <Breadcrumb items={[NENKIN_CRUMB, { label: "用語辞典" }]} currentPath="/yougo" />
-          <h1>用語辞典</h1>
-          <p className="p-page-intro">障害年金でよく出てくる言葉を、むずかしくない言い方から説明します(40語)。</p>
-        </div>
-      </header>
+      <section>
+        <ListTop crumbs={[{ label: "用語辞典" }]} path="/yougo" h1="用語辞典" lead="障害年金でよく出てくる言葉を、むずかしくない言い方から説明します(40語)。" />
+      </section>
 
-      <div className="p-container yougo-reading-width yougo-content">
+      <div className="kz-box yougo-content">
         <nav className="yougo-index" aria-label="用語の目次" data-yougo-skip>
           <div className="yougo-index-group" role="group" aria-labelledby="yougo-category-heading">
             <p className="yougo-index-label" id="yougo-category-heading">カテゴリから探す</p>
@@ -137,6 +132,7 @@ export default function YougoPage() {
           <Link className="p-button" href="/columns#site-search-input">サイト内検索へ →</Link>
         </div>
       </div>
-    </div>
+      <ListEnd />
+    </ListPage>
   );
 }

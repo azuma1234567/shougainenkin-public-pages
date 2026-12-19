@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumb, CaseCard } from "@/components/platform/Platform";
+import { ListEnd, ListPage, ListTop } from "@/components/list/ListParts";
+import { CaseCard } from "@/components/platform/Platform";
 import ScrollToCase from "@/components/platform/ScrollToCase";
 import { resolveDiseaseFilter, resolveSotenFilter } from "@/lib/jitsurei-filters";
 import { SAIKETSU_CASES, SAIKETSU_COUNTS, type SaiketsuCase } from "@/lib/saiketsu";
 import { pageMetadata } from "@/lib/seo";
-import { NENKIN_CRUMB } from "@/lib/entrance";
 
 const TITLE = "結論が変わった実例｜障害年金の公開裁決例";
 const DESCRIPTION = "障害年金の不支給や却下に対する不服申立ての公開実例を、傷病、争点、結論から探せます。構造化した94件のうち、原文を確認できた91件を公開しています。";
@@ -84,19 +84,17 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
   const maxIssueCount = Math.max(...issueCounts.map(([, count]) => count));
 
   return (
-    <div className="platform">
-      <header className="p-page-hero" style={{ background: "var(--paper)", paddingBottom: 28 }}>
-        <div className="p-container">
-          <Breadcrumb items={[NENKIN_CRUMB, { label: "結論が変わった実例" }]} currentPath="/jitsurei" />
-          <h1>結論が変わった実例</h1>
-          <p className="p-page-intro">
+    <ListPage className="jitsurei-page">
+      <section>
+        <ListTop crumbs={[{ label: "結論が変わった実例" }]} path="/jitsurei" h1="結論が変わった実例">
+          <p>
             同じような状況なのに、結論が分かれた事例を{SAIKETSU_COUNTS.all}件集めています。体験談ではありません。<strong>国の再審査（社会保険審査会）の裁決</strong>から取ったもので、全件、裁決の原文（PDF）へのリンクつきです。<strong>通ったものだけを並べていません。</strong>通らなかったものも、同じ密度で載せています。通った話だけを見せられても、自分がどちらに近いかは分からないからです。
           </p>
-        </div>
-      </header>
+        </ListTop>
+      </section>
 
-      <section className="p-section" style={{ paddingTop: 0, paddingBottom: 8 }} aria-labelledby="howto-heading">
-        <div className="p-container">
+      <section aria-labelledby="howto-heading">
+        <div className="kz-box ls-long js-howto">
           <div className="p-grid p-grid-2">
             <div className="p-card">
               <h2 id="howto-heading" style={{ fontSize: 15 }}>この実例が、どこから来たものか</h2>
@@ -124,8 +122,8 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
         </div>
       </section>
 
-      <section className="p-section" style={{ paddingTop: 0 }} aria-label="実例の絞り込みと一覧">
-        <div className="p-container p-database-layout">
+      <section aria-label="実例の絞り込みと一覧">
+        <div className="kz-box ls-long p-database-layout">
           <div className="p-grid" style={{ gap: 18 }}>
             <nav className="p-filter-panel" aria-label="実例を絞り込む">
               <div className="p-filter-row">
@@ -176,8 +174,8 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
         </div>
       </section>
 
-      <section className="p-section p-band" aria-labelledby="caution-heading">
-        <div className="p-container">
+      <section aria-labelledby="caution-heading">
+        <div className="kz-box ls-long js-howto">
           <div className="p-grid p-grid-2">
             <div className="p-card">
               <h2 id="caution-heading" style={{ fontSize: 15 }}>気をつけてほしいこと</h2>
@@ -200,6 +198,7 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
           </div>
         </div>
       </section>
-    </div>
+      <ListEnd />
+    </ListPage>
   );
 }
