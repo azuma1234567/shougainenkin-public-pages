@@ -230,3 +230,4 @@ body:has(.kz:not(.kz-article))::after { content: none; }
 
 /* ツールのページの下の「ほかの無料のツール」(components/tools/OtherTools.tsx)。別の CSS ファイルにすると、印刷の画面から移るときに読み込みが1回ふえる */
 .other-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 359px) { .kz .other-tools a.kz-tool { padding: 8px 4px; font-size: 13px; } }

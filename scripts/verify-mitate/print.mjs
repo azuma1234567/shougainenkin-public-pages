@@ -24,7 +24,7 @@ for (let i = 0; i < 60; i += 1) {
 if (!ready) { server.kill("SIGTERM"); throw new Error("検証用サーバーが起動しない"); }
 
 const browser = await chromium.launch({ headless: true, executablePath: chrome, args: ["--font-render-hinting=none"] });
-const A4_CONTENT_MM = 297 - 12 * 2; // @page margin 12mm
+const A4_CONTENT_MM = 297 - 14 * 2; // @page margin 14mm
 
 // 判定7項目の値 → 平均2.71 / 程度(3) → 「2級又は3級」
 const ABILITY = [2, 2, 3, 3, 3, 3, 3];
@@ -34,10 +34,12 @@ async function run({ name, mode, guides, withGrade }) {
   const page = await context.newPage();
   await page.goto(`http://127.0.0.1:${PORT}/dougu/mitate${mode === "A" ? "?mode=shindansho" : ""}`);
   await page.getByRole("button", { name: "はじめる" }).click();
-  for (const v of ABILITY) { await page.locator(".mi-answer-list button").nth(v - 1).click(); await sleep(40); }
-  await page.locator(".mi-answer-list button").nth(2).click();         // 程度(3)
-  await page.locator(".mi-answer-list button").first().click();        // 診断名
+  const next = () => page.getByRole("button", { name: "次へ", exact: true }).click();   // 2026-12-19 から、選んで「次へ」
+  for (const v of ABILITY) { await page.locator(".mi-answer-list button").nth(v - 1).click(); await next(); }
+  await page.locator(".mi-answer-list button").nth(2).click(); await next();         // 程度(3)
+  await page.locator(".mi-answer-list button").first().click(); await next();        // 診断名
   await page.locator(".mi-gt").waitFor();
+  await page.locator("summary", { hasText: "ガイドラインが、ほかに見るところ" }).click();
   for (let i = 0; i < guides; i += 1) await page.locator(".mi-guide-btn").nth(i).click();  // 総合評価の行を押す
   if (withGrade) await page.locator(".mi-print-opt input").check();
 

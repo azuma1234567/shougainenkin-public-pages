@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-09-06T11:10:01.235Z",
- "a4ContentMm": 273,
+ "generatedAt": "2026-12-19T09:32:09.034Z",
+ "a4ContentMm": 269,
  "cases": [
   {
    "name": "modeA-guides0",
@@ -15,7 +15,7 @@
    "hasPrintHead": true,
    "answerRows": 7,
    "hitsPrinted": 0,
-   "contentMm": 146.5,
+   "contentMm": 124,
    "tableStartPage": 1,
    "tableEndPage": 1
   },
@@ -32,7 +32,7 @@
    "hasPrintHead": true,
    "answerRows": 7,
    "hitsPrinted": 3,
-   "contentMm": 174.7,
+   "contentMm": 150.1,
    "tableStartPage": 1,
    "tableEndPage": 1
   },
@@ -49,7 +49,7 @@
    "hasPrintHead": true,
    "answerRows": 7,
    "hitsPrinted": 6,
-   "contentMm": 201.7,
+   "contentMm": 179.2,
    "tableStartPage": 1,
    "tableEndPage": 1
   }

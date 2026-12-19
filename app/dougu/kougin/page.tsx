@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Motion from "@/components/kz/Motion";
+import { Fold, rise } from "@/components/kz/Parts";
+import PrintOpen from "@/components/kz/PrintOpen";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
 import KouginTool from "@/components/tools/KouginTool";
+import { Faq, FoldTitle, PrintBack, PrintNext, ToolEnd, ToolMeta } from "@/components/tools/ToolPage";
 import { AMOUNTS_2026, FISCAL_YEAR, KOUGIN_2026 as K } from "@/data/amounts";
 import { TOOLS, TOOL_CROSS_LINKS } from "@/data/dougu";
 import { num } from "@/lib/kougin";
@@ -10,7 +13,7 @@ import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
 /* docs/dougu-2hon-2026-09-06-instructions.md §A-4 の文言をそのまま使う。 */
-const UPDATED = "2026-09-06";
+const UPDATED = "2026-12-19";
 const TITLE = "工賃・賃金と障害年金の計算 — 働いたら、年金は減るか";
 const DESCRIPTION =
   "所得で年金が止まる仕組みがあるのは、初診日が20歳前にある障害基礎年金だけです。20歳前の人は、前年の所得を令和8年度の線に当てると、全額・2分の1停止・全額停止のどれになるかが分かります。健康保険の扶養の線(年収180万円未満)にも当てます。入力は送信されません。";
@@ -65,68 +68,42 @@ const NEXT = [
   { title: "B型・A型作業所と障害年金", note: "工賃・賃金は年金にどう関わるか", href: "/jukyuugo/sagyousho" },
   ...TOOL_CROSS_LINKS.kougin.map((id) => ({ title: TOOLS[id].name, note: TOOLS[id].what, href: TOOLS[id].path })),
 ] as const;
+const BACK = [{ href: "/jukyuugo", title: "受給が始まってからへ戻る" }, { href: "/app", title: "同じ機能をアプリで続ける" }] as const;
 
+/* 画面は design/site-2026-12/Tool.html(2026-12-19 段階E-2)。並びは前の版のまま(紙の並びが、この順番で決まっているため) */
 export default function Page() {
   return (
-    <div className="platform kg-page">
+    <div className="kz kz-narrow dg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <header className="dougu-hero">
-        <div className="p-container kg-width">
-          <Breadcrumb
-            items={[NENKIN_CRUMB, { href: "/jukyuugo", label: "受給が始まってから" }, { label: TOOLS.kougin.name }]}
-            currentPath="/dougu/kougin"
-          />
-          <h1>{TITLE}</h1>
-          <p className="kg-lead">
-            所得で年金が止まる仕組みがあるのは、初診日が20歳前にある障害基礎年金だけです。それ以外の人には、所得制限はありません。20歳前の人は、前年の所得を国の線に当てはめると、全額・2分の1停止・全額停止のどれになるかが分かります。あわせて、健康保険の扶養の線(年収180万円未満)にも当てます。入力した内容はサーバーへ送らず、この端末の中だけで動きます。
-          </p>
-          <p className="jc-hero-meta jc--kingaku">
-            <span className="jc-time">{TOOLS.kougin.time}</span>
-            <span className="jc-basis">入力した内容は送信しません</span>
-          </p>
-          <PageDate updated={UPDATED} />
-        </div>
-      </header>
-
-      <div className="p-container kg-width kg-main">
-        <KouginTool />
-
-        <section className="kg-card" aria-labelledby="kg-faq-heading">
-          <h2 id="kg-faq-heading">よくある質問</h2>
-          {FAQ.map((item) => (
-            <details className="kg-details" key={item.q}>
-              <summary>{item.q}</summary>
-              <div className="kg-in">{item.a}</div>
-            </details>
-          ))}
-        </section>
-
-        <section className="kg-card" aria-labelledby="kg-next-heading">
-          <h2 id="kg-next-heading">ここからできること</h2>
-          <div className="kg-next">
-            {NEXT.map((item) => {
-              const body = <><b>{item.title}</b><span>{item.note}</span></>;
-              return isPublishedInternalPath(item.href)
-                ? <Link className="kg-next-item" href={item.href} key={item.title}>{body}</Link>
-                : <p className="kg-next-item kg-next-soon" key={item.title}>{body}<span className="kg-soon">準備中</span></p>;
-            })}
-          </div>
-        </section>
-
-        <div className="kg-static">
-          <section aria-labelledby="kg-static-lines">
-            <h2 id="kg-static-lines">線の一覧({FISCAL_YEAR})</h2>
-            <p>所得で年金が止まる仕組みがあるのは、初診日が20歳前にある障害基礎年金だけです。前年の所得を、9月分までと10月分からで違う線に当てます。</p>
-            <div className="article-table-wrap"><table className="kg-amounts"><thead><tr><th scope="col">20歳前傷病の所得制限の基準額</th><th scope="col">9月分まで</th><th scope="col">10月分から</th></tr></thead><tbody>{LINE_ROWS.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.before}</td><td>{r.after}</td></tr>)}</tbody></table></div>
-            <div className="article-table-wrap"><table className="kg-amounts"><thead><tr><th scope="col">扶養親族等の加算</th><th scope="col">額</th></tr></thead><tbody>{ADDITION_ROWS.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</tbody></table></div>
-            <div className="article-table-wrap"><table className="kg-amounts"><thead><tr><th scope="col">健康保険の扶養の線</th><th scope="col">額</th></tr></thead><tbody>{FUYOU_ROWS.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</tbody></table></div>
-          </section>
-        </div>
-
-        <p className="p-source">出典: {SOURCES.join(" ／ ")}</p>
-        <p><Link href="/jukyuugo">受給が始まってからへ戻る</Link></p>
-        <p className="dougu-app-link"><Link href="/app">同じ機能をアプリで続ける →</Link></p>
+      <Motion />
+      <PrintOpen />
+      <div className="kz-box dg-top">
+        <Breadcrumb
+          items={[NENKIN_CRUMB, { href: "/jukyuugo", label: "受給が始まってから" }, { label: TOOLS.kougin.name }]}
+          currentPath="/dougu/kougin" separator=" ＞ "
+        />
+        <h1 className={rise(0, true).className}>{TITLE}</h1>
+        <p className="dg-lead">
+          所得で年金が止まる仕組みがあるのは、初診日が20歳前にある障害基礎年金だけです。それ以外の人には、所得制限はありません。20歳前の人は、前年の所得を国の線に当てはめると、全額・2分の1停止・全額停止のどれになるかが分かります。あわせて、健康保険の扶養の線(年収180万円未満)にも当てます。入力した内容はサーバーへ送らず、この端末の中だけで動きます。
+        </p>
+        <ToolMeta time={TOOLS.kougin.time} />
+        <PageDate updated={UPDATED} />
       </div>
+
+      <div className="kz-box dg-body">
+        <KouginTool />
+        <Fold title={<FoldTitle id="kg-faq-heading">よくある質問</FoldTitle>}><Faq items={FAQ} /></Fold>
+        <PrintNext rows={NEXT} />
+        <Fold title={<FoldTitle id="kg-static-lines">線の一覧({FISCAL_YEAR})</FoldTitle>}>
+          <p>所得で年金が止まる仕組みがあるのは、初診日が20歳前にある障害基礎年金だけです。前年の所得を、9月分までと10月分からで違う線に当てます。</p>
+          <div className="article-table-wrap"><table className="dg-amounts"><thead><tr><th scope="col">20歳前傷病の所得制限の基準額</th><th scope="col">9月分まで</th><th scope="col">10月分から</th></tr></thead><tbody>{LINE_ROWS.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.before}</td><td>{r.after}</td></tr>)}</tbody></table></div>
+          <div className="article-table-wrap"><table className="dg-amounts"><thead><tr><th scope="col">扶養親族等の加算</th><th scope="col">額</th></tr></thead><tbody>{ADDITION_ROWS.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</tbody></table></div>
+          <div className="article-table-wrap"><table className="dg-amounts"><thead><tr><th scope="col">健康保険の扶養の線</th><th scope="col">額</th></tr></thead><tbody>{FUYOU_ROWS.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</tbody></table></div>
+        </Fold>
+        <p className="dg-src" data-yougo-skip>出典: {SOURCES.join(" ／ ")}</p>
+        <PrintBack rows={BACK} />
+      </div>
+      <ToolEnd className="no-print" current="kougin" rows={[...NEXT, ...BACK]} />
     </div>
   );
 }

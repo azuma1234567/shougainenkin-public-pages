@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Motion from "@/components/kz/Motion";
+import { Fold, rise } from "@/components/kz/Parts";
+import PrintOpen from "@/components/kz/PrintOpen";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
 import KoushinTool from "@/components/tools/KoushinTool";
+import { Faq, FoldTitle, PrintBack, PrintNext, ToolEnd, ToolMeta } from "@/components/tools/ToolPage";
 import { TOOLS, TOOL_CROSS_LINKS } from "@/data/dougu";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
@@ -9,7 +12,7 @@ import { formatCount, formatPercent, stats, type StatCell } from "@/lib/stats";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
 /* docs/dougu-2hon-2026-09-06-instructions.md §B-4 の文言をそのまま使う。 */
-const UPDATED = "2026-09-06";
+const UPDATED = "2026-12-19";
 const TITLE = "更新カウントダウン — 障害状態確認届の提出期限まで";
 const DESCRIPTION =
   "年金証書の「次回診断書提出年月」を入れると、用紙が届く時期、診断書の現症日として使える期間、提出期限が日付で出ます。準備の順番も日付つき。入力は送信されません。";
@@ -47,71 +50,49 @@ const NEXT = [
   { title: "働くと年金はどうなるか", note: "更新で見られるのは「どんな援助の中で、どう働けているか」。主治医に渡すメモの型", href: "/jukyuugo/hataraku" },
   ...TOOL_CROSS_LINKS.koushin.map((id) => ({ title: TOOLS[id].name, note: TOOLS[id].what, href: TOOLS[id].path })),
 ] as const;
+const BACK = [{ href: "/jukyuugo", title: "受給が始まってからへ戻る" }, { href: "/app", title: "同じ機能をアプリで続ける" }] as const;
 
+/* 画面は design/site-2026-12/Tool.html(2026-12-19 段階E-2)。並びは前の版のまま(紙の並びが、この順番で決まっているため) */
 export default function Page() {
   return (
-    <div className="platform kg-page">
+    <div className="kz kz-narrow dg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <header className="dougu-hero">
-        <div className="p-container kg-width">
-          <Breadcrumb
-            items={[NENKIN_CRUMB, { href: "/jukyuugo", label: "受給が始まってから" }, { label: TOOLS.koushin.name }]}
-            currentPath="/dougu/koushin"
-          />
-          <h1>{TITLE}</h1>
-          <p className="kg-lead">
-            年金証書の「次回診断書提出年月」を入れると、用紙が届く時期、診断書の現症日として使える期間、提出期限が日付で出ます。更新で審査されるのは障害の状態だけで、初診日や納付要件のやり直しではありません。令和7年度の更新{formatCount(renewal["計"] as StatCell)}のうち、そのまま続いたのは{formatPercent(renewal["継続"].pct ?? 0)}。準備は、用紙が届いてからではなく、その1年前から始まります。入力した内容はサーバーへ送らず、この端末の中だけで動きます。
-          </p>
-          <p className="jc-hero-meta jc--kingaku">
-            <span className="jc-time">{TOOLS.koushin.time}</span>
-            <span className="jc-basis">入力した内容は送信しません</span>
-          </p>
-          <PageDate updated={UPDATED} />
-        </div>
-      </header>
+      <Motion />
+      <PrintOpen />
+      <div className="kz-box dg-top">
+        <Breadcrumb
+          items={[NENKIN_CRUMB, { href: "/jukyuugo", label: "受給が始まってから" }, { label: TOOLS.koushin.name }]}
+          currentPath="/dougu/koushin" separator=" ＞ "
+        />
+        <h1 className={rise(0, true).className}>{TITLE}</h1>
+        <p className="dg-lead">
+          年金証書の「次回診断書提出年月」を入れると、用紙が届く時期、診断書の現症日として使える期間、提出期限が日付で出ます。更新で審査されるのは障害の状態だけで、初診日や納付要件のやり直しではありません。令和7年度の更新{formatCount(renewal["計"] as StatCell)}のうち、そのまま続いたのは{formatPercent(renewal["継続"].pct ?? 0)}。準備は、用紙が届いてからではなく、その1年前から始まります。入力した内容はサーバーへ送らず、この端末の中だけで動きます。
+        </p>
+        <ToolMeta time={TOOLS.koushin.time} />
+        <PageDate updated={UPDATED} />
+      </div>
 
-      <div className="p-container kg-width kg-main">
-        <section className="kg-card" aria-labelledby="kg-stats-heading">
-          <h2 id="kg-stats-heading">数字で見る、更新</h2>
-          <table className="kg-br">
+      <KoushinTool>
+        <Fold title={<FoldTitle id="kg-stats-heading">数字で見る、更新</FoldTitle>}>
+          <table className="dg-table">
             <tbody>
-              <tr><th scope="row">更新(再認定)の件数</th><td className="kg-n">{formatCount(renewal["計"] as StatCell)}</td></tr>
-              <tr><th scope="row">そのまま続いた</th><td className="kg-n">{formatCount(renewal["継続"] as StatCell)}({formatPercent(renewal["継続"].pct ?? 0)})</td></tr>
-              <tr><th scope="row">支給停止</th><td className="kg-n">{formatCount(renewal["支給停止"] as StatCell)}({formatPercent(renewal["支給停止"].pct ?? 0)})</td></tr>
-              <tr><th scope="row">精神障害・知的障害</th><td className="kg-n">継続 {formatCount(mental["継続"] as StatCell)} に対して 支給停止 {formatCount(mental["支給停止"] as StatCell)}</td></tr>
+              <tr><th scope="row">更新(再認定)の件数</th><td>{formatCount(renewal["計"] as StatCell)}</td></tr>
+              <tr><th scope="row">そのまま続いた</th><td>{formatCount(renewal["継続"] as StatCell)}({formatPercent(renewal["継続"].pct ?? 0)})</td></tr>
+              <tr><th scope="row">支給停止</th><td>{formatCount(renewal["支給停止"] as StatCell)}({formatPercent(renewal["支給停止"].pct ?? 0)})</td></tr>
+              <tr><th scope="row">精神障害・知的障害</th><td>継続 {formatCount(mental["継続"] as StatCell)} に対して 支給停止 {formatCount(mental["支給停止"] as StatCell)}</td></tr>
             </tbody>
           </table>
-          <p className="kg-hintline">100人のうち約97人は、そのまま続いています。出典: 日本年金機構「障害年金業務統計(令和7年度決定分)」。</p>
-        </section>
+          <p className="dg-note">100人のうち約97人は、そのまま続いています。出典: 日本年金機構「障害年金業務統計(令和7年度決定分)」。</p>
+        </Fold>
+      </KoushinTool>
 
-        <KoushinTool />
-
-        <section className="kg-card" aria-labelledby="kg-faq-heading">
-          <h2 id="kg-faq-heading">よくある質問</h2>
-          {FAQ.map((item) => (
-            <details className="kg-details" key={item.q}>
-              <summary>{item.q}</summary>
-              <div className="kg-in">{item.a}</div>
-            </details>
-          ))}
-        </section>
-
-        <section className="kg-card" aria-labelledby="kg-next-heading">
-          <h2 id="kg-next-heading">ここからできること</h2>
-          <div className="kg-next">
-            {NEXT.map((item) => {
-              const body = <><b>{item.title}</b><span>{item.note}</span></>;
-              return isPublishedInternalPath(item.href)
-                ? <Link className="kg-next-item" href={item.href} key={item.title}>{body}</Link>
-                : <p className="kg-next-item kg-next-soon" key={item.title}>{body}<span className="kg-soon">準備中</span></p>;
-            })}
-          </div>
-        </section>
-
-        <p className="p-source">出典: {SOURCES.join(" ／ ")}</p>
-        <p><Link href="/jukyuugo">受給が始まってからへ戻る</Link></p>
-        <p className="dougu-app-link"><Link href="/app">同じ機能をアプリで続ける →</Link></p>
+      <div className="kz-box dg-tail">
+        <Fold title={<FoldTitle id="kg-faq-heading">よくある質問</FoldTitle>}><Faq items={FAQ} /></Fold>
+        <PrintNext rows={NEXT} />
+        <p className="dg-src" data-yougo-skip>出典: {SOURCES.join(" ／ ")}</p>
+        <PrintBack rows={BACK} />
       </div>
+      <ToolEnd className="no-print" current="koushin" rows={[...NEXT, ...BACK]} />
     </div>
   );
 }

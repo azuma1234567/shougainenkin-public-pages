@@ -17,6 +17,8 @@ const PAGE = "app/dougu/madoguchi/page.tsx";
 const SOURCES = [TOOL, CORE, PAGE];
 const src = (f) => readFileSync(f, "utf8");
 const all = JSON.parse(src("data/madoguchi/offices.json")).offices;
+/* 2026-12-19 段階E-2 から、ツールの見た目は dougu.css、紙の大きさなど全ページ共通の分は globals.css */
+const css = src("app/globals.css") + src("components/tools/dougu.css");
 const codeOf = (pref, name) => municipalitiesOf(pref).find((m) => m.name === name)?.code;
 
 /* 1番は 2026-09-03 に書き換えた。/dougu の一覧ページは無く、/dougu は /shinsei へ301。
@@ -53,18 +55,18 @@ check(2, "最初の操作が市区町村名の検索欄(一覧から選ぶも残
   assert.ok(t.indexOf('id="md-search"') < t.indexOf('id="md-pref"'), "検索欄が都道府県の選択より下にある");
   assert.ok(t.indexOf('id="md-pref"') < t.indexOf('id="md-h2"'), "選択欄より前に別の操作がある");
   assert.match(t, /type="search" id="md-search"/, "検索欄が無い");
-  assert.match(t, /<summary>一覧から選ぶ<\/summary>/, "「一覧から選ぶ」が無い");
+  assert.match(t, /<Fold title="一覧から選ぶ"/, "「一覧から選ぶ」が無い");
   assert.match(t, /const starts = all\.filter\(\(m\) => m\.name\.startsWith\(q\)\);/, "前方一致を先にしていない");
   assert.match(t, /\.slice\(0, SEARCH_MAX\)/, "候補の上限が無い");
   assert.match(t, /const SEARCH_MAX = 10;/, "候補の上限が10でない");
   assert.match(t, /const includes = q\.length < 2 \? \[\] : all\.filter/, "1文字のとき部分一致まで出している(前方一致だけにする)");
   assert.match(t, /useMemo<Muni\[\]>\(\(\) => PREFECTURES\.flatMap/, "全件の配列をメモ化していない");
   assert.ok(!t.includes("gun-map"), "郡の表を使っている(町村名で引く)");
-  assert.match(t, /<h2 id="md-h1">お住まい<\/h2>/, "最初の見出しが「お住まい」でない");
-  assert.match(t, /<h2 id="md-h2">管轄の年金事務所<\/h2>/, "「管轄の年金事務所」の見出しが無い");
+  assert.match(t, /<h2 id="md-h1"[^>]*>お住まい<\/h2>/, "最初の見出しが「お住まい」でない");
+  assert.match(t, /<h2 id="md-h2"[^>]*>管轄の年金事務所<\/h2>/, "「管轄の年金事務所」の見出しが無い");
   assert.ok(!t.includes("あなた"), "「あなた」が残っている");
   assert.ok(!t.includes("md-warnbox") && !src(PAGE).includes("md-warnbox"), "黄色の箱が残っている");
-  assert.ok(!src("app/globals.css").includes(".md-warnbox"), "黄色の箱の CSS が残っている");
+  assert.ok(!css.includes(".md-warnbox"), "黄色の箱の CSS が残っている");
   // 検索: 旭川 / 世田谷 / 堺 / 大阪(lib のデータで、画面と同じ規則を再現)
   const all = PREFECTURES.flatMap((p) => municipalitiesOf(p).map((m) => ({ pref: p, ...m })));
   const search = (q) => { const s = all.filter((m) => m.name.startsWith(q)), i = q.length < 2 ? [] : all.filter((m) => !m.name.startsWith(q) && m.name.includes(q)); return [...s, ...i].slice(0, 10); };
@@ -87,7 +89,7 @@ check(3, "提出先の1行の説明が、事務所カードの下に出ている
   assert.match(t, /国民年金だけの請求\(障害基礎年金\)は、お住まいの市区町村の国民年金の窓口にも出せます。20歳前に初診日がある方も同じです。/, "国民年金・20歳前の1行が無い");
   assert.match(t, /初診日が第3号被保険者\(会社員の配偶者\)の期間にある方は年金事務所へ。/, "第3号の1行が無い");
   // 事務所カードより下に置く(質問して分岐せず、両方を並べてから説明する)
-  assert.ok(t.indexOf("<OfficeGroup") < t.indexOf("md-where"), "1行が事務所カードより上にある");
+  assert.ok(t.indexOf("<OfficeGroup") < t.indexOf("国民年金だけの請求(障害基礎年金)は"), "1行が事務所カードより上にある");
   // 厚年・国年の両方を、質問なしで並べる
   assert.match(t, /title="会社員だった方\(厚生年金\)の請求・相談"/, "厚生年金の見出しが無い");
   assert.match(t, /title="国民年金の方の相談"/, "国民年金の見出しが無い");
@@ -134,7 +136,7 @@ check(5, "街角の年金相談センターが年金事務所と分けて表示�
 check(6, "各件から機構の公式ページへリンクしている", () => {
   const bad = all.filter((o) => !o.url.startsWith("https://www.nenkin.go.jp/section/soudan/"));
   assert.deepEqual(bad.map((o) => o.name), []);
-  assert.match(src(TOOL), /<a href=\{o\.url\} rel="noreferrer">機構の公式ページ<\/a>/);
+  assert.match(src(TOOL), /<a [^>]*href=\{o\.url\} rel="noreferrer">機構の公式ページ<\/a>/);
   assert.match(src(TOOL), /kankatsuUrl\(pref\)/, "管轄区域ページへのリンクが無い");
   return `${all.length}件すべて機構の窓口ページ / 分かれる市区は管轄区域ページへも`;
 });
@@ -177,9 +179,8 @@ check(9, "電話番号が tel: リンクになっている", () => {
 });
 
 check(10, "印刷で A4 2枚以内に、窓口・予約・持ち物・聞くことが収まる", () => {
-  const css = src("app/globals.css");
   assert.match(css, /@page\{size:A4 portrait;margin:14mm\}/);
-  assert.match(css, /\.md-printhead\{display:block/);
+  assert.match(css, /\.sr-printhead,\.md-printhead\{display:block/);
   assert.match(css, /\.md-office\{[^}]*break-inside:avoid/, "窓口カードが改ページで割れる");
   const file = "scripts/verify-madoguchi/fixtures/print.json";
   assert.ok(existsSync(file), `${file} が無い。npm run verify:madoguchi:print を先に実行する`);
@@ -217,8 +218,7 @@ check(11, "外部の地図SDK・埋め込みが無い。回答内容を含む送
 });
 
 check(12, "モバイル375pxで横スクロールなし", () => {
-  const css = src("app/globals.css");
-  assert.match(css, /@media\(max-width:560px\)\{\.md-grid2\{grid-template-columns:1fr\}/, "モバイルの1列指定が無い");
+  assert.match(css, /@media \(max-width: 560px\) \{ \.dg-fields \{ grid-template-columns: 1fr; \} \}/, "モバイルの1列指定が無い");
   const file = "scripts/verify-madoguchi/fixtures/print.json";
   assert.ok(existsSync(file), `${file} が無い`);
   const m = JSON.parse(src(file));
@@ -230,13 +230,13 @@ check(12, "モバイル375pxで横スクロールなし", () => {
 // 13. 2026-09-06 刷新(B-1-5・B-2-8): 静的な本文3節 + FAQPage 5問(<a 無し)。名前は title・h1「年金事務所を探す — 管轄と予約のしかた」、パンくず「年金事務所を探す」
 check(13, "静的な本文と FAQPage 5問、名前がそろっている", () => {
   const page = src(PAGE);
-  for (const h of ["年金事務所と街角の年金相談センターの違い", "市区町村の窓口に出せる場合", "郵送で出す", "よくある質問"]) assert.ok(page.includes(`>${h}</h2>`), `節「${h}」が無い`);
+  for (const h of ["年金事務所と街角の年金相談センターの違い", "市区町村の窓口に出せる場合", "郵送で出す", "よくある質問"]) assert.ok(page.includes(`>${h}</FoldTitle>`), `節「${h}」が無い`);
   assert.equal((page.match(/\{ q: "/g) ?? []).length, 5, "FAQ が5問でない");
   assert.match(page, /faqJsonLd\(FAQ\.map/, "FAQPage の JSON-LD が無い");
   assert.ok(!/a: [`"][^`"]*<a/.test(page), "FAQ の回答に <a がある");
   assert.match(page, /\$\{COMMON_TEL\.yoyaku\}/, "FAQ の電話番号が COMMON_TEL 経由でない");
   assert.match(page, /const TITLE = "年金事務所を探す — 管轄と予約のしかた";/, "title/h1 の名前が違う");
-  assert.match(page, /<h1>\{TITLE\}<\/h1>/, "h1 が TITLE でない");
+  assert.match(page, /<h1[^>]*>\{TITLE\}<\/h1>/, "h1 が TITLE でない");
   assert.match(page, /\{ label: "年金事務所を探す" \}/, "パンくずが「年金事務所を探す」でない");
   assert.equal(TOOLS.madoguchi.name, "年金事務所を探す", "道具カードの名前が違う");
   assert.ok(!page.includes("あなた"), "page.tsx に「あなた」がある");

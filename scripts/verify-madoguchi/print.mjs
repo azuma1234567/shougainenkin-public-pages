@@ -53,6 +53,7 @@ async function run(name, { pref, city }) {
   /* 2026-09-03 の作り直しで、制度と20歳前の設問は消えた。最初の操作は住所だけ(指示書 B-3)。 */
   await pick(page, pref, city);
   await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));   // 印刷のときと同じに、折りたたみを全部開く
   await page.evaluate(() => document.fonts?.ready);
   await sleep(300);
   const layout = await page.evaluate((want) => {
@@ -74,7 +75,7 @@ async function run(name, { pref, city }) {
       machikadoOnPrint: [...document.querySelectorAll(".md-screen-only")].some((e) => e.offsetParent !== null),
       /* 紙には選んだ地名だけを出す。選択欄は出さない(仕上げ指示 4)。 */
       pickedOnPrint: t.replace(/\s+/g, " ").includes(want),
-      selectsOnPrint: [...document.querySelectorAll(".md-card select")].filter((e) => e.offsetParent !== null).length,
+      selectsOnPrint: [...document.querySelectorAll(".md-main select")].filter((e) => e.offsetParent !== null).length,
     };
   }, picked);
   const file = path.join(work, `${name}.pdf`);

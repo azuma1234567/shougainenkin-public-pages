@@ -25,6 +25,8 @@ const PAGE = "app/dougu/mitate/page.tsx";
 const src = (f) => readFileSync(f, "utf8");
 const SOURCES = [TOOL, DATA, CORE, STORE, PAGE];
 
+/* 2026-12-19 段階E-2 から、ツールの見た目は dougu.css、紙の大きさなど全ページ共通の分は globals.css */
+const css = src("app/globals.css") + src("components/tools/dougu.css");
 const st = (p = {}) => ({ ability: {}, guide: {}, ...p });
 const ROWS = ["3.5以上", "3.0以上3.5未満", "2.5以上3.0未満", "2.0以上2.5未満", "1.5以上2.0未満", "1.5未満"];
 const ZEN = { "０": "0", "１": "1", "２": "2", "３": "3", "４": "4", "５": "5", "６": "6", "７": "7", "８": "8", "９": "9", "Ａ": "A", "Ｂ": "B", "（": "(", "）": ")" };
@@ -33,7 +35,7 @@ const half = (s) => s.replace(/[０-９ＡＢ（）]/g, (c) => ZEN[c]);
 // 1. /dougu/mitate が公開導線につながっている。
 check(1, "/dougu/mitate が動き、申立書ツールへの導線がある", () => {
   assert.ok(existsSync(PAGE), `${PAGE} が無い`);
-  assert.match(src(TOOL), /href="\/dougu\/moushitatesho"/, "結果から申立書ツールへの導線が無い");
+  assert.match(src(TOOL), /href: "\/dougu\/moushitatesho"/, "結果から申立書ツールへの導線が無い");
   assert.match(src("app/sitemap.ts"), /"\/dougu\/mitate"/, "sitemap に無い");
   assert.match(src(PAGE), /href: "\/shinsei", label: "申請の流れ"/, "パンくずから /shinsei へ戻れない");
   return "page.tsx / 申立書への導線 / sitemap / 申請の流れへのパンくず";
@@ -104,7 +106,7 @@ check(5, "空欄の組み合わせで、目安を出さず §5-4 の文を出す
 
 // 6. はじめる前に質問を置かない。
 check(6, "「はじめる」の前に質問が無い", () => {
-  const intro = src(TOOL).slice(src(TOOL).indexOf('if (step === 0)'), src(TOOL).indexOf('if (step >= 1'));
+  const intro = src(TOOL).slice(src(TOOL).indexOf('mi-start${step'), src(TOOL).indexOf('{step >= 1 && step <= LAST'));
   assert.match(intro, /「私は、障害年金の対象になるのかな」と思ったら/);
   assert.match(intro, />はじめる</);
   for (const word of ["障害の種類", "共用のパソコンを使っています", "加入していた制度", "診断書は、もう手元にありますか"]) assert.ok(!intro.includes(word), `入口に「${word}」がある`);
@@ -142,9 +144,9 @@ check(9, "診断書モードで正式文言と結果リンクが切り替わる"
   const text = src(TOOL);
   assert.match(text, /get\("mode"\) === "shindansho"/);
   assert.match(text, /\{shindansho \? choice\.formal : choice\.plain\}/);
-  assert.match(text, /→ 何をそろえればいい？/);
-  assert.match(text, /→ 申立書を、自分で書きたい/);
-  assert.match(text, /→ 診断書で困ったとき/);
+  assert.match(text, /title: "何をそろえればいい？"/);
+  assert.match(text, /title: "申立書を、自分で書きたい"/);
+  assert.match(text, /title: "診断書で困ったとき"/);
   return "?mode=shindansho / 正式文言を strong / 指定3リンクへ切替";
 });
 
@@ -155,7 +157,7 @@ check(10, "結果画面に目安表の全体が出て、該当セルが強調さ
   assert.match(text, /\[1,2,3,4,5\]\.map\(\(degree\) => \{/, "全列を回していない");
   assert.match(text, /hit = row\.label === band && degree === state\.degree/, "該当セルの判定が無い");
   assert.match(text, /hit \? "mi-hit"/, "強調クラスが無い");
-  assert.match(src("app/globals.css"), /table\.mi-gt td\.mi-hit\{/, "強調のスタイルが無い");
+  assert.match(css, /table\.mi-gt td\.mi-hit \{/, "強調のスタイルが無い");
   // 2026-09-06 刷新: 静的な本文(page.tsx)にも同じ data/mitate.ts から目安表を描く(強調なし)。FAQPage 5問、JSON-LD に <a 無し。
   const page = src(PAGE);
   assert.match(page, /MITATE_AVERAGE_BANDS\.map\(\(row\) =>/, "静的本文の目安表が全行を回していない");
@@ -165,8 +167,8 @@ check(10, "結果画面に目安表の全体が出て、該当セルが強調さ
   assert.equal((page.match(/\{ q: "/g) ?? []).length, 5, "FAQ が5問でない");
   assert.match(page, /faqJsonLd\(FAQ\.map/, "FAQPage の JSON-LD が無い");
   assert.ok(!/a: "[^"]*<a/.test(page), "FAQ の回答に <a がある(JSON-LD に入る)");
-  assert.match(page, /<MitateTool><StaticBody \/><\/MitateTool>/, "静的本文を children で渡していない");
-  assert.match(src(TOOL), /\{children\}/, "MitateTool が children を描いていない");
+  assert.match(page, /<MitateTool[\s\S]*?><StaticBody \/><\/MitateTool>/, "静的本文を children で渡していない");
+  assert.match(src(TOOL), /\{step === 0 && children\}/, "MitateTool が children を描いていない");
   // 名前: <title> / h1 / パンくず / 道具カード
   assert.match(page, /title: "障害年金の等級の目安をしらべる｜/, "<title> が「障害年金の等級の目安をしらべる」で始まらない");
   assert.match(src(TOOL), /<h1 id="mi-intro-title">等級の目安をしらべる<\/h1>/, "h1 が「等級の目安をしらべる」でない");
@@ -192,7 +194,7 @@ check(11, "入力と結果をサーバーへ送るコードが無い", () => {
 check(12, "禁止語が1つも出ない", () => {
   const BANNED = [/あなたは[０-９0-9]級/, /[０-９0-9]級相当/, /通りそう/, /もらえそう/, /難しそう/, /厳しそう/, /可能性は[０-９0-9]+%/, /[０-９0-9]割が受給/];
   const hits = [];
-  for (const f of [...SOURCES, "app/globals.css"]) {
+  for (const f of [...SOURCES, "app/globals.css", "components/tools/dougu.css"]) {
     const text = src(f);
     for (const re of BANNED) if (re.test(text)) hits.push(`${f}: ${re}`);
   }
@@ -210,15 +212,15 @@ check(12, "禁止語が1つも出ない", () => {
 // 画面の結果は印刷に出ない。「目安表の位置も載せる」オフのとき等級の文字が紙に出ない。
 // (2026-09-06 刷新 §2-3-8・§5-11。当初の「結果を2枚以内」から条件を変更。目安表の break-inside は残す)
 check(13, "主治医に見せる1枚が A4 1枚で印刷でき、7項目・程度・押した項目・出典が載る", () => {
-  const css = src("app/globals.css"), tool = src(TOOL);
-  assert.match(css, /@page\{size:A4;margin:12mm\}/, "A4の指定が無い");
+  const tool = src(TOOL);
+  assert.match(css, /@page\{size:A4 portrait;margin:14mm\}/, "A4の指定が無い");
   assert.match(css, /\.mi-printhead\{display:block/, "印刷時の見出しが出ない");
   assert.match(src(PAGE), /国が公表している目安に当てはめた結果です/, "印刷物の主語が無い");
   assert.match(src(PAGE), /このサイトが判定したものではありません。/);
   assert.match(tool, /MITATE_SOURCE\.url/, "出典URLが無い");
   assert.match(css, /\.no-print,\.mi-screen-only,\.mi-next-lines\{display:none!important\}/, "画面用要素が印刷から落ちない");
   assert.match(css, /\.mi-result>\*:not\(\.mi-doctor-sheet\)\{display:none!important\}/, "画面の結果が印刷から落ちない");
-  assert.match(css, /\.mi-doctor-sheet\{display:none\}/, "主治医に見せる1枚が画面に出てしまう");
+  assert.match(css, /\.mi-doctor-sheet, [^{}]*\{ display: none; \}/, "主治医に見せる1枚が画面に出てしまう");
   assert.match(css, /\.mi-doctor-sheet\{display:block/, "主治医に見せる1枚が印刷に出ない");
   assert.match(css, /\.mi-ds-table\{[^}]*break-inside:avoid/, "答えの表に break-inside: avoid が無い");
   assert.match(css, /\.mi-tbl-scroll,table\.mi-gt\{break-inside:avoid/, "目安表の break-inside: avoid を消している");
@@ -262,13 +264,13 @@ check(14, "「残す」を押したときだけ localStorage に書く", () => {
 
 // 15. モバイル375px・キーボード(ソース側で担保できる分)
 check(15, "375pxとキーボード操作の作り", () => {
-  const text = src(TOOL), css = src("app/globals.css");
+  const text = src(TOOL);
   assert.ok(!/<div[^>]*onClick/.test(text), "div に onClick がある(ネイティブ要素でない)");
   const buttons = (text.match(/type="button"/g) ?? []).length;
   assert.ok(buttons >= 10, `button に type が付いていないものがある(${buttons})`);
-  assert.match(css, /\.mi-answer-list button:hover,\.mi-answer-list button:focus-visible\{/, "フォーカスリングが無い");
-  assert.match(css, /\.mi-tbl-scroll\{overflow-x:auto\}/, "表の横スクロール枠が無い");
-  assert.match(css, /@media\(max-width:520px\)/, "モバイル指定が無い");
+  assert.match(css, /\.dg :is\(button, a, input, select, summary\):focus-visible \{/, "フォーカスリングが無い");
+  assert.match(css, /\.mi-tbl-scroll \{ overflow-x: auto; \}/, "表の横スクロール枠が無い");
+  assert.match(css, /\.dg-choice \{ min-width: 0;[^}]*min-height: 56px;/, "答えのボタンの高さが 56 でない");
   return `選択肢はすべて <button type="button">(${buttons}個) / focus-visible / 表は枠内でスクロール`;
 });
 

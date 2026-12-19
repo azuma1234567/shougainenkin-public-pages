@@ -21,11 +21,12 @@ export default function YougoAutoLinker() {
         .map((anchor) => anchor.getAttribute("href")?.split("#").pop())
         .filter((slug): slug is string => Boolean(slug)),
     );
+    /* ボタンの中の言葉はリンクにしない(押すと用語辞典へ移り、ボタンが働かなくなるため) */
     const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const parent = node.parentElement;
         if (!parent || !node.textContent?.trim()) return NodeFilter.FILTER_REJECT;
-        if (isYougoExcludedTag(parent.tagName) || parent.closest(`a, h1, h2, h3, code, pre, ${SKIP_SELECTOR}`)) return NodeFilter.FILTER_REJECT;
+        if (isYougoExcludedTag(parent.tagName) || parent.closest(`a, h1, h2, h3, code, pre, button, ${SKIP_SELECTOR}`)) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       },
     });

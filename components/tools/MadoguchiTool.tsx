@@ -1,12 +1,12 @@
 "use client";
-/* /dougu/madoguchi。docs/kingaku-madoguchi-sasshin-2026-09-06-instructions.md B が画面の正
-   (09-03 の作り直し docs/shorui-madoguchi-redesign-2026-09-03-instructions.md B を土台に、検索欄・電話で言うこと・国民年金窓口の検索リンクを足した)。
-   (もとの設計は docs/madoguchi-tool-design-2026-09-02.md §3・§6。順番と言葉だけ差し替えた)
+/* /dougu/madoguchi。画面は design/site-2026-12/Shorui.html の下半分(2026-12-19 段階E-2)。
    窓口データは data/madoguchi(機構サイトから 2026-09-03 に取得)。lib/madoguchi は触っていない。
    住所・電話を自サイトの言い切りにしない。各件から機構ページへリンクする。
    地図は埋め込まず検索URLへのリンクだけ。入力はサーバーへ送らない。 */
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Fold, rise } from "@/components/kz/Parts";
+import { FoldTitle } from "@/components/tools/ToolPage";
 import {
   CHECKED_ON, COMMON_TEL, PREFECTURES, jurisdictionOf, kankatsuUrl, machikadoOf, mapUrl,
   municipalitiesOf, telHref, type Office,
@@ -37,7 +37,8 @@ function searchMunicipalities(all: Muni[], query: string): Muni[] {
 const kokuminMadoguchiSearchUrl = (pref: string, cityName: string) =>
   `https://www.google.com/search?q=${encodeURIComponent(`${pref}${cityName} 国民年金 窓口`)}`;
 
-export default function MadoguchiTool() {
+/* children = page.tsx の静的な本文(折りたたみ) */
+export default function MadoguchiTool({ children }: { children?: ReactNode }) {
   const [pref, setPref] = useState("");
   const [code, setCode] = useState("");
   const [shared, setShared] = useState(false);
@@ -69,11 +70,11 @@ export default function MadoguchiTool() {
   const machikado = pref ? machikadoOf(pref) : [];
 
   return (
-    <>
+    <div className="dg-cards">
       {/* 本人が確実に知っているのは住所。最初の操作をそれにする(指示書 B-2)。
           選び終わったら1行に畳む。紙には選んだ地名だけを出す(仕上げ指示 4)。 */}
       {picked && (
-        <section className={collapsed ? "md-card md-picked-card" : "md-card md-picked-card md-print-only"} aria-label="お住まい">
+        <section className={collapsed ? "dg-card md-picked-card" : "md-picked-card md-print-only"} aria-label="お住まい">
           <p className="md-picked">
             <span className="md-picked-name">{picked}</span>
             {collapsed && (
@@ -83,9 +84,9 @@ export default function MadoguchiTool() {
         </section>
       )}
       {!collapsed && (
-        <section className="md-card no-print" aria-labelledby="md-h1">
-          <h2 id="md-h1">お住まい</h2>
-          <label className="md-label" htmlFor="md-search">市区町村名で探す</label>
+        <section className="no-print" aria-labelledby="md-h1" data-yougo-skip>
+          <h2 id="md-h1" className={`dg-h2 ${rise(1, true).className}`}>お住まい</h2>
+          <label className="dg-label" htmlFor="md-search">市区町村名で探す</label>
           <input type="search" id="md-search" className="md-search" placeholder="市区町村名(例: 旭川、世田谷、堺)" autoComplete="off"
             value={query} onChange={(e) => setQuery(e.target.value)} aria-describedby="md-search-note" />
           {query.trim().length >= 1 && (
@@ -97,37 +98,36 @@ export default function MadoguchiTool() {
                   </button></li>
                 ))}
               </ul>
-            ) : <p className="md-note md-note-tight" id="md-search-note">見つかりません。町村は町村名で、政令指定都市は区の名前でも探せます。下の一覧からも選べます。</p>
+            ) : <p className="dg-note" id="md-search-note">見つかりません。町村は町村名で、政令指定都市は区の名前でも探せます。下の一覧からも選べます。</p>
           )}
-          {query.trim().length < 1 && <p className="md-hint" id="md-search-note">打つと候補が出ます。押すと管轄の年金事務所が出ます。</p>}
-          <details className="md-select-fold" open={!!pref && !code}>
-          <summary>一覧から選ぶ</summary>
-          <div className="md-grid2">
-            <div>
-              <label className="md-label" htmlFor="md-pref">都道府県</label>
-              <select id="md-pref" value={pref} onChange={(e) => { setPref(e.target.value); setCode(""); setEditing(true); }}>
-                <option value="">選んでください</option>
-                {PREFECTURES.map((p) => <option key={p} value={p}>{p}</option>)}
-              </select>
+          {query.trim().length < 1 && <p className="dg-note" id="md-search-note">打つと候補が出ます。押すと管轄の年金事務所が出ます。</p>}
+          <Fold title="一覧から選ぶ" className="md-select-fold" open={!!pref && !code}>
+            <div className="dg-fields">
+              <div>
+                <label htmlFor="md-pref">都道府県</label>
+                <select id="md-pref" value={pref} onChange={(e) => { setPref(e.target.value); setCode(""); setEditing(true); }}>
+                  <option value="">選んでください</option>
+                  {PREFECTURES.map((p) => <option key={p} value={p}>{p}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="md-city">市区町村</label>
+                <select id="md-city" value={code} onChange={(e) => { setCode(e.target.value); setEditing(false); }} disabled={!pref}>
+                  <option value="">{pref ? "選んでください" : "都道府県を先に選んでください"}</option>
+                  {cities.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+                </select>
+              </div>
             </div>
-            <div>
-              <label className="md-label" htmlFor="md-city">市区町村</label>
-              <select id="md-city" value={code} onChange={(e) => { setCode(e.target.value); setEditing(false); }} disabled={!pref}>
-                <option value="">{pref ? "選んでください" : "都道府県を先に選んでください"}</option>
-                {cities.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
-              </select>
-            </div>
-          </div>
-          {pref && !code && <p className="md-note">市区町村を選ぶと、管轄の年金事務所が出ます。街角の年金相談センターは下に出しています。</p>}
-          </details>
+            {pref && !code && <p className="dg-box">市区町村を選ぶと、管轄の年金事務所が出ます。街角の年金相談センターは下に出しています。</p>}
+          </Fold>
         </section>
       )}
 
       {jur && city && (
         <section className="md-card" aria-labelledby="md-h2">
-          <h2 id="md-h2">管轄の年金事務所</h2>
+          <h2 id="md-h2" className="dg-h2">管轄の年金事務所</h2>
           {jur.differs && (
-            <p className="md-note">
+            <p className="dg-box">
               <strong>{city.name}は、厚生年金と国民年金で管轄の年金事務所が違います。</strong>
               相談と提出で行く場所が違うことがあります。どちらに行けばよいか迷ったら、窓口で確かめてください。
             </p>
@@ -145,12 +145,12 @@ export default function MadoguchiTool() {
           )}
 
           {/* 質問して分岐せず、両方を並べて1行で説明する(指示書 B-3)。 */}
-          <p className="md-note md-where">
+          <p className="dg-box">
             国民年金だけの請求(障害基礎年金)は、お住まいの市区町村の国民年金の窓口にも出せます。20歳前に初診日がある方も同じです。
             初診日が第3号被保険者(会社員の配偶者)の期間にある方は年金事務所へ。
           </p>
-          <p className="md-hint md-kokumin-link">→ <a href={kokuminMadoguchiSearchUrl(pref, city.name)} rel="noreferrer">{city.name}の国民年金の窓口を検索する</a>(検索結果へのリンクです。窓口の情報は自治体のページで確かめてください)</p>
-          <p className="md-note no-print">
+          <p className="md-asof md-hint">→ <a href={kokuminMadoguchiSearchUrl(pref, city.name)} rel="noreferrer">{city.name}の国民年金の窓口を検索する</a>(検索結果へのリンクです。窓口の情報は自治体のページで確かめてください)</p>
+          <p className="dg-box no-print">
             郵送でも出せます。控えを取り、送った記録が残る方法で送ってください。 → <Link href="/columns/teishutsusaki-yuusou" prefetch={false}>提出先と郵送のしかた</Link>
           </p>
 
@@ -159,27 +159,26 @@ export default function MadoguchiTool() {
           </p>
           {/* 社労士の一覧への導線。SHOW_LISTINGS が true で結果が出たときだけ(sharoushi-list 指示書 §4-3)。 */}
           {SHOW_LISTINGS && prefSlugOf(pref) && (
-            <p className="md-hint no-print">この都道府県の社労士 → <Link href={`/sharoushi/${prefSlugOf(pref)}`} prefetch={false}>{pref}の一覧</Link></p>
+            <p className="md-asof no-print">この都道府県の社労士 → <Link href={`/sharoushi/${prefSlugOf(pref)}`} prefetch={false}>{pref}の一覧</Link></p>
           )}
         </section>
       )}
 
       {/* 街角は県内どこでも使えるので一覧が長い。紙は「行く窓口」に絞るため印刷しない。 */}
       {pref && machikado.length > 0 && (
-        <section className="md-card md-screen-only" aria-label="街角の年金相談センター">
-          <h3>街角の年金相談センター</h3>
-          <p className="md-note md-note-tight">
+        <Fold className="md-screen-only" title={<h3>街角の年金相談センター</h3>}>
+          <p className="dg-box">
             管轄はありません。{pref}のどこにお住まいでも使えます。
             <br /><strong>年金証書の再発行・国民年金の加入納付・事業所の手続きは扱っていません。</strong>これらは年金事務所へ。
           </p>
           {machikado.map((o) => <OfficeCard key={o.id} office={o} />)}
-        </section>
+        </Fold>
       )}
 
-      <section className="md-card" aria-labelledby="md-h4">
-        <h2 id="md-h4">予約のしかた</h2>
-        <p className="md-hint">相談は予約制です。予約なしで行くと長く待つことがあります。当日に相談したい場合は、直接年金事務所へ行くことになります。</p>
-        <div className="md-say" aria-labelledby="md-say-title">
+      <section className="md-card dg-card" aria-labelledby="md-h4">
+        <h2 id="md-h4" className="dg-h2">予約のしかた</h2>
+        <p className="dg-note md-hint">相談は予約制です。予約なしで行くと長く待つことがあります。当日に相談したい場合は、直接年金事務所へ行くことになります。</p>
+        <div className="dg-box md-say" aria-labelledby="md-say-title">
           <p className="md-say-title" id="md-say-title">電話で言うこと</p>
           <ol className="md-say-lines">
             <li>「障害年金の請求について、初めての相談を予約したいです」</li>
@@ -187,7 +186,7 @@ export default function MadoguchiTool() {
             <li>「初診日は ◯◯◯◯年◯月ごろ、いまの病院は ◯◯です」(分からなければ「分かりません」でよい)</li>
           </ol>
         </div>
-        <table className="md-yoyaku">
+        <table className="dg-table dg-steps md-yoyaku">
           <tbody>
             <tr><th scope="row">予約受付専用電話</th><td>
               <a className="md-tel" href={telHref(COMMON_TEL.yoyaku)}>{COMMON_TEL.yoyaku}</a>(ナビダイヤル)<br />
@@ -211,33 +210,25 @@ export default function MadoguchiTool() {
       </section>
 
       {/* 見出しだけ出して折りたたむ(指示書 B-2)。印刷では開いた状態で出す。 */}
-      <details className="md-card md-fold">
-        <summary>行く日の持ち物</summary>
-        <ul className="md-list">{SHORUI_MOCHIMONO.map((m) => <li key={m}>{m}</li>)}</ul>
-      </details>
+      <div className="dg-folds">
+        <Fold title={<FoldTitle>行く日の持ち物</FoldTitle>}>
+          <ul className="md-list dg-list">{SHORUI_MOCHIMONO.map((m) => <li key={m}>{m}</li>)}</ul>
+        </Fold>
+        <Fold title={<FoldTitle>窓口で聞くこと</FoldTitle>}>
+          <ul className="md-list dg-list">{SHORUI_ASK.map((a) => <li key={a.text}>{a.strong ? <b>{a.text}</b> : a.text}</li>)}</ul>
+        </Fold>
+        {children}
+      </div>
 
-      <details className="md-card md-fold">
-        <summary>窓口で聞くこと</summary>
-        <ul className="md-list">{SHORUI_ASK.map((a) => <li key={a.text}>{a.strong ? <b>{a.text}</b> : a.text}</li>)}</ul>
-      </details>
-
-      <div className="md-row no-print">
-        <button type="button" className="md-btn" onClick={() => window.print()}>この紙を印刷する</button>
-        <Link className="md-btn md-ghost" href="/columns/teishutsusaki-yuusou" prefetch={false}>郵送で出したいとき</Link>
-        <button type="button" className="md-opt-btn" aria-pressed={shared}
+      <div className="dg-buttons no-print">
+        <button type="button" className="kz-button" onClick={() => window.print()}>この紙を印刷する</button>
+        <Link className="kz-button kz-button-outline" href="/columns/teishutsusaki-yuusou" prefetch={false}>郵送で出したいとき</Link>
+        <button type="button" className="dg-choice" aria-pressed={shared}
           onClick={() => { const next = !shared; setShared(next); if (next) { try { localStorage.removeItem(STORAGE_KEY); } catch { /* 同上 */ } } }}>
           共用のパソコンを使っています(この端末に保存しない)
         </button>
       </div>
-
-      <section className="md-card no-print" aria-labelledby="md-next">
-        <h2 id="md-next">ここからできること</h2>
-        <div className="dougu-cross">
-          <Link className="dougu-band-card" href="/dougu/shorui" prefetch={false}><b>何をそろえればいい？</b><span>自分の場合に要る書類だけを、持ち物と一緒に1枚にします</span></Link>
-          <Link className="dougu-band-card" href="/dougu/moushitatesho" prefetch={false}><b>申立書を、自分で書きたい</b><span>いちばん重い書類を、フォームに沿って書きます</span></Link>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
 
@@ -249,9 +240,9 @@ function OfficeGroup({ title, offices, split, splitText, pref, cityName }: {
     <div className="md-group">
       <h3>{title}</h3>
       {split && offices.length > 1 && (
-        <p className="md-note">
+        <p className="dg-box">
           <strong>{cityName}は、町名によって事務所が分かれます。</strong>下の2か所のどちらになるかは、機構の管轄区域表で確認してください。
-          {splitText[0] && <><br /><span className="md-splittext">機構の記載: {splitText[0].slice(0, 60)}…ほか</span></>}
+          {splitText[0] && <><br /><span className="md-small">機構の記載: {splitText[0].slice(0, 60)}…ほか</span></>}
           <br /><a href={kankatsuUrl(pref)} rel="noreferrer">{pref}の年金事務所管轄区域(機構)</a>
         </p>
       )}
@@ -269,13 +260,13 @@ function OfficeCard({ office: o }: { office: Office }) {
       </p>
       {/* ここで人がすることは電話で予約を取ること。電話を名前のすぐ下に置く(仕上げ指示 3)。 */}
       {o.tel && (
-        <p className="md-tel-row">電話 <a className="md-tel" href={telHref(o.tel)}>{o.tel}</a>{o.telNote && <span className="md-small">（{o.telNote}）</span>}</p>
+        <p className="md-tel-row"><a className="md-tel" href={telHref(o.tel)}>電話 {o.tel}</a>{o.telNote && <span className="md-small">（{o.telNote}）</span>}</p>
       )}
       <p className="md-a">〒{o.zip}　{o.addr}{o.access && <><br />{o.access}</>}</p>
       <p className="md-source">日本年金機構の公表({CHECKED_ON} 取得)による</p>
       <p className="md-lk no-print">
-        <a href={mapUrl(o.addr)} rel="noreferrer">地図を開く</a>
-        <a href={o.url} rel="noreferrer">機構の公式ページ</a>
+        <a className="kz-button kz-button-outline" href={mapUrl(o.addr)} rel="noreferrer">地図を開く</a>
+        <a className="kz-button kz-button-outline" href={o.url} rel="noreferrer">機構の公式ページ</a>
       </p>
     </div>
   );

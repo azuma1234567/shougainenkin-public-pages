@@ -2571,223 +2571,11 @@ main a:not([class]):hover {
   color: var(--green-dark);
 }
 
-/* /dougu/kingaku: 金額計算機。値は docs/site-mock-2026-09-02-tools/Kingaku.html から。 */
-.kg-page{background:var(--platform-bg)}.kg-width{max-width:760px}.kg-page .dougu-hero h1{font-size:var(--text-h1)}.kg-lead{margin:12px 0 0;color:var(--platform-muted);font-size:15px}.kg-main{padding-bottom:64px}
-.kg-card{padding:22px;margin:18px 0;border:1px solid var(--platform-border);border-radius:var(--radius);background:var(--platform-surface)}.kg-card h2{margin:0 0 6px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:19px;line-height:1.4}.kg-card h3{margin:20px 0 4px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:15px;line-height:1.4}
-.kg-f{display:block;margin:18px 0 6px;color:var(--platform-heading);font-size:13px;font-weight:600;line-height:1.4}.kg-hintline{margin:-2px 0 6px;color:var(--platform-meta);font-size:13px;line-height:1.85}
-.kg-card input[type=number],.kg-card select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--platform-text);font-family:inherit;font-size:17px}.kg-card input:focus-visible,.kg-card select:focus-visible,.kg-chips button:focus-visible,.kg-details summary:focus-visible,.kg-next-item:focus-visible{outline:2px solid var(--platform-primary);outline-offset:1px}
-.kg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}.kg-chips button{padding:10px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;color:var(--platform-text);font-family:inherit;font-size:15px;cursor:pointer}.kg-chips button[aria-pressed=true]{border-color:var(--platform-primary);background:var(--platform-chip);color:var(--platform-heading);font-weight:600}.kg-chips button:disabled{opacity:.38;cursor:not-allowed}
-.kg-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kg-grid2-inner{margin-top:10px}.kg-inactive{opacity:.45}
-.kg-details{margin:14px 0;padding:12px 16px;border:1px solid var(--platform-border);border-radius:var(--radius);background:#fff}.kg-details summary{color:var(--platform-link);font-size:15px;font-weight:600;cursor:pointer}.kg-in{margin-top:10px;color:var(--platform-muted);font-size:15px;line-height:1.85}
-.kg-note{margin:14px 0;padding:14px 16px;border-radius:var(--radius);background:var(--platform-band);color:var(--platform-muted);font-size:15px;line-height:1.85}.kg-note strong{color:var(--platform-heading)}
-.kg-warnbox{margin:12px 0;padding:13px 15px;border:1px solid #f0e2bd;border-radius:var(--radius);background:#fdf3dd;color:#6b5316;font-size:13px;line-height:1.85}.kg-warnbox b{color:var(--warn)}
-.kg-big{padding:0 0 14px;margin:0 0 6px;border-bottom:1px solid var(--line)}.kg-y{margin:0;color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:var(--text-h1);font-weight:700;line-height:1.4}.kg-y small{margin-left:4px;font-size:.45em}.kg-m{display:flex;flex-wrap:wrap;gap:10px 26px;margin:10px 0 0;color:var(--platform-muted);font-size:15px}.kg-m b{color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:19px}
-.kg-flags:not(:empty){margin:0 0 6px}.kg-flag{display:inline-block;padding:2px 10px;margin:2px 6px 2px 0;border-radius:var(--radius-sm);background:var(--platform-chip);color:var(--platform-heading);font-size:13px;line-height:1.85}
-table.kg-br{width:100%;margin:8px 0;border-collapse:collapse;font-size:15px}table.kg-br th,table.kg-br td{padding:11px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}table.kg-br td.kg-n{color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-weight:700;text-align:right;white-space:nowrap}table.kg-br td.kg-n.kg-zero{color:var(--platform-faint);font-weight:500}table.kg-br .kg-why{display:block;color:var(--platform-meta);font-family:inherit;font-size:13px;font-weight:400}table.kg-br tr.kg-total td,table.kg-br tr.kg-total th{padding-top:14px;border-top:2px solid var(--line-strong);border-bottom:0;font-size:17px}
-.kg-next-item{display:block;padding:14px 16px;margin:8px 0;border:1px solid var(--platform-border);border-radius:var(--radius);background:#fff;text-decoration:none}.kg-next-item b{display:block;color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:15px}.kg-next-item span{color:var(--platform-muted);font-size:13px}.kg-next-soon{opacity:.62}.kg-next-soon .kg-soon{display:block;margin-top:4px;color:var(--platform-meta);font-size:13px}
-/* 2026-09-06 刷新: 答えの箱を最上部に(白地・上辺 3px primary)。3問はチップ。給与からの上乗せは折りたたみ。色は primary と灰色だけ。 */
-.kg-answer{margin-top:14px;border-top:3px solid var(--platform-primary)}.kg-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.kg-y{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}.kg-m-inline{color:var(--platform-muted);font-size:15px;font-weight:400}.kg-m-inline b{color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:24px}.kg-pay{margin:8px 0 0;color:var(--platform-muted);font-size:13px;line-height:1.85}.kg-caption{margin:6px 0 0;color:var(--platform-heading);font-size:15px;font-weight:600;line-height:1.85}.kg-f-first{margin-top:10px}.kg-dougu{margin:12px 0 4px}.kg-fold{padding:0}.kg-fold>summary{padding:18px 22px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:17px;line-height:1.4;cursor:pointer}.kg-fold>summary:focus-visible{outline:2px solid var(--platform-primary);outline-offset:2px}.kg-fold-in{padding:0 22px 20px}.kg-know{margin:8px 0 0;padding-left:1.2em;color:var(--platform-muted);font-size:15px;line-height:1.85}.kg-know li{margin:6px 0}.kg-h3-first{margin-top:0}.kg-card input[type=month]{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--platform-text);font-family:inherit;font-size:17px}
-/* 静的な本文(令和8年度の額の表・計算のしくみ・FAQ) */
-.kg-static{padding:8px 0 24px}.kg-static h2{margin:34px 0 10px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:19px;line-height:1.4}.kg-static p,.kg-static dd{color:var(--platform-muted);font-size:15px;line-height:1.85}table.kg-amounts{width:100%;border-collapse:collapse;font-size:15px}table.kg-amounts th,table.kg-amounts td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}table.kg-amounts td{color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-weight:700;text-align:right;white-space:nowrap}.kg-src{margin:8px 0 0;color:var(--platform-meta);font-size:12.5px!important;line-height:1.8!important;word-break:break-all}.kg-static dl{margin:0}.kg-static dt{margin:16px 0 4px;color:var(--platform-heading);font-weight:700;line-height:1.85}.kg-static dd{margin:0}
-@media(max-width:560px){.kg-grid2{grid-template-columns:1fr}.kg-card{padding:18px 16px}.kg-fold{padding:0}.kg-fold>summary{padding:16px}.kg-fold-in{padding:0 16px 16px}}
-
-/* /dougu/mitate: 等級の目安をしらべる。値は docs/site-mock-2026-09-02-tools/Mitate.html から。 */
-.mi-page{background:var(--platform-bg)}.mi-width{max-width:760px}.mi-page .dougu-hero h1{font-size:var(--text-h1);letter-spacing:.01em}.mi-lead{margin:12px 0 0;color:var(--platform-muted);font-size:15px}.mi-main{padding:20px 0 64px}.mi-tool{max-width:100%}
-.mi-prog{display:flex;gap:6px;margin:0 0 4px}.mi-prog i{flex:1;height:4px;border-radius:var(--radius-sm);background:var(--line-strong);display:block}.mi-prog i.on{background:var(--platform-primary)}.mi-prog i.done{background:var(--chart-3)}.mi-progtxt{margin:0 0 18px;color:var(--platform-meta);font-size:13px}.mi-savenote{margin:-10px 0 14px;color:var(--warn);font-size:13px}
-.mi-card{padding:22px;margin:0 0 16px;border:1px solid var(--platform-border);border-radius:var(--radius);background:var(--platform-surface)}.mi-card h2{margin:0 0 6px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:19px;line-height:1.4}.mi-card h3{margin:22px 0 6px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:17px;line-height:1.4}.mi-card p{margin:8px 0;font-size:15px;line-height:1.85}
-.mi-qhead{margin:0 0 4px;color:var(--platform-meta);font-size:13px}.mi-qtitle{margin:0;color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:19px;font-weight:700;line-height:1.4}.mi-sub{color:var(--platform-muted);font-size:15px;line-height:1.85}.mi-optnote{color:var(--platform-muted);font-size:13px}.mi-count{color:var(--platform-meta);font-size:13px}
-.mi-note{margin:14px 0;padding:14px 16px;border-radius:var(--radius);background:var(--platform-band);color:var(--platform-muted);font-size:15px;line-height:1.85}.mi-note strong{color:var(--platform-heading)}
-.mi-warnbox{margin:14px 0;padding:14px 16px;border:1px solid #f0e2bd;border-radius:var(--radius);background:#fdf3dd;color:#6b5316;font-size:15px;line-height:1.85}.mi-warnbox strong{color:var(--warn)}
-.mi-plain{margin:10px 0;padding-left:1.2em;color:var(--platform-muted);font-size:15px}.mi-plain li{margin:6px 0}
-.mi-opts{display:flex;flex-direction:column;gap:9px;margin:14px 0 4px}
-.mi-opt{display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--platform-text);font-family:inherit;font-size:15px;line-height:1.85;text-align:left;cursor:pointer;transition:border-color .12s,background .12s}.mi-opt:hover{border-color:var(--line-strong);background:var(--paper)}.mi-opt[aria-pressed=true]{border-color:var(--platform-primary);background:var(--platform-chip)}
-.mi-mk{flex:none;position:relative;width:20px;height:20px;margin-top:3px;border:1px solid var(--platform-faint);border-radius:50%}.mi-opt[aria-pressed=true] .mi-mk{border-color:var(--platform-primary)}.mi-opt[aria-pressed=true] .mi-mk::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--platform-primary)}.mi-chk .mi-mk{border-radius:5px}.mi-chk[aria-pressed=true] .mi-mk::after{border-radius:2px}
-.mi-num{flex:none;width:22px;margin-top:2px;color:var(--platform-meta);font-size:13px}
-.mi-skip{padding:6px 0;border:0;background:none;color:var(--platform-meta);font-family:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
-.mi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-.mi-btn{padding:13px 26px;border:0;border-radius:var(--radius-sm);background:var(--platform-primary);color:#fff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}.mi-btn:hover{background:var(--primary-deep)}.mi-btn:disabled{background:var(--line-strong);cursor:default}.mi-ghost{border:1px solid var(--line-strong);background:#fff;color:var(--platform-link)}.mi-ghost:hover{background:var(--platform-band)}.mi-sm{padding:9px 18px;font-size:15px}
-.mi-opt:focus-visible,.mi-btn:focus-visible,.mi-skip:focus-visible{outline:2px solid var(--platform-primary);outline-offset:2px}
-.mi-avg{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;margin:6px 0 2px}.mi-avg b{color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:var(--text-h1)}.mi-avg span{color:var(--platform-meta);font-size:13px}
-.mi-verdict{margin:14px 0;padding:18px;border-radius:var(--radius);background:var(--platform-band);font-size:17px;line-height:1.85}.mi-g{color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:24px;font-weight:700}
-.mi-tbl-scroll{overflow-x:auto}table.mi-gt{width:100%;margin:10px 0 6px;border-collapse:collapse;font-size:13px}table.mi-gt th,table.mi-gt td{padding:8px 4px;border:1px solid var(--line);color:var(--platform-muted);text-align:center;font-weight:400}table.mi-gt thead th,table.mi-gt tbody th{background:var(--platform-band);color:var(--platform-heading);font-size:13px;font-weight:600}table.mi-gt td.mi-hit{background:var(--line-strong);color:var(--platform-heading);font-weight:700;box-shadow:inset 0 0 0 2px var(--platform-primary)}table.mi-gt td.mi-na{color:var(--ink-faint)}.mi-gcap{margin:4px 0 0;color:var(--platform-meta);font-size:13px}
-.mi-guide{margin:16px 0 20px}.mi-gq{margin:0;color:var(--platform-heading);font-weight:600}.mi-quote{margin:10px 0;padding:2px 0 2px 14px;border-left:3px solid var(--line-strong);color:var(--platform-text);font-size:15px;line-height:1.85}.mi-qsrc{margin:4px 0 0;color:var(--platform-meta);font-size:13px}
-.mi-dirtag{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:var(--radius-sm);font-size:13px}.mi-dir-up{background:#e8f6ef;color:var(--ok)}.mi-dir-eq{background:#fdf3dd;color:var(--warn)}
-.mi-stat{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0}.mi-stat div{flex:1;min-width:130px;padding:12px 16px;border-radius:var(--radius);background:var(--platform-band);color:var(--platform-muted);font-size:13px}.mi-stat b{display:block;color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:24px;line-height:1.4}
-.mi-next a,.mi-next-plain{display:block;padding:14px 16px;margin:8px 0;border:1px solid var(--platform-border);border-radius:var(--radius);background:#fff;text-decoration:none}.mi-next a:hover{background:var(--paper)}.mi-next b{display:block;color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:15px}.mi-next span{color:var(--platform-muted);font-size:13px}
-.mi-src{color:var(--platform-meta);font-size:13px;line-height:1.85;word-break:break-all}
-.mi-printhead{display:none}
-.mi-breadcrumb-wrap{padding-top:22px}.mi-main{padding-top:8px}.mi-intro,.mi-question-screen,.mi-result{width:min(680px,100%);margin:0 auto}.mi-intro{padding:42px 0 58px}.mi-intro h1,.mi-question,.mi-result-heading h2{font-family:var(--font-platform-heading),sans-serif;color:var(--platform-heading)}.mi-intro h1{margin:0 0 20px;font-size:var(--text-h1);line-height:1.4}.mi-intro>p{color:var(--ink-muted);line-height:1.85}.mi-shindansho-lead{font-weight:700;color:var(--platform-heading)!important}.mi-assurances{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.mi-assurances span{padding:7px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--ink-muted);font-size:13px}.mi-start{display:block;min-width:180px;min-height:52px;margin:28px 0 18px;border:0;border-radius:var(--radius);background:var(--platform-primary);color:#fff;font:700 17px/1.4 inherit;cursor:pointer}.mi-start-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.mi-start-row .mi-start{margin:28px 0 18px}.mi-start-alt{display:flex;align-items:center;justify-content:center;padding:0 22px;border:1px solid var(--platform-primary);background:#fff;color:var(--platform-primary);text-decoration:none}.mi-start-alt:hover{background:var(--paper)}.mi-big-line{margin:0 0 18px;color:var(--ink);font-size:19px;font-weight:600;line-height:1.85}.mi-mode-link{display:inline-block;color:var(--ink-muted);font-size:13px}.mi-question-screen{position:relative;min-height:620px;padding:34px 0 64px}.mi-progress{position:absolute;top:0;left:0;width:100%;height:3px;background:var(--line)}.mi-progress span{display:block;height:3px;background:var(--platform-primary)}.mi-progress-text{margin:0 0 8px;text-align:right;color:var(--ink-muted);font-size:13px}.mi-back{min-height:36px;padding:0;border:0;background:transparent;color:var(--ink-muted);font:inherit;font-size:13px;cursor:pointer}.mi-one-line{margin:20px 0 8px;color:var(--ink-muted);font-size:15px}.mi-question{margin:22px 0 5px;font-size:24px;line-height:1.4}.mi-formal-name{margin:0 0 22px;color:var(--ink-muted);font-size:13px}.mi-answer-list{display:grid;gap:12px;margin:24px 0 14px}.mi-answer-list button{display:grid;gap:3px;width:100%;min-height:56px;padding:15px 18px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;color:var(--ink);text-align:left;cursor:pointer}.mi-answer-list button:hover,.mi-answer-list button:focus-visible{border-color:var(--platform-primary);outline:2px solid var(--platform-primary);outline-offset:1px}.mi-answer-list strong{font-size:17px;line-height:1.4}.mi-answer-list small{color:var(--ink-muted);font-size:13px;line-height:1.4}.mi-answer-list.is-shindansho strong{font-size:17px}.mi-answer-list.is-shindansho small{font-size:13px}.mi-quiet-action,.mi-skip-large,.mi-more{border:0;background:transparent;color:var(--ink-muted);text-decoration:underline;cursor:pointer}.mi-quiet-action{padding:10px 0;font-size:13px}.mi-skip-large{min-height:48px;padding:8px 18px;font-size:15px}.mi-diagnoses button{min-height:56px}.mi-result{display:grid;gap:18px;padding:18px 0 64px}.mi-result-heading,.mi-result-section{padding:24px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff}.mi-result-heading{border-top:3px solid var(--platform-primary)}.mi-result-heading h2{margin:0 0 14px;font-size:24px;line-height:1.4}.mi-result-heading p,.mi-result-section p{color:var(--ink-muted);line-height:1.85}.mi-result-section h3{margin:0 0 12px;color:var(--ink);font-family:var(--font-platform-heading),sans-serif;font-size:19px}.mi-next-lines a{display:block;padding:8px 0;color:var(--platform-primary)}.mi-result-number{margin:8px 0 0;font-size:12px!important}.mi-calm-note{margin:2px 4px;color:var(--ink-muted);font-size:13px;line-height:1.85}.mi-result-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.mi-result-actions div{display:grid;gap:5px}.mi-result-actions button{min-height:42px;padding:8px 14px;border:1px solid var(--line-input);border-radius:var(--radius);background:#fff;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.mi-result-actions small{color:var(--ink-muted);font-size:13px}.mi-result-actions p{width:100%;margin:0;color:var(--ink-muted);font-size:13px}.mi-more{padding:8px 0}.mi-result .mi-guide{margin:14px 0}.mi-result .mi-quote{border-left-color:var(--line-input)}.mi-result table.mi-gt th,.mi-result table.mi-gt td{border-color:var(--line-strong);background:#fff}.mi-result table.mi-gt td.mi-hit{background:var(--primary-wash);box-shadow:inset 0 0 0 2px var(--platform-primary)}.mi-result table.mi-gt td.mi-na{color:var(--ink-faint)}
-/* 2026-09-06 刷新: 質問の前提の1行(13px 灰色)、結果の「答えの一覧」(押せる行)。色は primary と灰色だけ。 */
-.mi-premise{margin:-14px 0 20px;color:var(--ink-muted);font-size:13px;line-height:1.85}
-.mi-answers{display:grid;gap:6px;margin:4px 0 8px}.mi-answers-head,.mi-answer-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 44px;gap:10px;align-items:center;text-align:left}.mi-answers-head{padding:0 12px;color:var(--ink-muted);font-size:13px}.mi-answer-row{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.4;cursor:pointer}.mi-answer-row:hover,.mi-answer-row:focus-visible{border-color:var(--platform-primary);outline:2px solid var(--platform-primary);outline-offset:1px}.mi-answer-row span:first-child{color:var(--ink);font-weight:600}.mi-answer-row span:nth-child(2){color:var(--ink-muted)}.mi-answer-row span:last-child{color:var(--ink);font-weight:700;text-align:center}
-.mi-answers-hint{margin:0 0 6px;color:var(--ink-muted);font-size:12px!important}.mi-answers-note{margin:6px 0 0;color:var(--ink-muted);font-size:13px!important;line-height:1.85}
-/* 総合評価の押せる行(.mi-opt と同じ骨格)。押した行は左枠線 3px primary。自動で当たった2件は小さな表示つき。 */
-.mi-guide-list{display:grid;gap:8px;margin:12px 0 4px}.mi-guide-row{border:1px solid var(--line-strong);border-left:3px solid var(--line-strong);border-radius:var(--radius);background:#fff}.mi-guide-row.is-on,.mi-guide-row.is-auto{border-left-color:var(--platform-primary)}.mi-guide-btn{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:48px;padding:12px 14px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;line-height:1.85;text-align:left;cursor:pointer}.mi-guide-btn:hover,.mi-guide-btn:focus-visible{outline:2px solid var(--platform-primary);outline-offset:-2px;border-radius:var(--radius)}.mi-guide-mark{flex:none;position:relative;width:18px;height:18px;margin-top:4px;border:1px solid var(--line-input);border-radius:4px}.mi-guide-btn[aria-pressed=true] .mi-guide-mark{border-color:var(--platform-primary);background:var(--platform-primary)}.mi-guide-btn[aria-pressed=true] .mi-guide-mark::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.mi-guide-row .mi-guide{margin:0;padding:0 14px 12px 44px}.mi-guide-row.is-auto{padding:12px 14px}.mi-guide-row.is-auto .mi-guide{padding:0}.mi-guide-q{margin:0 0 6px!important;color:var(--ink)!important;font-size:14.5px!important;font-weight:600}.mi-auto-tag{display:inline-block;margin:0 8px 4px 0;padding:1px 8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--ink-muted);font-size:13px;font-weight:400;vertical-align:middle}
-.mi-dougu{margin:14px 0 10px}.mi-print-opt{display:flex;gap:6px;align-items:center;color:var(--ink-muted);font-size:12px;cursor:pointer}.mi-print-opt input{margin:0;accent-color:var(--platform-primary)}
-/* 主治医に見せる1枚。画面では出さない(印刷だけ)。 */
-.mi-doctor-sheet{display:none}
-/* 静的な本文(入口のときだけ道具の下に出す)。 */
-.mi-static{width:min(680px,100%);margin:0 auto;padding:8px 0 40px;border-top:1px solid var(--line-strong)}.mi-static h2{margin:34px 0 10px;color:var(--ink);font-family:var(--font-platform-heading),sans-serif;font-size:19px;line-height:1.4}.mi-static p,.mi-static li,.mi-static dd{color:var(--ink-muted);font-size:15px;line-height:1.85}.mi-static ol{margin:6px 0 14px;padding-left:1.6em}.mi-static li{margin:2px 0}.mi-static caption{padding:0 0 6px;color:var(--ink-muted);font-size:13px;text-align:left;caption-side:top}.mi-static dl{margin:0}.mi-static dt{margin:16px 0 4px;color:var(--ink);font-weight:700;line-height:1.85}.mi-static dd{margin:0}.mi-static .mi-src{margin:4px 0 0}
-@media(max-width:520px){.mi-card{padding:18px 16px}table.mi-gt{font-size:13px}.mi-intro{padding:26px 0 44px}.mi-question-screen{min-height:560px;padding:25px 0 48px}.mi-question{font-size:19px}.mi-result-heading,.mi-result-section{padding:18px 16px}.mi-result-heading h2{font-size:24px}.mi-answers-head,.mi-answer-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 34px;gap:8px;font-size:13px}.mi-guide-row .mi-guide{padding-left:14px}}
+/* 紙(A4・余白 14mm・文字 11px)。ツールと記事で同じ。6つのツールの見た目と、ツールごとの紙は components/tools/dougu.css */
 @media print{
-  /* 主治医に見せる1枚(2026-09-06 刷新)。画面の結果は落とし、.mi-doctor-sheet だけを A4 1枚に出す。
-     載せるのは 7項目の正式文言・全体の程度・押した総合評価の項目・出典。原文引用と目安表は載せない
-     (docs/mitate-sasshin-2026-09-06-instructions.md §2-3-8)。.mi-printhead(主語の1行)は残す。 */
-  .no-print,.mi-screen-only,.mi-next-lines{display:none!important}
-  .mi-result>*:not(.mi-doctor-sheet){display:none!important}
-  .mi-doctor-sheet{display:block;color:#000;font-size:10pt;line-height:1.6}
-  .mi-doctor-sheet h2{margin:0 0 4pt;font-size:14pt;line-height:1.4}
-  .mi-ds-meta{margin:0 0 8pt;font-size:9pt;color:var(--ink)}
-  .mi-ds-table{width:100%;margin:0 0 8pt;border-collapse:collapse;break-inside:avoid;page-break-inside:avoid}
-  .mi-ds-table th,.mi-ds-table td{padding:5pt 6pt;border:1px solid var(--ink-muted);text-align:left;font-size:10pt;vertical-align:top}
-  .mi-ds-table thead th{background:#eee;font-weight:700}.mi-ds-table tbody th{width:38%;font-weight:600}
-  .mi-ds-line{margin:6pt 0;font-size:10pt}.mi-ds-line b{display:block;font-weight:700}.mi-ds-line ul{margin:2pt 0 0;padding-left:1.4em}.mi-ds-line li{margin:1pt 0}
-  .mi-ds-grade{padding:4pt 6pt;border:1px solid var(--ink-muted)}
-  .mi-ds-src{margin:10pt 0 0;padding-top:4pt;border-top:1px solid #999;font-size:8.5pt;color:var(--ink)}
-  .mi-page{background:#fff}
-  .mi-main{padding:0}
-  .mi-printhead{display:block;margin:0 0 8pt;color:#000;font-size:9.5pt;line-height:1.55}
-  .mi-card{padding:0 0 6pt;margin:0 0 6pt;border:0;border-bottom:1px solid #999;border-radius:0}
-  .mi-card h2{font-size:12pt;margin:0 0 3pt}.mi-card h3{font-size:10.5pt;margin:6pt 0 2pt}
-  .mi-card p,.mi-sub,.mi-note,.mi-warnbox{font-size:9pt;line-height:1.5;margin:5pt 0}
-  .mi-note,.mi-warnbox,.mi-verdict{padding:5pt 7pt;background:#fff;border:1px solid #bbb}
-  .mi-verdict{font-size:10pt;line-height:1.6;margin:6pt 0}
-  .mi-avg{margin:2pt 0}.mi-avg b{font-size:16pt}.mi-g{font-size:12.5pt}
-  /* 目安表はページ境界で割らない(割れると自分の位置が読めなくなる) */
-  .mi-tbl-scroll,table.mi-gt{break-inside:avoid;page-break-inside:avoid;overflow:visible}
-  table.mi-gt{font-size:8pt;margin:5pt 0 3pt}table.mi-gt th,table.mi-gt td{padding:2.5pt 2pt}
-  table.mi-gt td.mi-hit{box-shadow:none;outline:2px solid #000;background:#e6e6e6}
-  .mi-guide{break-inside:avoid;page-break-inside:avoid;margin:7pt 0}
-  .mi-gq{font-size:9pt}.mi-dirtag{margin-bottom:2pt;padding:1pt 6pt;font-size:8pt;border:1px solid #bbb;background:#fff;color:#000}
-  .mi-quote{font-size:8.5pt;line-height:1.55;margin:3pt 0;padding-left:9pt;border-left-width:2px}
-  .mi-qsrc,.mi-src,.mi-gcap{font-size:7.5pt;line-height:1.5}
-  @page{size:A4;margin:12mm}
-}
-
-/* /dougu/shorui: 必要書類チェックリスト。値は docs/site-mock-2026-09-02-tools/Shorui.html から。 */
-/* /dougu/shorui の静的な本文(2026-09-07 §2-1) */
-.sr-static{padding:8px 0 24px}.sr-static h2{margin:34px 0 10px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:19px;line-height:1.4}.sr-static h3{margin:18px 0 4px;color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:15px;line-height:1.4}.sr-static p,.sr-static li,.sr-static dd{color:var(--platform-muted);font-size:15px;line-height:1.85}.sr-static ul{margin:4px 0 10px;padding-left:1.4em}.sr-static li{margin:4px 0}.sr-static li b{color:var(--platform-heading);font-weight:600}.sr-static-tag{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--platform-meta);font-size:13px;line-height:1.85;vertical-align:middle}.sr-static-note{display:block;color:var(--platform-meta);font-size:13px;line-height:1.85}.sr-static dl{margin:0}.sr-static dt{margin:16px 0 4px;color:var(--platform-heading);font-weight:700;line-height:1.85}.sr-static dd{margin:0}.sr-static-src{margin:18px 0 0;color:var(--platform-meta);font-size:12.5px!important;line-height:1.8!important;word-break:break-all}
-.sr-page{background:var(--platform-bg)}.sr-width{max-width:800px}.sr-page .dougu-hero h1{font-size:var(--text-h1)}.sr-lead{margin:12px 0 0;color:var(--platform-muted);font-size:15px}.sr-main{padding:2px 0 64px}
-.sr-card{padding:22px;margin:18px 0;border:1px solid var(--platform-border);border-radius:var(--radius);background:var(--platform-surface)}.sr-card h2{margin:0 0 6px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:19px;line-height:1.4}
-.sr-q{margin:20px 0 4px}.sr-t{margin:0;color:var(--platform-heading);font-size:15px;font-weight:600;line-height:1.85}
-.sr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sr-chips button{padding:9px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;color:var(--platform-text);font-family:inherit;font-size:15px;cursor:pointer}.sr-chips button[aria-pressed=true]{border-color:var(--platform-primary);background:var(--platform-chip);color:var(--platform-heading);font-weight:600}
-.sr-note{margin:14px 0;padding:14px 16px;border-radius:var(--radius);background:var(--platform-band);color:var(--platform-muted);font-size:15px;line-height:1.85}.sr-note strong{color:var(--platform-heading)}
-.sr-warnbox{margin:12px 0;padding:13px 15px;border:1px solid #f0e2bd;border-radius:var(--radius);background:#fdf3dd;color:#6b5316;font-size:13px;line-height:1.85}.sr-warnbox b{color:var(--warn)}
-.sr-mt{margin-top:14px}.sr-mt2{margin-top:18px}
-.sr-sec{margin:22px 0 2px;padding-top:14px;border-top:2px solid var(--line-strong);color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:15px;font-weight:700}.sr-card>div:first-of-type .sr-sec{border-top:0;padding-top:0}
-.sr-doc{display:flex;gap:12px;align-items:flex-start;padding:14px 2px;border-bottom:1px solid var(--line)}.sr-doc:last-child{border-bottom:0}
-.sr-doc input{flex:none;width:20px;height:20px;margin-top:5px;accent-color:var(--platform-primary)}
-.sr-b{flex:1;min-width:0}.sr-n{color:var(--platform-heading);font-size:15px;font-weight:600;cursor:pointer}.sr-plain{font-weight:500;font-size:15px}
-.sr-links a{margin-left:8px;font-size:13px;font-weight:400}
-.sr-meta{margin:2px 0 0;color:var(--platform-meta);font-size:13px}.sr-meta span{margin-right:14px}
-.sr-stuck{margin:5px 0 0;color:var(--platform-muted);font-size:13px;line-height:1.85}
-.sr-forms{margin:5px 0 0;color:var(--platform-muted);font-size:13px;line-height:1.85}.sr-forms span{display:block}.sr-forms a{margin-left:8px}
-.sr-why{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:var(--radius-sm);background:var(--platform-chip);color:var(--platform-heading);font-size:13px;font-weight:400}
-ul.sr-ask{margin:8px 0;padding-left:1.25em;font-size:15px;line-height:1.85}ul.sr-ask li{margin:7px 0}
-.sr-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-.sr-btn{padding:13px 26px;border:0;border-radius:var(--radius-sm);background:var(--platform-primary);color:#fff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}.sr-ghost{border:1px solid var(--line-strong);background:#fff;color:var(--platform-link)}.sr-sm{padding:9px 18px;font-size:15px}
-.sr-opt-btn{padding:9px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;color:var(--platform-text);font-family:inherit;font-size:13px;cursor:pointer}.sr-opt-btn[aria-pressed=true]{border-color:var(--platform-primary);background:var(--platform-chip);color:var(--platform-heading);font-weight:600}
-.sr-link{border:0;background:none;color:var(--platform-link);font-family:inherit;font-size:13px;text-decoration:underline;cursor:pointer}.sr-confirm{color:var(--platform-muted);font-size:13px}
-.sr-chips button:focus-visible,.sr-btn:focus-visible,.sr-opt-btn:focus-visible,.sr-link:focus-visible,.sr-doc input:focus-visible{outline:2px solid var(--platform-primary);outline-offset:2px}
-.sr-top{padding:10px 0 14px}.sr-page .sr-top h1{margin:6px 0 0;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:var(--text-h1);line-height:1.4}
-.sr-added{background:var(--primary-wash)}
-.sr-mine{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:#fff;color:var(--platform-heading);font-size:13px;font-weight:600}
-.sr-hint{margin:4px 0 0;color:var(--platform-muted);font-size:13px}
-.sr-clear{margin-top:2px;font-size:13px;color:var(--platform-muted)}
-.sr-fold{margin:18px 0;border:1px solid var(--platform-border);border-radius:var(--radius);background:var(--platform-surface)}.sr-fold>summary{padding:16px 22px;color:var(--platform-heading);font-size:15px;font-weight:600;cursor:pointer}.sr-fold>summary:focus-visible{outline:2px solid var(--platform-primary);outline-offset:2px}.sr-fold>*:not(summary){margin-left:22px;margin-right:22px}.sr-fold>.sr-row{margin-bottom:18px}
-.sr-box{display:none}
-.sr-printhead{display:none}
-@media(max-width:520px){.sr-card{padding:18px 16px}.sr-top{padding:4px 0 2px}.sr-page .sr-top h1{margin:2px 0 0}.sr-lead{margin:8px 0 0;line-height:1.4}.sr-page .jc-hero-meta{margin:6px 0 0}.sr-main{padding-top:0}.sr-card{margin:8px 0;padding-top:8px}.sr-card h2{margin-bottom:2px}.sr-sec{margin-top:8px;margin-bottom:0}.sr-doc{padding:10px 2px}.sr-n{font-size:15px}.sr-links{display:block;margin-top:2px}.sr-links a{margin:0 12px 0 0}.sr-meta{font-size:13px;line-height:1.4}.sr-meta span{margin-right:10px}.sr-stuck{margin-top:3px;font-size:13px;line-height:1.4}.sr-hint{margin-top:2px;font-size:13px}.sr-forms{font-size:13px;line-height:1.4}}
-@media print{
-  /* 窓口へ持っていく紙。A4 2枚以内(1枚には収まらない。docs/shorui-tool-design-2026-09-02.md §5-4)。
-     持ち物と窓口で聞くことは落とさない——この紙の本体はそちらなので。 */
   @page{size:A4 portrait;margin:14mm}
   .no-print{display:none!important}
-  .sr-page{background:#fff}.sr-main{padding:0}
   body{font-size:11px;line-height:1.6}
-  .sr-printhead{display:block;margin:0 0 6px;color:#000;font-size:10px;line-height:1.5}
-  .sr-card{padding:0;margin:0 0 8px;border:0;border-radius:0}
-  .sr-card h2{font-size:13px;margin:0 0 2px;break-after:avoid;page-break-after:avoid}
-  /* 手で書き込む余白なので詰めない。項目は改ページで割らない。 */
-  .sr-doc{padding:6px 2px;break-inside:avoid;page-break-inside:avoid}
-  /* チェック欄。input は隠し、::before の枠線で箱を描く。
-     背景グラフィックをオフにして印刷しても消えないよう、背景色を使わない。 */
-  .sr-doc input{display:none!important}
-  .sr-box{display:inline-block;flex:none;margin-top:2px}
-  .sr-box::before{content:"";display:inline-block;width:11px;height:11px;border:1px solid var(--ink);border-radius:2px;vertical-align:-1px}
-  .sr-doc input:checked+.sr-box::before{content:"\2713";width:11px;height:11px;line-height:10px;text-align:center;font-size:10px;font-weight:700;color:#000}
-  .sr-n{font-size:12px}.sr-plain{font-size:11.5px}.sr-meta,.sr-stuck,.sr-forms{font-size:10px;line-height:1.45}
-  .sr-sec{font-size:12px;margin:10px 0 2px;padding-top:6px;break-after:avoid;page-break-after:avoid}
-  .sr-note,.sr-warnbox{padding:8px 10px;font-size:10px;margin:6px 0;background:#fff;border:1px solid #bbb;break-inside:avoid}
-  ul.sr-ask{font-size:10.5px;line-height:1.6}ul.sr-ask li{margin:2px 0;break-inside:avoid;page-break-inside:avoid}
-  .sr-why{background:#fff;border:1px solid #bbb;font-size:9.5px}
-  .sr-added{background:#fff}
-  .sr-mine{background:#fff;border:1px solid #bbb;font-size:9.5px}
-  .sr-hint{font-size:10px;line-height:1.45}
-}
-
-/* /dougu/madoguchi: 年金事務所を探す。値は docs/site-mock-2026-09-02-tools/Madoguchi.html から。 */
-.md-page{background:var(--platform-bg)}.md-width{max-width:800px}.md-page .dougu-hero h1{font-size:var(--text-h1)}.md-lead{margin:12px 0 0;color:var(--platform-muted);font-size:15px}.md-main{padding:2px 0 64px}
-.md-card{padding:22px;margin:18px 0;border:1px solid var(--platform-border);border-radius:var(--radius);background:var(--platform-surface)}.md-card h2{margin:0 0 6px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:19px;line-height:1.4}.md-card h3{margin:20px 0 4px;color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:15px;line-height:1.4}
-.md-t{margin:16px 0 0;color:var(--platform-heading);font-size:15px;font-weight:600}
-.md-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.md-chips button{padding:9px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;color:var(--platform-text);font-family:inherit;font-size:15px;cursor:pointer}.md-chips button[aria-pressed=true]{border-color:var(--platform-primary);background:var(--platform-chip);color:var(--platform-heading);font-weight:600}
-.md-label{display:block;color:var(--platform-heading);font-size:13px;font-weight:600}
-.md-card select{width:100%;margin-top:4px;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--platform-text);font-family:inherit;font-size:17px}.md-card select:disabled{background:var(--paper);color:var(--platform-meta)}
-.md-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.md-answer{padding:20px 22px;margin:14px 0;border:1px solid var(--line-strong);border-radius:var(--radius);background:linear-gradient(180deg,var(--primary-wash) 0%,var(--paper) 100%)}.md-k{margin:0;color:var(--platform-meta);font-size:13px}.md-v{margin:0;color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:24px;font-weight:700;line-height:1.4}.md-answer p:last-child{margin:8px 0 0;color:var(--platform-muted);font-size:15px}
-.md-note{margin:14px 0;padding:14px 16px;border-radius:var(--radius);background:var(--platform-band);color:var(--platform-muted);font-size:15px;line-height:1.85}.md-note strong{color:var(--platform-heading)}.md-note-tight{margin:6px 0 10px}
-.md-splittext{color:var(--platform-meta);font-size:13px}
-/* 2026-09-06 刷新: 検索欄と候補、一覧から選ぶ(折りたたみ)、電話で言うこと、灰色の1行。黄色の箱は使わない。 */
-.md-card input[type=search].md-search{width:100%;margin-top:4px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--platform-text);font-family:inherit;font-size:17px;-webkit-appearance:none;appearance:none}.md-search:focus-visible{outline:2px solid var(--platform-primary);outline-offset:1px}.md-hits{display:grid;gap:6px;margin:8px 0 4px;padding:0;list-style:none}.md-hits button{display:block;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--platform-heading);font-family:inherit;font-size:15px;text-align:left;cursor:pointer}.md-hits button:hover,.md-hits button:focus-visible{border-color:var(--platform-primary);outline:2px solid var(--platform-primary);outline-offset:1px}.md-hit-pref{color:var(--platform-meta);font-size:13px}.md-hint{margin:8px 0 0;color:var(--platform-meta);font-size:13px;line-height:1.85}.md-kokumin-link{margin:-6px 0 12px 4px}.md-select-fold{margin-top:14px}.md-select-fold>summary{color:var(--platform-link);font-size:15px;font-weight:600;cursor:pointer}.md-select-fold>summary:focus-visible{outline:2px solid var(--platform-primary);outline-offset:2px}.md-select-fold .md-grid2{margin-top:10px}/* 静的な本文(入口の下) */
-.md-static{padding:8px 0 24px}.md-static h2{margin:34px 0 10px;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:19px;line-height:1.4}.md-static p,.md-static dd{color:var(--platform-muted);font-size:15px;line-height:1.85}.md-static dl{margin:0}.md-static dt{margin:16px 0 4px;color:var(--platform-heading);font-weight:700;line-height:1.85}.md-static dd{margin:0}
-.md-say{margin:14px 0;padding:14px 16px;border-radius:var(--radius);background:var(--platform-band)}.md-say-title{margin:0 0 6px;color:var(--platform-heading);font-size:15px;font-weight:700}.md-say-lines{margin:0;padding-left:1.4em;color:var(--platform-muted);font-size:15px;line-height:1.85}.md-say-lines li{margin:3px 0}
-.md-group{margin-top:6px}
-.md-office{padding:16px;margin:10px 0;border:1px solid var(--platform-border);border-radius:var(--radius);background:#fff;break-inside:avoid}
-.md-n{margin:0;color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:17px;font-weight:700}
-.md-kind{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:var(--radius-sm);background:var(--platform-chip);color:var(--platform-heading);font-size:13px;font-weight:400}
-.md-a{margin:6px 0 0;color:var(--platform-muted);font-size:15px;line-height:1.85}
-.md-tel-row{margin:6px 0 0;font-size:15px}.md-tel{color:var(--platform-heading);font-family:var(--font-platform-heading),sans-serif;font-size:19px;font-weight:700;text-decoration:none}.md-tel:hover{text-decoration:underline}
-.md-small{color:var(--platform-meta);font-size:13px}
-.md-source{margin:6px 0 0;color:var(--platform-meta);font-size:13px}
-.md-lk{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:13px}
-.md-asof{margin:10px 0 0;color:var(--platform-meta);font-size:13px;line-height:1.85}.md-asof strong{color:var(--platform-muted)}
-table.md-yoyaku{width:100%;margin:8px 0;border-collapse:collapse;font-size:15px}table.md-yoyaku th,table.md-yoyaku td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.md-yoyaku th{width:34%;color:var(--platform-heading);font-size:13px;font-weight:600}
-ul.md-list{margin:8px 0;padding-left:1.25em;font-size:15px;line-height:1.85}ul.md-list li{margin:7px 0;break-inside:avoid}
-.md-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-.md-btn{display:inline-flex;align-items:center;padding:13px 26px;border:0;border-radius:var(--radius-sm);background:var(--platform-primary);color:#fff;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}.md-ghost{border:1px solid var(--line-strong);background:#fff;color:var(--platform-link)}
-.md-opt-btn{padding:9px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;color:var(--platform-text);font-family:inherit;font-size:13px;cursor:pointer}.md-opt-btn[aria-pressed=true]{border-color:var(--platform-primary);background:var(--platform-chip);color:var(--platform-heading);font-weight:600}
-.md-chips button:focus-visible,.md-btn:focus-visible,.md-opt-btn:focus-visible,.md-card select:focus-visible{outline:2px solid var(--platform-primary);outline-offset:2px}
-.md-top{padding:10px 0 14px}.md-page .md-top h1{margin:6px 0 0;color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:var(--text-h1);line-height:1.4}
-.md-office{border-left:4px solid var(--platform-primary)}
-.md-where{border:1px solid var(--line-strong);background:var(--paper)}
-.md-fold>summary{color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:19px;line-height:1.4;cursor:pointer}.md-fold>summary:focus-visible{outline:2px solid var(--platform-primary);outline-offset:2px}
-.md-picked-card{padding:14px 22px}.md-picked{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0}.md-picked-name{color:var(--platform-heading);font-family:var(--font-platform-heading),"Hiragino Kaku Gothic ProN",sans-serif;font-size:17px;font-weight:700}.md-change{padding:7px 16px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:#fff;color:var(--platform-link);font-family:inherit;font-size:13px;cursor:pointer}.md-change:focus-visible{outline:2px solid var(--platform-primary);outline-offset:2px}.md-print-only{display:none}
-.md-printhead{display:none}
-@media(max-width:560px){.md-grid2{grid-template-columns:1fr}.md-card{padding:18px 16px}.md-top{padding:6px 0 10px}}@media(max-width:520px){.md-grid2{grid-template-columns:1fr 1fr;gap:10px}.md-grid2>div{min-width:0}.md-card select{padding:11px 8px}.md-picked-card{padding:12px 16px}}
-@media print{
-  /* 窓口へ持っていく紙。A4 2枚以内(ほかの道具と同じ)。 */
-  @page{size:A4 portrait;margin:14mm}
-  .no-print,.md-screen-only{display:none!important}
-  .md-page{background:#fff}.md-main{padding:0}
-  body{font-size:11px;line-height:1.6}
-  .md-printhead{display:block;margin:0 0 6px;color:#000;font-size:10px;line-height:1.5}
-  .md-card{padding:0;margin:0 0 8px;border:0;border-radius:0;break-inside:auto}
-  .md-card h2{font-size:13px;margin:0 0 2px;break-after:avoid;page-break-after:avoid}
-  .md-card h3{font-size:12px;margin:6px 0 2px;break-after:avoid;page-break-after:avoid}
-  .md-answer{padding:6pt 8pt;margin:5px 0;background:#fff;border:1px solid #bbb}.md-v{font-size:15px}
-  .md-note,.md-say{padding:6pt 8pt;font-size:10px;margin:5px 0;background:#fff;border:1px solid #bbb;break-inside:avoid}.md-say-lines{font-size:10px}.md-hint{font-size:9.5px;margin:2px 0}
-  .md-office{padding:5pt 7pt;margin:4px 0}
-  .md-n{font-size:12px}.md-a,.md-small,.md-source,.md-asof{font-size:9.5px}
-  .md-tel{font-size:13px}.md-tel-row{font-size:11px}
-  table.md-yoyaku{font-size:9.5px}table.md-yoyaku th,table.md-yoyaku td{padding:3px 4px}
-  ul.md-list{font-size:10px;line-height:1.55}ul.md-list li{margin:1px 0}
-  .md-kind{background:#fff;border:1px solid #bbb;font-size:9.5px}
-  .md-fold>*{display:block!important}
-  .md-fold>summary{list-style:none;font-size:13px;margin:0 0 2px}
-  .md-fold>summary::-webkit-details-marker{display:none}
-  .md-office{border-left:1px solid var(--platform-border)}
-  .md-print-only{display:block!important}
-  .md-picked-card{padding:0;margin:0 0 6px}.md-picked-name{font-size:12px}
 }
 
 /* 道具カード(data/dougu.ts の PLACEMENTS から出す)。記事内は既存の .mt-column-card のまま。 */
@@ -2889,11 +2677,13 @@ body:has(.mt-print-page) .analytics-preference-button { display: none !important
 .ads-copybox textarea{min-height:260px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
 @media (max-width:520px){.ads-grid2{grid-template-columns:1fr}.ads-form{padding:18px 14px}}
 
-/* .sr-* のうち、道具(/dougu/shorui)と病気別などのページも使うもの。「社労士を探す」だけの見た目は components/sharoushi/sharoushi.css */
-.sr-lead{color:var(--ink-muted);font-size:17px}
-.sr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* 「社労士を探す」と病気別などのページが使うもの。ほかの見た目は components/sharoushi/sharoushi.css */
+.sr-n{color:var(--platform-heading);font-size:15px;font-weight:600;cursor:pointer}
+.sr-lead{margin:12px 0 0;color:var(--ink-muted);font-size:17px}
+@media(max-width:520px){.sr-lead{margin:8px 0 0;line-height:1.4}}
+.sr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
 .sr-btn:focus-visible{outline:2px solid var(--platform-primary);outline-offset:1px}
-.sr-clear{margin-left:auto}
-.sr-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:12px 8px;border:1px solid var(--line-input);border-radius:var(--radius);background:#fff;color:var(--primary);font-weight:700;text-decoration:none;font-size:17px;line-height:1.4;text-align:center}
+.sr-clear{margin:2px 0 0 auto;font-size:13px;color:var(--platform-muted)}
+.sr-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:12px 8px;border:1px solid var(--line-input);border-radius:var(--radius);background:#fff;color:var(--primary);font-family:inherit;font-weight:700;text-decoration:none;font-size:17px;line-height:1.4;text-align:center;cursor:pointer}
 .sr-btn small{font-weight:400;font-size:13px}
 .sr-find-link{margin:1.6rem 0 0;font-size:17px}

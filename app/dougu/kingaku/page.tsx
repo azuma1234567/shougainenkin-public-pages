@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Breadcrumb, PageDate } from "@/components/platform/Platform";
-import { DouguCards } from "@/components/platform/DouguCard";
+import Motion from "@/components/kz/Motion";
+import { Fold, rise } from "@/components/kz/Parts";
+import PrintOpen from "@/components/kz/PrintOpen";
+import { Breadcrumb } from "@/components/platform/Platform";
 import KingakuTool from "@/components/tools/KingakuTool";
+import { Faq, FoldTitle, PrintBack, PrintNext, ToolEnd, ToolMeta } from "@/components/tools/ToolPage";
 import { AMOUNTS_2026, FISCAL_YEAR, KINGAKU_2026 as A } from "@/data/amounts";
 import { TOOLS } from "@/data/dougu";
 import { monthly, num } from "@/lib/kingaku";
@@ -12,7 +14,7 @@ import { stats } from "@/lib/stats";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-09-06";
+const UPDATED = "2026-12-19";
 const TITLE = `障害年金の金額 — ${FISCAL_YEAR}の額で計算`;
 
 const DESCRIPTION =
@@ -48,61 +50,52 @@ const FAQ = [
 ] as const;
 const faqLd = faqJsonLd(FAQ.map((f) => ({ question: f.q, answer: f.a })));
 
+const Source = () => <p className="dg-src" data-yougo-skip>出典: <a href={SRC.shougaiKisoGakuR08.url}>{SRC.shougaiKisoGakuR08.title}</a> / <a href={SRC.shougaiKouseiGakuR08.url}>{SRC.shougaiKouseiGakuR08.title}</a> / <a href={SRC.nenkingakuKaiteiR08.url}>{SRC.nenkingakuKaiteiR08.title}</a>(確認日 {SRC.shougaiKisoGakuR08.checkedAt})</p>;
+
+/* 検索エンジンと AI に読める静的な本文。折りたたんであるが、文ははじめから HTML に入っている。 */
 function StaticBody() {
   return (
-    <div className="kg-static">
-      <section aria-labelledby="kg-static-table">
-        <h2 id="kg-static-table">{FISCAL_YEAR}の額(一覧)</h2>
-        <div className="article-table-wrap"><table className="kg-amounts"><tbody>{AMOUNT_ROWS.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</tbody></table></div>
-        <p className="kg-src">出典: <a href={SRC.shougaiKisoGakuR08.url}>{SRC.shougaiKisoGakuR08.title}</a> / <a href={SRC.shougaiKouseiGakuR08.url}>{SRC.shougaiKouseiGakuR08.title}</a> / <a href={SRC.nenkingakuKaiteiR08.url}>{SRC.nenkingakuKaiteiR08.title}</a>(確認日 {SRC.shougaiKisoGakuR08.checkedAt})</p>
-      </section>
-      <section aria-labelledby="kg-static-how">
-        <h2 id="kg-static-how">計算のしくみ</h2>
+    <>
+      <Fold title={<FoldTitle id="kg-static-table">{FISCAL_YEAR}の額(一覧)</FoldTitle>}>
+        <div className="article-table-wrap"><table className="dg-amounts"><tbody>{AMOUNT_ROWS.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</tbody></table></div>
+      </Fold>
+      {/* 紙では、前の版と同じく一覧のすぐ下に出典を出す */}
+      <div className="dg-print-only"><Source /></div>
+      <Fold title={<FoldTitle id="kg-static-how">計算のしくみ</FoldTitle>}>
         <p>障害基礎年金は等級ごとの定額で、1級は2級の{A.grade1Rate}倍です。障害厚生年金は報酬比例で、平均標準報酬額 × {(A.rateNew * 1000).toFixed(3)}/1000 × 加入月数で計算し、加入月数が{A.minashiMonths}月未満なら{A.minashiMonths}月として計算します(1級は{A.grade1Rate}倍)。3級は障害厚生年金だけで、障害基礎年金はありません。加算は、18歳の年度末までの子(1級・2級)と、生計を維持している65歳未満の配偶者(障害厚生年金の1級・2級)です。</p>
-      </section>
-      <section aria-labelledby="kg-static-faq">
-        <h2 id="kg-static-faq">よくある質問</h2>
-        <dl>{FAQ.map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
-      </section>
-    </div>
+      </Fold>
+      <Fold title={<FoldTitle id="kg-static-faq">よくある質問</FoldTitle>}><Faq items={FAQ} /></Fold>
+      <div className="no-print"><Source /></div>
+    </>
   );
 }
 
+const NEXT = [
+  ...(["mitate", "shorui", "koushin"] as const).map((id) => ({ href: TOOLS[id].path, title: TOOLS[id].title, note: TOOLS[id].blurb })),
+  { href: "/shinsei", title: "申請の流れ", note: "初診日の確認から結果が届くまで、8つのステップで見ます" },
+  { href: "/okane/ikura", title: "いくら・いつ振り込まれるか", note: "金額の決まり方と振込の時期を、まとめて読む" },
+];
+const BACK = [{ href: "/okane", title: "お金の話へ戻る" }, { href: "/app", title: "同じ機能をアプリで続ける" }];
+
+/* 画面は design/site-2026-12/Tool.html(2026-12-19 段階E-2) */
 export default function Page() {
   return (
-    <div className="platform kg-page">
+    <div className="kz kz-narrow dg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <header className="dougu-hero">
-        <div className="p-container kg-width">
-          <Breadcrumb
-            items={[NENKIN_CRUMB, { href: "/okane", label: "お金" }, { label: "障害年金の金額" }]}
-            currentPath="/dougu/kingaku"
-          />
-          <h1>{TITLE}</h1>
-          <p className="kg-lead">{FISCAL_YEAR}の額で、年額と月額を出します。入力はこの端末の中だけです。</p>
-          <p className="jc-hero-meta jc--kingaku">
-            <span className="jc-time">{TOOLS.kingaku.time}</span>
-            <span className="jc-basis">入力した内容は送信しません</span>
-          </p>
-        </div>
-      </header>
-
-      <div className="p-container kg-width kg-main">
-        <KingakuTool />
-
-        <section className="kg-card" aria-labelledby="kg-next-heading">
-          <h2 id="kg-next-heading">ここからできること</h2>
-          <div className="dougu-band kg-dougu"><DouguCards placements={["shorui", "koushin"]} variant="grid" /></div>
-          <div className="kg-next">
-            <Link className="kg-next-item" href="/shinsei"><b>申請の流れ</b><span>初診日の確認から結果が届くまで、8つのステップで見ます</span></Link>
-            <Link className="kg-next-item" href="/okane/ikura"><b>いくら・いつ振り込まれるか</b><span>金額の決まり方と振込の時期を、まとめて読む</span></Link>
-          </div>
-        </section>
-        <StaticBody />
-        <p><Link href="/okane">お金の話へ戻る</Link></p>
-        <p className="dougu-app-link"><Link href="/app">同じ機能をアプリで続ける →</Link></p>
-        <PageDate updated={UPDATED} />
+      <Motion />
+      <PrintOpen />
+      <div className="kz-box dg-top">
+        <Breadcrumb
+          items={[NENKIN_CRUMB, { href: "/okane", label: "お金" }, { label: "障害年金の金額" }]}
+          currentPath="/dougu/kingaku" separator=" ＞ "
+        />
+        <h1 className={rise(0, true).className}>{TITLE}</h1>
+        <p className="dg-lead">3問の質問で自分の場合を確かめましょう。</p>
+        <ToolMeta className="dg-print-only" time={TOOLS.kingaku.time}>入力内容は送信されません。</ToolMeta>
       </div>
+      <KingakuTool printNext={<PrintNext rows={NEXT.slice(1)} />}><StaticBody /></KingakuTool>
+      <PrintBack rows={BACK} updated={UPDATED} />
+      <ToolEnd className="no-print" current="kingaku" rows={[...NEXT, ...BACK]} updated={UPDATED} />
     </div>
   );
 }

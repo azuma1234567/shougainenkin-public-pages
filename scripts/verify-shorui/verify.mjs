@@ -19,6 +19,8 @@ const CORE = "lib/shorui.ts";
 const PAGE = "app/dougu/shorui/page.tsx";
 const SOURCES = [TOOL, DATA, CORE, PAGE];
 const src = (f) => readFileSync(f, "utf8");
+/* 2026-12-19 段階E-2 から、ツールの見た目は dougu.css、紙の大きさなど全ページ共通の分は globals.css */
+const css = src("app/globals.css") + src("components/tools/dougu.css");
 const a = (p = {}) => ({ ...emptyShoruiAnswers(), ...p });
 const ids = (s) => shoruiDocs(s).map((d) => d.id);
 
@@ -58,14 +60,14 @@ check(2, "共通6件が最初から出て、7問とも飛ばせる。役所の�
   const screen = [SHORUI_QUESTIONS.map((q) => `${q.t} ${q.o.map(([, l]) => l).join(" ")}`).join("\n"),
     src(TOOL).replace(/\/\*[\s\S]*?\*\//g, " ")].join("\n");
   for (const w of ["本来請求", "事後重症", "遡及"]) assert.ok(!screen.includes(w), `画面に「${w}」がある`);
-  assert.ok(!/<h2 id="sr-q">質問<\/h2>/.test(src(TOOL)), "見出しが「質問」のまま");
-  assert.match(src(TOOL), /<h2 id="sr-q">自分の場合に足すもの<\/h2>/, "見出しが「自分の場合に足すもの」でない");
+  assert.ok(!/id="sr-q">質問</.test(src(TOOL)), "見出しが「質問」のまま");
+  assert.match(src(TOOL), /<FoldTitle id="sr-q">自分の場合に足すもの<\/FoldTitle>/, "見出しが「自分の場合に足すもの」でない");
   assert.match(src(TOOL), />答えを消す</, "「答えを消す」が無い");
   for (const q of SHORUI_QUESTIONS) assert.ok(!/^\d/.test(q.t), `質問に番号が残っている: ${q.t}`);
   // A-5-5 回答で足された行に「自分の場合」の印がある
   assert.match(src(TOOL), /const added = !d\.always;/, "足された行を見分けていない");
   assert.match(src(TOOL), /<span className="sr-mine">自分の場合<\/span>/, "「自分の場合」の印が無い");
-  assert.match(src("app/globals.css"), /\.sr-added\{background:var\(--primary-wash\)\}/, "足された行の薄い primary 背景が無い");
+  assert.match(css, /\.sr-doc\.sr-added \{[^}]*background: var\(--primary-wash\)/, "足された行の薄い primary 背景が無い");
   return `共通6件: ${always.join(" / ")} / 質問は番号なし7問・見出しは「自分の場合に足すもの」・本来請求/事後重症/遡及は画面に無い`;
 });
 
@@ -174,14 +176,13 @@ check(7, "様式のリンクがすべて機構の公式URL", () => {
 // 8. 印刷でA4 2枚以内。チェック欄は状態を反映した箱。持ち物と窓口を落とさない。項目を割らない。
 // (§8-8。当初の「1枚」「空欄で印刷」は実測で成立せず、2026-09-03 に条件を変更)
 check(8, "A4 2枚以内・チェック欄が書き込める箱・持ち物と窓口を落とさない", () => {
-  const css = src("app/globals.css");
   assert.match(css, /@page\{size:A4 portrait;margin:14mm\}/, "A4の指定が無い");
-  assert.match(css, /\.sr-printhead\{display:block/, "印刷用の見出しが出ない");
+  assert.match(css, /\.sr-printhead,\.md-printhead\{display:block/, "印刷用の見出しが出ない");
   assert.match(css, /\.sr-doc input\{display:none!important\}/, "印刷で input を隠していない");
   assert.match(css, /\.sr-box::before\{content:"";[^}]*border:1px solid var\(--ink\)/, "::before の枠線で箱を描いていない");
   assert.match(css, /\.sr-doc input:checked\+\.sr-box::before\{content:"\\2713"/, "チェック済みの印が無い");
   assert.ok(!/\.sr-box::before\{[^}]*background/.test(css), "箱を背景色で描いている(背景グラフィックをオフにすると消える)");
-  assert.match(css, /\.sr-doc\{padding:6px 2px;break-inside:avoid/, "項目に break-inside: avoid が無い");
+  assert.match(css, /\.sr-doc\{[^}]*padding:6px 2px;[^}]*break-inside:avoid/, "項目に break-inside: avoid が無い");
   assert.match(css, /ul\.sr-ask li\{margin:2px 0;break-inside:avoid/, "窓口の質問に break-inside: avoid が無い");
   assert.match(src(TOOL), /<span className="sr-box" aria-hidden="true" \/>/, "箱の要素が無い");
 
@@ -206,8 +207,7 @@ check(8, "A4 2枚以内・チェック欄が書き込める箱・持ち物と窓
 check(9, "「最後は年金事務所で確認してください」が結果と印刷の両方に出る", () => {
   assert.match(src(TOOL), /最後は年金事務所で確認してください。/, "結果に無い");
   assert.match(src(PAGE), /最後は年金事務所で確認してください。/, "印刷用の見出しに無い");
-  const css = src("app/globals.css");
-  assert.ok(!/@media print\{[\s\S]*?\.sr-warnbox\{[^}]*display:\s*none/.test(css), "印刷で消えている");
+  assert.ok(!/@media print\{[\s\S]*?\.dg-box[^{}]*\{[^}]*display:\s*none/.test(css), "印刷で消えている");
   const file = "scripts/verify-shorui/fixtures/print.json";
   if (existsSync(file)) for (const c of JSON.parse(src(file)).cases) assert.ok(c.finalCheckOnPrint, `${c.name}: 印刷面に出ていない`);
   return "結果カードの警告と、印刷用見出しの両方。印刷でも消さない";
@@ -231,9 +231,8 @@ check(11, "回答内容を含む送信が0件・375pxで横スクロールなし
   const BAD = ["fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "<form", "navigator.send"];
   const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:])\/\/[^\n]*/g, "$1 ");
   for (const f of SOURCES) { const code = strip(src(f)); for (const b of BAD) assert.ok(!code.includes(b), `${f} に ${b} がある`); }
-  const css = src("app/globals.css");
-  assert.match(css, /@media\(max-width:520px\)\{\.sr-card\{padding:18px 16px\}/, "モバイルの詰めが無い");
-  assert.match(css, /\.sr-b\{flex:1;min-width:0\}/, "長い行が縮まない");
+  assert.match(css, /\.sr-doc input \{ flex: none; width: 28px; height: 28px;/, "チェックの四角が 28px でない");
+  assert.match(css, /\.sr-b \{ flex: 1; min-width: 0;/, "長い行が縮まない");
   const file = "scripts/verify-shorui/fixtures/print.json";
   if (existsSync(file)) {
     const m = JSON.parse(src(file));

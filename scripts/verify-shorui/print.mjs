@@ -28,6 +28,9 @@ const url = `http://127.0.0.1:${PORT}/dougu/shorui`;
 
 // 選択肢は設問ごとに押す。「はい」は Q(会社員)と Q(事故)の両方にあるので設問で絞る。
 async function answer(page, labels) {
+  // ボタンに反応がつく前に押すと、答えが入らない。つくまで待つ。
+  await page.waitForFunction(() => [...document.querySelectorAll("main button")].some((e) => Object.keys(e).some((k) => k.startsWith("__reactProps"))));
+  await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => { d.open = true; }));   // 質問は折りたたみの中
   for (const [id, l] of labels) {
     await page.locator(`[aria-labelledby="sr-q-${id}"] button`).filter({ hasText: new RegExp(`^${l}$`) }).first().click();
     await sleep(80);
@@ -44,10 +47,11 @@ async function run(name, labels, checkAll) {
   if (checkAll) { // 全部チェックしてから印刷 → 印刷面では空欄になること
     const boxes = page.locator(".sr-doc input");
     const n = await boxes.count();
-    for (let i = 0; i < n; i += 1) { await boxes.nth(i).check(); await sleep(30); }
+    for (let i = 0; i < n; i += 1) { await boxes.nth(i).check({ force: true }); await sleep(30); }
     await sleep(400);
   }
   await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));   // 印刷のときと同じに、折りたたみを全部開く
   await page.evaluate(() => document.fonts?.ready);
   await sleep(300);
   const layout = await page.evaluate(() => {

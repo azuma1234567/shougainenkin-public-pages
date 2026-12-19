@@ -22,6 +22,8 @@ const CALC = "lib/kingaku.ts";
 const PAGE = "app/dougu/kingaku/page.tsx";
 const src = (f) => readFileSync(f, "utf8");
 const HOSOKU = "lib/kingaku-hosoku.ts";
+// 見た目は 2026-12-19(段階E-2)から components/tools/dougu.css
+const css = src("components/tools/dougu.css");
 const sources = [TOOL, CALC, PAGE, HOSOKU].map((f) => [f, src(f)]);
 
 // 1. /dougu/kingaku が動く。/dougu から行ける。
@@ -139,7 +141,7 @@ check(9, "0円の行が理由つきで出る", () => {
   for (const x of r.rows) {
     if (x.amount === 0 || x.amount === null) assert.ok(x.why.length > 0, `${x.label} に理由が無い`);
   }
-  assert.match(src(TOOL), /r\.why && <span className="kg-why">/, "理由の描画が無い");
+  assert.match(src(TOOL), /r\.why && <span className="dg-why">/, "理由の描画が無い");
   return r.rows.map((x) => `${x.label}=${x.amount === null ? "—" : x.amount}`).join(" / ");
 });
 
@@ -176,15 +178,16 @@ check(12, "キーボードだけで操作できる作り", () => {
   const ids = [...text.matchAll(/id="(kg-[a-z-]+)"/g)].map((m) => m[1]).filter((id) => !id.endsWith("-label") && !id.endsWith("-heading"));
   for (const id of ids) assert.ok(text.includes(`htmlFor="${id}"`), `${id} に label が無い`);
   assert.match(text, /type="button"/, "button に type が無い");
-  assert.match(src("app/globals.css"), /\.kg-chips button:focus-visible/, "フォーカスリングの指定が無い");
-  assert.match(src("app/globals.css"), /@media\(max-width:560px\)\{\.kg-grid2\{grid-template-columns:1fr\}/, "375pxの1列指定が無い");
+  assert.match(css, /\.dg :is\(button, a, input, select, summary\):focus-visible/, "フォーカスリングの指定が無い");
+  assert.match(css, /@media \(max-width: 560px\) \{ \.dg-fields \{ grid-template-columns: 1fr; \} \}/, "375pxの1列指定が無い");
   return `label付きフィールド ${ids.length}個 / チップは <button type="button"> / focus-visible あり`;
 });
 
 // 13. 2026-09-06 刷新(A-4-3・7・8): 答えの箱が最上部、3問、加入月数の説明、「準備中」「あなた」黄色の箱が 0
 check(13, "答えの箱が最上部にあり、3問で近づける。加入月数の説明が「障害認定日の月まで」", () => {
   const t = src(TOOL), page = src(PAGE);
-  assert.ok(t.indexOf('className="kg-card kg-answer"') < t.indexOf('id="kg-seido-label"'), "答えの箱が3問より下にある");
+  assert.ok(t.includes('className="dg-result no-print"') && t.indexOf('className="dg-result no-print"') < t.indexOf('id="kg-seido-label"'), "答えの箱が3問より下にある");
+  assert.match(css, /\.dg-result \{ position: sticky; top: 0;/, "答えが画面の上に貼りついていない");
   assert.match(t, /aria-live="polite"/, "答えの箱に aria-live が無い");
   assert.match(t, /偶数月の15日に、前2か月分/, "振込日の1行が無い");
   assert.match(t, /新しく決まる人の \{GRADE2_SHARE\}% が2級です/, "2級の割合が無い");
@@ -196,8 +199,7 @@ check(13, "答えの箱が最上部にあり、3問で近づける。加入月�
   for (const f of [TOOL, PAGE]) {
     for (const bad of ["初診日の前月", "準備中", "あなた", "kg-warnbox"]) assert.ok(!src(f).includes(bad), `${f} に「${bad}」がある`);
   }
-  assert.match(t, /placements=\{\["mitate"\]\}/, "等級の目安をしらべる への道具カードが無い");
-  assert.match(page, /placements=\{\["shorui", "koushin"\]\}/, "ここからできること の道具カードが無い");
+  assert.match(page, /\["mitate", "shorui", "koushin"\] as const\)\.map\(\(id\) => \(\{ href: TOOLS\[id\]\.path/, "次にすること に、等級の目安・必要書類・更新の行が無い");
   assert.match(t, /配偶者自身が20年以上/, "配偶者加給が止まる条件が無い");
   return "答えの箱 → 3問 → 上乗せ → 内訳 の順 / 振込日・2級の割合(stats 経由)/ 加入月数は障害認定日の月まで / 準備中・あなた・黄色の箱 0";
 });
