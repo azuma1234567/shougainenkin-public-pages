@@ -112,6 +112,8 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
               : step === 6 ? <Life title={<>初診日から1年6か月<wbr />たった頃<wbr />({recognition(state.shoshin)}ごろ)の<wbr />生活のこと</>} value={state.back.nintei} formal={DAILY_LEVELS_NINTEI} change={(v) => patch({ back: { ...state.back, nintei: v } })} state={state} patch={patch} />
               : step === 7 ? <Seikyuusha state={state} patch={patch} />
               : <Finish state={state} go={go} paper={paper} printRef={focusRef} onPrint={() => { if (!noSave) save(); }} noSave={noSave} onLeaveNothing={leaveNothing} onSaveAgain={() => setNoSave(false)} onImport={setState} onErase={erase} />}
+            {/* 前の版で、書いている間もずっと見えていた約束の文。残らないときは「残ります」と書かない */}
+            <p className="mt-calm">{keep ? "入力内容はこの端末の中にだけ残ります。送信しません。" : "外部サーバーに送りません。"}</p>
             {step === 8 && <p className="mt-quiet"><button type="button" className="mt-link is-muted" onClick={back}>戻る</button><Interrupt keep={keep} onLeave={() => { if (!noSave) save(); }} /></p>}
           </section>
 
