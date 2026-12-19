@@ -1,6 +1,6 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fold, RowLink, rise } from "@/components/kz/Parts";
 import { ListEnd, ListPage, ListTop } from "@/components/list/ListParts";
 import { formatCount, formatPercent, stats, type StatCell } from "@/lib/stats";
 import { pageMetadata } from "@/lib/seo";
@@ -78,15 +78,19 @@ function PercentBar({ label, cell, scale = 100 }: { label: string; cell: StatCel
   return (
     <div className="suuji-bar-row">
       <div className="suuji-bar-label"><span>{label}</span><strong>{formatCount(cell)}・{formatPercent(pct)}</strong></div>
-      <div className="suuji-bar-track" aria-hidden="true"><span style={{ width: `${Math.min((pct / scale) * 100, 100)}%` }} /></div>
+      <div className="suuji-bar-track" role="img" aria-label={`${label} ${formatPercent(pct)}`}><span style={{ width: `${Math.min((pct / scale) * 100, 100)}%` }} /></div>
     </div>
   );
 }
 
 export default function SuujiPage() {
-  const renewalDonut = {
-    background: `conic-gradient(var(--primary) 0 ${latestRenewal["継続"].pct}%, var(--chart-3) ${latestRenewal["継続"].pct}% ${latestRenewal["継続"].pct + latestRenewal["増額改定"].pct}%, var(--chart-4) ${latestRenewal["継続"].pct + latestRenewal["増額改定"].pct}% ${latestRenewal["継続"].pct + latestRenewal["増額改定"].pct + latestRenewal["減額改定"].pct}%, var(--line-strong) 0)`,
-  } as CSSProperties;
+  /* いちばん上の、大きな数字4つ。説明の言葉は、下の本文にあるもの */
+  const top = [
+    { value: formatPercent(latestNew["非該当"].pct), label: "不支給(非該当)の割合" },
+    { value: formatPercent(latestRenewal["支給停止"].pct), label: "更新(再認定)で支給停止になった人" },
+    { value: formatPercent(typeTotals["精神障害"]["件数"].pct), label: "精神障害・知的障害の診断書", note: `診断書全体の約${mentalShare}%` },
+    { value: formatCount(latestNew["計"] as StatCell), label: "新規に決まった件数" },
+  ];
 
   return (
     <ListPage className="suuji-page">
@@ -94,10 +98,13 @@ export default function SuujiPage() {
         <ListTop crumbs={[{ href: "/jitsurei", label: "実例と数字" }, { label: TITLE }]} path="/suuji" h1={TITLE}>
           <p>障害年金は、年に約{Math.round(latestNew["計"].value / 10000)}万人が新しく申請し、そのうち{formatPercent(latestNew["支給"].pct ?? 0)}が支給に至っています({stats.r07["年度"]})。更新で止まる人は100人に1人。精神の障害での申請が約{Math.round(typeTotals["精神障害"]["件数"].pct / 10)}割を占め、いちばん標準的なケースです。</p>
           <p>このページは、国が公表している2つの資料（日本年金機構の業務統計と、厚生労働省の認定状況調査）から、申請する人が「自分の位置」を知るための数字だけを取り出したものです。不安を煽るためでも、安心させるためでもなく、実態を見るために。数字は毎年、公表後に更新します。</p>
+          <dl className="kz-numbers" data-yougo-skip="" aria-label={`大きな数字（${stats.r07["年度"]}）`}>
+            {top.map(({ value, label, note }, i) => <div key={label} {...rise(i, true)}><dt>{label}<small>{note ? `${note}・` : ""}{stats.r07["年度"]}</small></dt><dd data-long={value.length > 6 ? "" : undefined}>{value}</dd></div>)}
+          </dl>
         </ListTop>
       </section>
 
-      <div className="kz-box suuji-content ls-long">
+      <div className="kz-box suuji-content">
         <section className="suuji-section" aria-labelledby="suuji-answer">
           <h2 id="suuji-answer">先に答え</h2>
           <ul className="p-list">
@@ -124,6 +131,7 @@ export default function SuujiPage() {
             <p className="suuji-chart-note">複数の診断書を使う場合は診断書ごとに数えるため、種類別の合計は新しく決まった件数と一致しません。</p>
           </div>
           <p>「精神疾患で申請していいのか」というためらいは、この数字と逆です。およそ3件に2件が、精神の診断書での申請です。</p>
+          <Fold className="ls-folds" title="くわしい表を見る" note={`${stats.r07["年度"]} 新規裁定・診断書種類別件数`}>
           <div className="suuji-table-wrap" role="region" aria-label="業務統計の診断書種類別件数" tabIndex={0}>
             <table className="suuji-table">
               <caption>{stats.r07["年度"]} 新規裁定・診断書種類別件数</caption>
@@ -136,12 +144,13 @@ export default function SuujiPage() {
               </tbody>
             </table>
           </div>
+          </Fold>
         </section>
 
         <section className="suuji-section" aria-labelledby="suuji-awards">
           <h2 id="suuji-awards">3. どれくらいの割合で支給になるか</h2>
           <div className="suuji-chart-card">
-            <div className="suuji-stacked" aria-hidden="true">
+            <div className="suuji-stacked" role="img" aria-label={gradeBars.map(({ name, cell }) => `${name} ${formatPercent(cell.pct ?? 0)}`).join("、")}>
               {gradeBars.map(({ name, cell }) => <span className={`is-${name}`} key={name} style={{ width: `${cell.pct ?? 0}%` }} />)}
             </div>
             <ul className="suuji-legend" aria-label="等級別の割合">
@@ -158,11 +167,8 @@ export default function SuujiPage() {
 
         <section className="suuji-section" aria-labelledby="suuji-renewal">
           <h2 id="suuji-renewal">4. 更新で止まる人は、どれくらいいるか</h2>
-          <div className="suuji-chart-card suuji-donut-layout">
-            <div className="suuji-donut" style={renewalDonut} aria-hidden="true"><span><strong>{formatPercent(latestRenewal["継続"].pct ?? 0)}</strong>継続</span></div>
-            <ul className="suuji-legend" aria-label="再認定の結果">
-              {renewalBars.map(({ name, cell }) => <li key={name}><span className={`suuji-dot renewal-${name}`} />{name} <strong>{formatCount(cell)}・{formatPercent(cell.pct ?? 0)}</strong></li>)}
-            </ul>
+          <div className="suuji-chart-card" aria-label="再認定の結果">
+            {renewalBars.map(({ name, cell }) => <PercentBar key={name} label={name} cell={cell} />)}
           </div>
           <p>100人が更新を迎えると、約97人はそのまま続き、残りの3人ほどが、上がる人・下がる人・止まる人に分かれます。「更新で切られる」不安は、数字で見ると1%の話です。ただし、その1%に入るかどうかは、更新の診断書に普段の状態が載っているかで決まります。</p>
           <p className="suuji-links"><Link href="/nayami/koushin">更新が不安・下がったとき</Link></p>
@@ -195,10 +201,12 @@ export default function SuujiPage() {
                 return <circle key={annualPoints[index].year} cx={cx} cy={cy} r="2.3" className="suuji-point" />;
               })}
             </svg>
+          </div>
+          <Fold className="ls-folds" title="くわしい表を見る" note="年度ごとの件数と割合">
             <div className="suuji-year-list">
               {annualPoints.map((item) => <div key={item.year}><strong>{item.year}</strong><span>{formatCount(item.total)}</span><small>非該当 {formatPercent(item.nonApplicable.pct ?? 0)}</small></div>)}
             </div>
-          </div>
+          </Fold>
           <p>精神障害・知的障害の診断書による新規裁定は、令和5〜7年度の3年平均で{mentalAverage.toLocaleString("ja-JP")}件、{stats.r07["年度"]}は{formatCount(mentalCases)}でした。この3年はほぼ横ばいです。</p>
           <p className="suuji-definition-note">業務統計の「非該当」には、障害の程度以外の理由も含まれます。審査に必要な書類等の不備で障害等級を判定できない場合などは、非該当とは別に「却下」として集計されています。</p>
         </section>
@@ -219,7 +227,12 @@ export default function SuujiPage() {
           </ul>
         </section>
       </div>
-      <ListEnd />
+      <ListEnd>
+        <div className="kz-stack ls-next">
+          <RowLink href="/dougu/kingaku" title="もらえる金額を計算する" />
+          <RowLink href="/jitsurei" title="結論が変わった実例を見る" i={1} />
+        </div>
+      </ListEnd>
     </ListPage>
   );
 }

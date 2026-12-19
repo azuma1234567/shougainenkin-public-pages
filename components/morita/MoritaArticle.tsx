@@ -19,31 +19,17 @@ export default function MoritaArticle({
   source,
   lead,
   faqs,
-  insertAfter,
+  list,
 }: {
   article: MoritaArticleMeta;
   source: string;
   lead: string[];
   faqs: { question: string; answer: string }[];
-  /* ハブ用: この h2 見出しの節の直後に差し込む要素(症状別カードなど)。本文の文字列は変えない。 */
-  insertAfter?: { heading: string; node: ReactNode };
+  /* ハブ用: 記事の一覧。「このページが向かない人」のすぐ下に置く */
+  list?: ReactNode;
 }) {
   const isHub = article.group === "hub";
   const related = article.related.map((slug) => getMoritaArticle(slug)).slice(0, 3);
-  /* 差し込みがあるときは、指定の節の次の h2 で本文を 2 つに分けて描く(見出し id は節ごとに振られるが、節名が重複しない前提) */
-  const parts = (() => {
-    if (!insertAfter) return [source];
-    const lines = source.split("\n");
-    const start = lines.findIndex((line) => line.trim() === `## ${insertAfter.heading}`);
-    if (start < 0) throw new Error(`見出しが無い: ## ${insertAfter.heading}`);
-    const next = lines.findIndex((line, i) => i > start && line.startsWith("## "));
-    if (next < 0) return [source];
-    return [lines.slice(0, next).join("\n"), lines.slice(next).join("\n")];
-  })();
-
-  /* 目次の見出しは、本文と同じ分け方で集める(id は本文の1かたまりごとに決まる) */
-  const headings = parts.flatMap((part) => articleHeadings(part, { columnStyle: true }));
-
   /* skipYougo: 年金の用語辞典の自動リンク(YougoAutoLinker)をこの区画では走らせない(2026-10-06 の指示) */
   return (
     <ArticlePage className="morita-article" skipYougo>
@@ -60,14 +46,13 @@ export default function MoritaArticle({
         </p>
         <Conclusion count={lead.length - 1} first={<p>{lead[0]}</p>} more={lead.slice(1).map((line, index) => <p key={index}>{line}</p>)} />
         <MoritaSafetyNote />
-        <ArticleToc headings={headings} />
+        {list}
+        <ArticleToc headings={articleHeadings(source, { columnStyle: true })} />
       </div>
 
       <div className="kz-box ar-text">
         <div className="column-body">
-          <MarkdownArticle source={parts[0]} appCtaSlug="morita" columnStyle />
-          {insertAfter && parts.length > 1 ? insertAfter.node : null}
-          {parts.length > 1 ? <MarkdownArticle source={parts[1]} appCtaSlug="morita" columnStyle /> : null}
+          <MarkdownArticle source={source} appCtaSlug="morita" columnStyle />
         </div>
         <aside className="morita-author">
           <p>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Breadcrumb from "@/components/Breadcrumb";
+import DocPage from "@/components/doc/DocPage";
 import Disclose from "@/components/sharoushi/Disclose";
 import OfficeFilter from "@/components/sharoushi/OfficeFilter";
 import TrackView from "@/components/sharoushi/TrackView";
@@ -9,7 +9,8 @@ import { PREFECTURES_47, prefectureBySlug } from "@/data/sharoushi/prefectures";
 import { SHOW_LISTINGS } from "@/lib/ads";
 import { officesForPref } from "@/lib/sharoushi";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { NENKIN_ROOT } from "@/lib/entrance";
+import { NENKIN_CRUMB, NENKIN_ROOT } from "@/lib/entrance";
+import "@/components/sharoushi/sharoushi.css";
 
 /* 都道府県の一覧(docs/claude-code-sharoushi-list-2026-09-16-instructions.md §2-2)。
    出す条件は §1(所在地・対応地域・全国対応)。0件の都道府県は noindex, follow(§6)。 */
@@ -49,10 +50,8 @@ export default async function PrefPage({ params }: { params: Promise<Params> }) 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <TrackView pref={p.pref} />
-      <Breadcrumb current={p.prefName} parents={[{ name: "社労士を探す", path: "/sharoushi" }]} showColumns={false} />
-
-      <h1>{p.prefName}の障害年金を扱う社労士</h1>
-      <p className="sr-lead">{p.prefName}に事務所がある、または{p.prefName}を対応地域にしている事務所です。全国(オンライン・郵送)対応の事務所も含みます。</p>
+      <DocPage className="srl" title={`${p.prefName}の障害年金を扱う社労士`} crumb={p.prefName} parents={[NENKIN_CRUMB, { href: "/sharoushi", label: "社労士を探す" }]}>
+      <p className="srl-lead">{p.prefName}に事務所がある、または{p.prefName}を対応地域にしている事務所です。全国(オンライン・郵送)対応の事務所も含みます。</p>
 
       <Disclose items={[
         "掲載内容は各事務所の申告です。当サイトは特定の事務所を推薦・選定しません。",
@@ -65,6 +64,7 @@ export default async function PrefPage({ params }: { params: Promise<Params> }) 
       <p>請求書の提出先は住所地の管轄の年金事務所です。市区町村名から引けます。→ <Link href="/dougu/madoguchi">年金事務所を探す</Link></p>
 
       <p className="small-note">{p.prefName}で掲載を希望する社労士事務所の方は「<Link href="/ads/sharoushi">社労士事務所の掲載のご案内</Link>」へ。</p>
+      </DocPage>
     </>
   );
 }

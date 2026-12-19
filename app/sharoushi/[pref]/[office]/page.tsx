@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdLabel from "@/components/AdLabel";
-import Breadcrumb from "@/components/Breadcrumb";
+import DocPage from "@/components/doc/DocPage";
 import Disclose from "@/components/sharoushi/Disclose";
 import ProfileButtons from "@/components/sharoushi/ProfileButtons";
 import TrackView from "@/components/sharoushi/TrackView";
@@ -15,7 +15,8 @@ import { jurisdictionOf, municipalitiesOf } from "@/lib/madoguchi";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { OFFICES, officeBySlug } from "@/lib/sharoushi";
-import { NENKIN_ROOT } from "@/lib/entrance";
+import { NENKIN_CRUMB, NENKIN_ROOT } from "@/lib/entrance";
+import "@/components/sharoushi/sharoushi.css";
 
 /* 事務所ページ(docs/claude-code-sharoushi-list-2026-09-16-instructions.md §2-3)。
    「掲載(広告)」ラベルと免責は電話ボタンより上(景表法の位置の要件)。
@@ -76,21 +77,26 @@ export default async function OfficePage({ params }: { params: Promise<Params> }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service).replace(/</g, "\\u003c") }} />
       <TrackView pref={o.pref} officeId={o.id} />
-      <Breadcrumb current={o.name} parents={[{ name: "社労士を探す", path: "/sharoushi" }, { name: p.prefName, path: `/sharoushi/${p.pref}` }]} showColumns={false} />
-
-      <header className="sr-prof-head">
-        <p className="sr-prof-meta"><AdLabel kind="掲載(広告)" /><span className="sr-sub">掲載日 {o.registeredAt} ／ 更新日 {o.updatedAt}</span></p>
-        {/* 免責は電話ボタンより上(§1・景表法の位置の要件)。文は一覧の開示ブロックと同じ。 */}
-        <p className="sr-sub sr-prof-disclaim">掲載内容は各事務所の申告です。当サイトは特定の事務所を推薦・選定しません。</p>
-        <h1>{o.name}</h1>
-        <p className="sr-sub">社会保険労務士 {o.person} ／ {p.prefName}{o.city}{o.addr ? o.addr : ""} ／ {o.kai}社会保険労務士会</p>
+      {/* 「掲載(広告)」と免責は、いちばん上(電話ボタンより上。§1・景表法の位置の要件)。文は一覧の開示ブロックと同じ。 */}
+      <DocPage
+        className="srl"
+        title={o.name}
+        crumb={o.name}
+        parents={[NENKIN_CRUMB, { href: "/sharoushi", label: "社労士を探す" }, { href: `/sharoushi/${p.pref}`, label: p.prefName }]}
+        label={<>
+          <p className="sr-prof-meta"><AdLabel kind="掲載(広告)" /><span className="sr-sub">掲載日 {o.registeredAt} ／ 更新日 {o.updatedAt}</span></p>
+          <p className="sr-sub sr-prof-disclaim">掲載内容は各事務所の申告です。当サイトは特定の事務所を推薦・選定しません。</p>
+        </>}
+        meta={[<>社会保険労務士 {o.person} ／ {p.prefName}{o.city}{o.addr ? o.addr : ""} ／ {o.kai}社会保険労務士会</>]}
+      >
+      <div className="sr-prof-head">
         <div className="sr-tags">
           {o.flags.map((f) => <span key={f} className="sr-tag sr-tag-f">{f}</span>)}
           {o.ways.map((w) => <span key={w} className="sr-tag">{w}</span>)}
         </div>
         <ProfileButtons officeId={o.id} tel={o.tel} mail={o.mail} url={o.url} />
         <p className="sr-sub sr-direct">連絡は事務所へ直接届きます。当サイトは内容を受け取りません。</p>
-      </header>
+      </div>
 
       <div className="sr-decide">
         <span>まだ依頼するか決めていない方へ:</span>
@@ -107,7 +113,7 @@ export default async function OfficePage({ params }: { params: Promise<Params> }
       </dl>
 
       <h2>料金の型</h2>
-      <p className="sr-lead">金額は事務所の申告どおりです。契約前に「<Link href="/erabu/hiyou-souba">かかるお金</Link>」の3点を確認してください。</p>
+      <p className="srl-lead">金額は事務所の申告どおりです。契約前に「<Link href="/erabu/hiyou-souba">かかるお金</Link>」の3点を確認してください。</p>
       <dl className="sr-spec">
         <dt>着手金</dt><dd>{o.fee.start}</dd>
         <dt>成功報酬</dt><dd>{o.fee.success}</dd>
@@ -124,7 +130,7 @@ export default async function OfficePage({ params }: { params: Promise<Params> }
             : <span key={t} className="sr-topic-plain">{t}</span>;
         })}
       </div>
-      <p className="sr-lead">得意な障害の種類: {o.kinds.join(" ／ ")}</p>
+      <p className="srl-lead">得意な障害の種類: {o.kinds.join(" ／ ")}</p>
 
       {o.note && (
         <>
@@ -147,6 +153,7 @@ export default async function OfficePage({ params }: { params: Promise<Params> }
       )}
 
       <p className="small-note">{p.prefName}のほかの事務所 → <Link href={`/sharoushi/${p.pref}`}>{p.prefName}の一覧</Link></p>
+      </DocPage>
     </>
   );
 }

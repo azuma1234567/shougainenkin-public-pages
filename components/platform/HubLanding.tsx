@@ -1,12 +1,14 @@
 import ArticleToc from "@/components/ArticleToc";
-import MarkdownArticle, { articleHeadings } from "@/components/MarkdownArticle";
+import MarkdownArticle, { articleHeadings, headingId } from "@/components/MarkdownArticle";
 import { ArticleEnd, ArticlePage, Conclusion, NextRows, rise } from "@/components/article/ArticleParts";
 import { DouguCards } from "@/components/platform/DouguCard";
 import { PLACEMENTS } from "@/data/dougu";
+import { Fold } from "@/components/kz/Parts";
 import HubGokai from "@/components/platform/HubGokai";
 import Link from "next/link";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
 import { getHubContent, hubParts } from "@/lib/hub-content";
+import { hubLayout, hubNumbers } from "@/lib/hub-layout";
 import { hubJsonLd } from "@/lib/hub-jsonld";
 import { hubColumnSlugs, type HubDefinition, HUBS } from "@/lib/hubs";
 import { COLUMNS, type Column } from "@/lib/columns";
@@ -87,11 +89,14 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
      そのあとに hub の relatedSlugs を足す(2026-09-08)。重複は1枚、存在しない slug と未公開の記事は出さない。
      1ハブの上限は8枚(超える分は relatedSlugs の後ろから落とす)。 */
   const themeColumns = relatedColumnsOfHub(hub);
-  /* 原稿のはじめの「リード(直答)」は、緑の線の枠「この記事の結論」に入れる(文はそのまま) */
+  /* 原稿のはじめの「リード(直答)」は、緑の線の枠「先に、答え」に入れる。残りは lib/hub-layout.ts が部品に分ける(文はそのまま) */
   const { lead, body } = hubParts(content.source);
   const [leadFirst, ...leadMore] = lead.split(/\n\s*\n/).map((block) => block.trim()).filter((block) => block && block !== "---");
-  const appCtaSlug = `hub-${hub.path.split("/").filter(Boolean).join("-")}`;
+  const { parts, outline, next } = hubLayout(body);
+  const numbers = hubNumbers(hub.path, content.source);
+  const text = { appCtaSlug: `hub-${hub.path.split("/").filter(Boolean).join("-")}`, faqAccordion: true };
   const siblings = siblingLinks[hub.path] ?? [];
+  const themeRows = <NextRows rows={themeColumns.map((column) => ({ href: `/columns/${column.slug}`, title: column.title, note: column.category }))} />;
   return (
     <ArticlePage className="hub-landing" skipYougo={hub.kind === "erabu"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
@@ -99,18 +104,31 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
         <Breadcrumb items={crumbs} currentPath={hub.path} jsonLd={false} separator=" ＞ " />
         <h1 {...rise(0, true)}>{content.title}</h1>
         <PageDate updated={content.dateModified} />
-        <Conclusion count={leadMore.length} first={<MarkdownArticle source={leadFirst} appCtaSlug={appCtaSlug} faqAccordion />} more={<MarkdownArticle source={leadMore.join("\n\n")} appCtaSlug={appCtaSlug} faqAccordion />} />
-        <ArticleToc headings={articleHeadings(body, { faqAccordion: true })} />
+        <Conclusion title="先に、答え" count={leadMore.length} first={<MarkdownArticle source={leadFirst} {...text} />} more={<MarkdownArticle source={leadMore.join("\n\n")} {...text} />} />
+        {numbers.length > 0 ? <dl className="kz-numbers" data-yougo-skip="">
+          {numbers.map(({ value, label }, i) => <div key={value} {...rise(i + 2, true)}><dt>{label.replace(" | ", " ")}</dt><dd data-long={value.length > 6 ? "" : undefined}>{value}</dd></div>)}
+        </dl> : null}
+        <ArticleToc headings={articleHeadings(outline, { faqAccordion: true })} />
       </div>
       <div className="kz-box ar-text">
         {/* 道具カードは本文の前に置く。ハブ本文(data/hubs/*.json)は触らない。 */}
         <DouguCards placements={PLACEMENTS.hubs[hub.path]} variant="hub" />
-        <div className="hub-content"><MarkdownArticle source={body} appCtaSlug={appCtaSlug} faqAccordion /></div>
+        <div className="hub-content">
+          {parts.map((part, i) => part.kind === "text" ? <MarkdownArticle key={i} source={part.source} {...text} /> : part.items.map((item, n) => (
+            <div className="hub-stumble" key={`${i}-${n}`}><p className="hub-stumble-n">つまずき {n + 1}</p><MarkdownArticle source={item} {...text} /></div>
+          )))}
+        </div>
       </div>
-      <ArticleEnd>
+      <ArticleEnd before={next?.tired ? <section className="kz-card hub-tired"><h2 className="kz-h2-plain" id="しんどくなったら">しんどくなったら</h2><MarkdownArticle source={next.tired} {...text} /></section> : null}>
+        {next ? <section className={`ar-nextbox hub-next ${rise().className}`} style={rise().style}>
+          <h2 className="kz-h2-plain" id={headingId(next.heading)}>{next.heading}</h2>
+          {next.blocks.map((block, i) => <div key={i} className={block.go ? "hub-next-go" : undefined}><MarkdownArticle source={block.source} {...text} /></div>)}
+        </section> : null}
+        {next?.related ? <p className="hub-related">{next.related}</p> : null}
+        {next?.columnsSource ? <section><h2 id="関連コラム">関連コラム</h2>{next.columns ? <NextRows rows={next.columns} /> : <MarkdownArticle source={next.columnsSource} {...text} />}</section> : null}
+        {/* 「関連コラム」があるページでは、自動で出す一覧は折りたたむ(行が続きすぎるため) */}
         {themeColumns.length > 0 ? <section className="hub-theme-columns">
-          <h2>このテーマの記事</h2>
-          <NextRows rows={themeColumns.map((column) => ({ href: `/columns/${column.slug}`, title: column.title, note: column.category }))} />
+          {next?.columnsSource ? <Fold title="このテーマの記事">{themeRows}</Fold> : <><h2>このテーマの記事</h2>{themeRows}</>}
         </section> : null}
         {hub.kind !== "erabu" ? <HubGokai hubPath={hub.path} /> : null}
         {siblings.length ? <nav className="hub-sibling-links" aria-label="関連する病名ハブ">

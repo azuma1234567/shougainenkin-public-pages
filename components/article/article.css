@@ -13,8 +13,18 @@
 .kz-article .breadcrumb ol { display: block; margin: 0; padding: 0; list-style: none; }
 .kz-article .breadcrumb li { display: inline; }
 .kz-article .breadcrumb li + li::before { content: "＞"; margin: 0 4px; }
-.ar-quote { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; font-size: 15px; color: var(--ink-muted); }
-.kz .ar-quote { margin-bottom: 8px; }
+/* 誤解の1枚(design/site-2026-12/Gokai.html)。「誤解 → 本当は(結論)」を1枚の枠に */
+.gk-answer { margin-top: 20px; padding: 20px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
+.kz .gk-answer .ar-quote { display: block; margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.ar-quote > span { display: block; }
+.gk-label { font-size: 13px; line-height: 1.8; color: var(--ink-muted); }
+.gk-quote { font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.5; }
+.gk-truth { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.8; font-weight: 700; color: var(--primary); }
+/* 「本当は」と「結論」は、同じ行にならべる */
+.kz .gk-answer > .gk-truth { float: left; margin: 12px 10px 0 0; padding: 0; border: 0; }
+.gk-answer .ar-conclusion { margin: 0; padding: 12px 0 0; border: 0; }
+.kz-article .gk-answer .ar-conclusion h2 { font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+@media (prefers-reduced-motion: no-preference) { .gk-answer.kz-rise.kz-now { animation-name: kz-up-h1; } }
 
 .ar-conclusion { margin-top: 20px; padding: 20px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
 .kz-article .ar-conclusion h2 { font-family: var(--font-body); font-size: 14px; line-height: 1.8; color: var(--primary); }
@@ -128,6 +138,28 @@
 :is(.kz-article, .kz-list) .hub-gokai-card { padding: 14px 16px; border-color: var(--line); }
 :is(.kz-article, .kz-list) .hub-gokai-card:hover { border-color: var(--primary); }
 .kz-article .sr-find-link { margin-top: 20px; font-size: 16px; }
+
+/* ---- 病気・状況・悩みなどのページ(design/site-2026-12/Disease.html) ---- */
+/* つまずき。1つずつの枠 */
+.hub-stumble { margin-top: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.hub-stumble + .hub-stumble { margin-top: 8px; }
+.kz-article .ar-text .hub-stumble > :is(p, ul, ol) { max-width: none; margin-top: 8px; }
+.kz-article .ar-text .hub-stumble > .hub-stumble-n { margin: 0; font-size: 13px; font-weight: 700; color: var(--primary); }
+.kz-article .ar-text .hub-stumble > .hub-stumble-n + :is(h3, p) { margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.8; }
+/* この病気での次の一歩 */
+.kz .hub-next p { margin: 8px 0 0; font-family: inherit; font-size: 16px; font-weight: 400; line-height: 1.8; }
+.kz .hub-next :is(ol, ul) { margin: 8px 0 0; padding-left: 1.5em; }
+.kz .hub-next ol { list-style: decimal; }
+.kz .hub-next ul { list-style: disc; }
+.hub-next li { margin-top: 6px; }
+.hub-next li::marker { color: var(--primary); }
+.kz .hub-next-go p { margin-top: 12px; font-weight: 700; }
+.hub-next-go a { display: inline-block; padding: 4px 0; }
+.kz .hub-next + .hub-related { margin-top: 12px; }
+.kz .hub-related { font-size: 13px; line-height: 1.7; color: var(--ink-muted); }
+.kz .hub-tired p { margin-top: 6px; font-size: 15px; }
+.hub-tired p > a:only-child { display: inline-block; padding: 8px 0; font-weight: 700; }
+.ar-next > .hub-tired + .ar-boxes { margin-top: 12px; }
 
 /* ---- 下に貼りつく帯。記事の終わり(足の上)で止まる ---- */
 .ar-bar { position: sticky; z-index: 20; bottom: 0; border-top: 1px solid var(--line); background: var(--paper-card); }

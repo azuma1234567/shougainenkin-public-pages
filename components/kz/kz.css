@@ -184,17 +184,34 @@ body:has(.kz:not(.kz-article))::after { content: none; }
 @keyframes kz-up { from { opacity: 0; transform: translateY(14px); } }
 /* 開いてすぐ見える大見出しは、うすくしない(うすいあいだは「まだ出ていない」と数えられ、表示が遅くなる)。14px 上がるだけ */
 @keyframes kz-up-h1 { from { transform: translateY(14px); } }
+/* 棒が、左から伸びる */
+@keyframes kz-grow { from { transform: scaleX(0); } }
 
 /* 折りたたみ(details)は、印刷のときは全部開く。ふつうは components/kz/PrintOpen.tsx が開く。JavaScript が動かないときのための指定 */
 @media print {
   .kz details::details-content { content-visibility: visible; block-size: auto; }
 }
 
+/* ---- 大事な数字(病気別などのページの2つ・/suuji の4つ)。数字を上、説明を下に出す ---- */
+.kz-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 0; }
+.kz-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.kz-numbers dt { margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+.kz-numbers dd { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.2; color: var(--primary); }
+.kz-numbers dd[data-long] { font-size: min(23px, 5.6vw); line-height: 1.5; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .kz-numbers > .kz-rise.kz-now { animation-name: kz-up-h1; } }
+
 /* ---- 下の枠(アプリの案内・障害年金の案内) ---- */
 .kz-end + .kz-end { margin-top: 12px; }
 .kz-end p { margin: 4px 0 4px; font-size: 14px; color: var(--ink-muted); }
 .kz-card-plain .kz-h2-plain { font-size: 16px; }
 .kz a.kz-end-go { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* ---- 404(design/site-2026-12/NotFound.html) ---- */
+.not-found .kz-entry { padding-top: 40px; padding-bottom: 56px; }
+.not-found h1 { font-size: 28px; }
+.not-found .kz-stack { margin-top: 20px; }
+.nf-top { margin-top: 20px; text-align: center; }
+.kz .nf-top a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
 /* ---- トップ(/) ---- */
 .top-hero { padding-bottom: 32px; }

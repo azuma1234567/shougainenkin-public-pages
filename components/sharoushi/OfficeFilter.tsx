@@ -36,7 +36,7 @@ export default function OfficeFilter({ offices, pref, prefName }: { offices: Off
 
   return (
     <>
-      <div className="sr-filters">
+      <div className="sr-filters" data-yougo-skip="">
         {row("相談のしかた・条件", "ways", [...SHAROUSHI_WAYS, ...SHAROUSHI_FLAGS])}
         {row("対応できる相談", "topics", SHAROUSHI_TOPICS.map((t) => t.label))}
         {row("得意な障害の種類", "kinds", SHAROUSHI_KINDS)}

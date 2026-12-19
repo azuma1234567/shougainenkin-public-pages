@@ -14,7 +14,7 @@ import "./article.css";
 /* 本文の中で、画面に入ったときに動かす所。枠・表・見出しだけで、文の段落は動かさない */
 const MOVING = [
   "h2", "blockquote", ".article-table-figure", ".gokai-case", ".column-inline-card",
-  ".article-card", ".envelope-sample", ".mt-column-card", ".app-cta",
+  ".article-card", ".envelope-sample", ".mt-column-card", ".app-cta", ".hub-stumble",
 ].map((s) => `.ar-text ${s}`).concat(".ar-next h2:not(.kz-h2-plain)", ".hub-gokai-card").join(", ");
 
 /* いちばん外側。中身は1列・最大幅 720 */
@@ -34,13 +34,13 @@ export function ConclusionMore({ count, children }: { count: number; children: R
   return count > 0 ? <Fold title={`結論のつづき（あと${count}つ）`}>{children}</Fold> : null;
 }
 
-/* 緑の線の枠「この記事の結論」。はじめの1つ(first)だけを出し、のこり(more)は折りたたむ。
+/* 緑の線の枠「この記事の結論」(病気別などのページでは「先に、答え」)。はじめの1つ(first)だけを出し、のこり(more)は折りたたむ。
    開いたときに見えている所なので、うすくはせず、上がるだけ(表示を遅くしない) */
-export function Conclusion({ first, more, count }: { first: ReactNode; more?: ReactNode; count: number }) {
+export function Conclusion({ first, more, count, title = "この記事の結論" }: { first: ReactNode; more?: ReactNode; count: number; title?: string }) {
   const motion = rise(1, true);
   return (
     <section className={`ar-conclusion ${motion.className}`} style={motion.style} aria-labelledby="ar-conclusion-heading">
-      <h2 id="ar-conclusion-heading">この記事の結論</h2>
+      <h2 id="ar-conclusion-heading">{title}</h2>
       {first}
       <ConclusionMore count={count}>{more}</ConclusionMore>
     </section>
@@ -76,12 +76,14 @@ export function NextRead({ rows, className, headingId }: { rows: NextRow[]; clas
 }
 
 /* 緑の帯。次に読む記事のあとに、どの記事にも同じ枠を出す。
+   before: 2つの枠のすぐ上に置く枠(病気別などのページの「しんどくなったら」)。
    nenkin={false}: 年金へ進む「次のステップ」を出さない(森田療法の区画。2026-10-06 の決まり) */
-export function ArticleEnd({ children, nenkin = true }: { children?: ReactNode; nenkin?: boolean }) {
+export function ArticleEnd({ children, before, nenkin = true }: { children?: ReactNode; before?: ReactNode; nenkin?: boolean }) {
   return (
     <div className="kz-band">
       <div className="kz-box ar-next">
         {children}
+        {before}
         <div className="ar-boxes" data-yougo-skip="">
           {nenkin ? <EndBox title="次のステップ" text="今現在、自分は申請のどの段階にいるか確かめてみましょう。" href="/shinsei" go="申請の流れを見る" /> : null}
           <EndBox title="いまの状態を、数字に落とし込む" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" i={nenkin ? 1 : 0} />

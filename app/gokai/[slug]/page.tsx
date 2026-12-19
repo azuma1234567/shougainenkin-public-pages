@@ -71,10 +71,14 @@ export default async function GokaiDetailPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="kz-box ar-top">
         <Breadcrumb items={[NENKIN_CRUMB, { href: "/gokai", label: "よくある誤解" }, { label: card.category }]} currentPath={`/gokai/${card.slug}`} separator=" ＞ " />
-        <p className="ar-quote"><span className="kz-tag">よくある誤解</span><span>{card.misconception}</span></p>
         <h1 {...rise(0, true)}>{body.title}</h1>
         <PageDate updated={GOKAI_BODIES_UPDATED} checked={body.checkedOn} />
-        {truth ? <GokaiSection section={truth} /> : null}
+        {/* 「誤解 → 本当は」を、1枚の枠に */}
+        <div className="gk-answer kz-rise kz-now">
+          <p className="ar-quote"><span className="gk-label">よくある誤解</span><span className="gk-quote">{card.misconception}</span></p>
+          <p className="gk-truth">本当は</p>
+          {truth ? <GokaiSection section={truth} /> : null}
+        </div>
         <ArticleToc headings={rest.map(({ heading }) => ({ id: headingId(heading), text: heading }))} />
       </div>
       <div className="kz-box ar-text">

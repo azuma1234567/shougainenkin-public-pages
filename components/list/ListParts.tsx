@@ -12,7 +12,7 @@ import "./list.css";
    上から: パンくず → h1 → 説明の文 → 絞り込み → 行のリンクの一覧 → 緑の帯(見つからないときは・はじめての方へ)。 */
 
 /* 画面に入ったときに動かす所(見出しと枠)。文の段落は動かさない */
-const MOVING = [".kz-list h2:not(summary h2)", ".kz-list .ls-card", ".kz-list .hub-gokai-card", ".kz-list .ls-long :is(.p-card, .suuji-chart-card)"].join(", ");
+const MOVING = [".kz-list h2:not(summary h2)", ".kz-list .ls-card", ".kz-list .hub-gokai-card", ".kz-list :is(.js-after .p-card, .suuji-chart-card, .gk-card)"].join(", ");
 
 /* いちばん外側。中身は1列・最大幅 720 */
 export function ListPage({ children, className = "", hashOpen = true }: { children: ReactNode; className?: string; hashOpen?: boolean }) {

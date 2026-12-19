@@ -3,13 +3,9 @@
 .kz-article .morita-safety p { margin-top: 4px; }
 .kz-article .morita-safety-title { margin-top: 0; font-weight: 700; }
 .morita-safety a { white-space: nowrap; }
-.kz-article .ar-text .morita-cards { display: grid; gap: 8px; max-width: none; margin-top: 16px; padding: 0; list-style: none; }
-.kz-article .ar-text .morita-cards li { margin: 0; }
-.morita-cards .hub-card { height: 100%; }
-.kz-article .morita-cards .hub-card p { max-width: none; margin: 0; }
-.kz-article .morita-cards .hub-card h3 { margin: 0; }
-/* 症状別 4 枚(2026-10-06 に shintai を追加)。2 列 × 2 段 */
-@media (min-width: 640px) { .kz-article .ar-text .morita-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 一覧(/morita) */
+.morita-list { margin-top: 24px; }
+.kz-article .morita-group { margin: 20px 0 8px; font-weight: 700; }
 .morita-author { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 14px; }
 .kz-article .ar-text .morita-author p { max-width: none; margin-top: 4px; }
 .morita-author a { display: inline-block; padding: 8px 0; }

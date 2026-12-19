@@ -1,0 +1,62 @@
+/* 「社労士を探す」(/sharoushi・都道府県・事務所)。文書の型(components/doc/doc.css)の上に重ねる。
+   いまは lib/ads.ts の SHOW_LISTINGS が false なので、どのページも 404。公開するときに、この見た目で出る(2026-12-19)。 */
+.srl .doc-top { padding-bottom: 4px; }
+.kz-doc.srl .doc-text > .srl-lead { color: var(--ink-muted); }
+.srl .ad-label { flex: none; }
+
+/* 「掲載(広告)」の印と、断り書き */
+.srl .sr-disclose { display: grid; gap: 8px; margin-top: 16px; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); }
+.srl .sr-disclose .ad-label { justify-self: start; }
+.kz-doc.srl .doc-text .sr-disclose ul { margin: 0; }
+.kz-doc.srl .sr-disclose li { font-size: 15px; }
+
+.srl .sr-decide { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); background: var(--paper-deep); font-size: 15px; }
+.sr-decide span { display: block; }
+.sr-decide a { display: inline-block; padding: 6px 0; }
+.kz-doc.srl .sr-empty { margin-top: 16px; padding: 16px; border-radius: var(--radius); background: var(--paper-deep); }
+
+/* 都道府県の札 */
+.kz-doc.srl .sr-region h3 { margin-top: 20px; font-size: 15px; }
+.sr-prefs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.kz .sr-prefs a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); color: var(--ink); font-size: 15px; text-decoration: none; }
+.kz .sr-prefs a:hover { border-color: var(--primary); }
+.sr-prefs .sr-n { font-size: 13px; font-weight: 700; color: var(--primary); }
+.kz .sr-prefs a.sr-zero { border-style: dashed; background: transparent; color: var(--ink-muted); }
+.sr-zero .sr-n { font-weight: 400; color: inherit; }
+
+/* 絞り込み */
+.srl .sr-filters { display: grid; gap: 14px; margin-top: 20px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.srl .sr-row { margin: 0; }
+.sr-lbl { width: 100%; font-size: 14px; font-weight: 700; }
+.sr-chip { min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
+.sr-chip:hover { border-color: var(--primary); }
+.sr-chip[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: #fff; font-weight: 700; }
+.sr-chip:disabled { opacity: .5; cursor: default; }
+.srl :is(.sr-chip, .sr-btn, .sr-prefs a):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.sr-count { font-size: 15px; color: var(--ink-muted); }
+
+/* 事務所のカード */
+.sr-office { margin-top: 10px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.kz-doc.srl .sr-office-title { margin: 0; font-family: var(--font-display); font-size: 19px; line-height: 1.5; }
+.sr-office > p { margin-top: 6px; }
+.kz .sr-sub { font-size: 14px; color: var(--ink-muted); }
+.sr-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sr-tag { padding: 2px 10px; border-radius: var(--radius-sm); background: var(--primary-wash); font-size: 13px; }
+.sr-tag-f { background: var(--paper-deep); color: var(--primary); font-weight: 700; }
+.sr-upd { font-size: 13px; color: var(--ink-muted); }
+
+/* 事務所のページ */
+.sr-prof-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 12px; }
+.kz-doc.srl .sr-prof-disclaim { margin: 6px 0 14px; }
+.kz-doc.srl .sr-prof-head .sr-direct { margin-top: 8px; font-size: 13px; }
+.sr-btns { display: grid; gap: 8px; margin-top: 16px; }
+.kz a.sr-btn { min-height: 56px; border-radius: var(--radius); }
+.kz a.sr-btn.sr-btn-tel { border-color: var(--primary); background: var(--primary); color: #fff; }
+.sr-spec { margin-top: 12px; border-bottom: 1px solid var(--line); }
+.sr-spec dt { padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--primary); }
+.sr-spec dd { margin: 0; padding: 2px 0 12px; }
+.sr-topic-links { display: grid; gap: 8px; margin-top: 12px; }
+.kz :is(.sr-topic-links a, .sr-topic-plain) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 8px; min-height: 56px; padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font-weight: 700; text-decoration: none; }
+.kz .sr-topic-links a:hover { border-color: var(--primary); }
+.sr-topic-links a span { font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+@media (min-width: 560px) { .sr-btns { grid-auto-flow: column; grid-auto-columns: 1fr; } }

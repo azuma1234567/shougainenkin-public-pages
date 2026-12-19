@@ -52,12 +52,14 @@ const TABS = [
 
 const TOP = [{ href: "/", label: "トップ" }];
 
-export default function DocPage({ title, crumb, parents = TOP, tab, meta = [], guide, points, children }: {
+export default function DocPage({ title, crumb, parents = TOP, label, tab, meta = [], guide, points, children, className = "" }: {
   title: string;
   /* パンくずの、このページの名前(構造化データと同じ) */
   crumb: string;
   /* パンくずの、上のページ。無ければトップ */
   parents?: { href: string; label: string }[];
+  /* h1 の上に置くもの(事務所のページの「掲載(広告)」と断り書き) */
+  label?: ReactNode;
   tab?: "/terms" | "/privacy";
   /* 最終更新日などの、小さな行 */
   meta?: ReactNode[];
@@ -66,14 +68,16 @@ export default function DocPage({ title, crumb, parents = TOP, tab, meta = [], g
   /* 大事な点だけ、先に。本文の文のまま */
   points?: string[];
   children: ReactNode;
+  className?: string;
 }) {
   const toc: Heading[] = [];
   const body = collect(children, toc);
   const articles = toc.filter((h) => /^\d+\. /.test(h.text)).length;
   return (
-    <div className="kz kz-narrow kz-doc">
+    <div className={`kz kz-narrow kz-doc ${className}`.trim()}>
       <section className="kz-box doc-top">
         <Breadcrumb items={[...parents, { label: crumb }]} jsonLd={false} separator=" ＞ " />
+        {label}
         <h1 {...rise(0, true)}>{title}</h1>
         {tab ? (
           <nav className="doc-tabs" aria-label="規約とプライバシー">

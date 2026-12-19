@@ -26,7 +26,7 @@ function Block({ block, arrow }: { block: GokaiBlock; arrow: boolean }) {
 }
 
 const sectionClasses: Record<string, string> = {
-  "結論": "ar-conclusion kz-rise kz-now",
+  "結論": "ar-conclusion",
   "窓口で聞く一言": "gokai-ask",
   "出典": "gokai-sources",
 };

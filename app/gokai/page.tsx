@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Chevron } from "@/components/kz/Parts";
 import { ListEnd, ListPage, ListTop } from "@/components/list/ListParts";
 import { PageDate } from "@/components/platform/Platform";
 import { GOKAI, GOKAI_CATEGORIES, GOKAI_UPDATED, type GokaiCategory } from "@/data/gokai";
@@ -32,13 +31,10 @@ export default async function GokaiPage({ searchParams }: Props) {
           <ul className="ls-rows">
             {items.map((card) => (
               <li key={card.slug}>
-                <Link className="kz-row ls-row" href={`/gokai/${card.slug}`} data-gokai-slug={card.slug}>
-                  <div className="kz-row-text">
-                    <span className="kz-tag">{card.category}</span>
-                    <h3>{card.misconception}</h3>
-                    <p><b className="ls-truth">本当は</b>{card.truth}</p>
-                  </div>
-                  <Chevron />
+                <Link className="gk-card" href={`/gokai/${card.slug}`} data-gokai-slug={card.slug}>
+                  <span className="gk-label">{card.category}</span>
+                  <h3>{card.misconception}</h3>
+                  <p><b className="gk-truth">本当は</b>{card.truth}</p>
                 </Link>
               </li>
             ))}

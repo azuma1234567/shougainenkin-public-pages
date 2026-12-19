@@ -28,8 +28,13 @@
 .ls-row .kz-row-text small { font-size: 12px; line-height: 1.7; }
 .ls-row .kz-tag { margin-bottom: 4px; }
 
-/* 「本当は」の印(よくある誤解) */
-.ls-truth { margin-right: 8px; padding: 1px 7px; border-radius: var(--radius-sm); background: var(--primary-wash); color: var(--primary); font-size: 12px; }
+/* 「誤解 → 本当は」のカード(design/site-2026-12/Gokai.html)。.gk-label・.gk-truth は article.css */
+.kz a.gk-card { display: block; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); text-decoration: none; }
+.kz a.gk-card:hover { border-color: var(--primary); }
+.gk-card > .gk-label { display: block; }
+.gk-card h3 { font-size: 19px; line-height: 1.5; }
+.gk-card p { font-size: 15px; line-height: 1.8; }
+.kz.gokai-page .ls-rows { gap: 10px; }
 
 /* 絞り込み・検索の欄(高さ 56・角 8) */
 .ls-filter { margin-top: 16px; }
@@ -149,40 +154,147 @@
 .ls-faq { margin-top: 40px; }
 .ls-faq + .ls-folds { margin-top: 12px; }
 
-/* ---- 長い中身のページ(/jitsurei・/suuji・/yougo・/jukyuugo)。中の部品は今のまま、1列と、この型の余白・線にそろえる ---- */
-.kz-list .js-howto { padding-top: 0; }
-.kz-list .p-grid-2, .kz-list .p-database-layout { grid-template-columns: minmax(0, 1fr); }
-.kz-list .p-card { padding: 20px; border-color: var(--line); box-shadow: none; }
-.kz-list .p-card h2 { font-family: var(--font-body); }
+/* ---- /jitsurei(design/site-2026-12/Jitsurei.html) ---- */
+.kz-list .js-head { margin: 24px 0 10px; font-family: var(--font-body); font-size: 17px; }
+.kz-list .js-chips { margin-top: 0; }
+.kz-list .js-chips a.is-active { font-weight: 700; }
+.kz-list .jitsurei-page .kz-stack, .jitsurei-page .kz-stack { gap: 8px; }
+.kz .js-cases { padding-top: 32px; padding-bottom: 48px; }
+.js-cases > h2 { font-size: 20px; line-height: 1.5; color: var(--ink); }
+.js-cases .p-case { margin-top: 8px; padding: 16px; }
+.js-cases > h2 + div { margin-top: 12px; }
+.p-case .p-label { padding: 2px 10px; border: 1px solid var(--ink-muted); border-radius: var(--radius-sm); background: transparent; color: var(--ink-muted); font-size: 12px; }
+.p-case .p-label-success { border-color: var(--primary); color: var(--primary); }
+.kz-list .p-case-title { font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.kz-list .p-case-summary { line-height: 1.8; color: var(--ink); }
+.kz-list .p-case-foot { align-items: center; padding-top: 6px; border-color: var(--line); font-size: 13px; line-height: 1.8; color: var(--ink-muted); }
+.p-case-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+/* もっと見る。押すと、つぎの12件がその場に出る */
+.js-more > summary { display: flex; align-items: center; justify-content: center; min-height: var(--button-height); margin-top: 14px; padding: 10px 24px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); font-size: 17px; font-weight: 700; cursor: pointer; list-style: none; }
+.js-more > summary::-webkit-details-marker { display: none; }
+.js-more > summary:hover { border-color: var(--primary); background: var(--primary-wash); }
+.js-more[open] > summary { display: none; }
+.kz .js-after { display: grid; gap: 10px; }
+.js-after .p-card { margin: 0; }
+.js-bars { display: grid; gap: 14px; }
+.js-after .p-bar-label { font-size: 15px; color: var(--ink); }
+
+/* ---- 長い中身のページ(/suuji・/jitsurei)の枠・文 ---- */
+.kz-list .p-card { display: block; padding: 20px; border-color: var(--line); box-shadow: none; }
+.kz-list .p-card h2 { font-family: var(--font-body); font-size: 17px; line-height: 1.5; }
+.kz-list .p-card > * + * { margin-top: 10px; }
 .kz-list :is(.p-card-copy, .p-case-summary, .p-list) { font-size: 15px; line-height: 1.8; }
 .kz-list .p-list { padding-left: 1.3em; list-style: disc; }
 .kz-list .p-list li { margin-top: 6px; }
 .kz-list .p-list li::marker { color: var(--primary); }
 .kz-list .p-note { padding: 12px 16px; background: var(--paper-deep); }
-.kz-list .p-chip { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); color: var(--ink); text-decoration: none; }
-.kz-list .p-chip:hover { border-color: var(--primary); }
-.kz-list .p-chip.is-active { border-color: var(--primary); background: var(--primary); color: #fff; }
-.kz-list .p-filter-panel { padding: 16px 20px; border-color: var(--line); box-shadow: none; }
-.kz-list .p-filter-row { display: block; }
-.kz-list .p-filter-label { display: block; padding: 0 0 8px; }
-.kz-list :is(.suuji-content, .yougo-content) { display: block; padding-block: 0 48px; }
-.kz-list .suuji-section { padding-block: 32px; border-color: var(--line); }
-.kz-list .suuji-section:first-child { padding-top: 0; }
+.kz-list .p-card-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---- /suuji(design/site-2026-12/Suuji.html) ---- */
+.suuji-page .kz-numbers { margin-top: 20px; }
+.kz-numbers dt small { display: block; }
+.kz-list .suuji-content { display: block; padding-block: 0 48px; }
+.suuji-section { padding-block: 32px; border-bottom: 1px solid var(--line); }
+.suuji-section:first-child { padding-top: 0; }
 .kz-list :is(.suuji-section, .suuji-sources) > h2 { margin-bottom: 14px; font-size: 22px; line-height: 1.5; }
-.kz-list .suuji-section > p { margin-top: 16px; }
-.kz-list .suuji-chart-note { margin-top: 16px; }
-.kz-list .suuji-legend { margin-top: 16px; }
-.kz-list .suuji-links a { text-decoration: none; }
-.kz-list .suuji-check-card { margin: 20px 0; padding: 18px 20px; border: 0; border-radius: var(--radius); background: var(--paper-deep); }
-.kz-list .suuji-check-card p { margin-bottom: 14px; }
-.kz-list .suuji-sources { padding-top: 32px; }
-.kz-list .suuji-sources ul { padding-left: 1.3em; list-style: disc; }
-.kz-list .yougo-content > * + * { margin-top: 24px; }
-.kz-list .yougo-index { border-color: var(--line); background: var(--paper-card); }
-.kz-list :is(.yougo-tabs, .yougo-kana) :is(a, span[aria-disabled]) { min-height: 44px; text-decoration: none; }
-.kz-list .yougo-term { border-color: var(--line); }
-.kz-list .yougo-paraphrase { padding: 12px 16px; border: 0; border-radius: var(--radius); background: var(--paper-deep); }
-.kz-list .yougo-note { padding: 12px 16px; border: 1px solid var(--line); background: transparent; }
+.suuji-section > p { margin-top: 16px; }
+/* 大きな数字の内わけ。行でならべる */
+.suuji-section:has(> .suuji-stat-grid) { padding-bottom: 12px; }
+.suuji-stat-tile { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+.suuji-stat-tile span { font-weight: 700; }
+.suuji-stat-tile strong { font-variant-numeric: tabular-nums; color: var(--primary); }
+.suuji-stat-tile small { grid-column: 1 / -1; font-size: 13px; color: var(--ink-muted); }
+.suuji-chart-card { margin-top: 14px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.suuji-section > .suuji-chart-card:not(:first-of-type) { margin-top: 16px; }
+.suuji-bar-row + .suuji-bar-row { margin-top: 14px; }
+.suuji-bar-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-bottom: 4px; font-size: 15px; font-weight: 700; }
+.suuji-bar-label strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.suuji-bar-track { height: 12px; overflow: hidden; border-radius: var(--radius-sm); background: var(--primary-wash); }
+.suuji-bar-track span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+/* 棒は、枠が画面に入ったときに、左から伸びる(README「動き」の進み具合の棒と同じ 0.8秒) */
+@media (prefers-reduced-motion: no-preference) {
+  .kz-rise.is-in :is(.suuji-bar-track, .p-bar) > span { transform-origin: left; animation: kz-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+}
+.kz .suuji-chart-note { margin-top: 16px; font-size: 13px; line-height: 1.8; color: var(--ink-muted); }
+.suuji-stacked { display: flex; height: 34px; overflow: hidden; border-radius: var(--radius-sm); background: var(--primary-wash); }
+.suuji-stacked span { min-width: 2px; }
+:is(.suuji-stacked, .suuji-legend) .is-1級 { background: var(--primary-deep); }
+:is(.suuji-stacked, .suuji-legend) .is-2級 { background: var(--primary); }
+:is(.suuji-stacked, .suuji-legend) .is-3級 { background: var(--chart-3); }
+:is(.suuji-stacked, .suuji-legend) .is-非該当 { background: var(--line-strong); }
+.kz .suuji-legend { display: grid; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+.suuji-legend li { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; column-gap: 8px; font-size: 15px; }
+.suuji-legend li strong { font-variant-numeric: tabular-nums; }
+.suuji-dot { width: 10px; height: 10px; border-radius: 50%; }
+.suuji-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.kz .suuji-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); font-weight: 700; text-decoration: none; }
+.kz .suuji-links a:hover { border-color: var(--primary); }
+.suuji-check-card { margin: 20px 0; padding: 18px 20px; border-radius: var(--radius); background: var(--paper-deep); }
+.suuji-check-card dl { display: grid; gap: 10px; margin-top: 14px; }
+.suuji-check-card dt { font-weight: 700; }
+.suuji-check-card dd { margin: 0; }
+.suuji-check-card small { display: block; margin-top: 12px; color: var(--ink-muted); }
+.suuji-line-chart svg { display: block; width: 100%; height: 220px; overflow: visible; }
+.suuji-axis { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.suuji-line { fill: none; stroke: var(--primary); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.suuji-point { fill: #fff; stroke: var(--primary); stroke-width: 3; vector-effect: non-scaling-stroke; }
+/* 年度ごとの表。1行に、年度・件数・割合 */
+.suuji-year-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.suuji-year-list div { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; padding: 10px 16px; }
+.suuji-year-list div + div { border-top: 1px solid var(--line); }
+.suuji-year-list span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.suuji-year-list small { grid-column: 1 / -1; font-size: 13px; color: var(--ink-muted); }
+.kz .suuji-definition-note { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); font-size: 15px; }
+.suuji-sources { padding-top: 32px; }
+.kz .suuji-sources ul { padding-left: 1.3em; list-style: disc; }
+.suuji-sources li { margin-top: 10px; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
+/* 診断書の種類ごとの表。せまい画面では、1種類を1枚の枠にする */
+.suuji-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.suuji-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.suuji-table caption { padding: 14px 16px; font-weight: 700; text-align: left; }
+.suuji-table :is(th, td) { padding: 10px 12px; border-top: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.suuji-table thead th { background: var(--paper-deep); }
+.suuji-table th:first-child { text-align: left; }
+@media (max-width: 640px) {
+  .suuji-table-wrap { overflow: visible; border: 0; background: transparent; }
+  .suuji-table caption { padding-inline: 0; }
+  .suuji-table thead { display: none; }
+  .suuji-table :is(tbody, tr, th, td) { display: block; }
+  .suuji-table tr { margin-bottom: 8px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+  .suuji-table :is(th, td) { display: flex; justify-content: space-between; gap: 16px; }
+  .suuji-table th { border-top: 0; background: var(--paper-deep); }
+  .suuji-table td::before { color: var(--ink-muted); font-weight: 700; }
+  .suuji-table td:nth-child(2)::before { content: "決定"; }
+  .suuji-table td:nth-child(3)::before { content: "支給"; }
+  .suuji-table td:nth-child(4)::before { content: "非該当"; }
+}
+.ls-next { margin-bottom: 20px; }
+
+/* ---- /yougo(design/site-2026-12/Gokai.html の下半分) ---- */
+.kz-list .yougo-content { padding-top: 0; padding-bottom: 48px; }
+.yougo-index { display: grid; gap: 18px; }
+.yougo-index-label { font-size: 14px; font-weight: 700; }
+.kz :is(.yougo-tabs, .yougo-kana) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 0; list-style: none; }
+.kz :is(.yougo-tabs, .yougo-kana) li > * { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); color: var(--ink); font-size: 15px; line-height: 1.5; text-decoration: none; }
+.kz .yougo-kana li > * { padding: 6px; }
+.kz :is(.yougo-tabs, .yougo-kana) a:hover { border-color: var(--primary); }
+.yougo-tab-count { font-weight: 700; color: var(--primary); }
+.kz .yougo-kana span[aria-disabled] { border-style: dashed; background: transparent; color: var(--ink-faint, var(--ink-muted)); }
+.yougo-group { margin-top: 32px; }
+.yougo-group-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.yougo-group-label small { font-family: var(--font-body); font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.yougo-term + .yougo-term .kz-fold { border-top: 0; }
+.kz-list .yougo-term h2 { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; font-family: var(--font-body); font-size: 16px; font-weight: 700; line-height: 1.8; }
+.yougo-yomi { font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.yougo-body { font-size: 15px; }
+.kz .yougo-note { padding: 12px 16px; border-radius: var(--radius); background: var(--paper-deep); font-size: 14px; }
+.yougo-related { font-size: 14px; color: var(--ink-muted); }
+.yougo-related a { font-weight: 700; }
+.yougo-copy { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.yougo-copy:hover { border-color: var(--primary); }
+.yougo-copy.is-copied { border-color: var(--primary); background: var(--primary); color: #fff; }
+.yougo-sources { margin-top: 24px; font-size: 13px; color: var(--ink-muted); }
+.yougo-search-cta { margin-top: 20px; }
 
 @media print {
   .kz-list { background: none; font-size: 14px; line-height: 1.65; }

@@ -131,8 +131,13 @@ if (origin) {
   const response = await fetch(`${origin.replace(/\/$/, "")}/suuji`);
   const html = await response.text();
   expect("/suuji status", response.status, 200);
-  for (const marker of ["suuji-stat-grid", "suuji-bar-track", "suuji-stacked", "suuji-donut", "suuji-line-chart"]) {
+  for (const marker of ["kz-numbers", "suuji-stat-grid", "suuji-bar-track", "suuji-stacked", "suuji-line-chart"]) {
     if (!html.includes(marker)) failures.push({ label: `グラフ ${marker}`, expected: "rendered", actual: "missing" });
+  }
+  /* 更新の結果は、丸いグラフから棒に変えた(2026-12-19)。4つの棒に、数字の入った説明(aria-label)が付いていること */
+  const renewalBars = { "継続": 96.5, "増額改定": renewalR07["増額改定"].pct, "減額改定": renewalR07["減額改定"].pct, "支給停止": 1.0 };
+  for (const [name, pct] of Object.entries(renewalBars)) {
+    if (!html.includes(`aria-label="${name} ${pct.toFixed(1)}%"`)) failures.push({ label: `棒の説明 ${name}`, expected: `${name} ${pct.toFixed(1)}%`, actual: "missing" });
   }
   for (const text of ["144,107件", "89.4%", "98,917件", "208,177件", "75.3%", "14,841件", "444件", "23,478件"]) {
     if (!html.includes(text)) failures.push({ label: `本文表示 ${text}`, expected: "rendered from data", actual: "missing" });

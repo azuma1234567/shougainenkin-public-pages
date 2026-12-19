@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Chevron } from "@/components/kz/Parts";
 import { ListEnd, ListPage, ListTop } from "@/components/list/ListParts";
 import YougoAnchorLanding from "@/components/YougoAnchorLanding";
 import YougoCopyLink from "@/components/YougoCopyLink";
@@ -48,30 +49,38 @@ function definedTermSetJsonLd() {
   };
 }
 
+/* 用語ひとつ。押すと開く行。説明は、はじめから HTML に入っている。/yougo#<slug> で来たときは、YougoAnchorLanding が開く */
 function TermCard({ item }: { item: YougoEntry }) {
   const related = item.related.filter(({ href }) => isPublishedRelatedPath(href));
   return (
     <section className="yougo-term" id={item.slug} data-yougo-slug={item.slug} aria-labelledby={`${item.slug}-title`}>
-      <div className="yougo-term-head">
-        <h2 id={`${item.slug}-title`}>
-          {item.term}
-          {item.yomi && <span className="yougo-yomi">({item.yomi})</span>}
-        </h2>
-        <YougoCopyLink slug={item.slug} term={item.term} />
-      </div>
-      <p className="yougo-paraphrase"><strong>{item.paraphrase}</strong></p>
-      {item.body.split("\n").map((paragraph, index) => <p className="yougo-body" key={index}>{paragraph}</p>)}
-      {item.note && <p className="yougo-note">{item.note}</p>}
-      {related.length > 0 && (
-        <p className="yougo-related">
-          関連: {related.map((link, index) => (
-            <span key={link.href}>
-              {index > 0 && " / "}
-              <Link href={link.href}>{link.label}</Link>
-            </span>
-          ))}
-        </p>
-      )}
+      <details className="kz-fold">
+        <summary>
+          <span>
+            <h2 id={`${item.slug}-title`}>
+              {item.term}
+              {item.yomi && <span className="yougo-yomi">({item.yomi})</span>}
+            </h2>
+            <small className="yougo-paraphrase">{item.paraphrase}</small>
+          </span>
+          <Chevron />
+        </summary>
+        <div className="kz-fold-body">
+          {item.body.split("\n").map((paragraph, index) => <p className="yougo-body" key={index}>{paragraph}</p>)}
+          {item.note && <p className="yougo-note">{item.note}</p>}
+          {related.length > 0 && (
+            <p className="yougo-related">
+              関連: {related.map((link, index) => (
+                <span key={link.href}>
+                  {index > 0 && " / "}
+                  <Link href={link.href}>{link.label}</Link>
+                </span>
+              ))}
+            </p>
+          )}
+          <YougoCopyLink slug={item.slug} term={item.term} />
+        </div>
+      </details>
     </section>
   );
 }
@@ -87,7 +96,7 @@ export default function YougoPage() {
 
       <div className="kz-box yougo-content">
         <nav className="yougo-index" aria-label="用語の目次" data-yougo-skip>
-          <div className="yougo-index-group" role="group" aria-labelledby="yougo-category-heading">
+          <div role="group" aria-labelledby="yougo-category-heading">
             <p className="yougo-index-label" id="yougo-category-heading">カテゴリから探す</p>
             <ul className="yougo-tabs">
               {YOUGO_CATEGORIES.map((category) => (
@@ -99,7 +108,7 @@ export default function YougoPage() {
               ))}
             </ul>
           </div>
-          <div className="yougo-index-group" role="group" aria-labelledby="yougo-kana-heading">
+          <div role="group" aria-labelledby="yougo-kana-heading">
             <p className="yougo-index-label" id="yougo-kana-heading">五十音から探す</p>
             <ul className="yougo-kana">
               {YOUGO_KANA_GROUPS.map((group) => {
@@ -129,7 +138,7 @@ export default function YougoPage() {
 
         <div className="yougo-search-cta" data-yougo-skip>
           <p>ここに無い言葉は、サイト内検索でも探せます。</p>
-          <Link className="p-button" href="/columns#site-search-input">サイト内検索へ →</Link>
+          <Link className="ls-more" href="/columns#site-search-input">サイト内検索へ →</Link>
         </div>
       </div>
       <ListEnd />

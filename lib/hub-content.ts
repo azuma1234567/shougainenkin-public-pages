@@ -182,7 +182,7 @@ export function extractHubFaqs(source: string): { question: string; answer: stri
 }
 
 /* JSON-LD に入れるのは飾りを落とした素のテキスト。**強調** と [文字](リンク) を外す。 */
-function plainText(text: string): string {
+export function plainText(text: string): string {
   return text
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/\*\*(.+?)\*\*/g, "$1")
