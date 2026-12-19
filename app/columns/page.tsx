@@ -96,7 +96,7 @@ export default function ColumnsPage() {
           <div className="ls-search"><SiteSearch items={SITE_SEARCH_ITEMS} /></div>
           <h2 className="kz-h2-plain kz-choose" id="columns-worries-heading">いま困っていることから</h2>
           <ul className="ls-rows">
-            {WORRY_SHORTCUTS.map(({ label, slug }, i) => <li key={slug}><RowLink href={`/columns/${slug}`} title={label} i={i} now /></li>)}
+            {WORRY_SHORTCUTS.map(({ label, slug }, i) => <li key={slug}><RowLink href={`/columns/${slug}`} title={label} i={i} /></li>)}
           </ul>
         </ListTop>
       </section>
