@@ -134,11 +134,18 @@ if (origin) {
   for (const marker of ["kz-numbers", "suuji-stat-grid", "suuji-bar-track", "suuji-stacked", "suuji-line-chart"]) {
     if (!html.includes(marker)) failures.push({ label: `グラフ ${marker}`, expected: "rendered", actual: "missing" });
   }
-  /* 更新の結果は、丸いグラフから棒に変えた(2026-12-19)。4つの棒に、数字の入った説明(aria-label)が付いていること */
-  const renewalBars = { "継続": 96.5, "増額改定": renewalR07["増額改定"].pct, "減額改定": renewalR07["減額改定"].pct, "支給停止": 1.0 };
-  for (const [name, pct] of Object.entries(renewalBars)) {
-    if (!html.includes(`aria-label="${name} ${pct.toFixed(1)}%"`)) failures.push({ label: `棒の説明 ${name}`, expected: `${name} ${pct.toFixed(1)}%`, actual: "missing" });
-  }
+  /* 割合の棒10本(病気の種類3・非該当3・更新の結果4)。どの棒も、数字の入った説明(aria-label)が付き、長さは割合のまま(100% が右端)であること(2026-12-19) */
+  const typesR07 = r07["診断書種類別・大分類・新規裁定"];
+  const kinds = ["精神障害", "外部障害", "内部障害"];
+  const bars = [
+    ...kinds.map((name) => [name, typesR07[name]["件数"].pct]),
+    ...kinds.map((name) => [name, typesR07[name]["非該当"].pct]),
+    ["継続", 96.5], ["増額改定", renewalR07["増額改定"].pct], ["減額改定", renewalR07["減額改定"].pct], ["支給停止", 1.0],
+  ];
+  const drawn = [...html.matchAll(/<div class="suuji-bar-track"[^>]*aria-label="([^"]*)"[^>]*><span style="width:([\d.]+)%"/g)].map((m) => `${m[1]} 長さ${m[2]}`);
+  const wanted = bars.map(([name, pct]) => `${name} ${pct.toFixed(1)}% 長さ${pct}`);
+  expect("割合の棒(説明と長さ)", drawn.join(" / "), wanted.join(" / "));
+  expect("割合の棒の本数", (html.match(/class="suuji-bar-track"/g) ?? []).length, bars.length);
   for (const text of ["144,107件", "89.4%", "98,917件", "208,177件", "75.3%", "14,841件", "444件", "23,478件"]) {
     if (!html.includes(text)) failures.push({ label: `本文表示 ${text}`, expected: "rendered from data", actual: "missing" });
   }

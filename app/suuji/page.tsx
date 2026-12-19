@@ -73,12 +73,13 @@ const previousSource = stats.sources.sources.gyoumuToukeiR06;
 const researchSource = stats.sources.sources.ninteiChousaR06;
 const tenkenSource = stats.sources.sources.tenken;
 
-function PercentBar({ label, cell, scale = 100 }: { label: string; cell: StatCell; scale?: number }) {
+/* 棒は、どれも 100% を右端にする(2026-12-19)。うしろの地の色が 100% までの線 */
+function PercentBar({ label, cell }: { label: string; cell: StatCell }) {
   const pct = cell.pct ?? 0;
   return (
     <div className="suuji-bar-row">
       <div className="suuji-bar-label"><span>{label}</span><strong>{formatCount(cell)}・{formatPercent(pct)}</strong></div>
-      <div className="suuji-bar-track" role="img" aria-label={`${label} ${formatPercent(pct)}`}><span style={{ width: `${Math.min((pct / scale) * 100, 100)}%` }} /></div>
+      <div className="suuji-bar-track" role="img" aria-label={`${label} ${formatPercent(pct)}`}><span style={{ width: `${pct}%` }} /></div>
     </div>
   );
 }
@@ -159,7 +160,7 @@ export default function SuujiPage() {
           </div>
           <p>半数以上が2級です。3級は障害厚生年金だけの等級なので、初診日に会社員だった人の分だけ現れます。</p>
           <div className="suuji-chart-card" aria-label="診断書種類別の非該当率">
-            {nonApplicableBars.map(({ name, cell }) => <PercentBar key={name} label={name} cell={cell} scale={Math.max(...nonApplicableBars.map((item) => item.cell.pct ?? 0))} />)}
+            {nonApplicableBars.map(({ name, cell }) => <PercentBar key={name} label={name} cell={cell} />)}
           </div>
           <p>意外に思われるかもしれませんが、いちばん非該当が多いのは内部障害です。検査数値と一般状態区分の両方が問われる分野で、「日中どれだけ横になっているか」が伝わっていないと、数値だけで判断されやすい。</p>
           <p className="suuji-links"><Link href="/byoki/gan">がんと障害年金</Link><Link href="/byoki/jinzou-touseki">腎臓病・人工透析と障害年金</Link></p>

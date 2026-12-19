@@ -209,7 +209,8 @@
 .suuji-bar-row + .suuji-bar-row { margin-top: 14px; }
 .suuji-bar-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-bottom: 4px; font-size: 15px; font-weight: 700; }
 .suuji-bar-label strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.suuji-bar-track { height: 12px; overflow: hidden; border-radius: var(--radius-sm); background: var(--primary-wash); }
+/* 地の色は 100% までの線(下書きと同じ #e6f0e8) */
+.suuji-bar-track { height: 12px; overflow: hidden; border-radius: var(--radius-sm); background: var(--paper-deep); }
 .suuji-bar-track span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
 /* 棒は、枠が画面に入ったときに、左から伸びる(README「動き」の進み具合の棒と同じ 0.8秒) */
 @media (prefers-reduced-motion: no-preference) {
