@@ -25,7 +25,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // このページの内容を変えたら、手でこの日付を更新する。
-const UPDATED = "2026-09-08";
+const UPDATED = "2026-12-19";
 
 const breadcrumb = breadcrumbJsonLd([
   { name: "トップ", path: "/" },
@@ -35,7 +35,7 @@ const breadcrumb = breadcrumbJsonLd([
 /* 道具ごとに、端末に残るものと残さない方法。名前は TOOLS から。はじめの2つを出し、のこりは折りたたむ(Support.html) */
 type Storage = { id: keyof typeof TOOLS; keeps: string; avoid?: string };
 const TOOL_STORAGE: Storage[] = [
-  { id: "moushitatesho", keeps: "下書きを自動で保存(この端末だけ)。ファイルへの書き出し・読み込みもできる", avoid: "「共用のパソコンなので、この端末に残さない」にチェック。「この端末の下書きを消す」で削除" },
+  { id: "moushitatesho", keeps: "下書きを自動で保存(この端末だけ)。ファイルへの書き出し・読み込みもできる", avoid: "「共用のパソコンなので、この端末に残さない」にチェックし、「消して、残さない」を押す。「この端末の下書きを消す」で削除" },
   { id: "kingaku", keeps: "何も残らない" },
   { id: "mitate", keeps: "結果画面で「この端末に残す」を押したときだけ、答えを保存", avoid: "押さなければ何も残らない" },
   { id: "shorui", keeps: "チェックの状態を自動で保存", avoid: "「共用のパソコンを使っています」を押す" },
