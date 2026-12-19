@@ -21,8 +21,9 @@ assert.doesNotMatch(data.erabikata.source, /\/senmonka/, "選び方ページか�
 assert.doesNotMatch(data["fushikyu-no-ato"].source, /\[?結論が変わった実例を見る\]?\(\/jitsurei\)/, "実例案内は非リンク");
 
 /* 2026-12-19: 記事の表は、どのページも枠の中で横に送る(design/site-2026-12/Article.html)。前はスマホで縦積みだった */
-const css = readFileSync(resolve(root, "components/article/article.css"), "utf8");
-assert.match(css, /\.kz-article(?:, \.kz-list\))? \.article-table-wrap \{[^}]*overflow-x: auto/s, "意思決定表は枠の中で横に送る");
+/* 表の形は、記事・一覧・文書で共通の kz.css にある */
+const css = ["components/kz/kz.css", "components/article/article.css"].map((file) => readFileSync(resolve(root, file), "utf8")).join("\n");
+assert.match(css, /\.kz \.article-table-wrap \{[^}]*overflow-x: auto/s, "意思決定表は枠の中で横に送る");
 assert.match(css, /\.article-table-figure\.is-wide table \{[^}]*min-width/s, "3列以上の表は、つぶさずに横に送る");
 
 console.log("Verified 4 decision pages: 5 total, one next-step link each, neutral costs/selection, tables scroll inside their frame.");

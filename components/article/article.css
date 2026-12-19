@@ -10,13 +10,9 @@
 .kz-article .ar-top { padding-top: 32px; padding-bottom: 28px; }
 .ar-top h1 { font-size: 26px; line-height: 1.5; }
 .kz-article .ar-date, .kz-article .p-page-date { margin-top: 8px; font-size: 13px; color: var(--ink-muted); }
-:is(.kz-article, .kz-list) .breadcrumb, :is(.kz-article, .kz-list) .p-breadcrumb { margin: 0 0 10px; font-size: 13px; line-height: 1.8; color: var(--ink-muted); }
 .kz-article .breadcrumb ol { display: block; margin: 0; padding: 0; list-style: none; }
 .kz-article .breadcrumb li { display: inline; }
 .kz-article .breadcrumb li + li::before { content: "＞"; margin: 0 4px; }
-/* 見た目は小さな文字のまま、押せる所だけ上下に広げて 44 以上にする */
-:is(.kz-article, .kz-list) :is(.breadcrumb, .p-breadcrumb) a { position: relative; display: inline; min-height: 0; color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; }
-:is(.kz-article, .kz-list) :is(.breadcrumb, .p-breadcrumb) a::after { content: ""; position: absolute; inset: -11px 0; }
 .ar-quote { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; font-size: 15px; color: var(--ink-muted); }
 .kz .ar-quote { margin-bottom: 8px; }
 
@@ -93,15 +89,8 @@
 .kz-article .ar-text .article-qmemo ol { max-width: none; }
 .kz-article .ar-text .ar-squares { padding-left: 1.4em; list-style: none; text-indent: -1.4em; }
 
-/* 表。枠の中で、横に送る。2列の表は画面の幅に収まるので、送らない */
-:is(.kz-article, .kz-list) .article-table-figure { max-width: 100%; min-width: 0; margin: 16px 0 0; }
+/* 表の形は components/kz/kz.css */
 .kz-article .ar-text .article-table-hint { margin: 0 0 6px; font-size: 13px; color: var(--ink-muted); }
-:is(.kz-article, .kz-list) .article-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); box-shadow: none; }
-:is(.kz-article, .kz-list) .article-table-wrap table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
-:is(.kz-article, .kz-list) .article-table-figure.is-wide table { min-width: 520px; }
-:is(.kz-article, .kz-list) .article-table-wrap :is(th, td) { min-width: 7.5em; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-:is(.kz-article, .kz-list) .article-table-wrap th { background: var(--paper-deep); color: var(--ink); font-family: inherit; font-weight: 700; letter-spacing: 0; }
-:is(.kz-article, .kz-list) .article-table-wrap tbody tr:last-child > * { border-bottom: 0; }
 
 /* 出典と参考リンク。小さな文字で、本文と分ける(文・リンク・確認日はそのまま) */
 .kz-article .ar-text :is(h2[data-yougo-skip], .gokai-sources h2, .references h2) { font-family: var(--font-body); font-size: 16px; }

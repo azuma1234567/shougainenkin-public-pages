@@ -153,6 +153,20 @@ body:has(.kz:not(.kz-article))::after { content: none; }
 .kz .kz-trust a::after, .kz .sd-check a::after, .kz a.kz-tag::after { content: ""; position: absolute; inset: -15px 0; }
 .kz-tag { display: inline-block; padding: 2px 10px; border-radius: var(--radius-sm); background: var(--paper-deep); color: var(--primary); font-size: 12px; font-weight: 700; white-space: nowrap; }
 
+/* パンくず。見た目は小さな文字のまま、押せる所だけ上下に広げて 44 以上にする */
+.kz :is(.breadcrumb, .p-breadcrumb) { margin: 0 0 10px; font-size: 13px; line-height: 1.8; color: var(--ink-muted); }
+.kz :is(.breadcrumb, .p-breadcrumb) a { position: relative; display: inline; min-height: 0; color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; }
+.kz :is(.breadcrumb, .p-breadcrumb) a::after { content: ""; position: absolute; inset: -11px 0; }
+
+/* 表(記事・一覧・文書で共通)。枠の中で、横に送る。2列の表は画面の幅に収まるので、送らない */
+.kz .article-table-figure { max-width: 100%; min-width: 0; margin: 16px 0 0; }
+.kz .article-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); box-shadow: none; }
+.kz .article-table-wrap table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+.kz .article-table-figure.is-wide table { min-width: 520px; }
+.kz .article-table-wrap :is(th, td) { min-width: 7.5em; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.kz .article-table-wrap th { background: var(--paper-deep); color: var(--ink); font-family: inherit; font-weight: 700; letter-spacing: 0; }
+.kz .article-table-wrap tbody tr:last-child > * { border-bottom: 0; }
+
 .kz-date { margin-top: 20px; font-size: 13px; color: var(--ink-muted); }
 
 /* ---- 動き(README「動き」) ----

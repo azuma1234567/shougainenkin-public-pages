@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DocPage from "@/components/doc/DocPage";
 import { AUTHOR_NAME, CONTACT_EMAIL, SITE_LEGAL_UPDATED, SITE_NAME } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 
@@ -21,20 +22,19 @@ export const metadata: Metadata = {
 
 export default function TokushohoPage() {
   return (
-    <>
-      <h1>特定商取引法に基づく表記</h1>
-
-      <p className="meta-line">最終更新日: {SITE_LEGAL_UPDATED}</p>
-
-      {DRAFT ? (
-        <aside className="legal-crosslink">
+    <DocPage
+      title="特定商取引法に基づく表記"
+      crumb="特定商取引法に基づく表記"
+      meta={[<>最終更新日: {SITE_LEGAL_UPDATED}</>]}
+      guide={DRAFT ? (
+        <>
           有料の広告掲載は、まだ受け付けていません。
           このページは準備中で、【 】の項目は有料掲載を開始する時点で確定します。
           掲載のご相談は「<Link href="/ads">広告掲載について</Link>」をご覧ください。
-        </aside>
+        </>
       ) : null}
-
-      <dl className="tokushoho-list">
+    >
+      <dl className="doc-dl">
         <dt>販売事業者名</dt>
         <dd>{AUTHOR_NAME}</dd>
 
@@ -75,6 +75,6 @@ export default function TokushohoPage() {
           詳細は<Link href="/ads">広告掲載規約</Link>第5条〜第7条をご覧ください。
         </dd>
       </dl>
-    </>
+    </DocPage>
   );
 }

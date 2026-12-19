@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DocPage from "@/components/doc/DocPage";
 import SharoushiApplyForm from "@/components/ads/SharoushiApplyForm";
 import { SHAROUSHI_TOPICS } from "@/data/sharoushi/options";
 import { SHAROUSHI_APPLY_OPEN, SHAROUSHI_DRAFT_DAYS, SHAROUSHI_FREE_MIN_MONTHS } from "@/lib/ads";
@@ -47,13 +48,12 @@ export default function AdsSharoushiPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      <h1>社労士事務所の掲載のご案内</h1>
-
-      <p className="meta-line">
-        最終更新日: {SITE_LEGAL_UPDATED}
-        {SHAROUSHI_APPLY_OPEN && <> ／ 現在の掲載料: 無料</>}
-      </p>
-
+      <DocPage
+        title="社労士事務所の掲載のご案内"
+        crumb="社労士事務所の掲載のご案内"
+        parents={[{ href: "/", label: "トップ" }, { href: "/ads", label: "広告掲載について" }]}
+        meta={[<>最終更新日: {SITE_LEGAL_UPDATED}{SHAROUSHI_APPLY_OPEN && <> ／ 現在の掲載料: 無料</>}</>]}
+      >
       <p>
         「{SITE_NAME}」は、障害年金の申請を考えている人とその家族が読むサイトです。読者は、申請の流れ、必要書類、診断書の頼み方、自分で申請するか専門家に頼むかを、このサイトで確認してから相談先を探します。
       </p>
@@ -171,11 +171,12 @@ export default function AdsSharoushiPage() {
       )}
 
       {/* 掲載中の一覧 /sharoushi は未公開なので、そのリンクは出さない(§2-8)。公開したらここへ足す。 */}
-      <p className="small-note">
+      <p className="doc-related">
         関連: <Link href="/ads">広告掲載規約(/ads)</Link> ／{" "}
         <Link href="/tokushoho">特定商取引法に基づく表記</Link> ／{" "}
         <Link href="/privacy">プライバシーポリシー</Link>
       </p>
+      </DocPage>
     </>
   );
 }

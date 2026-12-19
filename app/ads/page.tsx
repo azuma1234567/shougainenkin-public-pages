@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DocPage from "@/components/doc/DocPage";
 import { CONTACT_EMAIL, SITE_LEGAL_UPDATED, SITE_NAME } from "@/lib/constants";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -28,10 +29,7 @@ export default function AdsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      <h1>広告掲載について</h1>
-
-      <p className="meta-line">最終更新日: {SITE_LEGAL_UPDATED}</p>
-
+      <DocPage title="広告掲載について" crumb="広告掲載について" meta={[<>最終更新日: {SITE_LEGAL_UPDATED}</>]}>
       <h2>掲載のご案内</h2>
 
       <p>
@@ -223,11 +221,12 @@ export default function AdsPage() {
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
 
-      <p className="small-note">
+      <p className="doc-related">
         関連: <Link href="/tokushoho">特定商取引法に基づく表記</Link> ／{" "}
         <Link href="/privacy">プライバシーポリシー</Link> ／{" "}
         <Link href="/terms">利用規約</Link>
       </p>
+      </DocPage>
     </>
   );
 }

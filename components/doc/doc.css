@@ -1,0 +1,96 @@
+/* 文書のページの型(design/site-2026-12/ の Doc.html・Terms.html・Support.html)。数字は下書きの style のとおり。components/kz/kz.css の上に重ねる。 */
+
+.kz-doc { overflow-wrap: anywhere; }
+.kz-doc :where([id]) { scroll-margin-top: 16px; }
+/* 見出しは、文節で折り返す(できないブラウザでは、枠の幅いっぱいで折り返す) */
+.kz.kz-doc :where(h1, h2, h3) { word-break: normal; word-break: auto-phrase; line-break: strict; }
+.kz-doc a:not([class]) { text-underline-offset: 3px; }
+
+.kz-doc .doc-top { padding-top: 32px; padding-bottom: 8px; }
+.kz-doc h1 { font-size: 28px; line-height: 1.5; }
+.kz-doc .doc-meta { margin-top: 6px; font-size: 13px; color: var(--ink-muted); }
+.doc-guide { margin-top: 10px; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+.doc-guide a { font-weight: 700; }
+
+/* 利用規約とプライバシーポリシーの切りかえ */
+.doc-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.kz .doc-tabs a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px; background: var(--paper-card); color: var(--ink); font-size: min(15px, 4vw); line-height: 1.5; text-align: center; text-decoration: none; }
+.kz .doc-tabs a:hover { background: var(--primary-wash); }
+.kz .doc-tabs a[aria-current] { background: var(--primary); color: #fff; font-weight: 700; }
+.doc-tabs a:focus-visible { outline-offset: -4px; }
+.doc-tabs a[aria-current]:focus-visible { outline-color: #fff; }
+
+.doc-toc { margin-top: 14px; }
+.doc-toc ol { margin: 0; padding: 0; list-style: none; }
+.doc-toc a { display: block; padding: 8px 0; line-height: 1.75; }
+.doc-toc .doc-toc-sub { padding-left: 1.2em; }
+
+/* ---- 本文。条文は全部見せる ---- */
+.kz-doc .doc-text { padding-top: 16px; padding-bottom: 48px; }
+.doc-text > :first-child { margin-top: 0; }
+.kz-doc .doc-text h2 { margin-top: 28px; font-family: var(--font-body); font-size: 19px; line-height: 1.6; }
+.kz-doc .doc-text h3 { margin-top: 28px; font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.kz-doc .doc-text > h2:first-child { margin-top: 0; }
+/* 見出しが2段のページ(広告掲載について) */
+.kz-doc .doc-text h2:has(~ h3) { margin-top: 36px; font-family: var(--font-display); font-size: 22px; line-height: 1.5; }
+.kz-doc .doc-text > h2:first-child:has(~ h3) { margin-top: 0; }
+.kz-doc .doc-text p { margin-top: 14px; }
+.kz-doc .doc-text :is(h2, h3) + :is(p, ul, ol, div) { margin-top: 8px; }
+.doc-text .doc-pre { white-space: pre-wrap; }
+.kz-doc .doc-text :is(ul, ol):not([class]), .kz-doc .doc-text :is(.ads-features, .ads-steps) { margin-top: 14px; padding-left: 1.5em; }
+.kz-doc .doc-text ul:not([class]) { list-style: disc; }
+.kz-doc .doc-text li { margin-top: 8px; }
+.doc-text li::marker { color: var(--primary); }
+.kz-doc .doc-text .article-table-wrap { margin-top: 12px; }
+.kz-doc .doc-text .article-table-figure .article-table-wrap { margin-top: 0; }
+.kz-doc .article-table-wrap tbody th[scope="row"] { font-family: inherit; }
+/* 4列の表(訂正の記録)は、幅を決めて横に送る。日付は折り返さない */
+.kz-doc .article-table-wrap table:has(th:nth-child(4)) { min-width: 680px; }
+.kz-doc .article-table-wrap td:first-child:nth-last-child(4) { white-space: nowrap; }
+.kz-doc .doc-text .note-box { padding: 14px 16px; border: 0; border-radius: var(--radius); background: var(--paper-deep); font-size: 15px; }
+.kz-doc .doc-text .note-box::before { content: none; }
+/* 申込みフォームの中は、フォームの決まりのまま(app/globals.css の .ads-form) */
+.kz-doc .doc-text .ads-form :is(p, ul, li) { margin-top: 0; }
+.kz-doc .doc-text .doc-related { margin-top: 28px; font-size: 14px; color: var(--ink-muted); }
+.doc-related a { display: inline-block; padding: 8px 0; }
+
+/* 項目と中身の対(特定商取引法に基づく表記) */
+.doc-dl { margin-top: 0; border-bottom: 1px solid var(--line); }
+.kz-doc .doc-dl dt { padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--primary); }
+.kz-doc .doc-dl dd { padding: 2px 0 12px; }
+
+/* ---- お問い合わせ・サポート(Support.html) ---- */
+.kz-doc .p-page-date { margin: 6px 0 0; font-size: 13px; color: var(--ink-muted); }
+.sp-page .doc-top { padding-bottom: 36px; }
+.sp-toc { margin-top: 20px; }
+.sp-page .kz-h2 { font-size: 22px; }
+.sp-page .kz-h2:not(:first-child) { margin-top: 36px; }
+.sp-page .kz-h2 + p { margin-top: 8px; font-size: 15px; }
+.sp-page .kz-checks { margin-top: 12px; }
+.kz .sp-storage { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; list-style: none; }
+.sp-storage p { font-weight: 700; }
+.sp-storage p a { display: inline-block; margin: -8px 0 -4px; padding: 8px 0; }
+.sp-storage dl > div { margin-top: 4px; font-size: 14px; line-height: 1.7; }
+.sp-storage :is(dt, dd) { display: inline; }
+.sp-storage dt { margin-right: 1em; font-weight: 700; color: var(--primary); }
+.sp-storage + .kz-fold { margin-top: 10px; }
+.kz-fold .sp-storage { margin-top: 4px; }
+.sp-page .kz-fold + p { margin-top: 16px; font-size: 15px; }
+.sp-folds { margin-top: 10px; }
+.sp-page .kz-fold > summary h3 { font: inherit; }
+.sp-page section > h3 { margin-top: 28px; font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.sp-contact { padding-top: 32px; padding-bottom: 48px; }
+.sp-contact .kz-card { border: 2px solid var(--primary); }
+.sp-contact h2 { font-size: 20px; }
+.kz .sp-contact p { margin-top: 6px; font-size: 14px; color: var(--ink-muted); }
+.sp-contact .kz-button { margin-top: 14px; }
+.kz .sp-copy { margin-top: 4px; text-align: center; }
+.sp-copy button { min-height: 44px; padding: 8px 12px; border: 0; background: none; color: var(--primary); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.sp-copy span { color: var(--ink); }
+
+@media print {
+  .kz-doc { background: none; font-size: 14px; line-height: 1.65; }
+  .kz-doc .kz-box { max-width: none; }
+  .kz-doc :is(.doc-tabs, .doc-toc, .breadcrumb, .p-breadcrumb) { display: none; }
+  .kz-doc :is(h2, h3) { break-after: avoid; }
+}

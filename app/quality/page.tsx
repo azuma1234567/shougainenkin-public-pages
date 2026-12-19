@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DocPage from "@/components/doc/DocPage";
 import { CORRECTIONS } from "@/data/corrections";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/constants";
 import { QUALITY_METRICS } from "@/lib/quality";
@@ -29,8 +30,7 @@ export default function QualityPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      <h1>情報の作り方</h1>
-
+      <DocPage title="情報の作り方" crumb="情報の作り方">
       <h2>出典の決まり</h2>
       <p>
         事実の出典にするのは、日本年金機構・厚生労働省・法令(e-Gov)・社会保険審査会の公開裁決の4つだけです。
@@ -112,6 +112,7 @@ export default function QualityPage() {
       <p>
         最終的な確認は年金事務所・市区町村で行ってください。本サイトとアプリは、個別の受給可否や等級を判断するものではありません。
       </p>
+      </DocPage>
     </>
   );
 }

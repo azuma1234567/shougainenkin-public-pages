@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DocPage from "@/components/doc/DocPage";
 import { AnalyticsOptOutButton } from "@/components/Analytics";
 import { ADSENSE_ENABLED, AFFILIATE_ASPS, SHOW_LISTINGS } from "@/lib/ads";
 import { CONTACT_EMAIL, SITE_LEGAL_UPDATED, SITE_NAME } from "@/lib/constants";
@@ -29,17 +30,21 @@ export default function PrivacyPage() {
 
       {/* サイト名とアプリ名が同じなので、どちらの版かは前後の語で見分けてもらう。
           「ウェブサイト」「iPhoneアプリ」を必ず添えること。 */}
-      <aside className="legal-crosslink">
-        iPhoneアプリ「{SITE_NAME}」の記録・AI機能に関するプライバシーポリシーは、
-        <Link href="/app/privacy">iPhoneアプリ版のプライバシーポリシー</Link>
-        をご覧ください。このページは、ウェブサイト「{SITE_NAME}」
-        (shougainenkin-note.net)の閲覧・お問い合わせ・広告に関する取扱いを説明するものです。
-      </aside>
 
-      <h1>プライバシーポリシー</h1>
-
-      <p className="meta-line">最終更新日: {SITE_LEGAL_UPDATED}</p>
-
+      <DocPage
+        title="プライバシーポリシー"
+        crumb="プライバシーポリシー"
+        tab="/privacy"
+        meta={[<>最終更新日: {SITE_LEGAL_UPDATED}</>]}
+        guide={(
+          <>
+            iPhoneアプリ「{SITE_NAME}」の記録・AI機能に関するプライバシーポリシーは、
+            <Link href="/app/privacy">iPhoneアプリ版のプライバシーポリシー</Link>
+            をご覧ください。このページは、ウェブサイト「{SITE_NAME}」
+            (shougainenkin-note.net)の閲覧・お問い合わせ・広告に関する取扱いを説明するものです。
+          </>
+        )}
+      >
       <p>
         本ポリシーは、ウェブサイト「{SITE_NAME}」(shougainenkin-note.net、以下「本サイト」)を閲覧・利用する方の情報を、
         運営者がどのように取り扱うかを説明するものです。
@@ -283,6 +288,7 @@ export default function PrivacyPage() {
         <br />
         メール: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
+      </DocPage>
     </>
   );
 }

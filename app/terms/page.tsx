@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DocPage from "@/components/doc/DocPage";
 import { adSourceList, HAS_ACTIVE_ADS } from "@/lib/ads";
 import { CONTACT_EMAIL, SITE_LEGAL_UPDATED, SITE_NAME } from "@/lib/constants";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -28,16 +29,20 @@ export default function TermsPage() {
 
       {/* サイト名とアプリ名が同じなので、どちらの版かは前後の語で見分けてもらう。
           「ウェブサイト」「iPhoneアプリ」を必ず添えること。 */}
-      <aside className="legal-crosslink">
-        iPhoneアプリ「{SITE_NAME}」の利用規約は
-        <Link href="/app/terms">iPhoneアプリ版の利用規約</Link>をご覧ください。
-        このページは、ウェブサイト「{SITE_NAME}」(shougainenkin-note.net)の利用に関する規約です。
-      </aside>
 
-      <h1>利用規約</h1>
-
-      <p className="meta-line">最終更新日: {SITE_LEGAL_UPDATED}</p>
-
+      <DocPage
+        title="利用規約"
+        crumb="利用規約"
+        tab="/terms"
+        meta={[<>最終更新日: {SITE_LEGAL_UPDATED}</>]}
+        guide={(
+          <>
+            iPhoneアプリ「{SITE_NAME}」の利用規約は
+            <Link href="/app/terms">iPhoneアプリ版の利用規約</Link>をご覧ください。
+            このページは、ウェブサイト「{SITE_NAME}」(shougainenkin-note.net)の利用に関する規約です。
+          </>
+        )}
+      >
       <p>
         この規約は、ウェブサイト「{SITE_NAME}」(shougainenkin-note.net、以下「本サイト」)を閲覧・利用するすべての方
         (以下「利用者」)に適用されます。本サイトを利用した時点で、この規約に同意したものとみなします。
@@ -164,6 +169,7 @@ export default function TermsPage() {
       <p>
         メール: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
+      </DocPage>
     </>
   );
 }

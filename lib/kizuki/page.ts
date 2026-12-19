@@ -130,31 +130,36 @@ export function renderBody(source: string): string {
   return out.join("\n");
 }
 
+/* 色と文字の大きさは、サイトの文書のページ(components/doc/doc.css)に合わせる。見出しの明朝は、端末に入っている書体だけを使う(書体を読みに行かない)。 */
 const STYLE = `
 :root{color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#FFF8F1;color:#3B2E27;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:16px;line-height:1.8}
-.wrap{max-width:640px;margin:0 auto;padding:24px 20px 48px}
-.app{margin:0;font-size:13px;color:#6E5B50}
-h1{margin:8px 0 24px;font-size:24px;line-height:1.4}
-h2{margin:36px 0 12px;font-size:18px;line-height:1.5}
-h3{margin:24px 0 6px;font-size:16px;line-height:1.6}
-p{margin:12px 0}
-ul,ol{margin:12px 0;padding-left:1.5em}
-li{margin:6px 0}
-a{color:#8E3F20;overflow-wrap:anywhere}
-table{width:100%;margin:16px 0;border-collapse:collapse;font-size:15px;line-height:1.7}
-th,td{padding:10px 12px;border:1px solid #EBD8C9;text-align:left;vertical-align:top}
-thead th{background:#FFEBDD}
-tbody th{width:34%;font-weight:700;background:#FFF1E7}
-nav{margin-top:48px;padding-top:20px;border-top:1px solid #EBD8C9;font-size:14px}
-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
-nav li{margin:0}
+body{margin:0;background:#F4F8F3;color:#22332B;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:16px;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+.app{margin:0;font-size:13px;color:#52665B}
+h1{margin:8px 0 20px;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:28px;line-height:1.5}
+h2{margin:28px 0 8px;font-size:19px;line-height:1.6}
+h3{margin:24px 0 6px;font-size:17px;line-height:1.6}
+p{margin:14px 0}
+h2+p,h3+p{margin-top:8px}
+ul,ol{margin:14px 0;padding-left:1.5em}
+li{margin:8px 0}
+li::marker{color:#2F6B4F}
+a{color:#2F6B4F;overflow-wrap:anywhere;text-underline-offset:3px}
+table{width:100%;margin:16px 0;border-collapse:collapse;font-size:14px;line-height:1.7;background:#fff}
+th,td{padding:10px 12px;border:1px solid #D5E3D8;text-align:left;vertical-align:top}
+thead th{background:#E6F0E8}
+tbody th{width:34%;font-weight:700;background:#E6F0E8}
+nav{margin-top:40px;padding-top:20px;border-top:1px solid #D5E3D8;font-size:14px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
+nav li{margin:0;padding:9px 0}
+nav a{display:inline-block;margin:-9px 0;padding:9px 0}
 @media (max-width:480px){
 table,thead,tbody,tr,th,td{display:block;width:100%}
+table{background:none}
 thead{display:none}
-tr{margin:12px 0;border:1px solid #EBD8C9;border-radius:12px;overflow:hidden}
+tr{margin:12px 0;border:1px solid #D5E3D8;border-radius:8px;overflow:hidden;background:#fff}
 th,td{border:0}
 tbody th{width:100%}
 }
