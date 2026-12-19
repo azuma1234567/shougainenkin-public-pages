@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MoushitateshoTool from "@/components/tools/MoushitateshoTool";
+import { MARK_DRAFT } from "@/lib/moushitatesho-early";
+import OtherTools from "@/components/tools/OtherTools";
+import Motion from "@/components/kz/Motion";
+import { Fold, rise, RowLink } from "@/components/kz/Parts";
+import PrintOpen from "@/components/kz/PrintOpen";
 import AppCta from "@/components/AppCta";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
+import { STAGES } from "@/lib/moushitatesho-periods";
 import { SITE_URL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-09-04";
+const UPDATED = "2026-12-19";
 const PATH = "/dougu/moushitatesho";
 const isPublished = isPublishedInternalPath(PATH);
 
@@ -58,82 +64,96 @@ const jsonLd = [
   },
 ];
 
-export default function Page() {
-  return (
-    <div className="platform mt-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+/* 「A4で印刷する・A3で印刷する」の中身。はじめの画面と、印刷の画面の両方に出す */
+const PAPER = (
+  <p>
+    様式はA3です。原寸で出すならA3、家庭用のプリンターならA4に分割して印刷します。
+    A4での出し方は <Link href="/columns/moushitatesho-a4-insatsu">申立書をA4で印刷する方法</Link> にまとめています。
+  </p>
+);
 
-      <div className="mt-tool no-print">
-        <Breadcrumb
-          items={[NENKIN_CRUMB, { href: "/shinsei", label: "申請の流れ" }, { label: "申立書をつくる" }]}
-          currentPath={PATH}
-        />
-        {/* 道具の上は3行まで。離脱を作らない(設計 §11) */}
-        <h1 className="mt-page-h1">{H1}</h1>
-        <p className="mt-page-lead">
-          日本年金機構の様式（A3・続紙A4）に、パソコンの文字で記入した紙が出ます。<br />
+/* 画面は design/site-2026-12/MoushiStart.html(2026-12-19 段階E-1)。下書きに無い今の文は、消さずに近い所へ置いた。
+   top と about は、書きはじめたら隠れる(components/tools/MoushitateshoTool.tsx)。 */
+export default function Page() {
+  const top = (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: MARK_DRAFT }} />
+      <Breadcrumb
+        items={[NENKIN_CRUMB, { href: "/shinsei", label: "申請の流れ" }, { label: "申立書をつくる" }]}
+        currentPath={PATH} separator=" ＞ "
+      />
+      <h1 className="mt-page-h1">{H1}</h1>
+      <h2 className={`mt-ask ${rise(0, true).className}`}>申立書を、自分で書きたい</h2>
+      <p>病歴・就労状況等申立書は、発病から今までを期間に分けて書く書類です。期間の区切り方から、各期間の書き方まで、順番に進めます。</p>
+    </>
+  );
+  const about = (
+    <section className="kz-band">
+      <div className="kz-box mt-about">
+        <h2 className={rise().className}>5つの手順で進みます</h2>
+        <ol className="mt-stages">
+          {STAGES.map((stage, i) => <li key={stage}><b>{i + 1}</b><span>{stage}</span></li>)}
+        </ol>
+        <p className="mt-small">書いた内容は公式の様式に重ねて印刷できます。手書きで出すつもりの方も、期間の整理だけ使えます。</p>
+
+        <h2 className={`kz-h2-plain ${rise(1).className}`}>印刷した紙はこう見える</h2>
+        <p className="mt-small">入力すると、公式の様式のこの位置に文字が入ります。</p>
+        <img className={rise(2).className} style={rise(2).style} src="/img/moushitatesho/sample-front.png" width={900} height={1272} loading="lazy"
+          alt="記入済みの病歴・就労状況等申立書の表面。発病日と初診日の元号に○が付き、年月日が空欄に入っている" />
+        <p className="mt-small">日本年金機構の様式（A3・続紙A4）に、パソコンの文字で記入した紙が出ます。名前や病名は架空のものです。</p>
+        <p className="mt-small">
           元号は○、年月日は数字。記入していない欄は空欄のままです。<br />
           入力内容はこの端末の中にだけ残ります。送信しません。
         </p>
-      </div>
 
-      <MoushitateshoTool />
+        <div className="mt-folds">
+          <Fold title="A4で印刷する・A3で印刷する">{PAPER}</Fold>
+          <Fold title="期間が5つを超えたら">
+            <p>
+              本紙に書けるのは5つまでです。6つ目からは公式の続紙（A4）に自動で送られ、
+              左の欄に6、7…と通し番号が入ります。続紙1枚に11期間（表5・裏6）入ります。
+              No. と 枚中 は、続紙があるときだけ数字が入ります。
+            </p>
+          </Fold>
+          <Fold title="控えを取る">
+            <p>
+              提出する前に、同じものをもう1部印刷して手元に残してください。
+              あとで年金事務所に問い合わせるときや、不服申立てをするときに、何を書いたかが分かります。
+              入力した内容はファイルに書き出しておくこともできます。
+            </p>
+          </Fold>
+          <Fold title="よくある質問">
+            <dl className="mt-faq">
+              {FAQ.map((f) => (
+                <div key={f.q}>
+                  <dt>{f.q}</dt>
+                  <dd>
+                    {f.a}
+                    {f.link && <><br /><Link href={f.link.href}>{f.link.label}</Link></>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Fold>
+        </div>
 
-      <div className="mt-tool no-print mt-about">
-        <section>
-          <h2>印刷した紙はこう見える</h2>
-          <p>入力すると、公式の様式のこの位置に文字が入ります。<strong>名前や病名は架空のものです。</strong></p>
-          <img src="/img/moushitatesho/sample-front.png" width={900} height={1272}
-            alt="記入済みの病歴・就労状況等申立書の表面。発病日と初診日の元号に○が付き、年月日が空欄に入っている" />
-        </section>
-
-        <section>
-          <h2>A4で印刷する・A3で印刷する</h2>
-          <p>
-            様式はA3です。原寸で出すならA3、家庭用のプリンターならA4に分割して印刷します。
-            A4での出し方は <Link href="/columns/moushitatesho-a4-insatsu">申立書をA4で印刷する方法</Link> にまとめています。
-          </p>
-        </section>
-
-        <section>
-          <h2>期間が5つを超えたら</h2>
-          <p>
-            本紙に書けるのは5つまでです。6つ目からは公式の続紙（A4）に自動で送られ、
-            左の欄に6、7…と通し番号が入ります。続紙1枚に11期間（表5・裏6）入ります。
-            No. と 枚中 は、続紙があるときだけ数字が入ります。
-          </p>
-        </section>
-
-        <section>
-          <h2>控えを取る</h2>
-          <p>
-            提出する前に、同じものをもう1部印刷して手元に残してください。
-            あとで年金事務所に問い合わせるときや、不服申立てをするときに、何を書いたかが分かります。
-            入力した内容はファイルに書き出しておくこともできます。
-          </p>
-        </section>
-
-        <section>
-          <h2>よくある質問</h2>
-          <dl className="mt-faq">
-            {FAQ.map((f) => (
-              <div key={f.q}>
-                <dt>{f.q}</dt>
-                <dd>
-                  {f.a}
-                  {f.link && <><br /><Link href={f.link.href}>{f.link.label}</Link></>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
+        <h2 className={`kz-h2-plain ${rise().className}`}>次にすること</h2>
+        <div className="kz-stack">
+          <RowLink i={1} href="/shinsei" title="申請の流れへ戻る" />
+          <RowLink i={2} href="/app" title="同じ機能をアプリで続ける" />
+        </div>
+        <OtherTools current="moushitatesho" />
         <AppCta ct="日々の記録から、この申立書の下書きを作る" />
-
-        <p><Link href="/shinsei">申請の流れへ戻る</Link></p>
-        <p className="dougu-app-link"><Link href="/app">同じ機能をアプリで続ける →</Link></p>
         <PageDate updated={UPDATED} />
       </div>
-    </div>
+    </section>
+  );
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Motion />
+      <PrintOpen />
+      <MoushitateshoTool top={top} about={about} paper={PAPER} />
+    </>
   );
 }

@@ -508,13 +508,7 @@
 .sr-btn:not(.sr-sm),
 .md-btn:not(.md-sm),
 .mi-start,
-.ads-btn,
-.mt-actions button,
-.mt-primary,
-.mt-print-link,
-.mt-redesign .mt-primary,
-.mt-redesign .mt-actions button,
-.mt-redesign .mt-print-link {
+.ads-btn {
   min-height: var(--button-height);
   border-radius: var(--radius);
 }
@@ -527,6 +521,5 @@
 }
 
 /* パンくずが頭にくっついて見えるページ(申立書をつくる)にも、ほかのページと同じくらいのすき間を空ける */
-.mt-tool > .p-breadcrumb { padding-block: 24px 12px; }
 /* 文字の大きさの指定がなく、ブラウザの既定(13px)で出ていた */
 .mi-start { font-size: 17px; font-weight: 700; }

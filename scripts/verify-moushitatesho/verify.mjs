@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SOURCES = [
   "components/tools/MoushitateshoTool.tsx", "components/tools/MoushitateshoPrint.tsx",
   "components/tools/MoushitateshoSheet.tsx", "components/tools/MoushitateshoCapacity.tsx",
-  "lib/moushitatesho-pdf.ts", "lib/moushitatesho-storage.ts", "lib/moushitatesho-sheets.ts", "lib/moushitatesho-tel.ts",
+  "lib/moushitatesho-pdf.ts", "lib/moushitatesho-storage.ts", "lib/moushitatesho-sheets.ts", "lib/moushitatesho-tel.ts", "lib/moushitatesho-periods.ts", "lib/moushitatesho-early.ts",
   "lib/wareki.ts", "data/moushitatesho/types.ts", "data/moushitatesho/layout.ts",
   "app/dougu/moushitatesho/page.tsx", "app/dougu/moushitatesho/insatsu/page.tsx",
 ];
@@ -70,7 +70,7 @@ const network = [];
   await ctx.close();
 }
 check(1, "外部へ何も送らない", () => {
-  const BAD = ["fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "new Image(", "<form"];
+  const BAD = ["fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "new Image(", "<form", "gtag", "dataLayer", "alert(", "confirm("];
   for (const f of SOURCES) {
     const code = stripComments(src(f));
     for (const b of BAD) if (code.includes(b)) fail(`${f} に ${b}`);
@@ -119,7 +119,7 @@ check(1, "外部へ何も送らない", () => {
     note: wide ? "横スクロールが出ている" : "scrollWidth = clientWidth" });
 
   /* 3. 入力の気づきが消えていない */
-  const notices = ["この期間は5年を超えています", "発病より前から始まっています", "開始の月は空欄のままでも進めます"];
+  const notices = ["5年をこえています。1つの期間は3〜5年が目安です。", "発病より前から始まっています", "開始の月は空欄のままでも進めます"];
   const toolSrc = src("components/tools/MoushitateshoTool.tsx");
   check(3, "入力の気づき(期間の3つ+収まらない知らせ)が消えていない", () => {
     for (const n of notices) if (!toolSrc.includes(n)) fail(`「${n}」が無い`);
@@ -142,7 +142,7 @@ check(1, "外部へ何も送らない", () => {
   await page.evaluate(() => { localStorage.clear(); });
   await page.reload();
   await page.getByRole("button", { name: "はじめる" }).click();
-  await page.locator(".mt-fields input").first().fill("テスト傷病");
+  await page.getByLabel("傷病名(診断書に書かれている名前)").fill("テスト傷病");
   await page.locator('input[type="date"]').nth(0).fill("2020-01-15");
   await page.locator('input[type="date"]').nth(1).fill("2020-06-15");
   await sleep(900);
@@ -209,6 +209,51 @@ check(1, "外部へ何も送らない", () => {
   await ctx.close();
 }
 
+/* 12. 入力画面の「収まりません」と文字数の目安は、紙に刷る書体の指定と同じ数で計っている(2026-12-19。前は、紙の行の高さだけが変わって、ずれていた) */
+{
+  const { TEXT_LETTER_SPACING, TEXT_LINE_HEIGHT } = await import("../../data/moushitatesho/layout.ts");
+  const { capacityOf } = await import("../../lib/moushitatesho-periods.ts");
+  const { CONT_FRONT: CF, MAIN_FRONT: MF } = await import("../../data/moushitatesho/layout.ts");
+  const bad = [], notes = [];
+  for (const pt of [10.5, 9]) {
+    const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
+    const page = await ctx.newPage();
+    await page.addInitScript((v) => { window.name = `moushitatesho:${JSON.stringify(v)}`; }, { ...SAMPLES.seven, fontPt: pt });
+    await page.goto(PRINT_URL);
+    await page.getByLabel("A3原寸").check();
+    await page.locator("[data-sheet]").first().waitFor();
+    const real = await page.evaluate(() => ["main-front", "cont-front"].map((kind) => {
+      const el = document.querySelector(`[data-sheet="${kind}"] [data-field="期間の状況"]`), cs = getComputedStyle(el), size = parseFloat(cs.fontSize);
+      let n = 1;
+      for (; n < 900; n += 1) { el.textContent = "病".repeat(n); if (el.scrollHeight > el.clientHeight + 1) break; }
+      return { fits: n - 1, line: parseFloat(cs.lineHeight) / size, spacing: parseFloat(cs.letterSpacing) / size };
+    }));
+    await ctx.close();
+    real.forEach((r, i) => {
+      const shown = capacityOf([MF, CF][i].rows[0].body, pt), name = `${["本紙", "続紙"][i]} ${pt}pt`;
+      if (Math.abs(r.line - TEXT_LINE_HEIGHT) > 0.005 || Math.abs(r.spacing - TEXT_LETTER_SPACING) > 0.002) bad.push(`${name}: 紙は行 ${r.line.toFixed(3)}・字間 ${r.spacing.toFixed(3)}`);
+      if (shown > r.fits || shown < r.fits - 10) bad.push(`${name}: 目安 約${shown}字 / 紙に入るのは ${r.fits}字`);
+      notes.push(`${name} 約${shown}字(紙には ${r.fits}字)`);
+    });
+  }
+  /* 「動きを減らす」の設定でも、収まっている文に「収まりません」を出さない */
+  for (const reducedMotion of ["reduce", "no-preference"]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion });
+    const page = await ctx.newPage();
+    await page.addInitScript(([k, v]) => localStorage.setItem(k, v), ["shougainenkin-note:moushitatesho:v3", JSON.stringify(SAMPLES.typical)]);
+    await page.goto(TOOL_URL);
+    await page.getByRole("button", { name: "続きから" }).click();
+    let wrong = 0;
+    while (!(await page.getByRole("link", { name: "印刷プレビューを開く" }).count())) {
+      wrong += await page.getByText("この枠に収まりません").count();
+      await page.getByRole("button", { name: /^(次へ|次の期間へ)$/ }).click();
+    }
+    await ctx.close();
+    if (wrong) bad.push(`動きの設定 ${reducedMotion}: 収まっている文に注意が ${wrong}回`);
+  }
+  results.push({ id: 12, label: "文字数の目安が、紙に本当に入る数と合っている", ok: !bad.length, note: bad.join(" / ") || notes.join(" / ") });
+}
+
 /* 5. JSON の書き出し→読み込みで往復する */
 {
   const { normalize } = await import("../../lib/moushitatesho-storage.ts");
@@ -232,7 +277,7 @@ check(1, "外部へ何も送らない", () => {
     });
     const isPrintLink = (e) => e.href === "/dougu/moushitatesho/insatsu";
     if (isPrintLink(el)) { reached = true; break; }
-    if (el.text === "はじめる" || el.text === "次へ" || el.text === "続きから") {
+    if (["はじめる", "次へ", "次の期間へ", "続きから"].includes(el.text)) {
       await page.keyboard.press("Enter");
       await sleep(250);
       /* 最後の画面は印刷リンクに自動でフォーカスが移る。Tab で通り過ぎる前に見る */

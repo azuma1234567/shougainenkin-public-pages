@@ -8,7 +8,9 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useRouter } from "next/navigation";
 import Sheet from "@/components/tools/MoushitateshoSheet";
-import { FONT_SIZES } from "@/data/moushitatesho/layout";
+import { rise } from "@/components/kz/Parts";
+import "./moushitatesho.css";
+import { FONT_SIZES, TEXT_DEFAULT_PT } from "@/data/moushitatesho/layout";
 import type { MoushitateshoState } from "@/data/moushitatesho/types";
 import { loadMoushitatesho, normalize, saveMoushitatesho } from "@/lib/moushitatesho-storage";
 import { planSheets } from "@/lib/moushitatesho-sheets";
@@ -22,6 +24,7 @@ const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.p
 export default function MoushitateshoPrint() {
   const router = useRouter();
   const [state, setState] = useState<MoushitateshoState | null>(null);
+  const [gone, setGone] = useState(false);
   const [format, setFormat] = useState<Format>("a4");
   /* 紙に入りきらなかった欄。入力画面だけでなく、印刷の直前にも見せる(指示書2 §2)。 */
   const [tooLong, setTooLong] = useState<string[]>([]);
@@ -33,7 +36,7 @@ export default function MoushitateshoPrint() {
       try { value = normalize(JSON.parse(window.name.slice(WINDOW_NAME_PREFIX.length))); } catch { value = null; }
     }
     value = value ?? loadMoushitatesho();
-    if (!value) router.replace("/dougu/moushitatesho");
+    if (!value) { setGone(true); router.replace("/dougu/moushitatesho"); }
     else setState({ ...value, moushitateDate: value.moushitateDate || new Date().toISOString().slice(0, 10) });
   }, [router]);
 
@@ -56,20 +59,22 @@ export default function MoushitateshoPrint() {
     return () => { live = false; };
   });
 
-  if (!state) return <p>入力画面へ戻ります…</p>;
+  if (gone) return <p>入力画面へ戻ります…</p>;
 
-  const plan = planSheets(state.waku);
-  const ios = isIos();     // state はブラウザでしか入らないので、ここはサーバーでは動かない
+  /* 下書きを読む前(state が null)も、上の説明と選ぶ所は出しておく。紙と押すボタンは、読んでから */
+  const plan = planSheets(state?.waku ?? []);
+  const ios = !!state && isIos();     // state はブラウザでしか入らないので、isIos はサーバーでは動かない
   const setFont = (pt: (typeof FONT_SIZES)[number]) => {
+    if (!state) return;
     const next = { ...state, fontPt: pt };
     setState(next);
     saveMoushitatesho(next);
   };
-  const missing = [
+  const missing = !state ? [] : [
     !state.seikyuusha.name && "氏名", !state.seikyuusha.address && "現住所", !state.seikyuusha.tel && "電話番号",
   ].filter(Boolean) as string[];
 
-  const sheets = [
+  const sheets = !state ? [] : [
     <Sheet key="mf" kind="main-front" state={state} no={1} total={plan.total} />,
     <Sheet key="mb" kind="main-back" state={state} no={1} total={plan.total} />,
     ...plan.conts.flatMap((c) => [
@@ -81,51 +86,62 @@ export default function MoushitateshoPrint() {
 
   return (
     <div className={`mt-print mt-format-${format}`}>
-      <section className="no-print mt-print-controls">
-        <Link href="/dougu/moushitatesho">入力に戻る</Link>
-        <h1>印刷プレビュー</h1>
-        <p className="mt-print-how">
-          元号は○で囲み、年月日は数字で入ります。<br />
-          記入していない欄は空欄のままです。
-        </p>
-        <fieldset>
-          <legend>用紙</legend>
-          <label><input type="radio" checked={format === "a4"} onChange={() => setFormat("a4")} />A4分割（家庭用プリンター）</label>
-          <label><input type="radio" checked={format === "a3"} onChange={() => setFormat("a3")} />A3原寸</label>
-        </fieldset>
-        <fieldset>
-          <legend>文字の大きさ</legend>
-          <label><input type="radio" name="mt-font" checked={state.fontPt === 10.5} onChange={() => setFont(10.5)} />標準（10.5pt）</label>
-          <label><input type="radio" name="mt-font" checked={state.fontPt === 9} onChange={() => setFont(9)} />小さめ（9pt）</label>
-        </fieldset>
-        <div className="mt-print-note">
-          <p><strong>A3は倍率100%（等倍）</strong>にし、「用紙に合わせる」は選ばないでください。</p>
-          <p>A4分割で提出できるかは、提出前に年金事務所へご確認ください。</p>
-          {!ios && <p>Chrome／Edgeは「その他の設定」、Safariは印刷設定で「ヘッダーとフッター」をオフにしてください。</p>}
-          <p>この紙は本紙1枚{plan.conts.length > 0 && `と続紙${plan.conts.length}枚`}です。{plan.total >= 2 ? `No. は 1 ― ${plan.total}枚中 から順に入ります。` : "1枚だけなので No. と枚中は空欄のままです（記載要領のとおり）。"}</p>
-        </div>
-        {tooLong.length > 0 && (
-          <p className="mt-print-overflow">
-            <strong>紙に入りきらなかった欄があります。</strong>
-            {tooLong.join("・")}。入りきらない分は印刷されません。
-            <Link href="/dougu/moushitatesho">入力に戻って</Link>期間を分けるか、上の「文字の大きさ」を小さめ（9pt）にしてください。
+      {/* 紙(.mt-preview-stage)の外。ここは印刷に出ない */}
+      <section className="no-print kz kz-narrow mt-print-controls" data-yougo-skip>
+        <div className="kz-box">
+          <Link className="mt-link" href="/dougu/moushitatesho">入力に戻る</Link>
+          <h1 className={`mt-title ${rise(0, true).className}`}>印刷プレビュー</h1>
+          <p className="mt-lead">
+            元号は○で囲み、年月日は数字で入ります。<br />
+            記入していない欄は空欄のままです。
           </p>
-        )}
-        {missing.length > 0 && (
-          <p className="mt-print-missing">請求者の{missing.join("・")}が未記入です。様式としては書いておく欄です（印刷は止めません）。</p>
-        )}
-        {state.seikyuuType === null && (
-          <p className="mt-print-missing">認定日頃も書くかを決めていません。いまの状態だけで印刷します。</p>
-        )}
-        {ios
-          ? <IosPdf key={`${format}-${state.fontPt}`} stage={stageRef} format={format} />
-          : <button className="mt-primary" onClick={() => window.print()}>印刷画面を開く</button>}
+          <Pick legend="用紙" name="mt-paper" value={format} set={setFormat} options={[["a4", "A4分割（家庭用プリンター）"], ["a3", "A3原寸"]]} />
+          <Pick legend="文字の大きさ" name="mt-font" value={state?.fontPt ?? TEXT_DEFAULT_PT} set={setFont} options={[[10.5, "標準（10.5pt）"], [9, "小さめ（9pt）"]]} />
+          <div className="mt-print-note">
+            <p><strong>A3は倍率100%（等倍）</strong>にし、「用紙に合わせる」は選ばないでください。</p>
+            <p>A4分割で提出できるかは、提出前に年金事務所へご確認ください。</p>
+            {!ios && <p>Chrome／Edgeは「その他の設定」、Safariは印刷設定で「ヘッダーとフッター」をオフにしてください。</p>}
+            <p className={state ? undefined : "is-wait"}>この紙は本紙1枚{plan.conts.length > 0 && `と続紙${plan.conts.length}枚`}です。{plan.total >= 2 ? `No. は 1 ― ${plan.total}枚中 から順に入ります。` : "1枚だけなので No. と枚中は空欄のままです（記載要領のとおり）。"}</p>
+          </div>
+          {tooLong.length > 0 && (
+            <p className="mt-warn">
+              紙に入りきらなかった欄があります。{tooLong.join("・")}。入りきらない分は印刷されません。
+              <Link href="/dougu/moushitatesho">入力に戻って</Link>期間を分けるか、上の「文字の大きさ」を小さめ（9pt）にしてください。
+            </p>
+          )}
+          {missing.length > 0 && (
+            <p className="mt-print-missing">請求者の{missing.join("・")}が未記入です。様式としては書いておく欄です（印刷は止めません）。</p>
+          )}
+          {state?.seikyuuType === null && (
+            <p className="mt-print-missing">認定日頃も書くかを決めていません。いまの状態だけで印刷します。</p>
+          )}
+          {ios
+            ? <IosPdf key={`${format}-${state?.fontPt}`} stage={stageRef} format={format} />
+            : <button type="button" className={`kz-button mt-print-go${state ? "" : " is-wait"}`} onClick={() => window.print()}>印刷画面を開く</button>}
+        </div>
       </section>
 
-      <div className="mt-preview-stage" ref={stageRef}>
+      <div className={state ? "mt-preview-stage" : "mt-preview-stage is-wait"} ref={stageRef}>
         {format === "a3" ? sheets : sheets.map((s, i) => <A4Split key={i}>{s}</A4Split>)}
       </div>
     </div>
+  );
+}
+
+/* 用紙・文字の大きさのボタン(高さ56・選ぶと緑) */
+function Pick<T extends string | number>({ legend, name, value, set, options }: { legend: string; name: string; value: T; set: (v: T) => void; options: readonly (readonly [T, string])[] }) {
+  return (
+    <fieldset>
+      <legend>{legend}</legend>
+      <div className="mt-choices">
+        {options.map(([v, label]) => (
+          <label key={v} className={v === value ? "is-on" : undefined}>
+            <input type="radio" name={name} checked={v === value} onChange={() => set(v)} />
+            <span className="mt-choice">{label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
@@ -159,18 +175,18 @@ function IosPdf({ stage, format }: { stage: RefObject<HTMLDivElement | null>; fo
   if (!pdf) {
     return (
       <>
-        <button className="mt-primary" onClick={make} disabled={status === "working"}>
+        <button type="button" className="kz-button mt-print-go" onClick={make} disabled={status === "working"}>
           {status === "working" ? "PDFをつくっています…" : "PDFをつくる"}
         </button>
-        {status === "failed" && <p className="mt-print-missing" role="alert">PDFをつくれませんでした。ページを読み込み直して、もう一度押してください。</p>}
+        {status === "failed" && <p className="mt-warn" role="alert">PDFをつくれませんでした。ページを読み込み直して、もう一度押してください。</p>}
       </>
     );
   }
   return (
-    <div className="mt-print-note mt-ios-pdf" role="status">
+    <div className="mt-print-note" role="status">
       <p><strong>PDFができました。</strong>この端末の中で作ったもので、どこにも送っていません。</p>
       {canShare && <p>下のボタンを押して「“ファイル”に保存」を選ぶと、PDFとして残ります。</p>}
-      <button className="mt-primary" onClick={save}>PDFを保存する</button>
+      <button type="button" className="kz-button mt-print-go" onClick={save}>PDFを保存する</button>
     </div>
   );
 }

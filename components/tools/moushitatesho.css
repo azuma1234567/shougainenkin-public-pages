@@ -1,0 +1,199 @@
+/* 申立書のツール(/dougu/moushitatesho)と、印刷プレビューの上の部分(/insatsu)。
+   数字は design/site-2026-12/ の MoushiStart・MoushiPeriods・MoushiWrite・MoushiPrint.html の style のとおり。色は app/design-tokens.css。
+   紙そのもの(.mt-paper・.mt-slot-*・.mt-a4-half・@page)は app/globals.css。ここでは、紙の見た目を変えない。 */
+
+.mt :is(button, input, textarea), .mt-print-controls :is(button, input) { font-family: inherit; }
+.mt button, .mt-print-controls button { cursor: pointer; }
+.mt .mt-wide { width: 100%; }
+.mt-center { margin-top: 12px; text-align: center; }
+/* 文の形のボタンとリンク。見た目は小さな文字のまま、押せる所は 44 以上 */
+.kz .mt-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--primary); font-size: 14px; font-weight: 400; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
+.kz .mt-link.is-muted { color: var(--ink-muted); }
+.kz .mt-link:hover { color: var(--primary-deep); }
+
+/* ---- はじめの画面 ---- */
+.mt-start { padding-top: 28px; padding-bottom: 32px; }
+.kz .mt-page-h1 { margin-bottom: 6px; color: var(--primary); font-family: var(--font-body); font-size: 14px; line-height: 1.7; }
+.mt-ask { font-size: 28px; line-height: 1.5; }
+.mt-ask + p { margin: 10px 0 16px; color: var(--ink-muted); }
+.mt-resume { padding: 20px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
+/* 下書きがある人に「続きから」の枠が出るまでの間、同じ高さを空けておく(画面をずらさない) */
+.mt-start[data-draft] .is-wait { height: 204.375px; visibility: hidden; }
+.mt-resume-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.mt-resume-note { margin: 2px 0 14px; font-size: 14px; color: var(--ink-muted); }
+.mt-resume .mt-center { margin: 4px 0 -10px; }
+.kz .mt-resume .mt-link { font-size: 16px; }
+.mt-promise { margin-top: 20px; }
+.mt-about { padding-top: 32px; padding-bottom: 48px; }
+.mt-about > .kz-h2-plain { margin-top: 28px; margin-bottom: 10px; }
+.mt-about > h2:first-child { font-size: 20px; line-height: 1.5; }
+.mt-stages { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.mt-stages li { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); font-weight: 700; }
+.mt-stages b { width: 18px; font-family: var(--font-display); font-size: 22px; color: var(--primary); }
+.mt-about img { display: block; width: 100%; height: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.mt-small { margin-top: 8px; font-size: 13px; color: var(--ink-muted); }
+.mt-folds { margin-top: 16px; }
+.mt-faq { display: grid; gap: 16px; }
+.mt-faq dt { font-weight: 700; }
+.mt-faq dd { margin: 4px 0 0; color: var(--ink-muted); }
+
+/* ---- 進み具合(画面の上に貼りつく) ---- */
+.mt-progress { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--paper-deep); }
+.mt-progress-inner { max-width: 760px; margin: 0 auto; padding: 10px 20px; }
+.mt-progress-text { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; }
+.mt-progress-bar { margin-top: 6px; height: 8px; overflow: hidden; border-radius: var(--radius-sm); background: var(--paper-card); }
+.mt-progress-bar i { display: block; height: 8px; background: var(--primary); transform-origin: left; }
+.mt-progress p { margin-top: 6px; font-size: 12px; color: var(--ink-muted); }
+@media (prefers-reduced-motion: no-preference) { .mt-progress-bar i { animation: kz-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards; } }
+
+/* ---- 1つの画面 ---- */
+.mt-screen { padding-top: 24px; padding-bottom: 32px; }
+/* キーボードで進んだときや、長い文を書いているとき、上の手順の帯と下の「次へ」の帯に隠れない所まで動かす */
+html:has(.mt-bar) { scroll-padding-block: 104px 136px; }
+.mt-title { font-size: 24px; line-height: 1.5; }
+@media (max-width: 350px) { .mt-title { font-size: 22px; } }
+.mt-lead { margin-top: 8px; font-size: 15px; color: var(--ink-muted); }
+.mt-kicker { font-size: 13px; font-weight: 700; color: var(--primary); }
+.mt-kicker + .mt-title { margin-top: 2px; }
+.mt-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.mt-card { min-width: 0; margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.mt-calm { margin-top: 12px; font-size: 13px; line-height: 1.7; color: var(--ink-muted); }
+.mt-warn { margin-top: 8px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--danger-wash); color: var(--danger); font-size: 13px; font-weight: 700; }
+.mt-note-box { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 8px 0; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--paper-deep); font-size: 13px; }
+.mt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.kz .mt-pair > .kz-button { padding: 8px 10px; font-size: 15px; }
+
+/* 入力欄(高さ 56) */
+.mt-field { display: block; font-size: 15px; font-weight: 700; }
+.mt-label { display: block; }
+.mt-label small { display: block; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ink-muted); }
+.mt :is(.mt-field, .mt-nums) :is(input, textarea), .mt-now {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  margin: 6px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-card);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.mt :is(input, textarea)::placeholder { color: var(--ink-muted); opacity: 1; }
+.mt textarea { min-height: 150px; resize: vertical; field-sizing: content; }
+.mt textarea.is-short { min-height: 104px; }
+.mt textarea.mt-hitokoto { min-height: 56px; max-height: 158px; resize: none; }
+.mt-now { color: var(--ink-muted); background: var(--paper); }
+.mt-card > :is(.mt-field, .mt-nums, .mt-reasons, .mt-techou) + .mt-field, .mt-card > :is(.mt-warn, .mt-calm) + .mt-field { margin-top: 16px; }
+.mt-card > .mt-capacity-probe + :is(.mt-field, .mt-nums) { margin-top: 16px; }
+.mt-check { position: relative; display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer; }
+.mt-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--primary); }
+
+/* 質問と答えのボタン */
+.mt-q legend, .mt-daihitsu legend, .mt-techou legend { display: block; float: left; width: 100%; margin: 0 0 10px; padding: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
+.mt-q legend + *, .mt-daihitsu legend + *, .mt-techou legend + * { clear: both; }
+.mt-q legend small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.mt .mt-q > .mt-choices + * { margin-top: 14px; }
+.mt-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mt-choices.is-one { grid-template-columns: 1fr; }
+.mt-choices label { position: relative; display: flex; min-width: 0; cursor: pointer; }
+.mt-choices label > input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mt-choice { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; min-height: 56px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font-size: 15px; font-weight: 400; line-height: 1.4; text-align: left; }
+.mt-choice small { margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--ink-muted); }
+.mt-choices label:hover > .mt-choice, button.mt-choice:hover { border-color: var(--primary); }
+.mt-choices input:focus-visible + .mt-choice { outline: 3px solid var(--primary); outline-offset: 2px; }
+.mt-choices .is-on > .mt-choice, button.mt-choice[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: #fff; font-weight: 700; }
+.mt-choices .is-on small { color: #fff; }
+
+/* ---- 期間に分ける ---- */
+.mt-example { margin: 12px 0 20px; }
+.mt-example li { padding: 6px 0; font-size: 14px; color: var(--ink-muted); }
+.mt-example p { margin-top: 6px; font-size: 14px; color: var(--ink-muted); }
+.mt-periods { margin: 0; padding: 0; list-style: none; }
+.mt-periods > li { display: flex; gap: 12px; }
+.mt-line { display: flex; flex-direction: column; align-items: center; }
+.mt-line b { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; }
+.mt-line::after { content: ""; flex: 1; width: 2px; background: var(--line-strong); }
+.mt-period { flex: 1; min-width: 0; margin-bottom: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.mt-from-to { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mt-from-to > * { min-width: 0; }
+.mt .mt-from-to :is(input[type="month"], .mt-now) { padding-inline: 10px; }
+/* パソコンのブラウザを細くしたとき。年月と、カレンダーの印が重ならないようにする(スマホの字は 16 のまま。小さくすると、押したときに画面が拡大される) */
+@media (hover: hover) and (pointer: fine) and (max-width: 560px) {
+  .mt .mt-from-to :is(input[type="month"], .mt-now) { padding-inline: 8px; font-size: 14px; }
+  .mt .mt-from-to input::-webkit-calendar-picker-indicator { margin: 0; padding: 0; }
+}
+.mt-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
+/* せまい画面(320 など)では、月の欄が切れるので、上下にならべる */
+@media (max-width: 374px) { .mt-from-to { grid-template-columns: 1fr; } }
+
+/* ---- 期間ごとに書く ---- */
+/* transition: none は消さない。「動きを減らす」の設定では全部の部品に短い transition がつくので、
+   無いと、計る瞬間の文字がまだ大きいままになり、短い文でも「この枠に収まりません」が出る */
+.mt-capacity-probe { position: absolute; top: 0; left: -9999px; overflow: hidden; visibility: hidden; transition: none !important; }
+.mt-meter p { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--ink-muted); }
+.mt-meter b { color: var(--primary); }
+.mt-meter-bar { margin-top: 6px; height: 6px; overflow: hidden; border-radius: var(--radius-sm); background: var(--paper-deep); }
+.mt-meter-bar i { display: block; height: 6px; background: var(--primary); }
+.mt-meter.is-over b { color: var(--danger); }
+.mt-meter.is-over i { background: var(--danger-strong); }
+.mt-hint { margin-top: 12px; border-bottom: 0; }
+.mt-hint .kz-fold-body { padding-bottom: 0; font-size: 14px; color: var(--ink-muted); }
+
+/* ---- 働き方と、日常生活・請求者 ---- */
+.mt :is(fieldset.mt-nums, fieldset.mt-reasons, fieldset.mt-daihitsu, .mt-techou fieldset) { min-width: 0; margin: 0; padding: 0; border: 0; }
+.mt-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.mt-nums legend, .mt-reasons legend { padding: 0; font-size: 15px; font-weight: 700; }
+.mt-nums label { display: flex; flex-direction: column-reverse; font-size: 13px; color: var(--ink-muted); }
+.mt-card > .mt-nums + * { margin-top: 16px; }
+.mt-techou { display: grid; gap: 24px; }
+.mt-techou fieldset > .mt-field, .mt-daihitsu > .mt-field { margin-top: 16px; }
+
+/* ---- 印刷 ---- */
+.mt-done { margin-top: 16px; }
+.mt-done-title { margin-bottom: 4px; font-weight: 700; }
+.mt-done li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+.mt-done li > svg { margin-top: 6px; }
+.mt-done li > b { width: 18px; flex-shrink: 0; text-align: center; color: var(--danger); }
+.mt-done li > span { flex: 1; min-width: 0; }
+.kz .mt-done .mt-link { min-height: 44px; margin: -9px 0; padding: 0 12px 0 0; font-size: 16px; }
+.mt .mt-print-open { margin-top: 14px; }
+.mt-storage .kz-fold-body { display: grid; gap: 10px; }
+.kz .mt-storage .kz-button { font-size: 15px; }
+.mt-file { position: relative; cursor: pointer; }
+.mt-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.mt-file:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.mt-quiet { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin-top: 12px; }
+.mt-here { padding-top: 32px; padding-bottom: 48px; }
+.mt-here h2 { margin-bottom: 12px; }
+
+/* ---- 戻る・次へ(画面の下に貼りつく) ---- */
+.mt-bar { position: sticky; bottom: 0; z-index: 5; border-top: 1px solid var(--line); background: var(--paper-card); }
+.mt-bar-inner { display: flex; gap: 10px; max-width: 760px; margin: 0 auto; padding: 10px 20px; }
+.kz .mt-bar .kz-button-outline { padding-inline: 20px; }
+.kz .mt-bar .mt-next { flex: 1; }
+.mt-bar p { padding: 0 20px 4px; text-align: center; }
+.kz .mt-bar .mt-link { min-height: 44px; margin-top: -8px; font-size: 13px; }
+
+/* ---- 印刷プレビューの上の部分 ---- */
+.mt-print-controls { margin-bottom: 24px; }
+.mt-print-controls .kz-box { padding-top: 24px; padding-bottom: 32px; }
+.mt-print-controls fieldset { min-width: 0; margin: 12px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.mt-print-controls legend { display: block; float: left; width: 100%; margin: 0 0 10px; padding: 0; font-weight: 700; }
+.mt-print-controls legend + * { clear: both; }
+.mt-print-note { margin-top: 12px; padding: 14px 16px; border-radius: var(--radius); background: var(--paper-deep); font-size: 14px; }
+.mt-print-note p + p { margin-top: 6px; }
+.kz .mt-print-go { width: 100%; margin-top: 16px; }
+.mt-print-missing { margin-top: 12px; font-size: 14px; }
+@media screen { .mt-preview-stage { padding-bottom: 32px; } .mt-preview-stage.is-wait { min-height: 100vh; } }
+.mt-print-controls .is-wait { visibility: hidden; }
+
+@media print {
+  .mt { background: #fff; }
+  .mt-progress, .mt-bar { position: static; }
+}

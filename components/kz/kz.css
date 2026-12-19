@@ -227,3 +227,6 @@ body:has(.kz:not(.kz-article))::after { content: none; }
 .top-trust { margin-top: 16px; }
 .top-note { margin-top: 12px; }
 .top-end { padding-top: 8px; padding-bottom: 48px; }
+
+/* ツールのページの下の「ほかの無料のツール」(components/tools/OtherTools.tsx)。別の CSS ファイルにすると、印刷の画面から移るときに読み込みが1回ふえる */
+.other-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

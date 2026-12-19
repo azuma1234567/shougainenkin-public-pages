@@ -235,9 +235,11 @@ export const CONT_BACK = {
   } as MoushitateBlock,
 } as const;
 
-/* text スロットの既定(§3-2)。行送りは 1.35。 */
+/* text スロットの既定(§3-2)。行送りと字間は、紙に刷る側(app/globals.css の .mt-slot-text)と同じ数。
+   入力画面の「収まりません」と文字数の目安を計るのに使う(2026-12-19 に 1.35 から、紙の側の今の数 1.4 に合わせた)。 */
 export const TEXT_DEFAULT_PT = 10.5;
-export const TEXT_LINE_HEIGHT = 1.35;
+export const TEXT_LINE_HEIGHT = 1.4;
+export const TEXT_LETTER_SPACING = 0.01;
 /* 書類全体で選べる文字の大きさ(§6-3)。これ以外にしない。 */
 export const FONT_SIZES = [10.5, 9] as const;
 export type FontPt = (typeof FONT_SIZES)[number];
