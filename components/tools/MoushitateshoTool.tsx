@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { DAILY_ITEMS, DAILY_LEVELS_GENZAI, DAILY_LEVELS_NINTEI, REASON_OTHER_INDEX, TECHOU_KINDS, WORK_REASONS_GENZAI, WORK_REASONS_NINTEI, emptyBack, emptyState, emptyTechou, newWaku, ninteibiFrom, today, type BackSide, type MoushitateshoState, type Techou, type Waku } from "@/data/moushitatesho/types";
 import { CONT_FRONT, MAIN_BACK, MAIN_FRONT, MAIN_FRONT_ROWS } from "@/data/moushitatesho/layout";
-import { clearMoushitatesho, loadMoushitatesho, normalize, saveMoushitatesho } from "@/lib/moushitatesho-storage";
+import { clearMoushitatesho, forgetTab, forgetTabOnLeave, hasStoredMoushitatesho, heldInTab, holdInTab, loadMoushitatesho, normalize, saveMoushitatesho } from "@/lib/moushitatesho-storage";
 import { isOver5Years, printChecks, splitPeriod, STAGES, thisMonth } from "@/lib/moushitatesho-periods";
 import { TEL_HINT, splitTel } from "@/lib/moushitatesho-tel";
 import { Fold, rise, RowLink, Tick } from "@/components/kz/Parts";
@@ -21,7 +21,6 @@ const SSR: MoushitateshoState = { version: 3, byoumei: "", hatsubyou: "", shoshi
 const PLAIN = ["ひとりでできる", "だいたいできるが、ときどき助言や手助けがいる", "助言や手助けがあればできる", "助言や手助けがあっても、できない・しない"] as const;
 const QUESTIONS = ["着替えは、自分でできていますか", "顔を洗ったり、身だしなみを整えたりできますか", "トイレは、自分でできていますか", "お風呂には、自分で入れていますか", "食事は、自分で用意して食べられていますか", "外へ出たり、散歩したりできていますか", "料理は、自分でできていますか", "洗濯は、自分でできていますか", "掃除は、自分でできていますか", "買い物は、自分でできていますか"] as const;
 const PRINT_PATH = "/dougu/moushitatesho/insatsu";
-const WINDOW_NAME_PREFIX = "moushitatesho:";
 
 const month = (v: string) => (v ? `${v.slice(0, 4)}年${Number(v.slice(5, 7))}月` : "時期未入力");
 const updated = (v: string) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? "日付不明" : `${d.getMonth() + 1}月${d.getDate()}日`; };
@@ -37,7 +36,15 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   const [noSave, setNoSave] = useState(false), [saveOk, setSaveOk] = useState(true), [deleted, setDeleted] = useState(false);
   const mainRef = useRef<HTMLElement>(null), moved = useRef(false);
 
-  useLayoutEffect(() => { const draft = loadMoushitatesho(); setHasDraft(!!draft); setState(draft ?? emptyState()); setHydrated(true); }, []);
+  useLayoutEffect(() => {
+    const draft = loadMoushitatesho(), held = draft ? null : heldInTab();
+    setHasDraft(!!draft);
+    setState(draft ?? held ?? emptyState());
+    /* 「この端末に残さない」を選んだ人が、印刷の画面から戻ったとき。端末には何も無いので、タブに持っている分で続ける */
+    if (held) { setNoSave(true); setStarted(true); setStep(8); }
+    setHydrated(true);
+    return forgetTabOnLeave;
+  }, []);
   const save = () => setSaveOk(saveMoushitatesho({ ...state, moushitateDate: state.moushitateDate || today(), updatedAt: new Date().toISOString() }));
   useEffect(() => {
     if (!hydrated || !started || noSave) return;
@@ -60,16 +67,18 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
     mainRef.current?.focus({ preventScroll: true });
   });
 
-  const forgetWindow = () => { if (window.name.startsWith(WINDOW_NAME_PREFIX)) window.name = ""; };
-  const begin = () => { clearMoushitatesho(); forgetWindow(); setState(emptyState()); setHasDraft(false); setDeleted(false); setStarted(true); go(1, 0); };
-  const erase = () => { clearMoushitatesho(); forgetWindow(); setState(emptyState()); setHasDraft(false); setStarted(false); setDeleted(true); go(0, 0); };
+  const begin = () => { clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setDeleted(false); setStarted(true); go(1, 0); };
+  const erase = () => { clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setStarted(false); setDeleted(true); go(0, 0); };
+  /* 「消して、残さない」。それまでの下書きを消し、本当に消えたときだけ、これからも保存しないに切り替える */
+  const leaveNothing = () => { clearMoushitatesho(); forgetTab(); if (!hasStoredMoushitatesho()) setNoSave(true); };
   const keep = !noSave && saveOk;
   const stage = step <= 3 ? step : step <= 7 ? 4 : 5;
   const focusRef = mainRef as Ref<never>;
 
   return (
     <div className="kz kz-narrow mt">
-      <div hidden={step > 0}>
+      {/* 書いている間は隠す。h1 だけは、読み上げのために残す(画面の題は h2。h1 はページに1つ) */}
+      <div className={step > 0 ? "is-writing" : undefined}>
         {/* data-draft は、画面を描く前に付く(lib/moushitatesho-early.ts) */}
         <section className="kz-box kz-entry mt-start" suppressHydrationWarning>
           {top}
@@ -90,7 +99,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
             <div className="mt-progress-inner">
               <div className="mt-progress-text"><span>{STAGES[stage - 1]}</span><span>{stage} / {STAGES.length}</span></div>
               <div className="mt-progress-bar" role="progressbar" aria-label="進み具合" aria-valuemin={0} aria-valuemax={STAGES.length} aria-valuenow={stage}><i style={{ width: `${(stage / STAGES.length) * 100}%` }} /></div>
-              <p role="status">{keep ? "ここまでの内容は、この端末に残っています" : "この端末では保存できません。閉じると消えます"}</p>
+              <p role="status">{keep ? "ここまでの内容は、この端末に残っています" : noSave ? "この端末では保存できません。閉じると消えます" : "この端末では保存できません。"}</p>
             </div>
           </div>
 
@@ -102,7 +111,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
               : step === 5 ? <Retro state={state} patch={patch} />
               : step === 6 ? <Life title={<>初診日から1年6か月<wbr />たった頃<wbr />({recognition(state.shoshin)}ごろ)の<wbr />生活のこと</>} value={state.back.nintei} formal={DAILY_LEVELS_NINTEI} change={(v) => patch({ back: { ...state.back, nintei: v } })} state={state} patch={patch} />
               : step === 7 ? <Seikyuusha state={state} patch={patch} />
-              : <Finish state={state} go={go} paper={paper} printRef={focusRef} onPrint={() => { if (!noSave) save(); }} noSave={noSave} setNoSave={setNoSave} onImport={setState} onErase={erase} />}
+              : <Finish state={state} go={go} paper={paper} printRef={focusRef} onPrint={() => { if (!noSave) save(); }} noSave={noSave} onLeaveNothing={leaveNothing} onSaveAgain={() => setNoSave(false)} onImport={setState} onErase={erase} />}
             {step === 8 && <p className="mt-quiet"><button type="button" className="mt-link is-muted" onClick={back}>戻る</button><Interrupt keep={keep} onLeave={() => { if (!noSave) save(); }} /></p>}
           </section>
 
@@ -467,8 +476,11 @@ function Seikyuusha({ state, patch }: { state: MoushitateshoState; patch: Patch 
 }
 
 /* ---- 5. 印刷する ---- */
-function Finish({ state, go, paper, printRef, onPrint, noSave, setNoSave, onImport, onErase }: { state: MoushitateshoState; go: (n: number, p?: number) => void; paper: ReactNode; printRef: Ref<never>; onPrint: () => void; noSave: boolean; setNoSave: (v: boolean) => void; onImport: (v: MoushitateshoState) => void; onErase: () => void }) {
+function Finish({ state, go, paper, printRef, onPrint, noSave, onLeaveNothing, onSaveAgain, onImport, onErase }: { state: MoushitateshoState; go: (n: number, p?: number) => void; paper: ReactNode; printRef: Ref<never>; onPrint: () => void; noSave: boolean; onLeaveNothing: () => void; onSaveAgain: () => void; onImport: (v: MoushitateshoState) => void; onErase: () => void }) {
   const [asking, setAsking] = useState(false), [file, setFile] = useState<"" | "ok" | "ng">("");
+  /* 「この端末に残さない」を選んで、まだ決めていない間。この間は、下書きはそのまま */
+  const [leaving, setLeaving] = useState(false), leaveRef = useRef<HTMLDivElement>(null);
+  const settle = (act?: () => void) => { act?.(); setLeaving(false); leaveRef.current?.querySelector("input")?.focus(); };
   const exportJson = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
@@ -497,7 +509,7 @@ function Finish({ state, go, paper, printRef, onPrint, noSave, setNoSave, onImpo
         </ul>
       </Card>
       <Link ref={printRef} className={`kz-button mt-print-open ${rise(2, true).className}`} style={rise(2, true).style} href={PRINT_PATH}
-        onClick={() => { onPrint(); try { window.name = `${WINDOW_NAME_PREFIX}${JSON.stringify(state)}`; } catch { /* 無くても、保存した下書きから開く */ } }}>印刷プレビューを開く</Link>
+        onClick={() => { onPrint(); holdInTab(state); }}>印刷プレビューを開く</Link>
       <p className="mt-calm">提出する前に、同じものをもう1部印刷して手元に残してください。</p>
       <div className="mt-folds">
         <Fold title="A4で印刷する・A3で印刷する">{paper}</Fold>
@@ -505,7 +517,19 @@ function Finish({ state, go, paper, printRef, onPrint, noSave, setNoSave, onImpo
           <button type="button" className="kz-button kz-button-outline" onClick={exportJson}>下書きをファイルに書き出す(別の端末に持っていく)</button>
           <label className="kz-button kz-button-outline mt-file">ファイルから読み込む<input type="file" accept="application/json" onChange={(e) => { const f = e.target.files?.[0]; if (f) importJson(f); e.target.value = ""; }} /></label>
           {file && <p className={file === "ok" ? "mt-note-box" : "mt-warn"} role="status">{file === "ok" ? "ファイルから読み込みました。" : "このファイルは読み込めませんでした"}</p>}
-          <Check checked={noSave} onChange={setNoSave}>共用のパソコンなので、この端末に残さない</Check>
+          <div ref={leaveRef}>
+            <Check checked={noSave || leaving} onChange={(v) => (noSave ? onSaveAgain() : setLeaving(v))}>共用のパソコンなので、この端末に残さない</Check>
+            {leaving && (
+              <div className="mt-leave" role="group" aria-label="共用のパソコンなので、この端末に残さない">
+                <p className="mt-warn" role="status">これまでに保存した下書きも、この端末から消します。消すと元に戻せません。</p>
+                <div>
+                  <button type="button" className="kz-button kz-button-outline" onClick={exportJson}>ファイルに保存する</button>
+                  <button type="button" className="kz-button" onClick={() => settle(onLeaveNothing)}>消して、残さない</button>
+                  <button type="button" className="kz-button kz-button-outline" onClick={() => settle()}>やめる</button>
+                </div>
+              </div>
+            )}
+          </div>
           {!asking
             ? <button type="button" className="kz-button kz-button-outline" onClick={() => setAsking(true)}>この端末の下書きを消す</button>
             : (
@@ -542,7 +566,7 @@ function FromHere() {
 const pick = (v: boolean | null) => (v === true ? 0 : v === false ? 1 : -1);
 
 function Title({ children }: { children: ReactNode }) {
-  return <h1 className={`mt-title ${rise(0, true).className}`}>{children}</h1>;
+  return <h2 className={`mt-title ${rise(0, true).className}`}>{children}</h2>;
 }
 
 function Card({ children, i, className = "" }: { children: ReactNode; i: number; className?: string }) {

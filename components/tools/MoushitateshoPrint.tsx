@@ -12,11 +12,10 @@ import { rise } from "@/components/kz/Parts";
 import "./moushitatesho.css";
 import { FONT_SIZES, TEXT_DEFAULT_PT } from "@/data/moushitatesho/layout";
 import type { MoushitateshoState } from "@/data/moushitatesho/types";
-import { loadMoushitatesho, normalize, saveMoushitatesho } from "@/lib/moushitatesho-storage";
+import { forgetTabOnLeave, hasStoredMoushitatesho, heldInTab, holdInTab, loadMoushitatesho, saveMoushitatesho } from "@/lib/moushitatesho-storage";
 import { planSheets } from "@/lib/moushitatesho-sheets";
 
 type Format = "a4" | "a3";
-const WINDOW_NAME_PREFIX = "moushitatesho:";
 
 /* iPhone・iPad。中身はどのブラウザでも Safari と同じなので、Chrome も含む。iPad は Mac を名乗るので指の数で見分ける。 */
 const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -31,13 +30,10 @@ export default function MoushitateshoPrint() {
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let value: MoushitateshoState | null = null;
-    if (window.name.startsWith(WINDOW_NAME_PREFIX)) {
-      try { value = normalize(JSON.parse(window.name.slice(WINDOW_NAME_PREFIX.length))); } catch { value = null; }
-    }
-    value = value ?? loadMoushitatesho();
+    const value = heldInTab() ?? loadMoushitatesho();
     if (!value) { setGone(true); router.replace("/dougu/moushitatesho"); }
     else setState({ ...value, moushitateDate: value.moushitateDate || new Date().toISOString().slice(0, 10) });
+    return forgetTabOnLeave;
   }, [router]);
 
   useLayoutEffect(() => {
@@ -68,7 +64,9 @@ export default function MoushitateshoPrint() {
     if (!state) return;
     const next = { ...state, fontPt: pt };
     setState(next);
-    saveMoushitatesho(next);
+    /* 「この端末に残さない」を選んだ人は、端末に下書きが無い。そのときは、ここでも保存しない */
+    if (hasStoredMoushitatesho()) saveMoushitatesho(next);
+    holdInTab(next);
   };
   const missing = !state ? [] : [
     !state.seikyuusha.name && "氏名", !state.seikyuusha.address && "現住所", !state.seikyuusha.tel && "電話番号",

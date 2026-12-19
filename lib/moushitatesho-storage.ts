@@ -127,3 +127,30 @@ export function saveMoushitatesho(value: MoushitateshoState) {
 export function clearMoushitatesho() {
   try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(STORAGE_KEY_V2); localStorage.removeItem(STORAGE_KEY_V1); return true; } catch { return false; }
 }
+
+/* 端末の保存の中に、申立書の下書きが1つでも残っているか(v3・v2・v1 の3つを見る)。
+   読めない端末では、保存もできないので「残っていない」。 */
+export function hasStoredMoushitatesho() {
+  try { return [STORAGE_KEY, STORAGE_KEY_V2, STORAGE_KEY_V1].some((key) => localStorage.getItem(key) !== null); } catch { return false; }
+}
+
+/* 入力の画面と印刷の画面のあいだで渡すための、このタブだけの置き場所(window.name)。
+   端末には保存されず、タブを閉じると消える。「この端末に残さない」を選んだ人は、ここにしか無い。 */
+const TAB_PREFIX = "moushitatesho:";
+export function holdInTab(value: MoushitateshoState) {
+  try { window.name = `${TAB_PREFIX}${JSON.stringify(value)}`; } catch { /* 無くても、保存した下書きから開く */ }
+}
+export function heldInTab(): MoushitateshoState | null {
+  if (!window.name.startsWith(TAB_PREFIX)) return null;
+  try { return normalize(JSON.parse(window.name.slice(TAB_PREFIX.length))); } catch { return null; }
+}
+export function forgetTab() {
+  if (window.name.startsWith(TAB_PREFIX)) window.name = "";
+}
+/* 「この端末に残さない」を選んだ人が、申立書の画面から離れたら、タブに持っている分も消す。
+   入力 ⇔ 印刷の行き来では消さない(画面の部品が外れた直後は、まだ前の住所のことがあるので、1つ後で見る)。 */
+export function forgetTabOnLeave() {
+  setTimeout(() => {
+    if (!window.location.pathname.startsWith("/dougu/moushitatesho") && !hasStoredMoushitatesho()) forgetTab();
+  }, 0);
+}
