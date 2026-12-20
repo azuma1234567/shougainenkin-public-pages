@@ -137,7 +137,7 @@ export default function AboutPage() {
             </Fold>
             <Fold title="iPhoneアプリ版について" note="利用規約とプライバシーポリシー">
               <p>
-                日々の状態や診察の内容を記録し、申立書の下書きを整えるための iPhone アプリも提供しています。記録は端末の中に保存され、AI機能を使うときだけ、選んだ文章が処理のために送信されます。サイトとは別に、<Link href="/app/terms">iPhoneアプリ版の利用規約</Link>と<Link href="/app/privacy">プライバシーポリシー</Link>を定めています。
+                病歴・就労状況等申立書を、質問に答えながら書き上げて印刷するための iPhone アプリも提供しています。入力した内容は端末の中に保存されます。外へ送られるのは、「AIに、文章につないでもらう」を押したときと、印刷用のPDFを作るときだけです。サイトとは別に、<Link href="/app/terms">iPhoneアプリ版の利用規約</Link>と<Link href="/app/privacy">プライバシーポリシー</Link>を定めています。
               </p>
               <p>
                 App Store:{" "}

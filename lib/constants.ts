@@ -31,13 +31,13 @@ export const X_PROFILE_URL = "https://x.com/shougainenkinn";
 // ct = キャンペーン名(記事slugを渡す)
 export const appStoreLink = (_ct: string) => APP_STORE_URL;
 
-// アプリ「障害年金申請サポート」の利用規約・プライバシーポリシーの制定日。
+// iPhoneアプリの利用規約・プライバシーポリシーの制定日。改定日は lib/app-legal.ts の APP_LEGAL_REVISED。
 // 次の4か所は常に同じ値・同じ文面にすること(原本は shougainenkin リポジトリの
 // docs/public-pages.md)。過去に公開サイトだけが古いまま取り残された実績がある。
 //   1. docs/public-pages.md               … 原本
 //   2. ここ(公開サイト /app/terms・/app/privacy)… 利用者が実際に読むページ
 //   3. server/app/{terms,privacy}/page.tsx … LEGAL_VERSION
-//   4. src/MockupV4App 14.tsx             … LEGAL_VERSION(アプリ内表示)
+//   4. src/statement/legal.ts             … LEGAL_ENACTED(アプリ内表示。1.0.8 から)
 //
 // 制定日は、条文そのものを改定したときだけ動かす。文言を1文字も変えていない
 // 同期作業や表示の修正では動かさないこと。
@@ -47,10 +47,14 @@ export const appStoreLink = (_ct: string) => APP_STORE_URL;
 // この定数はアプリ向け2ページだけが使う。
 export const LEGAL_VERSION = "2026年8月28日";
 
-// 公開サイト自身の利用規約・プライバシーポリシー・広告掲載規約の
+// 公開サイト自身の広告掲載規約(/ads・/ads/sharoushi)と特定商取引法の表記(/tokushoho)の
 // 最終更新日。アプリ側の制定日(LEGAL_VERSION)とは系統が別で、混ぜないこと。
 // サイト側は広告主・解析ツールの変更のたびに改定するため、独立して動かす。
 export const SITE_LEGAL_UPDATED = "2026年12月18日";
+
+// 公開サイト自身の利用規約・プライバシーポリシー(/terms・/privacy)の最終更新日。
+// 2026-12-20 にアプリの名前を直したので、**公開する日にこの日付を直す**(ほかの3ページは変えていない)。
+export const SITE_POLICY_UPDATED = "2026年12月18日";
 
 export const CONTACT_EMAIL = "shougainenkinsupport@gmail.com";
 

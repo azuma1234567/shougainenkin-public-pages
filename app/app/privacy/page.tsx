@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
-import { APP_LEGAL_VERSION, APP_PRIVACY_SECTIONS } from "@/lib/app-legal";
+import { APP_LEGAL_DATES, APP_PRIVACY_INTRO, APP_PRIVACY_SECTIONS } from "@/lib/app-legal";
 import { SITE_NAME } from "@/lib/constants";
+import { NENKIN_APP } from "@/lib/nenkin-app";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { NENKIN_CRUMB, NENKIN_ROOT } from "@/lib/entrance";
 
 const DESCRIPTION =
-  `iPhoneアプリ「${SITE_NAME}」のプライバシーポリシーです。記録の端末内保存、AI機能で送信する情報、送信先、同意について説明します。`;
+  `iPhoneアプリ「${NENKIN_APP.name}」のプライバシーポリシーです。記録の端末内保存、AI機能で送信する情報、送信先、同意について説明します。`;
 
 export const metadata: Metadata = pageMetadata({
   title: "アプリのプライバシーポリシー",
@@ -29,31 +30,28 @@ export default function AppPrivacyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      {/* サイト名とアプリ名が同じなので、どちらの版かは前後の語で見分けてもらう。
+      {/* サイトの規約とアプリの規約があるので、どちらの版かは前後の語で見分けてもらう。
           「ウェブサイト」「iPhoneアプリ」を必ず添えること。 */}
 
       <DocPage
         title="プライバシーポリシー(アプリ)"
         crumb="アプリのプライバシーポリシー"
         parents={[NENKIN_CRUMB]}
-        meta={[<>最終更新日: {APP_LEGAL_VERSION}</>, "運営者: あずまたいすけ(個人)"]}
+        meta={[APP_LEGAL_DATES, "運営者: あずまたいすけ(個人)"]}
         guide={(
           <>
             ウェブサイト「{SITE_NAME}」(shougainenkin-note.net)の閲覧・お問い合わせ・広告に関するポリシーは
             <Link href="/privacy">ウェブサイト版のプライバシーポリシー</Link>をご覧ください。
-            このページは、iPhoneアプリ「{SITE_NAME}」の記録・AI機能に関するものです。
+            このページは、iPhoneアプリ「{NENKIN_APP.name}」の記録・AI機能に関するものです。
           </>
         )}
         points={[
           "入力した内容は、あなたの端末の中に保存されます。運営者のサーバーにあなたの記録が保存されることはありません。",
-          "AI機能を使うときだけ、文章が外部に送られます",
-          "AIに同意しなくても、記録の作成・保存、申立書の下書き、書類の閲覧などAIを使わない機能は利用できます。",
+          "「AIに、文章につないでもらう」を押したときだけ、対象の文章が運営者の中継サーバーを経由してAIサービス(米国の OpenAI OpCo, LLC が提供する OpenAI API)へ送信されます。それ以外で入力内容が外部に送られるのは、第10条のPDFを作るときだけです。",
+          "AIに同意しなくても、申立書を最後まで書いて、PDFを作り、印刷できます。",
         ]}
       >
-      <p>
-        本ポリシーは、iPhoneアプリ「{SITE_NAME}」(以下「本アプリ」)における
-        情報の取扱いを説明するものです。
-      </p>
+      <p>{APP_PRIVACY_INTRO}</p>
 
       {APP_PRIVACY_SECTIONS.map((section) => (
         <Fragment key={section.title}>

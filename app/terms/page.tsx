@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
 import { adSourceList, HAS_ACTIVE_ADS } from "@/lib/ads";
-import { CONTACT_EMAIL, SITE_LEGAL_UPDATED, SITE_NAME } from "@/lib/constants";
+import { CONTACT_EMAIL, SITE_POLICY_UPDATED, SITE_NAME } from "@/lib/constants";
+import { NENKIN_APP } from "@/lib/nenkin-app";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 const DESCRIPTION =
@@ -27,17 +28,17 @@ export default function TermsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      {/* サイト名とアプリ名が同じなので、どちらの版かは前後の語で見分けてもらう。
+      {/* サイトの規約とアプリの規約があるので、どちらの版かは前後の語で見分けてもらう。
           「ウェブサイト」「iPhoneアプリ」を必ず添えること。 */}
 
       <DocPage
         title="利用規約"
         crumb="利用規約"
         tab="/terms"
-        meta={[<>最終更新日: {SITE_LEGAL_UPDATED}</>]}
+        meta={[<>最終更新日: {SITE_POLICY_UPDATED}</>]}
         guide={(
           <>
-            iPhoneアプリ「{SITE_NAME}」の利用規約は
+            iPhoneアプリ「{NENKIN_APP.name}」の利用規約は
             <Link href="/app/terms">iPhoneアプリ版の利用規約</Link>をご覧ください。
             このページは、ウェブサイト「{SITE_NAME}」(shougainenkin-note.net)の利用に関する規約です。
           </>

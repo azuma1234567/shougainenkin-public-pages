@@ -3,7 +3,6 @@ import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
 import { CORRECTIONS } from "@/data/corrections";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/constants";
-import { QUALITY_METRICS } from "@/lib/quality";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 /* 原稿: docs/about-quality-support-2026-09-07-instructions.md §2。訂正の記録は data/corrections.ts から描く。 */
@@ -105,9 +104,9 @@ export default function QualityPage() {
         </table>
       </div>
 
-      <h2>iPhoneアプリの知識について</h2>
+      <h2>iPhoneアプリのAIについて</h2>
       <p>
-        アプリの相談機能は、サイトと同じ出典の決まりで作った制度情報 {QUALITY_METRICS.knowledgeUnits} 項目と、確認済みの出典 {QUALITY_METRICS.verifiedSources} 件をもとに答えます。確認できないことは「確認できません」と答え、受給の可否や等級は断定せず、年金事務所などをご案内します。答えには出典を表示します。
+        アプリのAIは、質問で選んだ答えを、申立書の文章につなぐためだけに使います。制度についての質問には答えません。受給の可否や等級も判断しません。AIが作った文章は、事実と合っているかを自分で確かめてから使ってください。
       </p>
 
       <h2>誤りのご連絡</h2>

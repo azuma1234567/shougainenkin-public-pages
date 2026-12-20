@@ -3,7 +3,8 @@ import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
 import { AnalyticsOptOutButton } from "@/components/Analytics";
 import { ADSENSE_ENABLED, AFFILIATE_ASPS, SHOW_LISTINGS } from "@/lib/ads";
-import { CONTACT_EMAIL, SITE_LEGAL_UPDATED, SITE_NAME } from "@/lib/constants";
+import { CONTACT_EMAIL, SITE_POLICY_UPDATED, SITE_NAME } from "@/lib/constants";
+import { NENKIN_APP } from "@/lib/nenkin-app";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 const DESCRIPTION =
@@ -28,17 +29,17 @@ export default function PrivacyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      {/* サイト名とアプリ名が同じなので、どちらの版かは前後の語で見分けてもらう。
+      {/* サイトの規約とアプリの規約があるので、どちらの版かは前後の語で見分けてもらう。
           「ウェブサイト」「iPhoneアプリ」を必ず添えること。 */}
 
       <DocPage
         title="プライバシーポリシー"
         crumb="プライバシーポリシー"
         tab="/privacy"
-        meta={[<>最終更新日: {SITE_LEGAL_UPDATED}</>]}
+        meta={[<>最終更新日: {SITE_POLICY_UPDATED}</>]}
         guide={(
           <>
-            iPhoneアプリ「{SITE_NAME}」の記録・AI機能に関するプライバシーポリシーは、
+            iPhoneアプリ「{NENKIN_APP.name}」の記録・AI機能に関するプライバシーポリシーは、
             <Link href="/app/privacy">iPhoneアプリ版のプライバシーポリシー</Link>
             をご覧ください。このページは、ウェブサイト「{SITE_NAME}」
             (shougainenkin-note.net)の閲覧・お問い合わせ・広告に関する取扱いを説明するものです。
@@ -61,7 +62,7 @@ export default function PrivacyPage() {
       <h2>2. このポリシーの範囲</h2>
       <p>
         本ポリシーは、本サイトの閲覧、お問い合わせ、広告掲載の申込みに関する情報の取扱いに適用されます。
-        iPhoneアプリ「{SITE_NAME}」で入力する記録やAI機能の取扱いは、別に定める
+        iPhoneアプリ「{NENKIN_APP.name}」で入力する記録やAI機能の取扱いは、別に定める
         <Link href="/app/privacy">iPhoneアプリ版のプライバシーポリシー</Link>に従います。
         本サイトからリンクする外部サイト(日本年金機構、社会保険労務士事務所、広告主のサイトなど)での情報の取扱いは、
         各サイトのポリシーに従います。

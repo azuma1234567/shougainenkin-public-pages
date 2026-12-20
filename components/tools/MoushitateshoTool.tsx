@@ -557,7 +557,7 @@ function FromHere() {
         <div className="kz-stack">
           <RowLink i={1} now href="/dougu/madoguchi" title="どこに出せばいい？" note="管轄の年金事務所と、予約のしかた" />
           <RowLink i={2} now href="/dougu/shorui" title="何をそろえればいい？" note="自分の場合に要る書類だけを一覧に" />
-          <RowLink i={3} now href="/app" title="同じ機能をアプリで続ける" />
+          <RowLink i={3} now href="/app" title="スマホでは、アプリで書けます" />
         </div>
       </div>
     </section>

@@ -140,7 +140,7 @@ export default function Page() {
         <h2 className={`kz-h2-plain ${rise().className}`}>次にすること</h2>
         <div className="kz-stack">
           <RowLink i={1} href="/shinsei" title="申請の流れへ戻る" />
-          <RowLink i={2} href="/app" title="同じ機能をアプリで続ける" />
+          <RowLink i={2} href="/app" title="スマホでは、アプリで書けます" />
         </div>
         <OtherTools current="moushitatesho" />
         <AppCta ct="スマホで、質問に答えながら申立書を書く" />
