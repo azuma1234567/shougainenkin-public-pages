@@ -52,10 +52,11 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
    画面の「最終確認日」と構造化データの dateModified は、中身を確かめた日なので、ここでは変えない。
    森田療法の 11 本は、2026-12-18 に文も直している(その日も、この日付に含まれる)。 */
 export const ARTICLE_LAYOUT_DATE = "2026-12-19";
-/* 2026-12-20 に、文だけを直した記事。
-   - 運営者についての文: コラム1本(shinsa-shikumi-nintei-i)と、森田療法の全部
-   - 前の版のアプリの案内を外した・直した文(アプリ 1.0.8 に合わせた): 下のコラム(幹の2ページは data/hubs/*.json の dateModified を直した) */
+/* 2026-12-20 に、運営者についての文だけを直した記事(森田療法の全部)。 */
 const WORDING_DATE = "2026-12-20";
+/* 前の版のアプリの案内を外した・直したコラム(アプリ 1.0.8 に合わせた)。**公開する日に、この日付を直す。**
+   幹の2ページは data/hubs/*.json の dateModified を直す。 */
+const APP_TEXT_DATE = "2026-12-20";
 const APP_TEXT_COLUMNS = new Set([
   "fushikyuu-shinsa-seikyu", "gaku-kaitei-seikyuu", "hatachi-mae", "hatarakinagara", "hattatsu-shougai",
   "hikazei-shuunyuu", "hitorigurashi-furi", "hitsuyou-shorui-seishin", "jibun-de-shinsei", "jukyuugo-tetsuduki",
@@ -68,9 +69,9 @@ const APP_TEXT_COLUMNS = new Set([
   "shougaisha-koyou-nenkin", "sokyuu-seikyuu", "taishou-shoubyou-kyoukai", "techou-to-nenkin", "teishutsusaki-yuusou",
   "tekio-shogai-shogai-nenkin", "tokyu-hantei-guideline",
 ].map((slug) => `/columns/${slug}`));
-const wordingFixed = (path: string) => APP_TEXT_COLUMNS.has(path) || path === "/morita" || path.startsWith("/morita/");
+const wordingDate = (path: string) => APP_TEXT_COLUMNS.has(path) ? APP_TEXT_DATE : path === "/morita" || path.startsWith("/morita/") ? WORDING_DATE : "";
 export const articleSitemapDate = (dateModified: string, path = ""): string =>
-  [dateModified, ARTICLE_LAYOUT_DATE, wordingFixed(path) ? WORDING_DATE : ""].sort().at(-1)!;
+  [dateModified, ARTICLE_LAYOUT_DATE, wordingDate(path)].sort().at(-1)!;
 
 /* この表が対応する page.tsx の場所。公開前チェックが git の日付と突き合わせるのに使う。
    3つのチェック(/check/stress など)は、1つの app/check/[kind]/page.tsx が出している。 */
