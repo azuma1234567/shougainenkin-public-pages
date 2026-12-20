@@ -78,7 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const columnPages: MetadataRoute.Sitemap = COLUMNS_BY_DATE.map((column) => ({
     url: `${SITE_URL}/columns/${column.slug}`,
-    lastModified: new Date(articleSitemapDate(column.dateModified)),
+    lastModified: new Date(articleSitemapDate(column.dateModified, `/columns/${column.slug}`)),
   }));
 
   const gokaiPages: MetadataRoute.Sitemap = GOKAI.map((card) => ({
@@ -100,6 +100,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
   /* 森田療法の区画(docs/claude-code-morita-2026-10-06-instructions.md §7)。ハブも記事も lib/morita.ts の dateModified。 */
-  const moritaPages: MetadataRoute.Sitemap = MORITA_ARTICLES.map((a) => ({ url: `${SITE_URL}${moritaPath(a)}`, lastModified: new Date(articleSitemapDate(a.dateModified)) }));
+  const moritaPages: MetadataRoute.Sitemap = MORITA_ARTICLES.map((a) => ({ url: `${SITE_URL}${moritaPath(a)}`, lastModified: new Date(articleSitemapDate(a.dateModified, moritaPath(a))) }));
   return [...staticPages, ...hubPages, ...gokaiPages, ...columnPages, ...moritaPages, ...sharoushiPages];
 }

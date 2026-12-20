@@ -26,7 +26,7 @@ type IndexSpec = {
   groups?: { label: string; paths: string[] }[];
   /** 群ごとの1行メモ(群ラベル → 文)。もとは body にあった統計段落 */
   groupNotes?: Record<string, string>;
-  /** hero の後・カード一覧の前に出す本文(段落の配列)。[ラベル](/path) はリンクになる */
+  /** もとは「このページの使い方」として一覧の下に出していた文(段落の配列)。2026-12-20 から画面には出さない。文だけ残してある */
   body?: string[];
   /** リードの直下に置く道具。文言は data/dougu.ts のものをそのまま使う */
   tools?: ToolId[];
@@ -368,12 +368,6 @@ export function renderHubIndex(kind: Kind) {
           </div>
           {spec.hint ? (Array.isArray(spec.hint) ? spec.hint : [spec.hint]).map((text, index) => <p className="kz-note ls-hint" key={index}>{inlineLinks(text)}</p>) : null}
           {spec.listFirst ? null : list}
-          {spec.body ? (
-            <div className="ls-how">
-              <h2>このページの使い方</h2>
-              {spec.body.map((paragraph, index) => <p key={index}>{inlineLinks(paragraph)}</p>)}
-            </div>
-          ) : null}
           {spec.nextSteps ? (
             <div className="ls-how">
               <h2>次の一歩</h2>

@@ -6,7 +6,7 @@ import { Chevron, rise, RowLink, Tick } from "@/components/kz/Parts";
 import { YouTubeRow } from "@/components/YouTubeLite";
 import { ABOUT_VIDEOS, VIDEO_NOTE } from "@/data/videos";
 import { adSourceList, HAS_ACTIVE_ADS } from "@/lib/ads";
-import { APP_STORE_URL, CONTACT_EMAIL, SITE_LEGAL_UPDATED } from "@/lib/constants";
+import { APP_STORE_URL, CONTACT_EMAIL } from "@/lib/constants";
 import { NENKIN_PATH } from "@/lib/entrance";
 import { authorPersonJsonLd, breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
 import "./about.css";
@@ -14,6 +14,9 @@ import "./about.css";
 /* 運営者情報。2026-12-18 サイト刷新 段階4: design/site-2026-12/About.html のとおり(下書きの言葉は変えない)。
    「くわしく」の3つの中の文は、刷新の前のこのページの文のまま。約束の中身も変えていない。
    運営者が「今、こころの病気である」と読める文は書かない(過去の経験として書くのはよい)。 */
+
+/* ページの上に出す更新日。規約やポリシーの日付(SITE_LEGAL_UPDATED)とは別に動かす */
+const UPDATED = "2026年12月20日";
 
 const DESCRIPTION =
   "「こころチェック」と「障害年金申請サポート」の運営者情報です。サイトでできること、作っている理由、運営者、約束、広告についての約束、情報の位置づけ、お問い合わせ先をご案内します。";
@@ -62,7 +65,7 @@ export default function AboutPage() {
 
       <section className="kz-box kz-entry">
         <h1 {...rise(0, true)}>運営者情報</h1>
-        <p className="ab-date">最終更新日：{SITE_LEGAL_UPDATED}</p>
+        <p className="ab-date">最終更新日：{UPDATED}</p>
         <h2 className={`kz-h2-plain kz-choose ${rise(1, true).className}`} style={rise(1).style}>このサイトでできること</h2>
         <div className="kz-stack">
           <RowLink href="/" title="こころチェック" note="ストレス・うつ・不安のセルフチェックと、相談・受診の案内" i={2} now />

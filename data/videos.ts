@@ -1,7 +1,7 @@
 /* サイトに埋め込む、運営者の動画(YouTube)。どのページにどの動画を出すかも、ここで決める。
    動画を入れかえる・場所を変えるときは、ここだけ直す。
    - id    : YouTube の動画の番号(https://youtu.be/ のうしろ)
-   - title : 動画の下に出す題名(YouTube の題名と同じにしておく)
+   - title : YouTube の題名と同じにしておく控え。サイトの上には、下の VIDEO_CARDS と ABOUT_VIDEOS で、【】の所を除いた題名を必ず付けて出す(2026-12-20)
    - thumb : 再生を押す前に出す絵。サイトの中に置く(public/img/videos/。横 960px の webp と、スマホ用に横 720px の「-720.webp」、
              /about の小さな行用に横 336px の「-336.webp」の3枚組)。
              YouTube の絵の住所(i.ytimg.com)は使わない。再生を押すまで、YouTube と通信しないため。
@@ -25,7 +25,7 @@ export type VideoCard = Video & { label: string; text: string };
 const CHECK_VIDEO: VideoCard = {
   ...VIDEOS["oz-lND4fLCo"],
   title: "実は私は○○だったんです。",
-  label: "測る前に・当事者の話",
+  label: "測る前に・運営者の話",
   text: "性格が変わったと思っていたら、○○でした。気づいたきっかけをお話いたします。",
 };
 export const VIDEO_CARDS = {
@@ -36,14 +36,14 @@ export const VIDEO_CARDS = {
   soudan: {
     ...VIDEOS["QgR1x-ZYFOA"],
     title: "人の目が気になって足を運ぶのが重かった精神科病院",
-    label: "受診を迷うときに・当事者の話",
+    label: "受診を迷うときに・運営者の話",
     text: "放っておくと、どうなっていくのか。運営者が、受診するまでの話をしております。",
   },
   /* 3つのチェックの結果(目安をこえたときだけ。印刷には出さない) */
   result: {
     ...VIDEOS.lubJSGs24m0,
     title: "自分でも思いがけないところで（親に）伝わってしまった話",
-    label: "結果を見たあとに・当事者の話",
+    label: "結果を見たあとに・運営者の話",
     text: "心療内科に行くのが重かった運営者が、足を運ぶきっかけになった話です。",
   },
   /* アプリの紹介(/kizuki)の「作った人から」の下。札は design/site-2026-12/App.html の下書きのまま */
@@ -56,7 +56,8 @@ export const VIDEO_CARDS = {
   /* 障害年金の入口(/shougainenkin) */
   nenkin: {
     ...VIDEOS.FY1ZFfIi1Ww,
-    label: "申請を考えるときに・当事者の話",
+    title: "実際に受給しとんでもないことが発覚しました。",
+    label: "申請を考えるときに・運営者の話",
     text: "実際に受給して分かったことを、運営者が話しています。",
   },
 } satisfies Record<string, VideoCard>;
@@ -68,5 +69,5 @@ export const ABOUT_VIDEOS: VideoRow[] = [
   { ...VIDEOS["oz-lND4fLCo"], title: "実は私は○○だったんです。", label: "気づいたきっかけ" },
   { ...VIDEOS["QgR1x-ZYFOA"], title: "人の目が気になって足を運ぶのが重かった精神科病院", label: "受診するまで" },
   { ...VIDEOS.lubJSGs24m0, title: "自分でも思いがけないところで（親に）伝わってしまった話", label: "まわりに伝わったとき" },
-  { ...VIDEOS.FY1ZFfIi1Ww, label: "障害年金を受給して" },
+  { ...VIDEOS.FY1ZFfIi1Ww, title: "実際に受給しとんでもないことが発覚しました。", label: "障害年金を受給して" },
 ];

@@ -21,7 +21,7 @@ import type { CheckKind } from "@/lib/check";
 export const CHECK_PUBLISHED = true;
 
 /* ページのいちばん下に出る「更新日」。文を直した日に書きかえます。 */
-export const CHECK_UPDATED = "2026-12-18";
+export const CHECK_UPDATED = "2026-12-20";
 
 /* ---------- 入口のページ(/check) ----------
    2026-12-18 サイト刷新。言葉は design/site-2026-12/Check.html のまま。題名と説明文(検索結果に出るもの)は前のまま。 */
