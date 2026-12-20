@@ -13,7 +13,7 @@ import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
 /* docs/dougu-2hon-2026-09-06-instructions.md §A-4 の文言をそのまま使う。 */
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 const TITLE = "工賃・賃金と障害年金の計算 — 働いたら、年金は減るか";
 const DESCRIPTION =
   "所得で年金が止まる仕組みがあるのは、初診日が20歳前にある障害基礎年金だけです。20歳前の人は、前年の所得を令和8年度の線に当てると、全額・2分の1停止・全額停止のどれになるかが分かります。健康保険の扶養の線(年収180万円未満)にも当てます。入力は送信されません。";
@@ -21,7 +21,7 @@ const DESCRIPTION =
 const isPublished = isPublishedInternalPath("/dougu/kougin");
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/dougu/kougin", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/kougin" }),
+  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/dougu/kougin" }),
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 
@@ -68,7 +68,7 @@ const NEXT = [
   { title: "B型・A型作業所と障害年金", note: "工賃・賃金は年金にどう関わるか", href: "/jukyuugo/sagyousho" },
   ...TOOL_CROSS_LINKS.kougin.map((id) => ({ title: TOOLS[id].name, note: TOOLS[id].what, href: TOOLS[id].path })),
 ] as const;
-const BACK = [{ href: "/jukyuugo", title: "受給が始まってからへ戻る" }, { href: "/app", title: "同じ機能をアプリで続ける" }] as const;
+const BACK = [{ href: "/jukyuugo", title: "受給が始まってからへ戻る" }] as const;
 
 /* 画面は design/site-2026-12/Tool.html(2026-12-19 段階E-2)。並びは前の版のまま(紙の並びが、この順番で決まっているため) */
 export default function Page() {

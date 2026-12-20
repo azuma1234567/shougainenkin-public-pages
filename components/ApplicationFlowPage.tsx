@@ -10,6 +10,7 @@ import {
   WORRY_SHORTCUTS,
 } from "@/lib/columns";
 import { APP_STORE_URL, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { NENKIN_APP } from "@/lib/nenkin-app";
 import { pageMetadata } from "@/lib/seo";
 
 const PAGE_TITLE =
@@ -106,8 +107,6 @@ const STEPS: Step[] = [
       },
     ],
     columnsAnchor: "columns-cat-shoshinbi",
-    appNote:
-      "無料の申請ガイドアプリでは、いくつかの質問に答えると、いま自分がどの段階にいて、最初に何をすればいいかが分かります。",
     next: "ステップ2: 保険料納付要件を確認する",
   },
   {
@@ -279,8 +278,6 @@ const STEPS: Step[] = [
       },
     ],
     columnsAnchor: "columns-cat-shindansho",
-    appNote:
-      "診察で話せなくても紙なら伝わります。アプリには、ふだんの生活の記録から主治医に渡すメモを作る機能があります。",
     next: "ステップ6: 病歴・就労状況等申立書を作成する",
   },
   {
@@ -335,7 +332,7 @@ const STEPS: Step[] = [
       },
     ],
     columnsAnchor: "columns-cat-moushitatesho",
-    appNote: "アプリでは、記録した生活の様子を申立書の下書きに整理できます。",
+    appNote: "申立書は、アプリで質問に答えながら書けます。",
     next: "ステップ7: 年金事務所へ提出する",
   },
   {
@@ -414,8 +411,6 @@ const STEPS: Step[] = [
       },
     ],
     columnsAnchor: "columns-cat-shinsa",
-    appNote:
-      "結果を待つあいだにできることも、アプリのガイドが段階ごとに案内します。",
     next: "",
   },
 ];
@@ -480,12 +475,9 @@ export const CONSIDER_PRO = [
 // アプリの現行仕様に沿ったメリットの短い紹介。
 // AI上限は src/lib(アプリ本体)の定数が正。数値を変えるときは規約・サポートと同時に直すこと。
 export const APP_POINTS = [
-  "初めての障害年金申請を、ひとつずつガイド",
-  "いまの段階と、次にすることが分かる",
-  "申請ガイドと日々の記録は無料。日々の記録は件数無制限",
-  "診察メモは、主治医が約30秒で読めるまとめに",
-  "診察メモ・申立書PDF・AI文章整理・食い違いチェック・バックアップも無料",
-  "すべて無料。AI機能は月400回まで",
+  "すべての機能が無料。アカウント登録は不要",
+  "質問に答えると、申立書の文章ができる（AIは、ひと月に合計100回まで）",
+  "年金事務所の様式のまま、A3・A4で印刷できる",
 ];
 
 // 構造化データ(FAQPage)と画面表示の両方で使う。数値は本文と必ずそろえること。
@@ -570,9 +562,9 @@ const homeJsonLd = {
     {
       "@type": "SoftwareApplication",
       "@id": `${SITE_URL}/#application`,
-      name: SITE_NAME,
+      name: NENKIN_APP.name,
       description:
-        "障害年金の申請の現在地と次にすることを確認し、日々の記録・診察メモ・申立書の準備を進めるためのiOSアプリ。",
+        "病歴・就労状況等申立書を、質問に答えながら書き上げて印刷するためのiOSアプリ。",
       operatingSystem: "iOS 15.1以降",
       applicationCategory: "LifestyleApplication",
       inLanguage: "ja-JP",
@@ -581,7 +573,7 @@ const homeJsonLd = {
       sameAs: APP_STORE_URL,
       offers: [{
         "@type": "Offer",
-        name: "すべての機能が無料(AI機能は月400回まで)",
+        name: "すべての機能が無料(AIは、ひと月に合計100回まで)",
         price: "0",
         priceCurrency: "JPY",
       }],
@@ -960,7 +952,7 @@ export default function HomePage() {
             {step.appNote && (
               <div className="guide-inline-cta">
                 <p className="guide-inline-cta-title">
-                  アプリで準備を進められます
+                  申立書を、アプリで最後まで
                 </p>
                 <p>{step.appNote}</p>
                 <p>
@@ -969,7 +961,7 @@ export default function HomePage() {
                     target="_blank"
                     rel="noopener noreferrer external"
                   >
-                    無料の申請ガイドをアプリで使う(App Store)
+                    スマホで、質問に答えながら申立書を書く(App Store)
                   </a>
                 </p>
               </div>
@@ -1099,13 +1091,10 @@ export default function HomePage() {
       <section className="guide-app" aria-labelledby="guide-app-heading">
         <p className="guide-section-tag">申請準備の道具</p>
         <h2 id="guide-app-heading" className="guide-heading">
-          申請の現在地と、次の一歩を、いつでも手元に
+          申立書を、アプリで最後まで
         </h2>
         <p>
-          「障害年金申請サポート」は、申請を代行するアプリではありません。
-          いまの段階と次にすることを確かめながら、日々の記録・診察メモ・
-          申立書の準備を、自分のペースで進めるための道具です。ログイン不要で、
-          記録は端末の中に残ります。
+          「障害年金の申立書作成」は、申請を代行するアプリではありません。病歴・就労状況等申立書を、自分で書き上げるための道具です。
         </p>
         <ul className="guide-app-points">
           {APP_POINTS.map((point) => (
@@ -1114,7 +1103,7 @@ export default function HomePage() {
         </ul>
         <AppStoreBadge href={APP_STORE_URL} />
         <p className="guide-app-note small-note">
-          iOS対応・ログイン不要。申請ガイドと日々の記録は無料で使えます。
+          iOS対応・登録不要。すべての機能が無料です。
         </p>
       </section>
 

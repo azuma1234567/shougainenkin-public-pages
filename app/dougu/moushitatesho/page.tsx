@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 const PATH = "/dougu/moushitatesho";
 const isPublished = isPublishedInternalPath(PATH);
 
@@ -143,7 +143,7 @@ export default function Page() {
           <RowLink i={2} href="/app" title="同じ機能をアプリで続ける" />
         </div>
         <OtherTools current="moushitatesho" />
-        <AppCta ct="日々の記録から、この申立書の下書きを作る" />
+        <AppCta ct="スマホで、質問に答えながら申立書を書く" />
         <PageDate updated={UPDATED} />
       </div>
     </section>

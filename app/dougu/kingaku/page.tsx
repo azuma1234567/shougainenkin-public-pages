@@ -14,7 +14,7 @@ import { stats } from "@/lib/stats";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 const TITLE = `障害年金の金額 — ${FISCAL_YEAR}の額で計算`;
 
 const DESCRIPTION =
@@ -23,7 +23,7 @@ const DESCRIPTION =
 const isPublished = isPublishedInternalPath("/dougu/kingaku");
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/dougu/kingaku", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/kingaku" }),
+  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/dougu/kingaku" }),
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 
@@ -75,7 +75,7 @@ const NEXT = [
   { href: "/shinsei", title: "申請の流れ", note: "初診日の確認から結果が届くまで、8つのステップで見ます" },
   { href: "/okane/ikura", title: "いくら・いつ振り込まれるか", note: "金額の決まり方と振込の時期を、まとめて読む" },
 ];
-const BACK = [{ href: "/okane", title: "お金の話へ戻る" }, { href: "/app", title: "同じ機能をアプリで続ける" }];
+const BACK = [{ href: "/okane", title: "お金の話へ戻る" }];
 
 /* 画面は design/site-2026-12/Tool.html(2026-12-19 段階E-2) */
 export default function Page() {

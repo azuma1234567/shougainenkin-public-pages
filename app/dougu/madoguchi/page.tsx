@@ -12,7 +12,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 const TITLE = "年金事務所を探す — 管轄と予約のしかた";
 /* <title> は検索される言葉(どこでもいい・管轄・予約)で。h1 は TITLE のまま */
 const META_TITLE = "障害年金の年金事務所はどこでもいい？｜管轄の調べ方と予約の電話";
@@ -23,7 +23,7 @@ const DESCRIPTION =
 const isPublished = isPublishedInternalPath("/dougu/madoguchi");
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: META_TITLE, description: DESCRIPTION, path: "/dougu/madoguchi", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/madoguchi" }),
+  ...pageMetadata({ title: META_TITLE, description: DESCRIPTION, path: "/dougu/madoguchi" }),
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 
@@ -61,7 +61,6 @@ const NEXT = [
   { href: "/dougu/shorui", title: "何をそろえればいい？", note: "自分の場合に要る書類だけを、持ち物と一緒に1枚にします" },
   { href: "/dougu/moushitatesho", title: "申立書を、自分で書きたい", note: "いちばん重い書類を、フォームに沿って書きます" },
   { href: "/shinsei", title: "申請の流れへ戻る" },
-  { href: "/app", title: "同じ機能をアプリで続ける" },
 ];
 
 /* 画面は design/site-2026-12/Shorui.html(2026-12-19 段階E-2) */

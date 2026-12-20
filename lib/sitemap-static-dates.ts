@@ -9,16 +9,16 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/shougainenkin": "2026-12-20",
   "/soudan": "2026-12-20",
   "/hajimete": "2026-12-19",
-  "/shinsei": "2026-12-19",
+  "/shinsei": "2026-12-20",
   "/jitsurei": "2026-12-19",
   "/columns": "2026-12-20",
   "/about": "2026-12-20",
-  "/support": "2026-12-19",
+  "/support": "2026-12-20",
   "/privacy": "2026-12-19",
   "/terms": "2026-12-19",
   "/ads": "2026-12-19",
   "/ads/sharoushi": "2026-12-19",
-  "/app": "2026-12-19",
+  "/app": "2026-12-20",
   "/app/privacy": "2026-12-19",
   "/app/terms": "2026-12-19",
   "/kizuki": "2026-12-18",
@@ -35,14 +35,14 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/joukyou": "2026-12-20",
   "/okane": "2026-12-20",
   "/erabu": "2026-12-20",
-  "/jukyuugo": "2026-12-19",
-  "/dougu/mitate": "2026-12-19",
-  "/dougu/kingaku": "2026-12-19",
-  "/dougu/shorui": "2026-12-19",
-  "/dougu/madoguchi": "2026-12-19",
-  "/dougu/moushitatesho": "2026-12-19",
-  "/dougu/kougin": "2026-12-19",
-  "/dougu/koushin": "2026-12-19",
+  "/jukyuugo": "2026-12-20",
+  "/dougu/mitate": "2026-12-20",
+  "/dougu/kingaku": "2026-12-20",
+  "/dougu/shorui": "2026-12-20",
+  "/dougu/madoguchi": "2026-12-20",
+  "/dougu/moushitatesho": "2026-12-20",
+  "/dougu/kougin": "2026-12-20",
+  "/dougu/koushin": "2026-12-20",
   /* 森田療法のハブ。sitemap では lib/morita.ts の dateModified と下の ARTICLE_LAYOUT_DATE を使うが、dateFor の表引きが落ちないように置く */
   "/morita": "2026-12-20",
 };
@@ -52,9 +52,23 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
    画面の「最終確認日」と構造化データの dateModified は、中身を確かめた日なので、ここでは変えない。
    森田療法の 11 本は、2026-12-18 に文も直している(その日も、この日付に含まれる)。 */
 export const ARTICLE_LAYOUT_DATE = "2026-12-19";
-/* 2026-12-20 に、運営者についての文だけを直した記事(コラム1本と、森田療法の全部)。 */
+/* 2026-12-20 に、文だけを直した記事。
+   - 運営者についての文: コラム1本(shinsa-shikumi-nintei-i)と、森田療法の全部
+   - 前の版のアプリの案内を外した・直した文(アプリ 1.0.8 に合わせた): 下のコラム(幹の2ページは data/hubs/*.json の dateModified を直した) */
 const WORDING_DATE = "2026-12-20";
-const wordingFixed = (path: string) => path === "/columns/shinsa-shikumi-nintei-i" || path === "/morita" || path.startsWith("/morita/");
+const APP_TEXT_COLUMNS = new Set([
+  "fushikyuu-shinsa-seikyu", "gaku-kaitei-seikyuu", "hatachi-mae", "hatarakinagara", "hattatsu-shougai",
+  "hikazei-shuunyuu", "hitorigurashi-furi", "hitsuyou-shorui-seishin", "jibun-de-shinsei", "jukyuugo-tetsuduki",
+  "jushinjokyo-shomeisho", "kazoku-enjo-kakikata", "koushin-kakuninhodo", "moushitatesho-a4-insatsu",
+  "moushitatesho-kakikata", "moushitatesho-kikan-kugiri", "moushitatesho-mijushin-kikan", "nenkin-jimusho-soudan",
+  "nichijo-seikatsu-7koumoku", "ninteibi-jigojusho", "nofu-yoken", "shakaiteki-chiyu", "shikyuu-teishi-fukkatsu",
+  "shindansho-irai-timing", "shindansho-ishi-ni-tsutaeru", "shindansho-jittai-chigau", "shindansho-kaitekurenai",
+  "shindansho-kakunin", "shindansho-tanomikata", "shinsa-shikumi-nintei-i", "shinsatsu-mae-memo", "shinsei-kikan",
+  "shinsei-shindoi", "shoshinbi-haiin", "shoshinbi-karute-nashi", "shoshinbi-wakaranai", "shoubyou-teatekin",
+  "shougaisha-koyou-nenkin", "sokyuu-seikyuu", "taishou-shoubyou-kyoukai", "techou-to-nenkin", "teishutsusaki-yuusou",
+  "tekio-shogai-shogai-nenkin", "tokyu-hantei-guideline",
+].map((slug) => `/columns/${slug}`));
+const wordingFixed = (path: string) => APP_TEXT_COLUMNS.has(path) || path === "/morita" || path.startsWith("/morita/");
 export const articleSitemapDate = (dateModified: string, path = ""): string =>
   [dateModified, ARTICLE_LAYOUT_DATE, wordingFixed(path) ? WORDING_DATE : ""].sort().at(-1)!;
 

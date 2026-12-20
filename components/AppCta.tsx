@@ -6,11 +6,9 @@ import AppStoreBadge from "@/components/AppStoreBadge";
 export default function AppCta({ ct }: { ct: string }) {
   return (
     <aside className="app-cta">
-      <p className="app-cta-title">申請準備を、アプリでひとつずつ</p>
+      <p className="app-cta-title">申立書を、アプリで最後まで</p>
       <p>
-        この記事の内容を、質問に答えるだけで進められるアプリを作りました。
-        日々の記録が診察で医師に渡せる資料になり、申立書の下書きになります。
-        ログイン不要・記録は端末の中に。すべての機能を無料で使えます。
+        質問に答えていくと、病歴・就労状況等申立書ができあがります。年金事務所の様式のまま印刷できます。
       </p>
       <p>
         <AppStoreBadge href={appStoreLink(ct)} />

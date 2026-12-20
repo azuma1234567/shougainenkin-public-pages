@@ -13,7 +13,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 /* 書類データの照合日(data/shorui.ts §6。日本年金機構の公式ページから転記した日) */
 const CHECKED_ON = "2026-09-03";
 
@@ -23,7 +23,7 @@ const DESCRIPTION =
 const isPublished = isPublishedInternalPath("/dougu/shorui");
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: "障害年金の必要書類チェックリスト｜自分に要る書類だけを出して印刷", description: DESCRIPTION, path: "/dougu/shorui", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/shorui" }),
+  ...pageMetadata({ title: "障害年金の必要書類チェックリスト｜自分に要る書類だけを出して印刷", description: DESCRIPTION, path: "/dougu/shorui" }),
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 
@@ -84,7 +84,6 @@ const NEXT = [
   { href: "/dougu/madoguchi", title: "どこに出せばいい？", note: "お住まいの市区町村から、管轄の年金事務所を出します" },
   { href: "/dougu/moushitatesho", title: "申立書を、自分で書きたい", note: "いちばん重い書類を、フォームに沿って書きます" },
   { href: "/shinsei", title: "申請の流れへ戻る" },
-  { href: "/app", title: "同じ機能をアプリで続ける" },
 ];
 
 /* 画面は design/site-2026-12/Shorui.html(2026-12-19 段階E-2) */

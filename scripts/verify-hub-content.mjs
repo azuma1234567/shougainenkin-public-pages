@@ -11,6 +11,8 @@ const secondDrafts = {
   "nayami-koushin": "docs/jukyuugo-links-2026-09-08/nayami-koushin.md",
   "nayami-shikyuu-teishi": "docs/jukyuugo-links-2026-09-08/nayami-shikyuu-teishi.md",
   "joukyou-65sai-ijou": "docs/jukyuugo-links-2026-09-08/joukyou-65sai-ijou.md",
+  // 2026-12-20: アプリ 1.0.8(申立書だけのアプリ)に合わせて、アプリの説明の文だけを直した
+  "erabu-jibun-ka-irai": "docs/app-1.0.8-2026-12-20/erabu-jibun-ka-irai.md",
 };
 const expectedSource = (name) => {
   if (secondDrafts[name]) {

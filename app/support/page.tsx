@@ -25,7 +25,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // このページの内容を変えたら、手でこの日付を更新する。
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 
 const breadcrumb = breadcrumbJsonLd([
   { name: "トップ", path: "/" },
@@ -140,7 +140,7 @@ export default function SupportPage() {
           </Question>
           <Question q="Q. アプリの内容をそのまま提出すれば受給できますか">
             <p>
-              本アプリは申請準備を補助する記録・整理ツールで、受給を保証するものではありません。
+              本アプリは、申立書を自分で書き上げるための補助ツールで、受給を約束するものではありません。
               提出前に必ずご自身で内容を確認し、必要に応じて医師・年金事務所・社会保険労務士
               などの専門家にご相談ください。
             </p>

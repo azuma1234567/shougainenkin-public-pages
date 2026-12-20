@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { SITE_NAME } from "@/lib/constants";
+import { NENKIN_APP } from "@/lib/nenkin-app";
 
-export default function AppStoreBadge({ href, appName = SITE_NAME }: { href: string; appName?: string }) {
+export default function AppStoreBadge({ href, appName = NENKIN_APP.name }: { href: string; appName?: string }) {
   return (
     <a
       className="app-store-badge-link"

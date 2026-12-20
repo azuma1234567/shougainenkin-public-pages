@@ -16,6 +16,7 @@ import { MORITA_ARTICLES, moritaPath } from "@/lib/morita";
 import { HUB as CHECK_HUB, PAGES as CHECK_PAGES } from "@/data/check/texts";
 import { DRAFT as SOUDAN } from "@/data/soudan/texts";
 import { NENKIN_PATH } from "@/lib/entrance";
+import { NENKIN_APP } from "@/lib/nenkin-app";
 
 export const dynamic = "force-static";
 
@@ -34,7 +35,7 @@ const STATIC_TITLES: Record<string, string> = {
   "/privacy": "プライバシーポリシー",
   "/terms": "利用規約",
   "/ads": "広告掲載について",
-  "/app": "障害年金申請サポート｜AI相談・申請ガイドアプリ",
+  [NENKIN_APP.path]: NENKIN_APP.title,
   "/app/privacy": "アプリのプライバシーポリシー",
   "/app/terms": "アプリの利用規約",
   [KIZUKI_PATH]: `${KIZUKI_APP.name}｜無料のiPhoneアプリ`,
@@ -48,6 +49,7 @@ const STATIC_DESCRIPTIONS: Record<string, string> = {
   "/": "早く気づいて、早く相談する。それが、回復へのいちばんの近道です。",
   [NENKIN_PATH]: "通院していて、仕事や生活に支障が続いているときに使える制度です。申請する手順を紹介いたします。",
   "/soudan": SOUDAN.description,
+  [NENKIN_APP.path]: NENKIN_APP.description,
   "/check": CHECK_HUB.description,
   ...Object.fromEntries(Object.values(CHECK_PAGES).map((page) => [page.path, page.description])),
 };

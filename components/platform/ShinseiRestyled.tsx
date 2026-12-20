@@ -111,8 +111,8 @@ export default function ShinseiRestyled() {
           <EndBox title="申請の途中で、しんどくなったら" text="全部を一度にやる必要はありません。今日は1つ思い出すだけ、書類の名前を確認するだけでも構いません。体調がいちばん優先です。止まることは失敗ではありません。" href="/columns/shinsei-shindoi" go="疲れ果てない小分けの進め方" />
           <div className="ls-card ss-app kz-end">
             <span className="kz-tag">申請準備の味方</span>
-            <h2 className="kz-h2-plain" id="app-heading">申請の現在地と、次の一歩を、いつでも手元に</h2>
-            <p>「障害年金申請サポート」は、申請を代行するアプリではありません。日々の記録・診察メモ・申立書の準備を、自分のペースで進めるための味方です。</p>
+            <h2 className="kz-h2-plain" id="app-heading">申立書を、アプリで最後まで</h2>
+            <p>「障害年金の申立書作成」は、申請を代行するアプリではありません。病歴・就労状況等申立書を、自分で書き上げるための道具です。</p>
             <ul className="kz-checks">{APP_POINTS.map((item) => <li key={item}><Tick /><span>{item}</span></li>)}</ul>
             <AppStoreBadge href={APP_STORE_URL} />
           </div>

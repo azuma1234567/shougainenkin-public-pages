@@ -12,7 +12,7 @@ import { formatCount, formatPercent, stats, type StatCell } from "@/lib/stats";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
 /* docs/dougu-2hon-2026-09-06-instructions.md §B-4 の文言をそのまま使う。 */
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 const TITLE = "更新カウントダウン — 障害状態確認届の提出期限まで";
 const DESCRIPTION =
   "年金証書の「次回診断書提出年月」を入れると、用紙が届く時期、診断書の現症日として使える期間、提出期限が日付で出ます。準備の順番も日付つき。入力は送信されません。";
@@ -20,7 +20,7 @@ const DESCRIPTION =
 const isPublished = isPublishedInternalPath("/dougu/koushin");
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/dougu/koushin", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/koushin" }),
+  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/dougu/koushin" }),
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 
@@ -50,7 +50,7 @@ const NEXT = [
   { title: "働くと年金はどうなるか", note: "更新で見られるのは「どんな援助の中で、どう働けているか」。主治医に渡すメモの型", href: "/jukyuugo/hataraku" },
   ...TOOL_CROSS_LINKS.koushin.map((id) => ({ title: TOOLS[id].name, note: TOOLS[id].what, href: TOOLS[id].path })),
 ] as const;
-const BACK = [{ href: "/jukyuugo", title: "受給が始まってからへ戻る" }, { href: "/app", title: "同じ機能をアプリで続ける" }] as const;
+const BACK = [{ href: "/jukyuugo", title: "受給が始まってからへ戻る" }] as const;
 
 /* 画面は design/site-2026-12/Tool.html(2026-12-19 段階E-2)。並びは前の版のまま(紙の並びが、この順番で決まっているため) */
 export default function Page() {

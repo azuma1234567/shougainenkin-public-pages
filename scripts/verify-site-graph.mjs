@@ -9,7 +9,7 @@
  * 3  孤立 URL(被リンク0)が無い
  * 4  ヘッダー8項目とフッター4区分が指示書の表と一致・古い区分名が残っていない
  * 5  BreadcrumbList の item がすべて 200・表示と JSON-LD の経路が同じ
- * 6  apple-itunes-app が指定の7 URL にだけある
+ * 6  apple-itunes-app が指定の3 URL にだけある
  * 7  道具カードが指定の場所にある・同じページに同じ道具のカードが2枚出ていない
  * 8  ヘッダーの aria-current が正しく付く
  * 9  390px で横スクロールが無い
@@ -42,7 +42,7 @@ const HEADER = {
 /* 足は下書きの3つのリンクだけ */
 const FOOTER = ["/about", "/support", "/terms"];
 const OLD_LABELS = ["探す", "読む", "道具", "悩みから", "病気から", "状況から"];
-const APP_BANNER_URLS = ["/shougainenkin", "/app", "/dougu/mitate", "/dougu/kingaku", "/dougu/shorui", "/dougu/madoguchi", "/dougu/moushitatesho", "/dougu/kougin", "/dougu/koushin"];
+const APP_BANNER_URLS = ["/shougainenkin", "/app", "/dougu/moushitatesho"];
 /* 被リンクを数えるとき、入口として除く一覧ページ(検査2)。 */
 const LIST_PAGES = new Set(["/", "/shougainenkin", "/byoki", "/joukyou", "/nayami", "/okane", "/erabu", "/gokai", "/columns"]);
 
@@ -195,7 +195,7 @@ const isContent = (url) => /^\/(byoki|joukyou|nayami|okane|erabu)\/|^\/gokai\/|^
 
 /* ---------- 6. Smart App Banner ---------- */
 {
-  const { check, finish } = failures(6, "apple-itunes-app が指定の7 URL にだけある");
+  const { check, finish } = failures(6, "apple-itunes-app が指定の3 URL にだけある");
   const has = urls.filter((url) => pages.get(url).html.includes("apple-itunes-app"));
   check(JSON.stringify(has.sort()) === JSON.stringify([...APP_BANNER_URLS].sort()), `出ている URL: ${has.join(" ")}`);
   finish(`${has.length} / ${APP_BANNER_URLS.length}`);

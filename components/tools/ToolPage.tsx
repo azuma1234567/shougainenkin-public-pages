@@ -21,8 +21,8 @@ export function Faq({ items, after }: { items: readonly { q: string; a: string }
 }
 
 export type NextRow = { href: string; title: string; note?: string };
-/* 公開していないページへの行は出さない。/app と /jukyuugo は公開済みだが、公開判定の表には載っていない */
-const shown = (r: NextRow) => r.href === "/app" || r.href === "/jukyuugo" || isPublishedInternalPath(r.href);
+/* 公開していないページへの行は出さない。/jukyuugo は公開済みだが、公開判定の表には載っていない */
+const shown = (r: NextRow) => r.href === "/jukyuugo" || isPublishedInternalPath(r.href);
 export const NextRows = ({ rows, from = 1 }: { rows: readonly NextRow[]; from?: number }) => (
   <div className="kz-stack">{rows.filter(shown).map((r, i) => <RowLink key={r.title} i={i + from} href={r.href} title={r.title} note={r.note} />)}</div>
 );
@@ -35,7 +35,7 @@ export const PrintNext = ({ rows }: { rows: readonly NextRow[] }) => (
     {rows.filter(shown).map((r) => <p key={r.title}><b>{r.title}</b><br />{r.note}</p>)}
   </section>
 );
-export const PrintBack = ({ rows, updated }: { rows: readonly NextRow[]; updated?: string }) => <div className="dg-print-only">{rows.map((r) => <p key={r.title}>{r.title}{r.href === "/app" && " →"}</p>)}{updated ? <PageDate updated={updated} /> : null}</div>;
+export const PrintBack = ({ rows, updated }: { rows: readonly NextRow[]; updated?: string }) => <div className="dg-print-only">{rows.map((r) => <p key={r.title}>{r.title}</p>)}{updated ? <PageDate updated={updated} /> : null}</div>;
 
 /* いちばん下の帯:「次にすること」「ほかの無料のツール」 */
 export function ToolEnd({ current, rows, updated, className = "" }: { current: ToolId; rows: readonly NextRow[]; updated?: string; className?: string }) {

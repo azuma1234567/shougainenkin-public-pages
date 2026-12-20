@@ -12,7 +12,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 
 const DESCRIPTION =
   "精神の障害年金の審査で使われる、国の「等級判定ガイドライン」の目安表。日常生活の7項目と全体の程度を選ぶと、表のどこに当たるかが分かります。判定ではありません。入力は送信しません。";
@@ -20,7 +20,7 @@ const DESCRIPTION =
 const isPublished = isPublishedInternalPath("/dougu/mitate");
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: "障害年金の等級の目安をしらべる｜精神の等級判定ガイドラインの表", description: DESCRIPTION, path: "/dougu/mitate", showAppBanner: true, appBannerArgument: "https://shougainenkin-note.net/dougu/mitate" }),
+  ...pageMetadata({ title: "障害年金の等級の目安をしらべる｜精神の等級判定ガイドラインの表", description: DESCRIPTION, path: "/dougu/mitate" }),
   ...(!isPublished && { robots: { index: false, follow: false } }),
 };
 
@@ -40,7 +40,7 @@ const STAGES = [
   ["全体として、どれに近いか", "5つから1つ選びます"],
   ["国の目安表に当てはめる", "表のどこに当たるかが分かります"],
 ] as const;
-const BACK = [{ href: "/shinsei", title: "申請の流れへ戻る" }, { href: "/app", title: "同じ機能をアプリで続ける" }];
+const BACK = [{ href: "/shinsei", title: "申請の流れへ戻る" }];
 
 /* 静的な本文(検索エンジンと AI に読める分。はじめの画面だけに出す)。
    目安表は道具の結果と同じ data/mitate.ts から描く(強調なし)。 */
