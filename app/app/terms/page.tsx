@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
+import OldLegal from "@/components/doc/OldLegal";
 import { APP_LEGAL_DATES, APP_TERMS_INTRO, APP_TERMS_SECTIONS } from "@/lib/app-legal";
+import { OLD_TERMS_INTRO, OLD_TERMS_NOTE, OLD_TERMS_SECTIONS } from "@/lib/app-legal-2026-08-28";
 import { SITE_NAME } from "@/lib/constants";
 import { NENKIN_APP } from "@/lib/nenkin-app";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -51,6 +53,8 @@ export default function AppTermsPage() {
           "AIの出力には誤りが含まれることがあり、答えていないことや、答えに出てこない人が入ることもあります。",
         ]}
       >
+      <OldLegal name="利用規約" note={OLD_TERMS_NOTE} intro={OLD_TERMS_INTRO} sections={OLD_TERMS_SECTIONS} />
+
       <p>{APP_TERMS_INTRO}</p>
 
       {APP_TERMS_SECTIONS.map((section) => (

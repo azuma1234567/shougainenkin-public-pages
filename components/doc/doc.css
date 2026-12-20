@@ -57,6 +57,12 @@
 .kz-doc .doc-text .note-box::before { content: none; }
 /* 申込みフォームの中は、フォームの決まりのまま(app/globals.css の .ads-form) */
 .kz-doc .doc-text .ads-form :is(p, ul, li) { margin-top: 0; }
+/* アプリの規約とポリシーの、前の版への案内(全文は折りたたみ) */
+.doc-old { margin-bottom: 28px; padding: 16px 20px 0; border-radius: var(--radius); background: var(--paper-deep); font-size: 15px; }
+.kz-doc .doc-old > p { margin-top: 4px; }
+.kz-doc .doc-old > p:first-child { margin-top: 0; }
+.doc-old .kz-fold { margin-top: 12px; border-bottom: 0; }
+.kz-doc .doc-text .doc-old h3 { margin-top: 24px; font-size: 16px; }
 .kz-doc .doc-text .doc-related { margin-top: 28px; font-size: 14px; color: var(--ink-muted); }
 .doc-related a { display: inline-block; padding: 8px 0; }
 

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
+import OldLegal from "@/components/doc/OldLegal";
 import { APP_LEGAL_DATES, APP_PRIVACY_INTRO, APP_PRIVACY_SECTIONS } from "@/lib/app-legal";
+import { OLD_PRIVACY_INTRO, OLD_PRIVACY_NOTE, OLD_PRIVACY_SECTIONS } from "@/lib/app-legal-2026-08-28";
 import { SITE_NAME } from "@/lib/constants";
 import { NENKIN_APP } from "@/lib/nenkin-app";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -51,6 +53,8 @@ export default function AppPrivacyPage() {
           "AIに同意しなくても、申立書を最後まで書いて、PDFを作り、印刷できます。",
         ]}
       >
+      <OldLegal name="プライバシーポリシー" note={OLD_PRIVACY_NOTE} intro={OLD_PRIVACY_INTRO} sections={OLD_PRIVACY_SECTIONS} />
+
       <p>{APP_PRIVACY_INTRO}</p>
 
       {APP_PRIVACY_SECTIONS.map((section) => (
