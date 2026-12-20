@@ -58,7 +58,7 @@ export const VIDEO_CARDS = {
     ...VIDEOS.FY1ZFfIi1Ww,
     title: "実際に受給しとんでもないことが発覚しました。",
     label: "申請を考えるときに・運営者の話",
-    text: "実際に受給して分かったことを、運営者が話しています。",
+    text: "障害年金を受給したときに分かったことを、運営者が話しています。",
   },
 } satisfies Record<string, VideoCard>;
 
@@ -69,5 +69,5 @@ export const ABOUT_VIDEOS: VideoRow[] = [
   { ...VIDEOS["oz-lND4fLCo"], title: "実は私は○○だったんです。", label: "気づいたきっかけ" },
   { ...VIDEOS["QgR1x-ZYFOA"], title: "人の目が気になって足を運ぶのが重かった精神科病院", label: "受診するまで" },
   { ...VIDEOS.lubJSGs24m0, title: "自分でも思いがけないところで（親に）伝わってしまった話", label: "まわりに伝わったとき" },
-  { ...VIDEOS.FY1ZFfIi1Ww, title: "実際に受給しとんでもないことが発覚しました。", label: "障害年金を受給して" },
+  { ...VIDEOS.FY1ZFfIi1Ww, title: "実際に受給しとんでもないことが発覚しました。", label: "障害年金を受給したとき" },
 ];
