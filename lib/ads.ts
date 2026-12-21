@@ -6,7 +6,9 @@
 // 開示漏れになる。導入・停止と同時にここを動かせば、4か所が一度にそろう。
 
 // Google AdSense のタグをサイトに入れたら true にする。
-export const ADSENSE_ENABLED = false;
+// 2026-09-15 の速さの直しで false にしたまま、再審査のときに「コードが無い」状態になっていた。
+// 2026-12-21 に戻した。審査中も承認のあとも、速さのためだけに false へ戻さないこと。
+export const ADSENSE_ENABLED = true;
 
 // AdSense のパブリッシャーID。app/layout.tsx のスクリプトと public/ads.txt の
 // pub- 番号は、必ずこれと同じものにする。

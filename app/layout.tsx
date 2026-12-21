@@ -59,22 +59,26 @@ export default function RootLayout({
   return (
     <html lang="ja" className={notoSerifJP.variable}>
       <body>
-        {/* AdSense のサイト所有権確認用。広告ユニットはまだ置いていない
-            (自動広告も管理画面で OFF のまま)。開示の文面は lib/ads.ts の
+        {/* AdSense のサイト所有権の確認(meta)と、広告の読みこみ(script)。広告ユニットは置いていない
+            (自動広告は AdSense の管理画面で入り切りする)。開示の文面は lib/ads.ts の
             ADSENSE_ENABLED と連動して /privacy 第6条・/terms・/about・
             フッターに出る。
             next/script は使わない。App Router の afterInteractive も
             beforeInteractive も、配信される HTML に script タグを出さず
             (前者は水和後に差し込み、後者は preload だけ)、審査の
-            「コードが見つかりません」になる。素の <script async> なら
-            React が <head> に持ち上げ、HTML にそのまま出る
-            (指示書 §5-2 の curl 確認)。 */}
+            「コードが見つかりません」になる。素の <meta> と <script async> なら
+            React が <head> に持ち上げ、HTML にそのまま出る。
+            /kizuki/support・privacy・terms の3ページは、このわくを通さないので出ない
+            (「広告を使いません」と約束しているため。lib/kizuki/page.ts)。 */}
         {ADSENSE_ENABLED && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-            crossOrigin="anonymous"
-          />
+          <>
+            <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+              crossOrigin="anonymous"
+            />
+          </>
         )}
         <SiteHeader />
         <main>{children}</main>
