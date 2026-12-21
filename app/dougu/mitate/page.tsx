@@ -12,7 +12,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-20";
+const UPDATED = "2026-12-21";
 
 const DESCRIPTION =
   "精神の障害年金の審査で使われる、国の「等級判定ガイドライン」の目安表。日常生活の7項目と全体の程度を選ぶと、表のどこに当たるかが分かります。判定ではありません。入力は送信しません。";

@@ -13,7 +13,7 @@ import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
 /* docs/dougu-2hon-2026-09-06-instructions.md §A-4 の文言をそのまま使う。 */
-const UPDATED = "2026-12-20";
+const UPDATED = "2026-12-21";
 const TITLE = "工賃・賃金と障害年金の計算 — 働いたら、年金は減るか";
 const DESCRIPTION =
   "所得で年金が止まる仕組みがあるのは、初診日が20歳前にある障害基礎年金だけです。20歳前の人は、前年の所得を令和8年度の線に当てると、全額・2分の1停止・全額停止のどれになるかが分かります。健康保険の扶養の線(年収180万円未満)にも当てます。入力は送信されません。";

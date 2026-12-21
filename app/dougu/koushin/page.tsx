@@ -12,7 +12,7 @@ import { formatCount, formatPercent, stats, type StatCell } from "@/lib/stats";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
 /* docs/dougu-2hon-2026-09-06-instructions.md §B-4 の文言をそのまま使う。 */
-const UPDATED = "2026-12-20";
+const UPDATED = "2026-12-21";
 const TITLE = "更新カウントダウン — 障害状態確認届の提出期限まで";
 const DESCRIPTION =
   "年金証書の「次回診断書提出年月」を入れると、用紙が届く時期、診断書の現症日として使える期間、提出期限が日付で出ます。準備の順番も日付つき。入力は送信されません。";

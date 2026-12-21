@@ -7,6 +7,7 @@ import { Fold, rise, RowLink, Tick } from "@/components/kz/Parts";
 import PrintOpen from "@/components/kz/PrintOpen";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { TOOLS } from "@/data/dougu";
+import { BEFORE_RELEASE_NOTE } from "@/lib/nenkin-app";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { Breadcrumb, PageDate } from "@/components/platform/Platform";
 
@@ -25,7 +26,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // このページの内容を変えたら、手でこの日付を更新する。
-const UPDATED = "2026-12-20";
+const UPDATED = "2026-12-21";
 
 const breadcrumb = breadcrumbJsonLd([
   { name: "トップ", path: "/" },
@@ -125,7 +126,7 @@ export default function SupportPage() {
             </p>
           </Question>
           <Question q="Q. AIの回数上限に達しました">
-            <p>AIを使えるのは、ひと月に合計100回までです。月が変わると再び使えます。上限に達した月も、自分で書くこと、申立書の確認、PDFの作成と印刷は、そのまま使えます。通信エラーなどで文章が届かなかったときは、数えません。待っている途中でやめたときも、数えません。</p>
+            <p>AIを使えるのは、ひと月に合計100回までです。月が変わると再び使えます。上限に達した月も、自分で書くこと、申立書の確認、PDFの作成と印刷は、そのまま使えます。通信エラーなどで文章が届かなかったときは、数えません。待っている途中でやめたときも、数えません。{BEFORE_RELEASE_NOTE.support}</p>
           </Question>
           <Question q="Q. 以前の購読(伝えるプラン)はどうすればよいですか">
             <p>

@@ -8,7 +8,7 @@ import { Breadcrumb, PageDate } from "@/components/platform/Platform";
 import { APP_STORE_URL, SITE_URL } from "@/lib/constants";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
-import { NENKIN_APP } from "@/lib/nenkin-app";
+import { BEFORE_RELEASE_NOTE, NENKIN_APP } from "@/lib/nenkin-app";
 import { pageMetadata } from "@/lib/seo";
 import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
 import "../kizuki/kizuki.css";
@@ -85,6 +85,7 @@ export default function AppPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <section className="kz-box kp-hero">
+        {BEFORE_RELEASE_NOTE.app ? <p className="na-notice" role="note">{BEFORE_RELEASE_NOTE.app}</p> : null}
         <Breadcrumb currentPath={NENKIN_APP.path} items={[NENKIN_CRUMB, { label: "アプリ" }]} separator=" ＞ " />
         <p className="kp-pill">{APP_FREE}</p>
         <h1 {...rise(0, true)}>申立書を、<wbr />最後まで書き上げる。</h1>

@@ -13,7 +13,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-20";
+const UPDATED = "2026-12-21";
 /* 書類データの照合日(data/shorui.ts §6。日本年金機構の公式ページから転記した日) */
 const CHECKED_ON = "2026-09-03";
 

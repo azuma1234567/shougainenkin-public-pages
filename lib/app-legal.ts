@@ -12,9 +12,8 @@ import { LEGAL_VERSION } from '@/lib/constants';
 /** 制定日 */
 export const APP_LEGAL_ENACTED = LEGAL_VERSION;
 
-/** 改定日 = 公開する日。**公開する日に「2026年◯月◯日」の形で入れる。**
-    空のあいだは、ページに改定日を出さない。アプリrepo の LEGAL_REVISED と同じ日にそろえる。 */
-export const APP_LEGAL_REVISED: string = '';
+/** 改定日。アプリrepo の LEGAL_REVISED と同じ日にそろえる。空にすると、ページに改定日を出さない。 */
+export const APP_LEGAL_REVISED: string = '2026年12月21日';
 
 /** 「制定日: … ／ 改定日: …」 */
 export const APP_LEGAL_DATES = `制定日: ${APP_LEGAL_ENACTED}${APP_LEGAL_REVISED ? ` ／ 改定日: ${APP_LEGAL_REVISED}` : ''}`;

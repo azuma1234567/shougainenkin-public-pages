@@ -8,3 +8,13 @@ export const NENKIN_APP = {
   description:
     "病歴・就労状況等申立書を、質問に答えながら最後まで書き上げる無料のiPhoneアプリ。年金事務所の様式のままPDFにして印刷できます。アカウント登録は不要です。",
 } as const;
+
+/* 新しい版(1.0.8)が App Store に出るまでの断り書き(2026-12-21)。
+   **アプリが出た日に、下の true を false にすると、2か所とも消える。**(文と設定はここだけ) */
+const BEFORE_RELEASE: boolean = true;
+export const BEFORE_RELEASE_NOTE = {
+  /** /app のいちばん上 */
+  app: BEFORE_RELEASE ? "新しい版（1.0.8）は、まもなく配信します。いま App Store にあるのは前の版で、このページの画面とはちがいます。" : "",
+  /** /support「AIの回数上限に達しました」の答えの最後 */
+  support: BEFORE_RELEASE ? "前の版（1.0.7 まで）は、ひと月に合計400回までです。" : "",
+};

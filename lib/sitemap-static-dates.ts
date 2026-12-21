@@ -9,24 +9,24 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/shougainenkin": "2026-12-20",
   "/soudan": "2026-12-20",
   "/hajimete": "2026-12-19",
-  "/shinsei": "2026-12-20",
+  "/shinsei": "2026-12-21",
   "/jitsurei": "2026-12-19",
   "/columns": "2026-12-20",
-  "/about": "2026-12-20",
-  "/support": "2026-12-20",
-  "/privacy": "2026-12-20",
-  "/terms": "2026-12-20",
+  "/about": "2026-12-21",
+  "/support": "2026-12-21",
+  "/privacy": "2026-12-21",
+  "/terms": "2026-12-21",
   "/ads": "2026-12-19",
   "/ads/sharoushi": "2026-12-19",
-  "/app": "2026-12-20",
-  "/app/privacy": "2026-12-20",
-  "/app/terms": "2026-12-20",
+  "/app": "2026-12-21",
+  "/app/privacy": "2026-12-21",
+  "/app/terms": "2026-12-21",
   "/kizuki": "2026-12-18",
   "/check": "2026-12-20",
   "/check/stress": "2026-12-20",
   "/check/utsu": "2026-12-20",
   "/check/fuan": "2026-12-20",
-  "/quality": "2026-12-20",
+  "/quality": "2026-12-21",
   "/yougo": "2026-12-19",
   "/gokai": "2026-12-19",
   "/suuji": "2026-12-19",
@@ -35,14 +35,14 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/joukyou": "2026-12-20",
   "/okane": "2026-12-20",
   "/erabu": "2026-12-20",
-  "/jukyuugo": "2026-12-20",
-  "/dougu/mitate": "2026-12-20",
-  "/dougu/kingaku": "2026-12-20",
-  "/dougu/shorui": "2026-12-20",
-  "/dougu/madoguchi": "2026-12-20",
-  "/dougu/moushitatesho": "2026-12-20",
-  "/dougu/kougin": "2026-12-20",
-  "/dougu/koushin": "2026-12-20",
+  "/jukyuugo": "2026-12-21",
+  "/dougu/mitate": "2026-12-21",
+  "/dougu/kingaku": "2026-12-21",
+  "/dougu/shorui": "2026-12-21",
+  "/dougu/madoguchi": "2026-12-21",
+  "/dougu/moushitatesho": "2026-12-21",
+  "/dougu/kougin": "2026-12-21",
+  "/dougu/koushin": "2026-12-21",
   /* 森田療法のハブ。sitemap では lib/morita.ts の dateModified と下の ARTICLE_LAYOUT_DATE を使うが、dateFor の表引きが落ちないように置く */
   "/morita": "2026-12-20",
 };
@@ -54,9 +54,9 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
 export const ARTICLE_LAYOUT_DATE = "2026-12-19";
 /* 2026-12-20 に、運営者についての文だけを直した記事(森田療法の全部)。 */
 const WORDING_DATE = "2026-12-20";
-/* 前の版のアプリの案内を外した・直したコラム(アプリ 1.0.8 に合わせた)。**公開する日に、この日付を直す。**
-   幹の2ページは data/hubs/*.json の dateModified を直す。 */
-const APP_TEXT_DATE = "2026-12-20";
+/* 前の版のアプリの案内を外した・直したコラム(アプリ 1.0.8 に合わせて、2026-12-21 に公開)。
+   幹の2ページは data/hubs/*.json の dateModified。 */
+const APP_TEXT_DATE = "2026-12-21";
 const APP_TEXT_COLUMNS = new Set([
   "fushikyuu-shinsa-seikyu", "gaku-kaitei-seikyuu", "hatachi-mae", "hatarakinagara", "hattatsu-shougai",
   "hikazei-shuunyuu", "hitorigurashi-furi", "hitsuyou-shorui-seishin", "jibun-de-shinsei", "jukyuugo-tetsuduki",

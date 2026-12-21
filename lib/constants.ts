@@ -53,8 +53,8 @@ export const LEGAL_VERSION = "2026年8月28日";
 export const SITE_LEGAL_UPDATED = "2026年12月18日";
 
 // 公開サイト自身の利用規約・プライバシーポリシー(/terms・/privacy)の最終更新日。
-// 2026-12-20 にアプリの名前を直したので、**公開する日にこの日付を直す**(ほかの3ページは変えていない)。
-export const SITE_POLICY_UPDATED = "2026年12月18日";
+// 2026-12-21 にアプリの名前を直して公開した(ほかの3ページは変えていない)。
+export const SITE_POLICY_UPDATED = "2026年12月21日";
 
 export const CONTACT_EMAIL = "shougainenkinsupport@gmail.com";
 

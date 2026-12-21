@@ -12,7 +12,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-20";
+const UPDATED = "2026-12-21";
 const TITLE = "年金事務所を探す — 管轄と予約のしかた";
 /* <title> は検索される言葉(どこでもいい・管轄・予約)で。h1 は TITLE のまま */
 const META_TITLE = "障害年金の年金事務所はどこでもいい？｜管轄の調べ方と予約の電話";

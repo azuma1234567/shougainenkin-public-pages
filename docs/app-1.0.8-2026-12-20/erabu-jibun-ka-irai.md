@@ -2,7 +2,7 @@
 path: /erabu/jibun-ka-irai
 title: 自分で申請する? アプリで進める? 社労士に頼む?
 breadcrumb: [トップ, 決める, 自分で・アプリで・社労士に頼む]
-dateModified: 2026-12-20
+dateModified: 2026-12-21
 ---
 
 ## リード(直答)

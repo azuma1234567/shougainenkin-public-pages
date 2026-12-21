@@ -7,6 +7,9 @@
 .na-page .kp-phone.na-small img { height: 420px; }
 .na-page .kp-phone.na-short img { height: 400px; }
 
+/* 新しい版が出るまでの断り書き(lib/nenkin-app.ts の BEFORE_RELEASE) */
+.kz .na-notice { margin-bottom: 20px; padding: 14px 16px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); font-size: 15px; line-height: 1.8; text-align: left; }
+
 /* することは、4つだけ */
 .na-steps { margin-top: 16px; padding: 0; list-style: none; border-bottom: 1px solid #b9cfbf; }
 .na-steps li { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-top: 1px solid #b9cfbf; }

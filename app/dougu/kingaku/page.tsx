@@ -14,7 +14,7 @@ import { stats } from "@/lib/stats";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-20";
+const UPDATED = "2026-12-21";
 const TITLE = `障害年金の金額 — ${FISCAL_YEAR}の額で計算`;
 
 const DESCRIPTION =
