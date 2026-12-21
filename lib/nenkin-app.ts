@@ -10,8 +10,8 @@ export const NENKIN_APP = {
 } as const;
 
 /* 新しい版(1.0.8)が App Store に出るまでの断り書き(2026-12-21)。
-   **アプリが出た日に、下の true を false にすると、2か所とも消える。**(文と設定はここだけ) */
-const BEFORE_RELEASE: boolean = true;
+   1.0.8 は 2026-12-21 に App Store に出たので、false にして2か所とも消した。(文と設定はここだけ) */
+const BEFORE_RELEASE: boolean = false;
 export const BEFORE_RELEASE_NOTE = {
   /** /app のいちばん上 */
   app: BEFORE_RELEASE ? "新しい版（1.0.8）は、まもなく配信します。いま App Store にあるのは前の版で、このページの画面とはちがいます。" : "",
