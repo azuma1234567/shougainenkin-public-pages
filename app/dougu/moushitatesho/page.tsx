@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-21";
+const UPDATED = "2026-12-22";
 const PATH = "/dougu/moushitatesho";
 const isPublished = isPublishedInternalPath(PATH);
 
@@ -37,6 +37,15 @@ const FAQ: { q: string; a: string; link?: { href: string; label: string } }[] = 
   { q: "スマートフォンでも印刷できますか",
     a: "家にプリンターがなくても、PDFにすればコンビニで印刷できます。印刷プレビューで用紙を「A3原寸」にしてください。iPhoneは「PDFをつくる」、続けて「PDFを保存する」を押し、「“ファイル”に保存」を選びます。Androidは「印刷画面を開く」を押し、プリンターを選ぶところでPDFとして保存します。そのPDFをコンビニの印刷サービスに登録し、店のコピー機で、A3・倍率100%で印刷してください。家庭用のプリンターでA4に分割して印刷するときは、提出できるかを年金事務所に確認してください。",
     link: { href: "/columns/moushitatesho-a4-insatsu#コンビニで印刷する方法", label: "コンビニで印刷する手順と料金" } },
+  { q: "パソコンでも入力できますか",
+    a: "できます。パソコンのブラウザでこのページを開くと、同じ画面で入力して印刷できます。ソフトを入れる必要はありません。スマホで書いた内容は、ファイルに書き出してパソコンで読み込めます。" },
+  { q: "エクセルは必要ですか",
+    a: "必要ありません。日本年金機構はエクセル版の様式も配っていますが、このページはブラウザだけで入力でき、公式の様式の位置に文字を入れて印刷します。エクセルが入っていないスマホやパソコンでも使えます。",
+    link: { href: "/columns/moushitatesho-a4-insatsu", label: "手書き・エクセル・入力の比べ方と、A4での印刷" } },
+  { q: "様式はどこでダウンロードできますか",
+    a: "日本年金機構のサイトの「病歴・就労状況等申立書を提出するとき」のページで、本紙と続紙のPDFとエクセルが配られています。このページで入力するときは、様式を自分で用意する必要はありません。印刷すると、公式の様式に文字が入った紙が出ます。" },
+  { q: "用紙のサイズは何ですか",
+    a: "本紙はA3、続紙はA4です。A3で出せないときは、A4に分けて印刷できます。" },
 ];
 
 export const metadata: Metadata = {
@@ -85,6 +94,7 @@ export default function Page() {
       <h1 className="mt-page-h1">{H1}</h1>
       <h2 className={`mt-ask ${rise(0, true).className}`}>申立書を、自分で書きたい</h2>
       <p>病歴・就労状況等申立書は、発病から今までを期間に分けて書く書類です。期間の区切り方から、各期間の書き方まで、順番に進めます。</p>
+      <p>スマホでもパソコンでも、ブラウザだけで入力できます。エクセルやソフトは要りません。</p>
     </>
   );
   const about = (
