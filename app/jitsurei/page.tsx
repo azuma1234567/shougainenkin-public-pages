@@ -158,7 +158,7 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
               ))}
             </div>
             <p className="p-source">収録{SAIKETSU_COUNTS.all}件のうち、容認・一部容認は{SAIKETSU_COUNTS.accepted}件です。</p>
-            <p className="p-note"><strong>この割合は、申請全体の支給割合ではありません。</strong>公開されている裁決から集めたものです。「審査請求すれば6割通る」という意味にはなりません。申請全体では、令和6年度に新しく決まった146,225件のうち非該当は18,982件（13.0%）でした。</p>
+            <p className="p-note"><strong>この割合は、申請全体の支給割合ではありません。</strong>公開されている裁決から集めたものです。「審査請求すれば6割通る」という意味にはなりません。申請全体では、令和7年度に新しく決まった144,107件のうち非該当は15,211件（10.6%）でした。</p>
           </div>
           <div className="p-card">
             <h2 id="caution-heading">気をつけてほしいこと</h2>

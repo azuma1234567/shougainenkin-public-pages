@@ -8,12 +8,14 @@
              3本はアプリと同じ絵(kokoro-care の assets/images/thumb_*.jpg)、FY1ZFfIi1Ww は YouTube の絵を1枚もらったもの。
    どの動画の下にも VIDEO_NOTE を小さく出す(components/YouTubeLite.tsx)。
    ただし /about(小さな行)は、動画ごとには出さず、動画の並びの下に1回だけ出す。 */
-export type Video = { id: string; title: string; thumb: string };
+/* uploaded・seconds: YouTube で公開されている動画だけに入れる(2026-12-22 に YouTube で確かめた値)。検索エンジンと AI 向けの
+   動画の情報(VideoObject。lib/video-jsonld.ts)に使う。限定公開の動画には入れない(検索に出さないため)。 */
+export type Video = { id: string; title: string; thumb: string; uploaded?: string; seconds?: number };
 
 const VIDEOS = {
-  lubJSGs24m0: { id: "lubJSGs24m0", title: "自分でも思いがけないところで（親に）伝わってしまった話【当事者の話】", thumb: "/img/videos/lubJSGs24m0.webp" },
-  "QgR1x-ZYFOA": { id: "QgR1x-ZYFOA", title: "人の目が気になって足を運ぶのが重かった精神科病院【当事者の話】", thumb: "/img/videos/QgR1x-ZYFOA.webp" },
-  "oz-lND4fLCo": { id: "oz-lND4fLCo", title: "実は私は○○だったんです。【当事者が語る。】", thumb: "/img/videos/oz-lND4fLCo.webp" },
+  lubJSGs24m0: { id: "lubJSGs24m0", title: "自分でも思いがけないところで（親に）伝わってしまった話【当事者の話】", thumb: "/img/videos/lubJSGs24m0.webp", uploaded: "2026-12-10T04:24:33-08:00", seconds: 45 },
+  "QgR1x-ZYFOA": { id: "QgR1x-ZYFOA", title: "人の目が気になって足を運ぶのが重かった精神科病院【当事者の話】", thumb: "/img/videos/QgR1x-ZYFOA.webp", uploaded: "2026-12-10T01:43:02-08:00", seconds: 79 },
+  "oz-lND4fLCo": { id: "oz-lND4fLCo", title: "実は私は○○だったんです。【当事者が語る。】", thumb: "/img/videos/oz-lND4fLCo.webp", uploaded: "2026-12-10T01:26:05-08:00", seconds: 70 },
   FY1ZFfIi1Ww: { id: "FY1ZFfIi1Ww", title: "【障害年金受給当事者】実際に受給しとんでもないことが発覚しました。", thumb: "/img/videos/FY1ZFfIi1Ww.webp" },
 } satisfies Record<string, Video>;
 
@@ -58,6 +60,13 @@ export const VIDEO_CARDS = {
     ...VIDEOS.FY1ZFfIi1Ww,
     title: "実際に受給しとんでもないことが発覚しました。",
     label: "申請を考えるときに・運営者の話",
+    text: "障害年金を受給したときに分かったことを、運営者が話しています。",
+  },
+  /* 受給が始まってから(/jukyuugo) */
+  jukyuugo: {
+    ...VIDEOS.FY1ZFfIi1Ww,
+    title: "実際に受給しとんでもないことが発覚しました。",
+    label: "受給が決まったあとに・運営者の話",
     text: "障害年金を受給したときに分かったことを、運営者が話しています。",
   },
 } satisfies Record<string, VideoCard>;

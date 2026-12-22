@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { ListEnd, ListPage, ListTop } from "@/components/list/ListParts";
 import { PageDate } from "@/components/platform/Platform";
 import HubIndexList, { type HubCard, type HubGroup } from "@/components/platform/HubIndexList";
+import VideoCard from "@/components/kz/VideoCard";
+import { VIDEO_CARDS } from "@/data/videos";
 import MarkdownArticle from "@/components/MarkdownArticle";
 import { DouguCards } from "@/components/platform/DouguCard";
 import type { ToolId } from "@/data/dougu";
@@ -401,6 +403,11 @@ export function renderHubIndex(kind: Kind) {
             {list}
           </div>
         </section>
+      ) : null}
+
+      {/* 運営者の動画(data/videos.ts)。受給が始まってからの入口だけ */}
+      {kind === "jukyuugo" ? (
+        <section className="kz-band"><div className="kz-box"><VideoCard video={VIDEO_CARDS.jukyuugo} /></div></section>
       ) : null}
 
       {/* 長い本文は、記事と同じ形で読む(components/article/article.css) */}

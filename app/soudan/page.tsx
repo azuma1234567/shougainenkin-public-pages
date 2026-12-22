@@ -7,6 +7,7 @@ import { PageDate } from "@/components/platform/Platform";
 import SosContacts from "@/components/SosContacts";
 import { CONSULT, DRAFT, SOUDAN_UPDATED, SOURCE_PREFIX, VISIT, type Faq, type Source } from "@/data/soudan/texts";
 import { VIDEO_CARDS } from "@/data/videos";
+import { videoJsonLd } from "@/lib/video-jsonld";
 import { SITE_URL } from "@/lib/constants";
 import { NENKIN_PATH, TOP_ROOT } from "@/lib/entrance";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
@@ -36,6 +37,7 @@ const jsonLd = {
       publisher: { "@id": ABOUT_PUBLISHER_ID },
     },
     (({ "@context": _c, ...rest }) => rest)(breadcrumbJsonLd([TOP_ROOT, { name: DRAFT.h1, path: PATH }])),
+    ...videoJsonLd(VIDEO_CARDS.soudan),
   ],
 };
 

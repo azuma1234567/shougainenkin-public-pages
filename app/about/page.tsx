@@ -9,6 +9,7 @@ import { adSourceList, HAS_ACTIVE_ADS } from "@/lib/ads";
 import { APP_STORE_URL, CONTACT_EMAIL } from "@/lib/constants";
 import { NENKIN_PATH } from "@/lib/entrance";
 import { authorPersonJsonLd, breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
+import { videoJsonLd } from "@/lib/video-jsonld";
 import "./about.css";
 
 /* 運営者情報。2026-12-18 サイト刷新 段階4: design/site-2026-12/About.html のとおり(下書きの言葉は変えない)。
@@ -29,7 +30,7 @@ export const metadata: Metadata = pageMetadata({
 
 /* 構造化データは1ページ1つの script にまとめる(docs/seo-aio-2026-09-16-instructions.md の方針)。
    BreadcrumbList・Person・Organization を1つの @graph に入れる。
-   動画は YouTube(data/videos.ts)。公開日などが手元に無いので、VideoObject は書かない。 */
+   動画は YouTube(data/videos.ts)。VideoObject は lib/video-jsonld.ts(公開の3本だけ)。 */
 const { "@context": _breadcrumbContext, ...breadcrumb } = breadcrumbJsonLd([
   { name: "トップ", path: "/" },
   { name: "運営者情報", path: "/about" },
@@ -37,7 +38,7 @@ const { "@context": _breadcrumbContext, ...breadcrumb } = breadcrumbJsonLd([
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [breadcrumb, authorPersonJsonLd, organizationJsonLd],
+  "@graph": [breadcrumb, authorPersonJsonLd, organizationJsonLd, ...ABOUT_VIDEOS.flatMap(videoJsonLd)],
 };
 
 const PROMISES = [

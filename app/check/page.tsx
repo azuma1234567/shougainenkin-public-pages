@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/constants";
 import { checkMetadata } from "@/lib/check-seo";
 import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd } from "@/lib/seo";
 import { VIDEO_CARDS } from "@/data/videos";
+import { videoJsonLd } from "@/lib/video-jsonld";
 import { TOP_ROOT } from "@/lib/entrance";
 import "./hub.css";
 
@@ -41,6 +42,7 @@ const jsonLd = {
       },
     },
     (({ "@context": _c, ...rest }) => rest)(breadcrumbJsonLd([TOP_ROOT, { name: HUB.h1, path: PATH }])),
+    ...videoJsonLd(VIDEO_CARDS.check),
   ],
 };
 

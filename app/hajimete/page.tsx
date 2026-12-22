@@ -129,8 +129,8 @@ export default function HajimetePage() {
             <li><Tick /><span>うつ病や発達障害など、<strong>心の病気も対象</strong>です。新しく受け取り始める人の<strong>70.3%が精神の障害</strong>です。</span></li>
             <li><Tick /><span>これまで保険料を納めてきた人（または20歳前に障害を負った人）のための、<strong>制度上の正当な権利</strong>です。</span></li>
           </ul>
-          <p className="ls-tip hj-gap"><strong>どのくらいの人が受け取っているか。</strong>令和6年度、新しく決まったのは <strong>146,225件</strong>。同じ年に更新（再認定）の対象になったのは <strong>304,456件</strong>。数十万人が受け取っている、めずらしくない制度です。</p>
-          <p className="p-source">出典: 日本年金機構「障害年金業務統計(令和6年度決定分)」・日本年金機構「障害年金ガイド」 ・ 確認日 2026-08-31</p>
+          <p className="ls-tip hj-gap"><strong>どのくらいの人が受け取っているか。</strong>令和7年度、新しく決まったのは <strong>144,107件</strong>。同じ年に更新（再認定）の対象になったのは <strong>208,177件</strong>。数十万人が受け取っている、めずらしくない制度です。</p>
+          <p className="p-source">出典: 日本年金機構「障害年金業務統計(令和7年度決定分)」(確認日 2026-12-22)・日本年金機構「障害年金ガイド」(確認日 2026-08-31)</p>
         </div>
       </section>
 

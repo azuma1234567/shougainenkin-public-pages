@@ -14,7 +14,7 @@ import { NENKIN_ROOT } from "@/lib/entrance";
    記事は全部 HTML に入っている。「段階から」の札を押すと、その段階の折りたたみが開く(components/kz/HashOpen.tsx)。 */
 
 const DESCRIPTION =
-  "申請の段階ごとの疑問に、47本のコラムで答えます。初診日、納付要件、診断書、申立書、不支給後の選択肢まで。検索と段階の目次から探せます。";
+  `障害年金の申請と更新の疑問に、${COLUMNS.length}本のコラムで答えます。初診日の探し方、納付要件、診断書の頼み方、申立書の書き方、結果待ち、不支給のあと、受給が始まってからまで。日本年金機構と厚生労働省の資料の出典つきで、段階ごとに探せます。`;
 export const metadata: Metadata = pageMetadata({ title: "障害年金の申請準備コラム", description: DESCRIPTION, path: "/columns" });
 const breadcrumb = breadcrumbJsonLd([NENKIN_ROOT, { name: "コラム", path: "/columns" }]);
 

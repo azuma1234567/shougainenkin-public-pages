@@ -257,7 +257,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "額改定請求は原則1年待機で、例外の27項目に精神障害は1つも含まれません。認められても増額は請求月の翌月分からで遡及なし、却下されると原則1年ロック、永久認定が有期認定に変わるリスクも。更新と同時に出す定石、3級から2級に必要な変化、65歳の期限まで解説します。",
     datePublished: "2026-08-14",
-    dateModified: "2026-08-14",
+    dateModified: "2026-12-22",
     primaryCluster: "application",
     secondaryClusters: ["medical-certificate"],
     category: "受給が始まってから",
@@ -271,7 +271,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "更新で止まる人は統計上1000人に4人程度。支給停止・一時差し止め・失権の違い、支給停止事由消滅届で最大5年さかのぼれる仕組み、審査請求との使い分け、20歳前傷病の所得制限、そして3級相当にも該当しないまま3年と65歳で失権する「戻せない一線」までまとめました。",
     datePublished: "2026-08-14",
-    dateModified: "2026-08-14",
+    dateModified: "2026-12-22",
     primaryCluster: "application",
     secondaryClusters: ["conditions"],
     category: "受給が始まってから",
@@ -297,9 +297,9 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
       "障害年金の審査は誰がどう行う? — 認定医が見ているポイントと、厳しくなった審査の実際",
     metaTitle: "障害年金の審査は誰がどう行う?｜認定医が見るポイントと最新傾向",
     description:
-      "障害年金の審査は、会ったことのない認定医が書類だけで行います。令和6年度の非該当割合は13.0%(精神障害は12.1%)。目安表に当てはまっても不支給になる理由、認定医が実際に見ている7つのポイント、就労の見られ方、落ちたあとにできること、提出前の最終チェックまで、わかりやすく解説します。",
+      "障害年金の審査は、会ったことのない認定医が書類だけで行います。非該当の割合は令和6年度が13.0%(精神障害は12.1%)、令和7年度は10.6%。目安表に当てはまっても不支給になる理由、認定医が実際に見ている7つのポイント、就労の見られ方、落ちたあとにできること、提出前の最終チェックまで、わかりやすく解説します。",
     datePublished: "2026-08-13",
-    dateModified: "2026-08-13",
+    dateModified: "2026-12-22",
     primaryCluster: "application",
     secondaryClusters: ["medical-certificate", "mental"],
     category: "結果を待つ・不支給のとき",
@@ -484,7 +484,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の結果が届く目安は提出から約3か月。令和7年度の実績は3か月以内が95.0%、平均68.9日です。2026年は自治体のシステム更改で1〜2週間長くなることがあります。遅いときは審査状況確認専用ダイヤル(03-5155-1933)へ。更新の結果が届く時期、ねんきんネットで見られるか、不支給の通知の届き方も。",
     datePublished: "2026-07-23",
-    dateModified: "2026-12-10",
+    dateModified: "2026-12-22",
     /* もう書類を出した人の記事なので、次の段階(決まったあとに来る更新)へ。更新の結果を待っている人にも合う(2026-12-17) */
     nextSlug: "koushin-kakuninhodo",
     jumpLink: { label: "更新（障害状態確認届）の結果を待っている方は、こちら", hash: "更新の結果はいつ届く" },
@@ -583,9 +583,9 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
       "障害年金の更新（障害状態確認届）— 何年ごと？落ちたらどうなる？受給してからが本番という話",
     metaTitle: "障害年金の更新は何年ごと？障害状態確認届の期限、止まる人は1%、落とす前に機構が確かめると決めていること",
     description:
-      "障害年金の更新（障害状態確認届）は1〜5年ごと。誕生月の3か月前の月末に届き、誕生月末が期限。令和6年度の再認定1万件のうち継続96.8%・支給停止1.0%。ガイドラインは、等級を下げる前に前回の診断書を確認し本人・家族・医師へ照会するよう定めています。就労中の伝え方、止まったときの2つの復活ルート、裁決で覆った実例。",
+      "障害年金の更新（障害状態確認届）は1〜5年ごと。誕生月の3か月前の月末に届き、誕生月末が期限。令和7年度の更新208,177件のうち継続96.5%・支給停止1.0%。ガイドラインは、等級を下げる前に前回の診断書を確認し本人・家族・医師へ照会するよう定めています。就労中の伝え方、止まったときの2つの復活ルート、裁決で覆った実例。",
     datePublished: "2026-07-20",
-    dateModified: "2026-09-28",
+    dateModified: "2026-12-22",
     nextSlug: "shindansho-kakunin",
     primaryCluster: "application",
     secondaryClusters: ["medical-certificate"],
@@ -667,7 +667,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "発達障害(ADHD・ASD)の障害年金は、初診日をどこにするかで納付要件も基礎・厚生の別も変わります。診断書で確かめる欄、出生から書く申立書、働きながら申請するときの伝え方、遡及と更新まで具体例つきで説明します。",
     datePublished: NEW_COLUMN_DATES["hattatsu-shougai"],
-    dateModified: "2026-08-14",
+    dateModified: "2026-12-22",
     primaryCluster: "mental",
     secondaryClusters: ["conditions"],
     category: "申請の前に",
@@ -733,7 +733,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の等級を決めるのは医師の診断書で、社労士は診察室にいません。頼んでも変わらない3つと、初診日の証明・書類の整合・審査請求・体力の4つの頼むと変わることを、認定状況調査と裁決事例91件の数字で整理します。",
     datePublished: "2026-09-07",
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-22",
     primaryCluster: "application",
     category: "相談・進め方",
     /* 相談・進め方は読む順: 無理のない進め方 → 年金事務所 → 自分で申請 → この記事(jibun-de-shinsei の直後) */
@@ -828,7 +828,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "病歴・就労状況等申立書はA4用紙に印刷して提出できます。自宅のプリンター、スマートフォンからコンビニで印刷する手順、印刷後に確かめる欄と枚数、手書きの用紙と混ぜてよいかまで、迷いやすいところを順に説明します。",
     datePublished: "2026-07-17",
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-22",
     nextSlug: "teishutsusaki-yuusou",
     primaryCluster: "application",
     category: "申立書",
@@ -867,11 +867,11 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
   {
     slug: "koushin-hatarakinagara",
     title: "働き始めてから最初の更新で見られること — 障害状態確認届と、1年前から始める準備",
-    metaTitle: "障害年金の更新、働いていると止まる？｜停止は1.1%・見られるのは配慮と仕事の外の生活",
+    metaTitle: "障害年金の更新、働いていると止まる？｜停止は1.0%・見られるのは配慮と仕事の外の生活",
     description:
-      "働き始めても障害年金は自動では止まりません。決まるのは更新(障害状態確認届)のときで、令和6年度の更新304,456件のうち支給停止は1.1%・減額0.8%。見られるのは「働いているか」ではなく「どんな援助や配慮で働けているか」「仕事の外の生活が一人で回るか」。次回提出年月の確認、月1回の記録、更新3か月前に主治医へ渡すメモ、チェックリスト。",
+      "働き始めても障害年金は自動では止まりません。決まるのは更新(障害状態確認届)のときで、令和7年度の更新208,177件のうち支給停止は1.0%・減額0.9%。見られるのは「働いているか」ではなく「どんな援助や配慮で働けているか」「仕事の外の生活が一人で回るか」。次回提出年月の確認、月1回の記録、更新3か月前に主治医へ渡すメモ、チェックリスト。",
     datePublished: "2026-09-13",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-22",
     primaryCluster: "application",
     category: "受給が始まってから",
     orderInCategory: 60,

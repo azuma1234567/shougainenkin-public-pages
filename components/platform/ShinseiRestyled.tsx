@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 /* 申請の流れ(2026-12-19。design/site-2026-12/Shinsei.html)。8つの段階を上に並べ、押した段階だけを下に開く。
    段階の文は data/shinsei-steps.ts。8つとも、はじめから HTML に入っている(印刷のときは全部開く)。 */
 const TITLE = "障害年金の申請の流れと必要書類｜8つのステップ";
-const DESCRIPTION = "初診日の確認から結果が届くまで。障害年金の申請を8つのステップに分け、各段階ですること、つまずきやすいところ、関連記事を案内します。";
+const DESCRIPTION = "障害年金の申請の流れを、初診日の確認、保険料の納付要件、年金事務所への相談、診断書、申立書、提出、結果待ちまでの8つのステップに分けました。各段階ですること、つまずきやすいところ、くわしい記事を順に案内します。";
 
 export const shinseiMetadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/shinsei", absoluteTitle: true });
 
