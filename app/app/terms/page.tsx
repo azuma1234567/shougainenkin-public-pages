@@ -3,8 +3,8 @@ import { Fragment } from "react";
 import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
 import OldLegal from "@/components/doc/OldLegal";
-import { APP_LEGAL_DATES, APP_TERMS_INTRO, APP_TERMS_SECTIONS } from "@/lib/app-legal";
-import { OLD_TERMS_INTRO, OLD_TERMS_NOTE, OLD_TERMS_SECTIONS } from "@/lib/app-legal-2026-08-28";
+import { APP_TERMS_DATES, APP_TERMS_INTRO, APP_TERMS_SECTIONS } from "@/lib/app-legal";
+import { OLD_LEGAL_TITLE, OLD_TERMS_INTRO, OLD_TERMS_NOTE, OLD_TERMS_SECTIONS } from "@/lib/app-legal-2026-08-28";
 import { SITE_NAME } from "@/lib/constants";
 import { NENKIN_APP } from "@/lib/nenkin-app";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -39,7 +39,7 @@ export default function AppTermsPage() {
         title="利用規約(アプリ)"
         crumb="アプリの利用規約"
         parents={[NENKIN_CRUMB]}
-        meta={[APP_LEGAL_DATES, "運営者: あずまたいすけ(個人)"]}
+        meta={[APP_TERMS_DATES, "運営者: あずまたいすけ(個人)"]}
         guide={(
           <>
             ウェブサイト「{SITE_NAME}」(shougainenkin-note.net)の閲覧に関する規約は
@@ -53,7 +53,7 @@ export default function AppTermsPage() {
           "AIの出力には誤りが含まれることがあり、答えていないことや、答えに出てこない人が入ることもあります。",
         ]}
       >
-      <OldLegal name="利用規約" note={OLD_TERMS_NOTE} intro={OLD_TERMS_INTRO} sections={OLD_TERMS_SECTIONS} />
+      <OldLegal name="利用規約" date="2026年8月28日" id="2026-08-28" title={OLD_LEGAL_TITLE} note={OLD_TERMS_NOTE} intro={OLD_TERMS_INTRO} sections={OLD_TERMS_SECTIONS} />
 
       <p>{APP_TERMS_INTRO}</p>
 
