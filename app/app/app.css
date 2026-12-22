@@ -1,19 +1,27 @@
 /* 障害年金のアプリの紹介(/app)だけの形。共通の形は app/kizuki/kizuki.css。数字は design/site-2026-12/AppNenkin.html のとおり */
 .na-page .kp-name { word-break: keep-all; }
-.na-page .kp-phone { background: #fff; }
-.na-page .kp-phone img { height: 460px; }
-.na-page .kp-hero .kp-phone img { height: 480px; }
+.na-page .kp-phone { background: #f8e7d6; }
+/* 画面の絵は、下のボタンまで切らずに全部見せる(高さは絵の形のまま) */
+.na-page .kp-phone img, .na-page .kp-hero .kp-phone img { height: auto; }
 .na-page .kp-phone.na-small { width: 226px; }
-.na-page .kp-phone.na-small img { height: 420px; }
-.na-page .kp-phone.na-short img { height: 400px; }
 
-/* 新しい版が出るまでの断り書き(lib/nenkin-app.ts の BEFORE_RELEASE) */
+/* 新しい版が出るまでの断り書き(page.tsx の BEFORE_RELEASE) */
 .kz .na-notice { margin-bottom: 20px; padding: 14px 16px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); font-size: 15px; line-height: 1.8; text-align: left; }
+
+/* 出す紙が、そのままホーム。付せんの色はアプリと同じ */
+.na-home { margin-top: 14px; color: var(--ink-muted); }
+.na-tags { margin-top: 16px; padding: 0; list-style: none; }
+.na-tags li { display: flex; align-items: baseline; gap: 14px; padding: 6px 0; }
+.na-tag { flex: none; width: 92px; padding: 2px 0; font-size: 14px; text-align: center; }
+.na-tag-done { background: #cfebdb; color: #14603a; }
+.na-tag-doing { background: #ffe2a6; color: #6b4500; }
+.na-tag-todo { background: #d7e5f8; color: #1d5fb8; }
+.na-tags p { font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+.kz .na-next { margin-top: 40px; }
 
 /* することは、4つだけ */
 .na-steps { margin-top: 16px; padding: 0; list-style: none; border-bottom: 1px solid #b9cfbf; }
 .na-steps li { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-top: 1px solid #b9cfbf; }
-.na-steps li > span { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); }
 .na-steps p { font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
 .na-after { margin-top: 14px; font-size: 14px; color: var(--ink-muted); }
 
