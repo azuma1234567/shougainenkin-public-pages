@@ -163,7 +163,7 @@ export default function KizukiPage() {
             <li>{KIZUKI_APP.age}の方に向けたアプリです。</li>
             <li>iPhoneだけで使えます（{KIZUKI_APP.os}）。</li>
             <li>PHQ-9、GAD-7、ローゼンバーグ自尊感情尺度の日本語は、英語の原版をこのアプリが訳したものです。</li>
-            <li>自尊感情の点に、高い・低いを分ける目安はありません。</li>
+            <li>自尊感情の目安は、日本の大学生の調査をもとにした参考です。正式な区切りではありません。</li>
             <li>動画を再生するときは、YouTubeに接続します。</li>
           </ul>
           {/* この3ページは共通のわくを通さない別の HTML(lib/kizuki/page.ts)なので、next/link ではなくふつうのリンクにする */}
