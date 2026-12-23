@@ -9,6 +9,11 @@ shougainenkin-note.net(障害年金申請サポート)の公開サイト。Next.
 - `npm run prelaunch:check -- http://localhost:3200` — 公開前チェック(`npm run start -- -p 3200` を立ててから)
 - `npm run verify:columns` / `verify:hubs` / `verify:site-graph` / `verify:stats` / `verify:fonts` — 各種検査
 
+## main に入れる前に
+
+- **main に入れる前に、必ず公開前の検査(`npm run prelaunch:check`)を流す。** ×が1つでもあれば入れない。
+- **ページの中身を変えたら、`lib/sitemap-static-dates.ts` の日付も直す**(ハブは `data/hubs/*.json` の `dateModified`)。直し忘れは `npm run check:sitemap-dates` と、GitHub の検査「サイトマップの日付」が知らせる。
+
 ## 見出しフォント
 
 見出し用の Zen Old Mincho と Zen Kaku Gothic New は、見出しに出る文字だけの自前サブセット(`public/fonts/*.woff2`)です。

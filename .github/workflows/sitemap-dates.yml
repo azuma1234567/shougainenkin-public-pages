@@ -1,0 +1,33 @@
+# サイトマップの日付が、ページの中身より古くなっていないかを見る(公開前チェックの C-6 だけ)。
+# ページを変えたのに lib/sitemap-static-dates.ts(ハブは data/hubs/*.json の dateModified)を
+# 直し忘れたまま main に入るのを防ぐ(2026-12-23。その日の /check・/kizuki の作業で6行が古いまま入った)。
+# サーバーは立てない。秘密の値も使わない。npm install もしない(node と git だけ)。数秒で終わる。
+# 不合格のときは、実行結果の Summary に「どのページの日付が古いか」と直し方が出る。
+name: サイトマップの日付
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 日付が中身より古くない(C-6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 「中身が最後に変わった日」を git の履歴から出すので、履歴をぜんぶ取る
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          # .ts の表をそのまま読むので 24(手元と同じ)
+          node-version: 24
+      - name: サイトマップの日付を見る
+        run: node scripts/check-sitemap-dates.mjs

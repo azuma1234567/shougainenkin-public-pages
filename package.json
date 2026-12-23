@@ -25,6 +25,7 @@
     "verify:madoguchi": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-madoguchi/verify.mjs",
     "verify:madoguchi:print": "node scripts/verify-madoguchi/print.mjs",
     "prelaunch:check": "node scripts/prelaunch-check.mjs",
+    "check:sitemap-dates": "node scripts/check-sitemap-dates.mjs",
     "verify:disease-batch3": "node scripts/verify-disease-batch3.mjs",
     "verify:erabu-batch2": "node scripts/verify-erabu-batch2.mjs",
     "verify:joukyou-okane-batch2": "node scripts/verify-joukyou-okane-batch2.mjs",
