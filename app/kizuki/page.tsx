@@ -34,7 +34,7 @@ const STEPS = [
   {
     label: "測る",
     title: <>4つの質問票で、いまの状態を<br />数字に落とし込める</>,
-    text: "医療や行政の現場で使われている、4つの質問票です。ストレスチェック、WHO-5（今の精神的健康状態）、PHQ-9（うつ症状）、GAD-7（不安の症状）を、いつでも測れます。",
+    text: "公開されていて、研究で使われてきた、4つの質問票です。ストレスチェック、PHQ-9（うつ症状）、GAD-7（不安の症状）、ローゼンバーグ自尊感情尺度（自分を認める気持ち）を、いつでも測れます。",
     image: "app_result",
     alt: "ストレスチェックの結果の画面。メーターと、33点という点数",
   },
@@ -106,7 +106,7 @@ export default function KizukiPage() {
         <p className="kp-lead">だれに、どう話せばいいかわからない。そんなときのためのアプリです。</p>
         <div id={STORE_TOP} className={`kp-store ${rise(1, true).className}`} style={rise(1).style}><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
         <p className="kp-name">{KIZUKI_APP.name}</p>
-        <Phone image="app_home" alt="アプリの「今日」の画面。毎日の記録と、4つの質問票が並んでいる" first />
+        <Phone image="app_home" alt="アプリの「今日」の画面。4つの質問票が、順番に並んでいる" first />
         {CHECK_PUBLISHED ? <p className="kp-web"><Link href="/check" data-check-link={"kizuki_top" satisfies CheckLink}>{CHECK_GUIDE.top} →</Link></p> : null}
       </section>
 
