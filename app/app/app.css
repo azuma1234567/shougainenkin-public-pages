@@ -3,8 +3,10 @@
 .na-page .kp-phone { border-color: #3a2a1e; background: #f8e7d6; }
 
 /* 箱の色(2026-12-23)。アプリの画面があんず色なので、白い箱は浮いて見える。
-   地をページの地より少し明るい緑に、ふちを緑がかった灰色に、スマホの枠をこげ茶にする。/app だけ */
-.kz.na-page .kz-card, .kz.na-page .na-notice, .na-page .kp-pill, .na-page .kp-bar { background: #f9fcf7; }
+   箱の地はまわりと同じ色(透明)に、ふちを緑がかった灰色に、スマホの枠をこげ茶にする。/app だけ。
+   下に貼りつく帯だけは、下の文が透けないように、ページの地の色にする */
+.kz.na-page .kz-card, .kz.na-page .na-notice, .na-page .kp-pill { background: transparent; }
+.na-page .kp-bar { background: var(--paper); }
 .kz.na-page .kz-card, .na-page .kp-pill { border-color: #c5d5c9; }
 .na-page .kp-bar { border-top-color: #c5d5c9; }
 /* 画面の絵は、下のボタンまで切らずに全部見せる(高さは絵の形のまま) */
