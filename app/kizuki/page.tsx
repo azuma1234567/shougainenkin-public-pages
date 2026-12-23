@@ -25,32 +25,32 @@ import "./kizuki.css";
 
 const TITLE = `${KIZUKI_APP.name}｜無料のiPhoneアプリ`;
 const DESCRIPTION =
-  "なんとなくつらい日が続いている人のための、無料のiPhoneアプリ。ストレスチェックでいまのストレスを測り、1日1分・5つの質問でこころの調子を記録できます。14日間のまとめと、受診で見せる1枚も作れます。会員登録なし。記録が、自動で外に送られることはありません。";
+  "なんとなくつらい日が続いている人のための、無料のiPhoneアプリ。4つの質問票で、ストレスやこころの状態を測れます。前回からの変化が見られ、受診で見せる1枚も作れます。会員登録なし。記録が、自動で外に送られることはありません。";
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: KIZUKI_PATH, absoluteTitle: true });
 
-/* 測る・続ける・伝える。絵の説明(alt)も下書きのまま */
+/* 測る・続ける・伝える。こころのアプリ 1.0.4 に合わせた文(2026-12-23 に決定)。絵は 1.0.4 の画面(見本の記録を入れて、幅390で撮ったもの) */
 const STEPS = [
   {
     label: "測る",
     title: <>4つの質問票で、いまの状態を<br />数字に落とし込める</>,
-    text: "医療や行政の現場で使われている、4つの質問票です。ストレスチェック、WHO-5（今の精神的健康状態）、PHQ-9（うつ症状）、GAD-7（不安の症状）を、いつでも測れます。",
+    text: "公開されていて、研究で使われてきた、4つの質問票です。ストレスチェック、PHQ-9（うつ症状）、GAD-7（不安の症状）、ローゼンバーグ自尊感情尺度（自分を認める気持ち）を、いつでも測れます。",
     image: "app_result",
     alt: "ストレスチェックの結果の画面。メーターと、33点という点数",
   },
   {
     label: "続ける",
-    title: "1日1分。14日ごとに、1枚にまとめます",
-    text: "毎日の質問は5つだけ。選んで答えるだけなので、約1分で終わります。14日ごとに、質問票の結果と毎日の記録を、1枚にまとめます。",
-    image: "app_14",
-    alt: "14日間のまとめの画面。質問票の結果が、初日と14日後でならんでいる",
+    title: "2週間ごとに測ると、変化が見えます",
+    text: "うつと不安の症状は2週間ごと、ストレスと自分を認める気持ちは月に1回が目安です。ふりかえりで、前回からの変化を、質問票ごとに見られます。",
+    image: "app_review",
+    alt: "ふりかえりの画面。質問票ごとに、前回からの変化と4回分の点数が並んでいる",
   },
   {
     label: "伝える",
     title: "受診で見せる1枚を、自動で作ります",
     text: "記録から自動で作ります。問診票を書くときに、そのまま写せます。受付や診察で、画面を見せても使えます。画像やPDFにもできます。",
     image: "app_visit",
-    alt: "受診で見せる1枚の画面。困っていることと、質問票の点数がまとまっている",
+    alt: "受診で見せる1枚の画面。質問票の点数と、よくあった症状がまとまっている",
   },
 ];
 
@@ -101,12 +101,14 @@ export default function KizukiPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(breadcrumbJsonLd([TOP_ROOT, { name: KIZUKI_APP.name, path: KIZUKI_PATH }])) }} />
 
       <section className="kz-box kp-hero">
+        {/* 1.0.4 が App Store に出たら、この行を消す */}
+        <p className="kp-version">このページは、バージョン1.0.4 の内容です。1.0.4 は、いま App Store の審査中です。</p>
         <p className="kp-pill">{APP_FREE}・広告なし</p>
         <h1 {...rise(0, true)}>なんとなく、つらい日が<wbr />続いている人へ。</h1>
         <p className="kp-lead">だれに、どう話せばいいかわからない。そんなときのためのアプリです。</p>
         <div id={STORE_TOP} className={`kp-store ${rise(1, true).className}`} style={rise(1).style}><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
         <p className="kp-name">{KIZUKI_APP.name}</p>
-        <Phone image="app_home" alt="アプリの「今日」の画面。毎日の記録と、4つの質問票が並んでいる" first />
+        <Phone image="app_home" alt="アプリの「今日」の画面。4つの質問票が、順番に並んでいる" first />
         {CHECK_PUBLISHED ? <p className="kp-web"><Link href="/check" data-check-link={"kizuki_top" satisfies CheckLink}>{CHECK_GUIDE.top} →</Link></p> : null}
       </section>
 
@@ -153,7 +155,7 @@ export default function KizukiPage() {
 
       <section className="kz-band">
         <div className="kz-box kp-last">
-          <h2 className={rise().className}>今日から、1日1分。</h2>
+          <h2 className={rise().className}>まずは、約3分のストレスチェックから。</h2>
           <div id={STORE_BOTTOM} className={`kp-store ${rise(1).className}`} style={rise(1).style}><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
           {CHECK_PUBLISHED ? <p className="kp-web"><Link href="/check" data-check-link={"kizuki_bottom" satisfies CheckLink}>{CHECK_GUIDE.bottom}</Link></p> : null}
           <h3>ご利用の前に</h3>
@@ -162,7 +164,8 @@ export default function KizukiPage() {
             <li>体やこころの状態について心配なことがあるときは、医師などの専門家にご相談ください。</li>
             <li>{KIZUKI_APP.age}の方に向けたアプリです。</li>
             <li>iPhoneだけで使えます（{KIZUKI_APP.os}）。</li>
-            <li>PHQ-9とGAD-7の日本語は、英語の原版をこのアプリが訳したものです。</li>
+            <li>PHQ-9、GAD-7、ローゼンバーグ自尊感情尺度の日本語は、英語の原版をこのアプリが訳したものです。</li>
+            <li>自尊感情の目安は、日本の大学生の調査をもとにした参考です。正式な区切りではありません。</li>
             <li>動画を再生するときは、YouTubeに接続します。</li>
           </ul>
           {/* この3ページは共通のわくを通さない別の HTML(lib/kizuki/page.ts)なので、next/link ではなくふつうのリンクにする */}

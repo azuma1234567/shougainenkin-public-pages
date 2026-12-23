@@ -171,7 +171,7 @@ export default function AppPage() {
             </div>
             <div className="kz-card">
               <h2>運営者のもうひとつのアプリ</h2>
-              <p>こころのストレスチェック・メンタル日記。毎日のこころの調子を記録できます。</p>
+              <p>こころのストレスチェック・メンタル日記。公開されていて、研究で使われてきた、4つの質問票で、こころの状態を測れます。</p>
               <Link href={KIZUKI_PATH}>アプリを見る →</Link>
             </div>
           </div>

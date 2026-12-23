@@ -109,7 +109,7 @@ export const VISIT = {
   signsLead: "つらい状態が続くときは、早めに専門家に相談することが大切です。",
   signsText: "次のどれかに当てはまったら、考えてみるときです。",
   signs: [
-    { text: "14日のまとめを見て、気になることがあった", app: true },
+    { text: "質問票の結果を見て、気になることがあった", app: true },
     { text: "相談で、受診をすすめられた", app: false },
     { text: "自分で「診てもらいたい」と思った", app: false },
   ],
