@@ -5,7 +5,7 @@
 
    ハブ(/byoki/utsu-soukyoku など)はここに置かない。data/hubs/*.json の dateModified を使う。 */
 export const SITEMAP_STATIC_DATES: Record<string, string> = {
-  "/": "2026-12-20",
+  "/": "2026-12-23",
   "/shougainenkin": "2026-12-20",
   "/soudan": "2026-12-22",
   "/hajimete": "2026-12-22",
@@ -21,11 +21,11 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/app": "2026-12-23",
   "/app/privacy": "2026-12-22",
   "/app/terms": "2026-12-22",
-  "/kizuki": "2026-12-18",
-  "/check": "2026-12-22",
-  "/check/stress": "2026-12-20",
-  "/check/utsu": "2026-12-20",
-  "/check/fuan": "2026-12-20",
+  "/kizuki": "2026-12-23",
+  "/check": "2026-12-23",
+  "/check/stress": "2026-12-23",
+  "/check/utsu": "2026-12-23",
+  "/check/fuan": "2026-12-23",
   "/check/jikokouteikan": "2026-12-23",
   "/quality": "2026-12-21",
   "/yougo": "2026-12-19",
