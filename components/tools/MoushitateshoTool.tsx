@@ -10,6 +10,7 @@ import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type SyntheticEvent } from "react";
 import { DAILY_ITEMS, DAILY_LEVELS_GENZAI, DAILY_LEVELS_NINTEI, REASON_OTHER_INDEX, TECHOU_KINDS, WORK_REASONS_GENZAI, WORK_REASONS_NINTEI, emptyBack, emptyState, emptyTechou, newWaku, ninteibiFrom, today, type BackSide, type MoushitateshoState, type Techou, type Waku } from "@/data/moushitatesho/types";
 import { CONT_FRONT, MAIN_BACK, MAIN_FRONT, MAIN_FRONT_ROWS } from "@/data/moushitatesho/layout";
+import { mihonState } from "@/data/moushitatesho/mihon";
 import { clearMoushitatesho, forgetTab, forgetTabOnLeave, hasStoredMoushitatesho, heldInTab, holdInTab, loadMoushitatesho, normalize, saveMoushitatesho } from "@/lib/moushitatesho-storage";
 import { isOver5Years, printChecks, splitPeriod, STAGES, thisMonth } from "@/lib/moushitatesho-periods";
 import { TEL_HINT, splitTel } from "@/lib/moushitatesho-tel";
@@ -48,6 +49,9 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   const [hydrated, setHydrated] = useState(false), [hasDraft, setHasDraft] = useState(false), [started, setStarted] = useState(false);
   const [noSave, setNoSave] = useState(false), [saveOk, setSaveOk] = useState(true), [deleted, setDeleted] = useState(false);
   const mainRef = useRef<HTMLElement>(null), moved = useRef(false);
+  /* 「見本で試す」(2026-12-23)。架空の内容(data/moushitatesho/mihon.ts)を、画面の上(メモリ)だけに持つ。
+     表示中は、端末にもタブにも何も書かない。前からある下書きは、開く前の中身を own に預けておき、閉じたらそのまま戻す。 */
+  const [mihon, setMihon] = useState(false), own = useRef<MoushitateshoState | null>(null);
   /* ライブプレビュー。spot は最後に触った入力欄の名前(data-lp)、zoom は大きく開いている紙 */
   const [wide, setWide] = useState(false), [paperHidden, setPaperHidden] = useState(false);
   const [spot, setSpot] = useState<string | null>(null), [zoom, setZoom] = useState<(LiveTarget & { framed: boolean }) | null>(null);
@@ -61,6 +65,8 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
     /* 「この端末に残さない」を選んだ人が、印刷の画面から戻ったとき。端末には何も無いので、タブに持っている分で続ける */
     if (held) { setNoSave(true); setStarted(true); setStep(8); }
     setPaperHidden(loadPaperHidden());
+    /* /dougu/moushitatesho?mihon=1 で開いたら、はじめの画面を飛ばして見本を出す(はじめの HTML は同じ。切り替えはここ) */
+    if (new URLSearchParams(window.location.search).get("mihon") === "1") { own.current = draft ?? held ?? emptyState(); setMihon(true); setState(mihonState()); setStarted(false); setStep(1); setPeriod(0); }
     setHydrated(true);
     return forgetTabOnLeave;
   }, []);
@@ -72,12 +78,12 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   }, []);
   /* 「用紙をかくす」「用紙を出す」を押したあと、入れかわったほうのボタンにフォーカスを移す(キーボードの人が迷子にならないように) */
   useEffect(() => { if (refocus.current) { refocus.current = false; paperButton.current?.focus({ preventScroll: true }); } }, [paperHidden]);
-  const save = () => setSaveOk(saveMoushitatesho({ ...state, moushitateDate: state.moushitateDate || today(), updatedAt: new Date().toISOString() }));
+  const save = () => !mihon && setSaveOk(saveMoushitatesho({ ...state, moushitateDate: state.moushitateDate || today(), updatedAt: new Date().toISOString() }));
   useEffect(() => {
-    if (!hydrated || !started || noSave) return;
+    if (!hydrated || !started || noSave || mihon) return;
     const timer = setTimeout(() => setSaveOk(saveMoushitatesho({ ...state, moushitateDate: state.moushitateDate || today(), updatedAt: new Date().toISOString() })), 500);
     return () => clearTimeout(timer);
-  }, [hydrated, noSave, started, state]);
+  }, [hydrated, mihon, noSave, started, state]);
 
   const patch: Patch = (p) => setState((s) => ({ ...s, ...p }));
   const setWaku: SetWaku = (id, p) => patch({ waku: state.waku.map((w) => (w.id === id ? { ...w, ...p } : w)) });
@@ -98,7 +104,17 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   const erase = () => { clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setStarted(false); setDeleted(true); go(0, 0); };
   /* 「消して、残さない」。それまでの下書きを消し、本当に消えたときだけ、これからも保存しないに切り替える */
   const leaveNothing = () => { clearMoushitatesho(); forgetTab(); forgetPaperHidden(); if (!hasStoredMoushitatesho()) setNoSave(true); };
-  const keep = !noSave && saveOk;
+  const keep = !mihon && !noSave && saveOk;
+  /* 見本を開く。自動の保存を止め(started を倒す)、見本の内容を画面に入れる */
+  const openMihon = () => { own.current = state; setMihon(true); setDeleted(false); setStarted(false); setState(mihonState()); go(1, 0); };
+  /* 見本を閉じる。預けておいた中身に戻す(見本の内容・打ち直した分は捨てる)。URL の ?mihon=1 も外す */
+  const leaveMihon = () => {
+    setMihon(false); setState(own.current ?? emptyState()); own.current = null;
+    if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
+  };
+  const closeMihon = () => { leaveMihon(); go(0, 0); };
+  /* 「自分の分を書きはじめる」。下書きがある人は「続きから」、無い人は「はじめる」と同じ */
+  const writeOwn = () => { leaveMihon(); if (hasDraft) { setStarted(true); go(1, 0); } else begin(); };
   const stage = step <= 3 ? step : step <= 7 ? 4 : 5;
   const focusRef = mainRef as Ref<never>;
 
@@ -118,7 +134,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   };
   const closePaper = () => { const el = returnTo.current; setZoom(null); if (el?.isConnected) el.focus({ preventScroll: true }); };
   /* 「この端末に残さない」を選んでいる間は、覚えない */
-  const showPaper = (on: boolean) => { refocus.current = true; setPaperHidden(!on); if (!noSave) savePaperHidden(!on); };
+  const showPaper = (on: boolean) => { refocus.current = true; setPaperHidden(!on); if (!noSave && !mihon) savePaperHidden(!on); };
   const beside = wide && !paperHidden && step < 8;
   const panel = spotTarget ?? defaultTarget(step, at, state);
 
@@ -131,6 +147,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
           {top}
           <div data-yougo-skip>
             <Start hydrated={hydrated} hasDraft={hasDraft} deleted={deleted} state={state} onContinue={() => { setStarted(true); setDeleted(false); go(1, 0); }} onNew={begin} />
+            <p className="mt-mihon"><button type="button" className="mt-link" onClick={openMihon}>見本で試す</button><span>架空の内容が入った状態で、画面を試せます。保存されません。</span></p>
           </div>
           <ul className="kz-checks mt-promise">
             {["30分から。何日かに分けて大丈夫", "書いたものはこの端末に残ります", "外部サーバーに送りません。"].map((t) => <li key={t}><Tick /><span>{t}</span></li>)}
@@ -146,7 +163,9 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
             <div className="mt-progress-inner">
               <div className="mt-progress-text"><span>{STAGES[stage - 1]}</span><span>{stage} / {STAGES.length}</span></div>
               <div className="mt-progress-bar" role="progressbar" aria-label="進み具合" aria-valuemin={0} aria-valuemax={STAGES.length} aria-valuenow={stage}><i style={{ width: `${(stage / STAGES.length) * 100}%` }} /></div>
-              <p role="status">{keep ? "ここまでの内容は、この端末に残っています" : noSave ? "この端末では保存できません。閉じると消えます" : "この端末では保存できません。"}</p>
+              {mihon
+                ? <p role="status" className="mt-mihon-on"><span>見本を表示中です。保存されません</span><button type="button" className="mt-link" onClick={closeMihon}>見本を閉じる</button></p>
+                : <p role="status">{keep ? "ここまでの内容は、この端末に残っています" : noSave ? "この端末では保存できません。閉じると消えます" : "この端末では保存できません。"}</p>}
             </div>
           </div>
 
@@ -160,6 +179,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
                   : <button type="button" className="mt-link" onClick={(e) => openPaper(null, e)}>用紙ぜんたいを見る</button>}
               </p>
             )}
+            {mihon && step === 1 && <p className="mt-note-box mt-mihon-note">これは架空の見本です。申立書は、ご自身のことを書く書類です。見本の文は写さないでください。</p>}
             {step === 1 ? <When state={state} patch={patch} />
               : step === 2 ? <Periods state={state} patch={patch} />
               : step === 3 ? <Period state={state} index={at} setWaku={setWaku} patch={patch} />
@@ -167,10 +187,11 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
               : step === 5 ? <Retro state={state} patch={patch} />
               : step === 6 ? <Life title={<>初診日から1年6か月<wbr />たった頃<wbr />({recognition(state.shoshin)}ごろ)の<wbr />生活のこと</>} value={state.back.nintei} formal={DAILY_LEVELS_NINTEI} change={(v) => patch({ back: { ...state.back, nintei: v } })} state={state} patch={patch} />
               : step === 7 ? <Seikyuusha state={state} patch={patch} />
+              : mihon ? <MihonFinish state={state} go={go} onOwn={writeOwn} buttonRef={focusRef} />
               : <Finish state={state} go={go} paper={paper} printRef={focusRef} onPrint={() => { if (!noSave) save(); }} noSave={noSave} onLeaveNothing={leaveNothing} onSaveAgain={() => setNoSave(false)} onImport={setState} onErase={erase} />}
             {/* 前の版で、書いている間もずっと見えていた約束の文。残らないときは「残ります」と書かない */}
             <p className="mt-calm">{keep ? "入力内容はこの端末の中にだけ残ります。送信しません。" : "外部サーバーに送りません。"}</p>
-            {step === 8 && <p className="mt-quiet"><button type="button" className="mt-link is-muted" onClick={back}>戻る</button><Interrupt keep={keep} onLeave={() => { if (!noSave) save(); }} /></p>}
+            {step === 8 && <p className="mt-quiet"><button type="button" className="mt-link is-muted" onClick={back}>戻る</button>{mihon ? <button type="button" className="mt-link is-muted" onClick={closeMihon}>見本を閉じる</button> : <Interrupt keep={keep} onLeave={() => { if (!noSave) save(); }} />}</p>}
           </section>
           {beside && (
             <aside className="mt-lp-panel no-print">
@@ -196,7 +217,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
                 <button type="button" className="kz-button kz-button-outline" onClick={back}>戻る</button>
                 <button type="button" className="kz-button mt-next" ref={focusRef} onClick={next}>{step === 3 && at < last ? "次の期間へ" : "次へ"}</button>
               </div>
-              <p><Interrupt keep={keep} onLeave={() => { if (!noSave) save(); }} /></p>
+              <p>{mihon ? <button type="button" className="mt-link is-muted" onClick={closeMihon}>見本を閉じる</button> : <Interrupt keep={keep} onLeave={() => { if (!noSave) save(); }} />}</p>
             </div>
           )}
         </div>
@@ -639,6 +660,26 @@ function Finish({ state, go, paper, printRef, onPrint, noSave, onLeaveNothing, o
             )}
         </Fold>
       </div>
+    </>
+  );
+}
+
+/* 見本の表示中の、印刷の画面。印刷プレビュー・ファイルの書き出し・読み込み・保存の設定は出さない */
+function MihonFinish({ state, go, onOwn, buttonRef }: { state: MoushitateshoState; go: (n: number, p?: number) => void; onOwn: () => void; buttonRef: Ref<never> }) {
+  return (
+    <>
+      <Title>印刷</Title>
+      <p className="mt-lead">入力した内容を、公式の位置に重ねて印刷します。空欄はそのまま手書きできます。</p>
+      <Card i={1} className="mt-done">
+        <p className="mt-done-title">書けたところ</p>
+        <ul>
+          {printChecks(state).map((c) => (
+            <li key={c.step}>{c.ok ? <Tick /> : <b aria-hidden="true">!</b>}<span>{c.text}{!c.ok && <button type="button" className="mt-link" onClick={() => go(c.step, c.period)}>書く</button>}</span></li>
+          ))}
+        </ul>
+      </Card>
+      <p className="mt-note-box mt-mihon-note">見本は印刷できません。ご自身の内容を書くと、ここから印刷できます。</p>
+      <button type="button" ref={buttonRef} className={`kz-button mt-wide mt-print-open ${rise(2, true).className}`} style={rise(2, true).style} onClick={onOwn}>自分の分を書きはじめる</button>
     </>
   );
 }
