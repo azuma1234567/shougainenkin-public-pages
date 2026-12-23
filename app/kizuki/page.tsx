@@ -29,7 +29,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: KIZUKI_PATH, absoluteTitle: true });
 
-/* 測る・続ける・伝える。絵の説明(alt)も下書きのまま */
+/* 測る・順番・続ける・伝える。こころのアプリ 1.0.4 に合わせた文(2026-12-23 に決定)。app_map と app_review の絵は、まだ無い(新しい画面ができてから入れる。入れるまで push しない) */
 const STEPS = [
   {
     label: "測る",
@@ -39,18 +39,25 @@ const STEPS = [
     alt: "ストレスチェックの結果の画面。メーターと、33点という点数",
   },
   {
+    label: "順番",
+    title: "どこから始めるかが、ひと目でわかります",
+    text: "ストレスチェックから始めて、うつ・不安、自分を認める気持ちへ。3つの順番で見ていきます。どれから答えてもかまいません。全部に答える必要もありません。",
+    image: "app_map",
+    alt: "3つの順番の図。ストレスチェック、うつ・不安、自分を認める気持ちの順に並んでいる",
+  },
+  {
     label: "続ける",
-    title: "1日1分。14日ごとに、1枚にまとめます",
-    text: "毎日の質問は5つだけ。選んで答えるだけなので、約1分で終わります。14日ごとに、質問票の結果と毎日の記録を、1枚にまとめます。",
-    image: "app_14",
-    alt: "14日間のまとめの画面。質問票の結果が、初日と14日後でならんでいる",
+    title: "2週間ごとに測ると、変化が見えます",
+    text: "うつと不安の症状は2週間ごと、ストレスと自分を認める気持ちは月に1回が目安です。ふりかえりで、前回からの変化を、質問票ごとに見られます。",
+    image: "app_review",
+    alt: "ふりかえりの画面。質問票ごとに、前回からの変化と4回分の点数が並んでいる",
   },
   {
     label: "伝える",
     title: "受診で見せる1枚を、自動で作ります",
     text: "記録から自動で作ります。問診票を書くときに、そのまま写せます。受付や診察で、画面を見せても使えます。画像やPDFにもできます。",
     image: "app_visit",
-    alt: "受診で見せる1枚の画面。困っていることと、質問票の点数がまとまっている",
+    alt: "受診で見せる1枚の画面。質問票の点数と、よくあった症状がまとまっている",
   },
 ];
 
@@ -153,7 +160,7 @@ export default function KizukiPage() {
 
       <section className="kz-band">
         <div className="kz-box kp-last">
-          <h2 className={rise().className}>今日から、1日1分。</h2>
+          <h2 className={rise().className}>まずは、約3分のストレスチェックから。</h2>
           <div id={STORE_BOTTOM} className={`kp-store ${rise(1).className}`} style={rise(1).style}><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
           {CHECK_PUBLISHED ? <p className="kp-web"><Link href="/check" data-check-link={"kizuki_bottom" satisfies CheckLink}>{CHECK_GUIDE.bottom}</Link></p> : null}
           <h3>ご利用の前に</h3>
@@ -162,7 +169,8 @@ export default function KizukiPage() {
             <li>体やこころの状態について心配なことがあるときは、医師などの専門家にご相談ください。</li>
             <li>{KIZUKI_APP.age}の方に向けたアプリです。</li>
             <li>iPhoneだけで使えます（{KIZUKI_APP.os}）。</li>
-            <li>PHQ-9とGAD-7の日本語は、英語の原版をこのアプリが訳したものです。</li>
+            <li>PHQ-9、GAD-7、ローゼンバーグ自尊感情尺度の日本語は、英語の原版をこのアプリが訳したものです。</li>
+            <li>自尊感情の点に、高い・低いを分ける目安はありません。</li>
             <li>動画を再生するときは、YouTubeに接続します。</li>
           </ul>
           {/* この3ページは共通のわくを通さない別の HTML(lib/kizuki/page.ts)なので、next/link ではなくふつうのリンクにする */}
