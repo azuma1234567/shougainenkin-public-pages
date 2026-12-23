@@ -669,11 +669,11 @@ function MihonFinish({ state, go, onOwn, buttonRef }: { state: MoushitateshoStat
   return (
     <>
       <Title>印刷</Title>
-      <p className="mt-lead">入力した内容を、公式の位置に重ねて印刷します。空欄はそのまま手書きできます。</p>
       <Card i={1} className="mt-done">
         <p className="mt-done-title">書けたところ</p>
         <ul>
-          {printChecks(state).map((c) => (
+          {/* 請求者の欄(手順7)の行は出さない。見本では空が正しい */}
+          {printChecks(state).filter((c) => c.step !== 7).map((c) => (
             <li key={c.step}>{c.ok ? <Tick /> : <b aria-hidden="true">!</b>}<span>{c.text}{!c.ok && <button type="button" className="mt-link" onClick={() => go(c.step, c.period)}>書く</button>}</span></li>
           ))}
         </ul>

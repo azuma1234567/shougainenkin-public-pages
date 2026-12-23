@@ -43,3 +43,10 @@ test("どの欄も、紙に入る目安の字数より少ない", () => {
   for (const [i, w] of m.waku.entries()) assert.ok(countChars(w.text) < capacityOf(MAIN_FRONT.rows[i].body, m.fontPt), `期間${i + 1}`);
   assert.ok(countChars(m.back.genzai.sonota) < capacityOf(MAIN_BACK.sections[1].sonota, m.fontPt));
 });
+
+test("表の文と裏面が食い違わない(医師に止められている・母の付き添い)", () => {
+  const last = m.waku[3].text;
+  assert.equal(last, "月に1回通院し、薬を続けている。通院には母が付き添っている。医師からは、いまは仕事をせず、休むように言われている。午前中に起きられない日が、週に3日ほどある。外出は、通院と、週に1回、母と近所へ買い物に行くくらい。");
+  assert.ok(m.back.genzai.reasons.includes(1));
+  assert.doesNotMatch(last, /実家/);
+});

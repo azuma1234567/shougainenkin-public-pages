@@ -41,7 +41,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/dougu/kingaku": "2026-12-21",
   "/dougu/shorui": "2026-12-21",
   "/dougu/madoguchi": "2026-12-21",
-  "/dougu/moushitatesho": "2026-12-23",
+  "/dougu/moushitatesho": "2026-12-24",
   "/dougu/kougin": "2026-12-21",
   "/dougu/koushin": "2026-12-21",
   /* 森田療法のハブ。sitemap では lib/morita.ts の dateModified と下の ARTICLE_LAYOUT_DATE を使うが、dateFor の表引きが落ちないように置く */
