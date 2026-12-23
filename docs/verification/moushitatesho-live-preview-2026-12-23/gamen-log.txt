@@ -1,0 +1,50 @@
+step0 用紙の部品: 0
+はじめたあとに読んだもの: ["main-1.svg"]
+1280 step1 横はみ出し: 0
+1280 step1 用紙: {"paper":[856,224,320,452],"progressBottom":164,"linksBottom":676,"barTop":681,"formWidth":760,"sheet":"main-front","hidden":"true"}
+1280 傷病名の枠: left: 88.8mm; top: 36.3mm; width: 189.4mm; height: 14.9mm;
+1280 期間3 枠: left: 103.3mm; top: 241.5mm; width: 175.9mm; height: 49.9mm;
+1280 期間3 紙の字: ["いるだけだと思い、病院には行かなかった。","1回ほど通院した。睡眠の薬を飲んでいた。","た。家では横になっていることが多かった。","通院を続けた。","通院を続けた。"]
+1280 切り出しは無い: 0
+1280 240字を打つ時間(ms): 1587
+1280 収まりませんが出る: 0
+1280 大きく見る: {"scrollTop":833,"frame":[469,152,665,189],"inView":true,"close":[1181,8],"focus":"閉じる","htmlOverflow":"hidden","label":"用紙ぜんたい(本紙・表)"}
+1280 閉じたあと: {"zoom":0,"focus":"TEXTAREA","sameScroll":true,"lock":"__variable_72136f"}
+1280 かくした: {"panel":0,"form":[260,760],"centered":true,"focus":"用紙を出す","saved":"1","v3HasKey":false}
+1280 開き直しても、かくしたまま: {"panel":0,"show":true}
+1280 出した: {"panel":1,"focus":"用紙をかくす","saved":null}
+1280 期間6の紙: {"title":"期間 6 / 6","cap":"用紙ではこう入ります続紙1・表","sheet":"cont-front"}
+1280 いまの生活: {"cap":"用紙ではこう入ります本紙・裏","sheet":"main-back","frame":"left: 175.1mm; top: 262.53mm; width: 7.2mm; height: 7.2mm;"}
+1280 印刷の画面に用紙は無い: {"title":"印刷","panel":0}
+1100 step3: {"over":0,"panel":1,"crop":0,"paperW":291,"form":760}
+1099 step3: {"over":0,"panel":0,"crop":1,"paperW":0,"form":760}
+375 step1: {"over":0,"link":"用紙ぜんたいを見る","linkH":44,"panel":0,"crop":0,"titleTop":258}
+375 step2: {"over":0,"link":"用紙ぜんたいを見る","crop":0}
+375 期間3: {"over":0,"crops":1,"tools":0,"cropH":161,"window":[293,92],"linkH":44,"order":"mt-field > mt-lp-crop > mt-capacity-probe > mt-meter > kz-fold","hidden":"true","tabindex":null}
+375 続けてタップしても場所が同じ: [true,true,true,true]
+375 切り出しの字: だけだと思い、病院には行かなかった。
+375 用紙ぜんたい: {"scroll":[200,181],"canScroll":[true,true],"frame":[15,366,346,98],"frameInView":true,"fontPx":7.3,"close":[276,8,87,44],"focus":"閉じる","bodyOverflow":"hidden"}
+375 動かしても閉じるは同じ所: [276,8,644]
+375 閉じたあと: {"zoom":0,"focus":"TEXTAREA:この期間のようす","sameScroll":true}
+375 いまの生活: {"title":"いまの生活のこと","over":0,"crops":[["仕事中や仕事が終わった時",109,"事務の補助"],["そのほかに、日常生活で不",121,"事務の補助"]],"tools":0}
+375 1年6か月: {"link":"用紙ぜんたいを見る","crop":0}
+375 請求者: {"title":"最後に、請求者のことを","link":"用紙ぜんたいを見る","crop":0,"over":0}
+375 請求者から用紙: {"label":"本紙・裏","frameInView":true}
+768 step1: {"over":0,"link":"用紙ぜんたいを見る","linkH":44,"panel":0,"crop":0,"titleTop":258}
+768 step2: {"over":0,"link":"用紙ぜんたいを見る","crop":0}
+768 期間3: {"over":0,"crops":1,"tools":0,"cropH":283,"window":[678,214],"linkH":44,"order":"mt-field > mt-lp-crop > mt-capacity-probe > mt-meter > kz-fold","hidden":"true","tabindex":null}
+768 続けてタップしても場所が同じ: [true,true,true,true]
+768 切り出しの字: だけだと思い、病院には行かなかった。
+768 用紙ぜんたい: {"scroll":[351,659],"canScroll":[true,true],"frame":[51,326,665,189],"frameInView":true,"fontPx":14,"close":[669,8,87,44],"focus":"閉じる","bodyOverflow":"hidden"}
+768 動かしても閉じるは同じ所: [669,8,528]
+768 閉じたあと: {"zoom":0,"focus":"TEXTAREA:この期間のようす","sameScroll":true}
+768 いまの生活: {"title":"いまの生活のこと","over":0,"crops":[["仕事中や仕事が終わった時",162,"事務の補助"],["そのほかに、日常生活で不",190,"事務の補助"]],"tools":0}
+768 1年6か月: {"link":"用紙ぜんたいを見る","crop":0}
+768 請求者: {"title":"最後に、請求者のことを","link":"用紙ぜんたいを見る","crop":0,"over":0}
+768 請求者から用紙: {"label":"本紙・裏","frameInView":true}
+375 キーボード(高さ400): {"field":"TEXTAREA","caretAreaVisible":true,"fieldTopBottom":[178,310],"progressBottom":86,"barTop":281,"nextVisible":true,"over":0}
+375 キーボード 病院の名前へ: {"visible":true,"top":156,"bottom":212}
+動きを減らす: {"frameTransition":"1e-05s / all","layerAnimation":"none"}
+動きあり(くらべる用): {"frameTransition":"0.18s, 0.18s, 0.18s, 0.18s","layerAnimation":"mt-lp-in","frameBg":"color(srgb 0.184314 0.419608 0.309804 / 0.04)","frameBorder":"7px rgb(47, 107, 79)"}
+エラー: なし
+

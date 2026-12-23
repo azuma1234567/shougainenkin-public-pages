@@ -5,8 +5,9 @@
    - 保存の形(data/moushitatesho/types.ts の v3)は変えない。「この期間のひとこと」は、期間の文(waku.text)そのもの。
    - 入力はこの端末の中だけ。どこにも送らない。alert と confirm は使わない。
    - 5年の注意・文字数の目安・印刷の前の確認は、知らせるだけ。どれも先に進むのを止めない。 */
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type SyntheticEvent } from "react";
 import { DAILY_ITEMS, DAILY_LEVELS_GENZAI, DAILY_LEVELS_NINTEI, REASON_OTHER_INDEX, TECHOU_KINDS, WORK_REASONS_GENZAI, WORK_REASONS_NINTEI, emptyBack, emptyState, emptyTechou, newWaku, ninteibiFrom, today, type BackSide, type MoushitateshoState, type Techou, type Waku } from "@/data/moushitatesho/types";
 import { CONT_FRONT, MAIN_BACK, MAIN_FRONT, MAIN_FRONT_ROWS } from "@/data/moushitatesho/layout";
 import { clearMoushitatesho, forgetTab, forgetTabOnLeave, hasStoredMoushitatesho, heldInTab, holdInTab, loadMoushitatesho, normalize, saveMoushitatesho } from "@/lib/moushitatesho-storage";
@@ -15,12 +16,24 @@ import { TEL_HINT, splitTel } from "@/lib/moushitatesho-tel";
 import { Fold, rise, RowLink, Tick } from "@/components/kz/Parts";
 import Motion from "@/components/kz/Motion";
 import Capacity from "@/components/tools/MoushitateshoCapacity";
+import { cropOf, defaultTarget, forgetPaperHidden, loadPaperHidden, paperOf, resolveTarget, savePaperHidden, sheetLabel, type LiveTarget } from "@/lib/moushitatesho-live";
 import "./moushitatesho.css";
 
 const SSR: MoushitateshoState = { version: 3, byoumei: "", hatsubyou: "", shoshin: "", ninteibi: "", waku: [], back: { nintei: emptyBack(), genzai: emptyBack() }, techou: null, techouList: [], seikyuusha: { name: "", address: "", tel: "" }, moushitateDate: "", daihitsu: null, seikyuuType: null, fontPt: 10.5, updatedAt: "" };
 const PLAIN = ["ひとりでできる", "だいたいできるが、ときどき助言や手助けがいる", "助言や手助けがあればできる", "助言や手助けがあっても、できない・しない"] as const;
 const QUESTIONS = ["着替えは、自分でできていますか", "顔を洗ったり、身だしなみを整えたりできますか", "トイレは、自分でできていますか", "お風呂には、自分で入れていますか", "食事は、自分で用意して食べられていますか", "外へ出たり、散歩したりできていますか", "料理は、自分でできていますか", "洗濯は、自分でできていますか", "掃除は、自分でできていますか", "買い物は、自分でできていますか"] as const;
 const PRINT_PATH = "/dougu/moushitatesho/insatsu";
+
+/* 用紙のライブプレビュー(2026-12-23)。紙を描く部品は、「はじめる」「続きから」を押してから読み込む(はじめの表示を遅くしない)。
+   入力欄には data-lp で名前を付け、lib/moushitatesho-live.ts が layout.ts のスロットから紙の場所を出す。
+   - 幅1100以上: 右に用紙を固定。いま書いている欄を緑の枠で示す。「用紙をかくす」は、下書きとは別にこの端末に覚える。
+   - 幅1100未満: 長い文を書く欄の下に、その欄の周りだけを切り出して置く(はじめから置いたまま。出したり消したりしない)。 */
+const LiveView = dynamic(() => import("@/components/tools/MoushitateshoLive").then((m) => m.LiveView), { ssr: false });
+const LiveZoom = dynamic(() => import("@/components/tools/MoushitateshoLive").then((m) => m.LiveZoom), { ssr: false });
+type OpenPaper = (key: string | null, e: MouseEvent<HTMLElement>) => void;
+const LiveCtx = createContext<{ wide: boolean; state: MoushitateshoState; open: OpenPaper } | null>(null);
+/* 切り出しがある画面(期間ごとに書く・いまの生活・その頃の生活)。ほかの画面には、題の上に「用紙ぜんたいを見る」を置く */
+const HAS_CROP = [3, 4, 6];
 
 const month = (v: string) => (v ? `${v.slice(0, 4)}年${Number(v.slice(5, 7))}月` : "時期未入力");
 const updated = (v: string) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? "日付不明" : `${d.getMonth() + 1}月${d.getDate()}日`; };
@@ -35,6 +48,11 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   const [hydrated, setHydrated] = useState(false), [hasDraft, setHasDraft] = useState(false), [started, setStarted] = useState(false);
   const [noSave, setNoSave] = useState(false), [saveOk, setSaveOk] = useState(true), [deleted, setDeleted] = useState(false);
   const mainRef = useRef<HTMLElement>(null), moved = useRef(false);
+  /* ライブプレビュー。spot は最後に触った入力欄の名前(data-lp)、zoom は大きく開いている紙 */
+  const [wide, setWide] = useState(false), [paperHidden, setPaperHidden] = useState(false);
+  const [spot, setSpot] = useState<string | null>(null), [zoom, setZoom] = useState<(LiveTarget & { framed: boolean }) | null>(null);
+  const lastField = useRef<HTMLElement | null>(null), returnTo = useRef<HTMLElement | null>(null);
+  const paperButton = useRef<HTMLButtonElement>(null), refocus = useRef(false);
 
   useLayoutEffect(() => {
     const draft = loadMoushitatesho(), held = draft ? null : heldInTab();
@@ -42,9 +60,18 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
     setState(draft ?? held ?? emptyState());
     /* 「この端末に残さない」を選んだ人が、印刷の画面から戻ったとき。端末には何も無いので、タブに持っている分で続ける */
     if (held) { setNoSave(true); setStarted(true); setStep(8); }
+    setPaperHidden(loadPaperHidden());
     setHydrated(true);
     return forgetTabOnLeave;
   }, []);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1100px)"), on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  /* 「用紙をかくす」「用紙を出す」を押したあと、入れかわったほうのボタンにフォーカスを移す(キーボードの人が迷子にならないように) */
+  useEffect(() => { if (refocus.current) { refocus.current = false; paperButton.current?.focus({ preventScroll: true }); } }, [paperHidden]);
   const save = () => setSaveOk(saveMoushitatesho({ ...state, moushitateDate: state.moushitateDate || today(), updatedAt: new Date().toISOString() }));
   useEffect(() => {
     if (!hydrated || !started || noSave) return;
@@ -55,7 +82,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   const patch: Patch = (p) => setState((s) => ({ ...s, ...p }));
   const setWaku: SetWaku = (id, p) => patch({ waku: state.waku.map((w) => (w.id === id ? { ...w, ...p } : w)) });
   const last = Math.max(0, state.waku.length - 1), at = Math.min(period, last);
-  const go = (n: number, p?: number) => { moved.current = true; setStep(Math.max(0, Math.min(8, n))); if (p !== undefined) setPeriod(p); };
+  const go = (n: number, p?: number) => { moved.current = true; setSpot(null); lastField.current = null; setStep(Math.max(0, Math.min(8, n))); if (p !== undefined) setPeriod(p); };
   const next = () => (step === 3 && at < last ? go(3, at + 1) : go(step === 5 && state.seikyuuType !== "sokyuu" ? 7 : step + 1, at));
   const back = () => (step === 3 && at > 0 ? go(3, at - 1) : go(step === 7 && state.seikyuuType !== "sokyuu" ? 5 : step - 1, at));
 
@@ -70,10 +97,30 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   const begin = () => { clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setDeleted(false); setStarted(true); go(1, 0); };
   const erase = () => { clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setStarted(false); setDeleted(true); go(0, 0); };
   /* 「消して、残さない」。それまでの下書きを消し、本当に消えたときだけ、これからも保存しないに切り替える */
-  const leaveNothing = () => { clearMoushitatesho(); forgetTab(); if (!hasStoredMoushitatesho()) setNoSave(true); };
+  const leaveNothing = () => { clearMoushitatesho(); forgetTab(); forgetPaperHidden(); if (!hasStoredMoushitatesho()) setNoSave(true); };
   const keep = !noSave && saveOk;
   const stage = step <= 3 ? step : step <= 7 ? 4 : 5;
   const focusRef = mainRef as Ref<never>;
+
+  /* 触った入力欄を覚える(フォーカスと、ボタンの形の答えを押したとき) */
+  const touch = (e: SyntheticEvent) => {
+    const t = e.target as HTMLElement, key = t.closest<HTMLElement>("[data-lp]")?.dataset.lp;
+    if (!key) return;
+    if (e.type === "focus") lastField.current = t;
+    if (key !== spot) setSpot(key);
+  };
+  const spotTarget = resolveTarget(spot, state);
+  const openPaper: OpenPaper = (key, e) => {
+    const t = resolveTarget(key, state) ?? spotTarget;
+    /* 閉じたら、書いていた入力欄へ戻す。キーボードで開いたときは、開いたボタンへ戻す */
+    returnTo.current = e.detail === 0 ? e.currentTarget : lastField.current ?? e.currentTarget;
+    setZoom(t ? { ...t, framed: true } : { ...defaultTarget(step, at, state), framed: false });
+  };
+  const closePaper = () => { const el = returnTo.current; setZoom(null); if (el?.isConnected) el.focus({ preventScroll: true }); };
+  /* 「この端末に残さない」を選んでいる間は、覚えない */
+  const showPaper = (on: boolean) => { refocus.current = true; setPaperHidden(!on); if (!noSave) savePaperHidden(!on); };
+  const beside = wide && !paperHidden && step < 8;
+  const panel = spotTarget ?? defaultTarget(step, at, state);
 
   return (
     <div className="kz kz-narrow mt">
@@ -93,7 +140,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
       </div>
 
       {step > 0 && (
-        <div className="mt-step" data-yougo-skip key={`${step}-${step === 3 ? at : 0}`}>
+        <div className={beside ? "mt-step has-paper" : "mt-step"} data-yougo-skip key={`${step}-${step === 3 ? at : 0}`} onFocus={touch} onClick={touch}>
           <Motion within=".mt-step" />
           <div className="mt-progress">
             <div className="mt-progress-inner">
@@ -103,7 +150,16 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
             </div>
           </div>
 
+          <LiveCtx.Provider value={{ wide, state, open: openPaper }}>
+          <div className="mt-row">
           <section className="kz-box mt-screen">
+            {step < 8 && (wide ? paperHidden : !HAS_CROP.includes(step)) && (
+              <p className="mt-lp-tools no-print">
+                {wide
+                  ? <button type="button" ref={paperButton} className="mt-link" onClick={() => showPaper(true)}>用紙を出す</button>
+                  : <button type="button" className="mt-link" onClick={(e) => openPaper(null, e)}>用紙ぜんたいを見る</button>}
+              </p>
+            )}
             {step === 1 ? <When state={state} patch={patch} />
               : step === 2 ? <Periods state={state} patch={patch} />
               : step === 3 ? <Period state={state} index={at} setWaku={setWaku} patch={patch} />
@@ -116,6 +172,23 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
             <p className="mt-calm">{keep ? "入力内容はこの端末の中にだけ残ります。送信しません。" : "外部サーバーに送りません。"}</p>
             {step === 8 && <p className="mt-quiet"><button type="button" className="mt-link is-muted" onClick={back}>戻る</button><Interrupt keep={keep} onLeave={() => { if (!noSave) save(); }} /></p>}
           </section>
+          {beside && (
+            <aside className="mt-lp-panel no-print">
+              <div className="mt-lp-head">
+                <p className="mt-lp-cap"><b>用紙ではこう入ります</b><span>{sheetLabel(panel.sheet)}</span></p>
+                <p className="mt-lp-links">
+                  <button type="button" className="mt-link" onClick={(e) => openPaper(null, e)}>大きく見る</button>
+                  <button type="button" ref={paperButton} className="mt-link is-muted" onClick={() => showPaper(false)}>用紙をかくす</button>
+                </p>
+              </div>
+              {/* 目で見る補助。読み上げとキーボードには出さない(上の「大きく見る」だけ押せる) */}
+              <div className="mt-lp-paper" aria-hidden="true" onClick={(e) => openPaper(null, e)}>
+                <LiveView state={state} sheet={panel.sheet} region={{ x: 0, y: 0, w: paperOf(panel.sheet.kind).width, h: paperOf(panel.sheet.kind).height }} frame={spotTarget?.box} />
+              </div>
+            </aside>
+          )}
+          </div>
+          </LiveCtx.Provider>
 
           {step === 8 ? <FromHere /> : (
             <div className="mt-bar">
@@ -128,6 +201,24 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
           )}
         </div>
       )}
+      {zoom && step > 0 && <LiveZoom state={state} target={zoom} framed={zoom.framed} onClose={closePaper} />}
+    </div>
+  );
+}
+
+/* スマホ・タブレットで、長い文を書く欄の下に置く切り出し。押すと用紙全体が開く。
+   高さは CSS(aspect-ratio)で先に空けておくので、紙の部品があとから届いても画面はずれない */
+function Crop({ lp }: { lp: string }) {
+  const live = useContext(LiveCtx), t = live && !live.wide ? resolveTarget(lp, live.state) : null;
+  if (!live || !t) return null;
+  const region = cropOf(t.box, t.sheet.kind);
+  return (
+    <div className="mt-lp-crop no-print">
+      <p className="mt-lp-cap"><b>用紙ではこう入ります</b><span>{sheetLabel(t.sheet)}</span></p>
+      <div className="mt-lp-window" aria-hidden="true" style={{ aspectRatio: `${region.w} / ${region.h}` }} onClick={(e) => live.open(lp, e)}>
+        <LiveView state={live.state} sheet={t.sheet} region={region} frame={t.box} />
+      </div>
+      <p className="mt-lp-more"><button type="button" className="mt-link" onClick={(e) => live.open(lp, e)}>用紙ぜんたいを見る</button></p>
     </div>
   );
 }
@@ -174,13 +265,13 @@ function Start({ hydrated, hasDraft, deleted, state, onContinue, onNew }: { hydr
 /* 発病日・初診日は年月日(記載要領)。日が分からないときは YYYY-MM で保存し、紙の日欄は空欄になる(§1-2)。 */
 const hasDay = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v);
 const monthPart = (v: string) => v.slice(0, 7);
-function DateField({ label, help, value, onChange }: { label: string; help: string; value: string; onChange: (v: string) => void }) {
+function DateField({ label, help, value, onChange, lp }: { label: string; help: string; value: string; onChange: (v: string) => void; lp: string }) {
   /* 「日は分からない」は保存値の形(YYYY-MM)から復元する。空欄のときはチェックの状態を自前で持つ。 */
   const [unknown, setUnknown] = useState(!!value && !hasDay(value));
   useEffect(() => { if (value) setUnknown(!hasDay(value)); }, [value]);
   const toggle = (checked: boolean) => { setUnknown(checked); if (checked) onChange(value ? monthPart(value) : ""); else onChange(""); };
   return (
-    <Card i={2} className="mt-datefield">
+    <Card i={2} className="mt-datefield" lp={lp}>
       <Field label={label}>{unknown
         ? <input type="month" value={monthPart(value)} onChange={(e) => onChange(e.target.value)} />
         : <input type="date" value={hasDay(value) ? value : ""} onChange={(e) => onChange(e.target.value)} />}</Field>
@@ -196,12 +287,12 @@ function When({ state, patch }: { state: MoushitateshoState; patch: Patch }) {
       <Title>まず、3つだけ教えてください</Title>
       <div className="mt-cards">
         <Card i={1}>
-          <Field label="傷病名(診断書に書かれている名前)"><input value={state.byoumei} onChange={(e) => patch({ byoumei: e.target.value })} /></Field>
+          <Field lp="f:byoumei" label="傷病名(診断書に書かれている名前)"><input value={state.byoumei} onChange={(e) => patch({ byoumei: e.target.value })} /></Field>
           <Capacity slot={MAIN_FRONT.byoumei} text={state.byoumei} fontPt={state.fontPt} />
           <p className="mt-calm">請求する病気やけがが複数あるときは、傷病ごとに用紙を分けます。ここでは1つ分を書きます。</p>
         </Card>
-        <DateField label="発病日(自覚症状が現れた日)" help="先天性のものは、症状を自覚した日か、検査で異常が見つかった日。生来性の知的障害は出生日です。日が分からなければ、チェックを入れて年月だけで進めます。" value={state.hatsubyou} onChange={(v) => patch({ hatsubyou: v })} />
-        <DateField label="初診日(その症状で初めて診療を受けた日)" help="受診状況等証明書の初診日と同じ日にします。生来性の知的障害は出生日です。日が分からなければ、チェックを入れて年月だけで進めます。" value={state.shoshin} onChange={(v) => patch({ shoshin: v, ninteibi: ninteibiFrom(v) })} />
+        <DateField lp="f:hatsubyou" label="発病日(自覚症状が現れた日)" help="先天性のものは、症状を自覚した日か、検査で異常が見つかった日。生来性の知的障害は出生日です。日が分からなければ、チェックを入れて年月だけで進めます。" value={state.hatsubyou} onChange={(v) => patch({ hatsubyou: v })} />
+        <DateField lp="f:shoshin" label="初診日(その症状で初めて診療を受けた日)" help="受診状況等証明書の初診日と同じ日にします。生来性の知的障害は出生日です。日が分からなければ、チェックを入れて年月だけで進めます。" value={state.shoshin} onChange={(v) => patch({ shoshin: v, ninteibi: ninteibiFrom(v) })} />
       </div>
       <p className="mt-calm">思い出せないときは空欄のままで進めます。あとで直せます。</p>
     </>
@@ -248,15 +339,15 @@ function Periods({ state, patch }: { state: MoushitateshoState; patch: Patch }) 
               <span className="mt-line" aria-hidden="true"><b>{i + 1}</b></span>
               <div className={`mt-period ${motion.className}`} style={motion.style} role="group" aria-label={`期間 ${i + 1}`}>
                 <div className="mt-from-to">
-                  <Field label="いつから"><input type="month" value={w.from} onChange={(e) => edit(w.id, { from: e.target.value })} /></Field>
-                  <div>
+                  <Field lp={`p:${i}:from`} label="いつから"><input type="month" value={w.from} onChange={(e) => edit(w.id, { from: e.target.value })} /></Field>
+                  <div data-lp={`p:${i}:to`}>
                     {w.to
                       ? <Field label="いつまで"><input type="month" value={w.to} onChange={(e) => edit(w.id, { to: e.target.value })} /></Field>
                       : <p className="mt-field"><span className="mt-label">いつまで</span><span className="mt-now">現在</span></p>}
                     <Check checked={!w.to} onChange={(on) => edit(w.id, { to: on ? "" : thisMonth() })}>現在</Check>
                   </div>
                 </div>
-                <Field label="この期間のひとこと" note="あとで書き足せます"><AutoText className="mt-hitokoto" value={care} onChange={(v) => edit(w.id, { text: joinText(v, work) })} /></Field>
+                <Field lp={`p:${i}:body`} label="この期間のひとこと" note="あとで書き足せます"><AutoText className="mt-hitokoto" value={care} onChange={(v) => edit(w.id, { text: joinText(v, work) })} /></Field>
                 {isOver5Years(w) && <p className="mt-warn" role="status">5年をこえています。1つの期間は3〜5年が目安です。</p>}
                 {!!state.hatsubyou && !!w.from && w.from < monthPart(state.hatsubyou) && <p className="mt-calm">発病より前から始まっています。だいたいの月で構いません</p>}
                 {!w.from && <p className="mt-calm">開始の月は空欄のままでも進めます</p>}
@@ -296,23 +387,24 @@ function Period({ state, index, setWaku, patch }: { state: MoushitateshoState; i
       <p className="mt-kicker">期間 {index + 1} / {state.waku.length}</p>
       <Title>{month(w.from)}〜<wbr />{w.to ? month(w.to) : "現在"}のこと</Title>
       <div className="mt-cards">
-        <Question i={1} title="この期間、病院に行きましたか" choices={["行った", "行かなかった"]} selected={w.jushin ? 0 : 1} choose={(i) => setWaku(w.id, { jushin: i === 0, ...(i ? { kikan: "" } : {}) })}>
+        <Question lp={`p:${index}:jushin`} i={1} title="この期間、病院に行きましたか" choices={["行った", "行かなかった"]} selected={w.jushin ? 0 : 1} choose={(i) => setWaku(w.id, { jushin: i === 0, ...(i ? { kikan: "" } : {}) })}>
           {w.jushin && (
             <>
-              <Field label="病院の名前" note="分かる範囲で"><input placeholder="例：A病院" value={w.kikan} onChange={(e) => setWaku(w.id, { kikan: e.target.value })} /></Field>
+              <Field lp={`p:${index}:hospital`} label="病院の名前" note="分かる範囲で"><input placeholder="例：A病院" value={w.kikan} onChange={(e) => setWaku(w.id, { kikan: e.target.value })} /></Field>
               <Capacity slot={row.hospital} text={w.kikan} fontPt={state.fontPt} />
             </>
           )}
         </Question>
         <Question i={2} title="この期間、働いていましたか" choices={["働いていた", "働いていなかった"]} selected={pick(w.work)} choose={(i) => setWork(i === 0)}>
           {(w.work === true || !!work) && (
-            <Field label="仕事の内容と、つらかったこと・配慮してもらったこと"><AutoText value={work} onChange={(v) => setWaku(w.id, { text: joinText(care, v) })} /></Field>
+            <Field lp={`p:${index}:body`} label="仕事の内容と、つらかったこと・配慮してもらったこと"><AutoText value={work} onChange={(v) => setWaku(w.id, { text: joinText(care, v) })} /></Field>
           )}
         </Question>
         <Card i={3}>
-          <Field label="この期間のようす" note={w.jushin ? "どんな治療・どんな様子だったか" : "なぜ行かなかったか、その間どう過ごしていたか"}>
+          <Field lp={`p:${index}:body`} label="この期間のようす" note={w.jushin ? "どんな治療・どんな様子だったか" : "なぜ行かなかったか、その間どう過ごしていたか"}>
             <AutoText placeholder="いつ・どこで・何が・どれくらい、の順に短く書きます。" value={care} onChange={(v) => setWaku(w.id, { text: joinText(v, work) })} />
           </Field>
+          <Crop lp={`p:${index}:body`} />
           <Capacity meter slot={row.body} text={w.text} fontPt={state.fontPt} hint="期間を分けて続紙へ送るか、文字を小さめ(9pt)にすると収まります。" />
           {!!work && <p className="mt-calm">「仕事の内容」の文も、同じ欄に入ります。</p>}
           <Fold className="mt-hint" title="書けないときは" note="いつ・どこで・何が・どれくらい、の順に短く"><p>いつ・どこで・何が・どれくらい、の順に短く書きます。</p></Fold>
@@ -335,7 +427,7 @@ function Retro({ state, patch }: { state: MoushitateshoState; patch: Patch }) {
         </div>
         {state.seikyuuType !== "jigojuushou" && (
           <Card i={1}>
-            <Field label="障害認定日(初診日から1年6か月たった日。ちがう日なら直してください)"><input type="date" value={state.ninteibi} onChange={(e) => patch({ ninteibi: e.target.value })} /></Field>
+            <Field lp="n:ninteibi" label="障害認定日(初診日から1年6か月たった日。ちがう日なら直してください)"><input type="date" value={state.ninteibi} onChange={(e) => patch({ ninteibi: e.target.value })} /></Field>
             <p className="mt-calm">様式の「1．障害認定日（　年　月　日）頃」に入ります。</p>
             {state.shoshin && !hasDay(state.shoshin) && <p className="mt-calm">初診日の日が分かってから入れてください。手で入れることもできます。</p>}
           </Card>
@@ -354,30 +446,31 @@ function Work({ value, change, side, fontPt, reasons }: { value: BackSide; chang
     <Question i={1} title={past ? "その頃、働いていましたか" : "いま、働いていますか"} choices={past ? ["働いていた", "働いていなかった"] : ["働いている", "働いていない"]} selected={pick(value.work)} choose={(i) => set({ work: i === 0 })}>
       {value.work === true && (
         <>
-          <Field label="職種(仕事の内容)"><input value={value.job} onChange={(e) => set({ job: e.target.value })} /></Field>
+          <Field lp={`b:${side}:job`} label="職種(仕事の内容)"><input value={value.job} onChange={(e) => set({ job: e.target.value })} /></Field>
           <Capacity slot={slots.job} text={value.job} fontPt={fontPt} />
-          <Field label="通勤方法"><input value={value.commuteMethod} onChange={(e) => set({ commuteMethod: e.target.value })} /></Field>
+          <Field lp={`b:${side}:commuteMethod`} label="通勤方法"><input value={value.commuteMethod} onChange={(e) => set({ commuteMethod: e.target.value })} /></Field>
           <Capacity slot={slots.commuteMethod} text={value.commuteMethod} fontPt={fontPt} />
           <fieldset className="mt-nums"><legend>通勤時間(片道)</legend>
-            <label><input inputMode="numeric" value={value.commuteHours} onChange={(e) => set({ commuteHours: num(e.target.value) })} /><span>時間</span></label>
-            <label><input inputMode="numeric" value={value.commuteMinutes} onChange={(e) => set({ commuteMinutes: num(e.target.value) })} /><span>分</span></label>
+            <label data-lp={`b:${side}:commuteHours`}><input inputMode="numeric" value={value.commuteHours} onChange={(e) => set({ commuteHours: num(e.target.value) })} /><span>時間</span></label>
+            <label data-lp={`b:${side}:commuteMinutes`}><input inputMode="numeric" value={value.commuteMinutes} onChange={(e) => set({ commuteMinutes: num(e.target.value) })} /><span>分</span></label>
           </fieldset>
           <fieldset className="mt-nums"><legend>出勤日数</legend>
-            <label><input inputMode="numeric" value={value.daysPrev} onChange={(e) => set({ daysPrev: num(e.target.value) })} /><span>{when}の前月</span></label>
-            <label><input inputMode="numeric" value={value.daysPrevPrev} onChange={(e) => set({ daysPrevPrev: num(e.target.value) })} /><span>{when}の前々月</span></label>
+            <label data-lp={`b:${side}:daysPrev`}><input inputMode="numeric" value={value.daysPrev} onChange={(e) => set({ daysPrev: num(e.target.value) })} /><span>{when}の前月</span></label>
+            <label data-lp={`b:${side}:daysPrevPrev`}><input inputMode="numeric" value={value.daysPrevPrev} onChange={(e) => set({ daysPrevPrev: num(e.target.value) })} /><span>{when}の前々月</span></label>
           </fieldset>
-          <Field label={past ? "仕事中や仕事が終わった時の身体の調子はどうでしたか" : "仕事中や仕事が終わった時の身体の調子はどうですか"}><AutoText className="is-short" value={value.cond} onChange={(v) => set({ cond: v })} /></Field>
+          <Field lp={`b:${side}:cond`} label={past ? "仕事中や仕事が終わった時の身体の調子はどうでしたか" : "仕事中や仕事が終わった時の身体の調子はどうですか"}><AutoText className="is-short" value={value.cond} onChange={(v) => set({ cond: v })} /></Field>
+          <Crop lp={`b:${side}:cond`} />
           <Capacity slot={slots.cond} text={value.cond} fontPt={fontPt} />
         </>
       )}
       {value.work === false && (
         <>
-          <fieldset className="mt-reasons"><legend>{past ? "働いていなかった理由(あてはまるものすべて)" : "働いていない理由(あてはまるものすべて)"}</legend>
+          <fieldset className="mt-reasons" data-lp={`b:${side}:reasons`}><legend>{past ? "働いていなかった理由(あてはまるものすべて)" : "働いていない理由(あてはまるものすべて)"}</legend>
             {reasons.map((r, i) => <Check key={r} checked={value.reasons.includes(i)} onChange={() => set({ reasons: value.reasons.includes(i) ? value.reasons.filter((x) => x !== i) : [...value.reasons, i].sort() })}>{r}</Check>)}
           </fieldset>
           {value.reasons.includes(REASON_OTHER_INDEX) && (
             <>
-              <Field label="その理由"><input value={value.reasonsOther} onChange={(e) => set({ reasonsOther: e.target.value })} /></Field>
+              <Field lp={`b:${side}:reasonOther`} label="その理由"><input value={value.reasonsOther} onChange={(e) => set({ reasonsOther: e.target.value })} /></Field>
               <Capacity slot={slots.reasonOther} text={value.reasonsOther} fontPt={fontPt} />
             </>
           )}
@@ -395,15 +488,16 @@ function Life({ title, value, formal, change, state, patch, notebook = false }: 
       <div className="mt-cards">
         <Work value={value} change={change} side={side} fontPt={state.fontPt} reasons={notebook ? WORK_REASONS_GENZAI : WORK_REASONS_NINTEI} />
         {DAILY_ITEMS.map((item, i) => (
-          <Question key={item} i={i + 2} title={QUESTIONS[i]} note={item} one name={`daily-${notebook ? "now" : "then"}-${i}`} choices={PLAIN} small={formal}
+          <Question key={item} lp={`b:${side}:daily${i}`} i={i + 2} title={QUESTIONS[i]} note={item} one name={`daily-${notebook ? "now" : "then"}-${i}`} choices={PLAIN} small={formal}
             selected={(value.daily[i] ?? 0) - 1} choose={(j) => change({ ...value, daily: { ...value.daily, [i]: (j + 1) as 1 | 2 | 3 | 4 } })} />
         ))}
         <Card i={12}>
-          <Field label={notebook ? "そのほかに、日常生活で不便に感じていること" : "そのほかに、日常生活で不便に感じていたこと"}><AutoText className="is-short" value={value.sonota} onChange={(v) => change({ ...value, sonota: v })} /></Field>
+          <Field lp={`b:${side}:sonota`} label={notebook ? "そのほかに、日常生活で不便に感じていること" : "そのほかに、日常生活で不便に感じていたこと"}><AutoText className="is-short" value={value.sonota} onChange={(v) => change({ ...value, sonota: v })} /></Field>
+          <Crop lp={`b:${side}:sonota`} />
           <Capacity slot={MAIN_BACK.sections[side].sonota} text={value.sonota} fontPt={state.fontPt} />
         </Card>
         {notebook && (
-          <Question i={13} title="障害者手帳を持っていますか" choices={["持っている", "持っていない", "申請中"]} selected={state.techou === "ari" ? 0 : state.techou === "nashi" ? 1 : state.techou === "shinsei" ? 2 : -1}
+          <Question lp="t:kofu" i={13} title="障害者手帳を持っていますか" choices={["持っている", "持っていない", "申請中"]} selected={state.techou === "ari" ? 0 : state.techou === "nashi" ? 1 : state.techou === "shinsei" ? 2 : -1}
             choose={(i) => patch({ techou: (["ari", "nashi", "shinsei"] as const)[i], techouList: i === 0 && state.techouList.length === 0 ? [emptyTechou()] : state.techouList })}>
             {state.techou === "ari" && <TechouFields state={state} patch={patch} />}
           </Question>
@@ -420,16 +514,16 @@ function TechouFields({ state, patch }: { state: MoushitateshoState; patch: Patc
     <div className="mt-techou">
       {list.map((t, i) => (
         <fieldset key={i}><legend>{i === 0 ? "1冊目" : "2冊目"}</legend>
-          <Choices options={TECHOU_KINDS.map((k) => k.label)} selected={TECHOU_KINDS.findIndex((k) => k.key === t.shurui)} choose={(k) => set(i, { shurui: TECHOU_KINDS[k].key })} />
+          <Choices lp={`t:${i}:kinds`} options={TECHOU_KINDS.map((k) => k.label)} selected={TECHOU_KINDS.findIndex((k) => k.key === t.shurui)} choose={(k) => set(i, { shurui: TECHOU_KINDS[k].key })} />
           {t.shurui === "ta" && (
             <>
-              <Field label="手帳の名前"><input value={t.taName} onChange={(e) => set(i, { taName: e.target.value })} /></Field>
+              <Field lp={`t:${i}:otherName`} label="手帳の名前"><input value={t.taName} onChange={(e) => set(i, { taName: e.target.value })} /></Field>
               <Capacity slot={MAIN_BACK.techou[i].otherName} text={t.taName} fontPt={state.fontPt} />
             </>
           )}
-          <Field label="交付日"><input type="date" value={t.kofu} onChange={(e) => set(i, { kofu: e.target.value })} /></Field>
-          <Field label="級"><input inputMode="numeric" value={t.tokyu} onChange={(e) => set(i, { tokyu: e.target.value.replace(/[^0-9]/g, "").slice(0, 1) })} /></Field>
-          <Field label="障害名"><input value={t.shougaimei} onChange={(e) => set(i, { shougaimei: e.target.value })} /></Field>
+          <Field lp={`t:${i}:date`} label="交付日"><input type="date" value={t.kofu} onChange={(e) => set(i, { kofu: e.target.value })} /></Field>
+          <Field lp={`t:${i}:grade`} label="級"><input inputMode="numeric" value={t.tokyu} onChange={(e) => set(i, { tokyu: e.target.value.replace(/[^0-9]/g, "").slice(0, 1) })} /></Field>
+          <Field lp={`t:${i}:shougaimei`} label="障害名"><input value={t.shougaimei} onChange={(e) => set(i, { shougaimei: e.target.value })} /></Field>
           <Capacity slot={MAIN_BACK.techou[i].shougaimei} text={t.shougaimei} fontPt={state.fontPt} />
         </fieldset>
       ))}
@@ -449,24 +543,24 @@ function Seikyuusha({ state, patch }: { state: MoushitateshoState; patch: Patch 
       <p className="mt-lead">様式の下に「上記のとおり相違ないことを申し立てます」の欄があります。記載要領は、請求者の現住所・氏名・電話番号を書くように案内しています。</p>
       <div className="mt-cards">
         <Card i={1}>
-          <Field label="氏名"><input value={S.name} onChange={(e) => setS({ name: e.target.value })} /></Field>
+          <Field lp="m:name" label="氏名"><input value={S.name} onChange={(e) => setS({ name: e.target.value })} /></Field>
           <Capacity slot={B.name} text={S.name} fontPt={state.fontPt} />
-          <Field label="現住所"><input value={S.address} onChange={(e) => setS({ address: e.target.value })} /></Field>
+          <Field lp="m:address" label="現住所"><input value={S.address} onChange={(e) => setS({ address: e.target.value })} /></Field>
           <Capacity slot={B.address} text={S.address} fontPt={state.fontPt} />
-          <Field label="電話番号"><input inputMode="tel" placeholder="090-1234-5678" value={S.tel} onChange={(e) => setS({ tel: e.target.value })} /></Field>
+          <Field lp="m:tel" label="電話番号"><input inputMode="tel" placeholder="090-1234-5678" value={S.tel} onChange={(e) => setS({ tel: e.target.value })} /></Field>
           {telNg(S.tel) && <p className="mt-warn">{TEL_HINT}</p>}
-          <Field label="申立日"><input type="date" value={state.moushitateDate} onChange={(e) => patch({ moushitateDate: e.target.value })} /></Field>
+          <Field lp="m:date" label="申立日"><input type="date" value={state.moushitateDate} onChange={(e) => patch({ moushitateDate: e.target.value })} /></Field>
         </Card>
         <Card i={2}>
           <fieldset className="mt-daihitsu"><legend>本人以外が書いた場合</legend>
             <Check checked={!!D} onChange={(on) => patch({ daihitsu: on ? empty : null })}>本人以外が書いた(代筆)</Check>
             {D && (
               <>
-                <Field label="代筆者の氏名"><input value={D.name} onChange={(e) => setD({ name: e.target.value })} /></Field>
+                <Field lp="m:daihitsuName" label="代筆者の氏名"><input value={D.name} onChange={(e) => setD({ name: e.target.value })} /></Field>
                 <Capacity slot={B.daihitsuName} text={D.name} fontPt={state.fontPt} />
-                <Field label="請求者からみた続柄"><input value={D.zokugara} onChange={(e) => setD({ zokugara: e.target.value })} /></Field>
+                <Field lp="m:daihitsuZokugara" label="請求者からみた続柄"><input value={D.zokugara} onChange={(e) => setD({ zokugara: e.target.value })} /></Field>
                 <Capacity slot={B.daihitsuZokugara} text={D.zokugara} fontPt={state.fontPt} />
-                <Field label="代筆者の電話番号"><input inputMode="tel" placeholder="090-1234-5678" value={D.tel} onChange={(e) => setD({ tel: e.target.value })} /></Field>
+                <Field lp="m:daihitsuTel" label="代筆者の電話番号"><input inputMode="tel" placeholder="090-1234-5678" value={D.tel} onChange={(e) => setD({ tel: e.target.value })} /></Field>
                 {telNg(D.tel) && <p className="mt-warn">{TEL_HINT}</p>}
               </>
             )}
@@ -571,13 +665,13 @@ function Title({ children }: { children: ReactNode }) {
   return <h2 className={`mt-title ${rise(0, true).className}`}>{children}</h2>;
 }
 
-function Card({ children, i, className = "" }: { children: ReactNode; i: number; className?: string }) {
+function Card({ children, i, className = "", lp }: { children: ReactNode; i: number; className?: string; lp?: string }) {
   const motion = rise(i, true);
-  return <div className={`mt-card ${className} ${motion.className}`} style={motion.style}>{children}</div>;
+  return <div className={`mt-card ${className} ${motion.className}`} style={motion.style} data-lp={lp}>{children}</div>;
 }
 
-function Field({ label, note, children }: { label: string; note?: string; children: ReactNode }) {
-  return <label className="mt-field"><span className="mt-label">{label}{note && <small>{note}</small>}</span>{children}</label>;
+function Field({ label, note, children, lp }: { label: string; note?: string; children: ReactNode; lp?: string }) {
+  return <label className="mt-field" data-lp={lp}><span className="mt-label">{label}{note && <small>{note}</small>}</span>{children}</label>;
 }
 
 function Check({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
@@ -585,10 +679,10 @@ function Check({ checked, onChange, children }: { checked: boolean; onChange: (v
 }
 
 /* 答えのボタン(高さ56・選ぶと緑)。one は1列 */
-function Choices({ options, small, selected, choose, one = false, name }: { options: readonly string[]; small?: readonly string[]; selected: number; choose: (i: number) => void; one?: boolean; name?: string }) {
+function Choices({ options, small, selected, choose, one = false, name, lp }: { options: readonly string[]; small?: readonly string[]; selected: number; choose: (i: number) => void; one?: boolean; name?: string; lp?: string }) {
   const auto = useId();
   return (
-    <div className={one ? "mt-choices is-one" : "mt-choices"}>
+    <div className={one ? "mt-choices is-one" : "mt-choices"} data-lp={lp}>
       {options.map((x, i) => (
         <label key={x} className={selected === i ? "is-on" : undefined}>
           <input type="radio" name={name ?? auto} checked={selected === i} onChange={() => choose(i)} />
@@ -599,12 +693,12 @@ function Choices({ options, small, selected, choose, one = false, name }: { opti
   );
 }
 
-function Question({ title, note, choices, small, selected, choose, i, one, name, children }: { title: string; note?: string; choices: readonly string[]; small?: readonly string[]; selected: number; choose: (i: number) => void; i: number; one?: boolean; name?: string; children?: ReactNode }) {
+function Question({ title, note, choices, small, selected, choose, i, one, name, lp, children }: { title: string; note?: string; choices: readonly string[]; small?: readonly string[]; selected: number; choose: (i: number) => void; i: number; one?: boolean; name?: string; lp?: string; children?: ReactNode }) {
   const motion = rise(i, true);
   return (
     <fieldset className={`mt-card mt-q ${motion.className}`} style={motion.style}>
       <legend>{title}{note && <small>{note}</small>}</legend>
-      <Choices options={choices} small={small} selected={selected} choose={choose} one={one} name={name} />
+      <Choices options={choices} small={small} selected={selected} choose={choose} one={one} name={name} lp={lp} />
       {children}
     </fieldset>
   );

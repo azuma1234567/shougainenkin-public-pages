@@ -181,6 +181,51 @@ html:has(.mt-bar) { scroll-padding-block: 104px 136px; }
 .mt-here { padding-top: 32px; padding-bottom: 48px; }
 .mt-here h2 { margin-bottom: 12px; }
 
+/* ---- 用紙のライブプレビュー(2026-12-23) ----
+   紙そのもの(.mt-paper)の見た目は変えない。縮小は、外側の .mt-lp-layer の transform だけ。 */
+.mt-lp-view { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper-card); }
+.mt-lp-layer { position: absolute; transform-origin: 0 0; }
+/* 印刷プレビュー用の縮小(app/globals.css。幅724以下で .mt-paper に scale(.27))は、ここでは使わない */
+.mt .mt-lp-layer .mt-paper { margin: 0; box-shadow: none; transform: none; }
+/* いま書いている欄。紙に色が付くと思われないよう、塗りはごく薄く、線で示す。線の太さは縮小しても画面で2px */
+.mt-lp-frame { position: absolute; box-sizing: border-box; border: calc(2px / var(--lp-s, 1)) solid var(--primary); border-radius: calc(3px / var(--lp-s, 1)); background: color-mix(in srgb, var(--primary) 4%, transparent); pointer-events: none; }
+.mt-lp-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+.mt-lp-cap b { color: var(--ink); }
+/* 題の上の「用紙ぜんたいを見る」「用紙を出す」 */
+.mt-lp-tools { display: flex; justify-content: flex-end; margin: -14px 0 -6px; }
+.kz .mt-lp-tools .mt-link { font-size: 13px; }
+/* スマホ・タブレット: 長い文を書く欄の下の切り出し */
+.mt-lp-crop { margin-top: 10px; }
+.mt-lp-window { margin-top: 4px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-card); cursor: zoom-in; }
+.mt-lp-more { display: flex; justify-content: flex-end; margin-bottom: -10px; }
+.kz .mt-lp-more .mt-link { font-size: 13px; }
+/* パソコン(幅1100以上): 左に今の入力欄(幅は今のまま)、右に用紙を固定 */
+@media (min-width: 1100px) {
+  .mt-step.has-paper .mt-row { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+  .mt-step.has-paper .mt-row > .kz-box { width: 100%; margin: 0; }
+  .mt-step.has-paper :is(.mt-progress-inner, .mt-bar-inner) { max-width: 1240px; }
+  .mt-lp-panel { position: sticky; top: 92px; align-self: start; min-width: 0; padding: 16px 20px 0 12px; }
+  .mt-lp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; width: min(100%, max(400px, calc((100vh - 348px) * 297 / 420))); margin: 0 auto; }
+  .mt-lp-links { display: flex; gap: 0 16px; }
+  .kz .mt-lp-links .mt-link { font-size: 13px; }
+  /* はじめの位置(上にサイトの頭がある)でも、手順の帯と下の「次へ」の帯の間に、用紙の全体が収まる大きさ。A3 も A4 も、たてよこの比は同じ */
+  .mt-lp-paper { width: min(100%, max(200px, calc((100vh - 348px) * 297 / 420))); aspect-ratio: 297 / 420; margin: 0 auto; box-shadow: 0 4px 18px color-mix(in srgb, var(--ink) 20%, transparent); cursor: zoom-in; }
+}
+/* 用紙を重ねて大きく開く。縦にも横にも動かせる。「閉じる」は上にいつも見える */
+html.mt-lp-lock, html.mt-lp-lock body { overflow: hidden; }
+.mt-lp-zoom { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--ink); background: color-mix(in srgb, var(--ink) 92%, transparent); }
+.mt-lp-zoom-bar { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); color: var(--paper-card); font-size: 14px; font-weight: 700; touch-action: none; }
+.kz .mt-lp-zoom-bar .kz-button { min-height: 44px; padding: 8px 20px; background: var(--paper-card); font-size: 15px; }
+.mt-lp-zoom-scroll { flex: 1 1 auto; min-height: 0; padding: 12px; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.mt-lp-zoom-paper { position: relative; margin: 0 auto; background: var(--paper-card); }
+.mt-lp-zoom-scroll::after { content: ""; display: block; height: max(12px, env(safe-area-inset-bottom)); }
+/* 動きは、「動きを減らす」を選んでいない人にだけ。用紙の切り替えと、枠の移動 */
+@media (prefers-reduced-motion: no-preference) {
+  .mt-lp-view > .mt-lp-layer { animation: mt-lp-in 0.2s ease-out; }
+  .mt-lp-frame { transition: left 0.18s ease-out, top 0.18s ease-out, width 0.18s ease-out, height 0.18s ease-out; }
+}
+@keyframes mt-lp-in { from { opacity: 0; } }
+
 /* ---- 戻る・次へ(画面の下に貼りつく) ---- */
 .mt-bar { position: sticky; bottom: 0; z-index: 5; border-top: 1px solid var(--line); background: var(--paper-card); }
 .mt-bar-inner { display: flex; gap: 10px; max-width: 760px; margin: 0 auto; padding: 10px 20px; }

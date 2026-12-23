@@ -16,6 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SOURCES = [
   "components/tools/MoushitateshoTool.tsx", "components/tools/MoushitateshoPrint.tsx",
   "components/tools/MoushitateshoSheet.tsx", "components/tools/MoushitateshoCapacity.tsx",
+  "components/tools/MoushitateshoLive.tsx", "lib/moushitatesho-live.ts",
   "lib/moushitatesho-pdf.ts", "lib/moushitatesho-storage.ts", "lib/moushitatesho-sheets.ts", "lib/moushitatesho-tel.ts", "lib/moushitatesho-periods.ts", "lib/moushitatesho-early.ts",
   "lib/wareki.ts", "data/moushitatesho/types.ts", "data/moushitatesho/layout.ts",
   "app/dougu/moushitatesho/page.tsx", "app/dougu/moushitatesho/insatsu/page.tsx",
