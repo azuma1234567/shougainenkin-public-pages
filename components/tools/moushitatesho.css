@@ -214,7 +214,8 @@ html:has(.mt-bar) { scroll-padding-block: 104px 136px; }
 /* 用紙を重ねて大きく開く。縦にも横にも動かせる。「閉じる」は上にいつも見える */
 html.mt-lp-lock, html.mt-lp-lock body { overflow: hidden; }
 .mt-lp-zoom { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--ink); background: color-mix(in srgb, var(--ink) 92%, transparent); }
-.mt-lp-zoom-bar { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); color: var(--paper-card); font-size: 14px; font-weight: 700; touch-action: none; }
+/* 上の帯は不透明(後ろの入力画面のボタンを透かさない) */
+.mt-lp-zoom-bar { background: var(--ink); display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); color: var(--paper-card); font-size: 14px; font-weight: 700; touch-action: none; }
 .kz .mt-lp-zoom-bar .kz-button { min-height: 44px; padding: 8px 20px; background: var(--paper-card); font-size: 15px; }
 .mt-lp-zoom-scroll { flex: 1 1 auto; min-height: 0; padding: 12px; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .mt-lp-zoom-paper { position: relative; margin: 0 auto; background: var(--paper-card); }
