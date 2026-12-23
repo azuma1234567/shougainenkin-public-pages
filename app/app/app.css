@@ -2,12 +2,15 @@
 .na-page .kp-name { word-break: keep-all; }
 .na-page .kp-phone { border-color: #3a2a1e; background: #f8e7d6; }
 
-/* 箱の色(2026-12-23)。アプリの画面があんず色なので、白い箱は浮いて見える。
-   箱の地はまわりと同じ色(透明)に、ふちを緑がかった灰色に、スマホの枠をこげ茶にする。/app だけ。
+/* 箱(2026-12-23)。アプリの画面があんず色なので、白い箱は浮いて見える。
+   箱はやめて(地もふちも無し)、地の上にじかに置く。スマホの枠はこげ茶にする。/app だけ。
    下に貼りつく帯だけは、下の文が透けないように、ページの地の色にする */
-.kz.na-page .kz-card, .kz.na-page .na-notice, .na-page .kp-pill { background: transparent; }
+.kz.na-page .na-ai, .kz.na-page .na-cards .kz-card { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.kz.na-page .na-ai { margin-top: 36px; }
+.na-page .na-cards { gap: 28px; margin-top: 28px; }
+.kz.na-page .na-notice, .na-page .kp-pill { background: transparent; }
+.na-page .kp-pill { border-color: #c5d5c9; }
 .na-page .kp-bar { background: var(--paper); }
-.kz.na-page .kz-card, .na-page .kp-pill { border-color: #c5d5c9; }
 .na-page .kp-bar { border-top-color: #c5d5c9; }
 /* 画面の絵は、下のボタンまで切らずに全部見せる(高さは絵の形のまま) */
 .na-page .kp-phone img, .na-page .kp-hero .kp-phone img { height: auto; }

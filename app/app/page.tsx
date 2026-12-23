@@ -22,8 +22,9 @@ import "./app.css";
 export const metadata: Metadata = pageMetadata({ title: NENKIN_APP.title, description: NENKIN_APP.description, path: NENKIN_APP.path, absoluteTitle: true, showAppBanner: true });
 
 const APP_FREE = "すべての機能が無料・アカウント登録不要";
-/* 1.0.9 が App Store に出るまでの1行。配信されたら、下の文を "" にする(枠ごと消える)。 */
-const BEFORE_RELEASE = "新しい画面は、バージョン1.0.9からです。審査が済みしだい配信されます。";
+/* 新しい版が App Store に出るまでの1行。文を入れると、いちばん上に枠つきで出る。"" なら出ない。
+   1.0.9 は 2026-12-23 に配信されたので、空にした。 */
+const BEFORE_RELEASE: string = "";
 /* ページの下に出す更新日 */
 const UPDATED = "2026-12-23";
 const STORE_TOP = "app-store-top";
