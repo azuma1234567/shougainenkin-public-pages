@@ -6,22 +6,23 @@
    計算は lib/check.ts、点数の区切りは data/check/questions.ts、文は data/check/texts.ts。ここでは形だけを作る。 */
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { EndBox, RowLink, Shield, rise } from "@/components/kz/Parts";
+import { EndBox, Shield, rise } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
 import CheckMeter from "@/components/tools/CheckMeter";
 import CheckShare from "@/components/tools/CheckShare";
+import RseResult from "@/components/tools/RseResult";
 import { MEASURES, MEASURE_GUIDE, STRESS_CAUSE_RANGE, STRESS_ITEMS, STRESS_METER, UTSU_OPTIONAL_INDEX, type Band } from "@/data/check/questions";
-import { APP_CTA, HUB, PAGES, RESULT } from "@/data/check/texts";
+import SosContacts from "@/components/SosContacts";
+import { APP_CTA, FOLD, HUB, NEXT_CHECK, PAGES, RESULT } from "@/data/check/texts";
 import { VIDEO_CARDS } from "@/data/videos";
-import { bandOf, causeHigh, meterPercent, shownItems, stressOver, stressTotals, strongReactions, type CheckKind } from "@/lib/check";
+import { bandOf, causeHigh, meterPercent, nextCheck, shownItems, stressOver, stressTotals, strongReactions, type CheckKind } from "@/lib/check";
 import type { CheckLink } from "@/lib/check-track";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
 
 const NEXT_HREF: Record<string, string> = { soudan: "/soudan#soudan", jushin: "/soudan#jushin", app: KIZUKI_PATH };
 const TRUST_HREF = "/check#trust";
 
-/* 目安をこえた結果の下に出す、ほかのチェックの順番 */
-const OTHERS: Record<CheckKind, CheckKind[]> = { stress: ["utsu", "fuan"], utsu: ["fuan", "stress"], fuan: ["utsu", "stress"] };
+type ScoredKind = Exclude<CheckKind, "jikokouteikan">;
 
 /* 段階の札の、うすい色(今の段階でないもの)。赤だけは、今の段階でもうすい色のまま(黒い字が読めるように) */
 const PALE: Record<string, string> = { "#8CC79A": "#D6ECDB", "#CBD870": "#E8EFC4", "#F4BE4F": "#FBE3AE", "#EC8A3C": "#F8D2B4", "#C0392B": "#EDB8B1" };
@@ -42,7 +43,22 @@ type View = {
 };
 
 export default function CheckResult({ kind, work, answers, onAgain }: { kind: CheckKind; work: boolean; answers: (number | undefined)[]; onAgain: () => void }) {
+  /* 自己肯定感チェックは、目安の点が無いので、形のちがう結果を出す */
+  if (kind === "jikokouteikan") return <RseResult answers={answers} onAgain={onAgain} />;
+  return <ScoredResult kind={kind} work={work} answers={answers} onAgain={onAgain} />;
+}
+
+function ScoredResult({ kind, work, answers, onAgain }: { kind: ScoredKind; work: boolean; answers: (number | undefined)[]; onAgain: () => void }) {
   const view = kind === "stress" ? stressView(work, answers) : measureView(kind, answers);
+  /* 結果のあとの「次はこれ」(lib/check.ts の nextCheck)。"stop" のときは、次のチェックを案内せず、相談先と SOS だけ */
+  const next = nextCheck(kind, { over: view.over !== null, total: view.total, q9: kind === "utsu" ? answers[UTSU_OPTIONAL_INDEX] : undefined });
+  const nextBox =
+    next === "stop" ? (
+      <div className="ck-noprint ck-stop"><SosContacts /></div>
+    ) : next === "utsu" || next === "jikokouteikan" ? (
+      <NextCheck to={next} />
+    ) : null;
+  const back = <p className="ck-back ck-noprint"><Link href="/check">{FOLD.back}</Link></p>;
   const about = PAGES[kind].resultAbout;
   const actions = (
     <div className={`ck-actions ck-noprint ${rise(3, true).className}`} style={rise(3, true).style}>
@@ -103,10 +119,9 @@ export default function CheckResult({ kind, work, answers, onAgain }: { kind: Ch
           <section>
             <div className="kz-box ck-after">
               <div className="ck-noprint"><VideoCard video={VIDEO_CARDS.result} now /></div>
+              {nextBox}
               {aboutBox}
-              <div className="kz-stack ck-others ck-noprint">
-                {OTHERS[kind].map((k, i) => <Other key={k} kind={k} label={PAGES[k].nextLabel} i={i + 2} />)}
-              </div>
+              {back}
               {again}
             </div>
           </section>
@@ -119,14 +134,10 @@ export default function CheckResult({ kind, work, answers, onAgain }: { kind: Ch
               <EndBox title={APP_CTA.title} text={APP_CTA.text} href={KIZUKI_PATH} go={APP_CTA.more} checkLink={appLink} now />
               <EndBox title={RESULT.nextUnderTitle} text={RESULT.nextUnderText} href="/soudan#soudan" go={HUB.nextButton} i={2} now />
             </div>
-            <div className="ck-noprint">
-              <h2 className={`kz-h2-plain kz-choose ${rise(4, true).className}`} style={rise(4, true).style}>{RESULT.moreTitle}</h2>
-              <div className="kz-stack">
-                {OTHERS[kind].map((k, i) => <Other key={k} kind={k} label={PAGES[k].cardName} i={i + 5} />)}
-              </div>
-            </div>
+            {nextBox}
             {actions}
             {aboutBox}
+            {back}
             {again}
           </div>
         </section>
@@ -135,8 +146,18 @@ export default function CheckResult({ kind, work, answers, onAgain }: { kind: Ch
   );
 }
 
-function Other({ kind, label, i }: { kind: CheckKind; label: string; i: number }) {
-  return <RowLink href={PAGES[kind].path} mark={<span className={`kz-dot kz-dot-${kind}`} aria-hidden="true" />} title={label} note={PAGES[kind].time} i={i} now />;
+/* 「次はこれ」の枠。相談先(次の一歩、または相談の案内)の下に置く */
+function NextCheck({ to }: { to: "utsu" | "jikokouteikan" }) {
+  const text = NEXT_CHECK[to];
+  const motion = rise(3, true);
+  return (
+    <div className={`kz-card ck-nextcheck ck-noprint ${motion.className}`} style={motion.style}>
+      <p className="ck-nextcheck-label"><i className={`kz-dot kz-dot-${to}`} aria-hidden="true" />{text.label}</p>
+      <h2 className="kz-h2-plain">{text.title}</h2>
+      <p>{text.text}</p>
+      <Link className="kz-button" href={PAGES[to].path}>{text.button}</Link>
+    </div>
+  );
 }
 
 /* ---------- メーターと点数 ---------- */

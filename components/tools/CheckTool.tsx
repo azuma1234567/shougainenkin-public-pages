@@ -1,6 +1,6 @@
 "use client";
 
-/* セルフチェックの道具(ストレス・うつ・不安で共通)。2026-12-18 サイト刷新(design/site-2026-12/Question.html)。
+/* セルフチェックの道具(ストレス・うつ・不安・自己肯定感で共通)。2026-12-18 サイト刷新(design/site-2026-12/Question.html)。
    文は data/check/texts.ts、質問は data/check/questions.ts、計算は lib/check.ts、結果は CheckResult.tsx。
    答えは state の中だけに置く。送信も保存もしない(ページを閉じると消える)。
    intro: 質問の上(題名と、質問票の枠)、after: 質問の下(点数の見かた・よくある質問など)。どちらも、結果が出ている間は出さない。 */
@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import Motion from "@/components/kz/Motion";
 import { rise } from "@/components/kz/Parts";
 import CheckResult from "@/components/tools/CheckResult";
-import { MEASURES, MEASURE_CHOICES, MEASURE_STEM, STRESS_ITEMS, STRESS_SECTIONS, UTSU_OPTIONAL_INDEX } from "@/data/check/questions";
+import { MEASURES, MEASURE_CHOICES, MEASURE_STEM, RSE_CHOICES, RSE_ITEMS, RSE_STEM, STRESS_ITEMS, STRESS_SECTIONS, UTSU_OPTIONAL_INDEX } from "@/data/check/questions";
 import { CONTACTS, CONTACTS_YOUNG, CONTACTS_YOUNG_TITLE, TOOL } from "@/data/check/texts";
 import type { CheckKind } from "@/lib/check";
 import { trackCheckComplete } from "@/lib/check-track";
@@ -23,6 +23,9 @@ type Question = {
 type Group = { name?: string; lead: string; questions: Question[] };
 
 function buildGroups(kind: CheckKind, work: boolean): Group[] {
+  if (kind === "jikokouteikan") {
+    return [{ lead: RSE_STEM, questions: RSE_ITEMS.map((text, i) => ({ id: `${kind}-${i}`, text, choices: [...RSE_CHOICES] })) }];
+  }
   if (kind !== "stress") {
     const m = MEASURES[kind];
     return [

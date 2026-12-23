@@ -95,6 +95,7 @@ body:has(.kz:not(.kz-article))::after { content: none; }
 .kz-dot-stress { background: var(--q-stress); }
 .kz-dot-utsu { background: var(--q-phq); }
 .kz-dot-fuan { background: var(--q-gad); }
+.kz-dot-jikokouteikan { background: var(--q-rse); }
 
 /* 番号つきの段階の行(障害年金の入口・申請の流れ) */
 .kz-stages { display: flex; flex-direction: column; gap: 8px; }

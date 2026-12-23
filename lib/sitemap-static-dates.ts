@@ -26,6 +26,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/check/stress": "2026-12-20",
   "/check/utsu": "2026-12-20",
   "/check/fuan": "2026-12-20",
+  "/check/jikokouteikan": "2026-12-23",
   "/quality": "2026-12-21",
   "/yougo": "2026-12-19",
   "/gokai": "2026-12-19",

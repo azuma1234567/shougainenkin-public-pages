@@ -246,3 +246,31 @@
   .ck-score-card, .ck-over, .ck-under, .ck-data, .ck-about { break-inside: avoid; }
   .ck-show h2 { break-after: avoid; }
 }
+
+/* ---- 結果のあとの「次はこれ」 ---- */
+.ck-nextcheck { margin-top: 16px; }
+.ck-low .ck-nextcheck { margin-top: 12px; }
+.ck-nextcheck-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+.ck-nextcheck-label i { width: 10px; height: 10px; border-radius: 50%; }
+.ck-nextcheck h2 { margin: 2px 0 4px; font-size: 20px; line-height: 1.5; }
+.ck-nextcheck p { font-size: 15px; line-height: 1.8; }
+.kz .ck-nextcheck a.kz-button { margin-top: 12px; }
+.ck-stop { margin-top: 16px; }
+
+/* ---- 自己肯定感チェックの結果(目安の点が無い。赤い表示・区分は出さない) ---- */
+.ck-rse .ck-score b { color: var(--ink); }
+.ck-rse .ck-step-ends { margin-top: 12px; }
+.ck-rse-meaning { margin-top: 10px; font-size: 15px; line-height: 1.7; text-align: center; }
+.ck-rse .ck-score-note { margin-top: 4px; }
+.ck-rse-means { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.ck-rse-side { padding: 14px; border-radius: var(--radius); background: #f3ece6; font-size: 14px; line-height: 1.7; }
+.ck-rse-side.is-high { background: #e6f1e4; }
+.ck-rse-side b { display: block; margin-bottom: 6px; font-size: 14px; }
+.ck-rse-side ul { display: flex; flex-direction: column; gap: 6px; }
+.ck-rse-figure { margin: 12px 0 0; }
+.ck-rse-flow { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 700; line-height: 1.6; text-align: center; }
+.ck-rse-flow span { flex: 1 1 0; }
+.ck-rse-flow svg { flex-shrink: 0; color: var(--ink-muted); }
+.ck-rse-figure figcaption { margin-top: 10px; font-size: 12px; line-height: 1.7; color: var(--ink-muted); text-align: center; }
+.ck-rse .ck-boxes { margin-bottom: 0; }
+.ck-rse-notes { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; }

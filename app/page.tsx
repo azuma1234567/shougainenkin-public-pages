@@ -103,7 +103,7 @@ export default function HomePage() {
           <h2 className={`kz-h2 ${rise().className}`}>3つのチェックから、えらぶ</h2>
           <p className="kz-muted top-sub">迷ったら、ストレスチェックから始めてください。</p>
           <div className="kz-stack">
-            {CHECK_KINDS.map((kind, i) => (
+            {CHECK_KINDS.slice(0, 3).map((kind, i) => (
               <RowLink key={kind} href={PAGES[kind].path} mark={<span className={`kz-dot kz-dot-${kind}`} aria-hidden="true" />} title={PAGES[kind].cardName} note={PAGES[kind].time} i={i + 1} />
             ))}
           </div>

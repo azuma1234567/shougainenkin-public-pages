@@ -31,3 +31,32 @@
 
 .ckh-next { padding-top: 0; padding-bottom: 48px; }
 .ckh-next .p-page-date { margin: 12px 0 0; }
+
+/* ---- 順番の図(いちばん上)。形は、アプリの design/1.0.4/Map.html のとおり ---- */
+.kz .ckh-map-title { margin-top: 22px; font-size: 21px; line-height: 1.5; }
+.ckh-map { display: flex; flex-direction: column; margin-top: 16px; padding: 0; list-style: none; }
+.ckh-map > li { position: relative; padding-left: 44px; padding-bottom: 18px; }
+/* 段の丸をつなぐ、たての線 */
+.ckh-map > li::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--line-strong); }
+.ckh-map > li:first-child::before { top: 16px; }
+.ckh-map > li:last-child { padding-bottom: 0; }
+.ckh-map > li:last-child::before { bottom: auto; height: 40px; }
+.ckh-map > li:last-child:not(:has(.ckh-map-when))::before { display: none; }
+.ckh-map-when { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+.ckh-map-when span { color: var(--primary); }
+.ckh-map-step { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.ckh-map-n { position: absolute; left: 0; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 16px; font-weight: 700; }
+.kz .ckh-map-step h3 { font-size: 18px; line-height: 1.5; }
+.ckh-map-time { padding: 1px 10px; border-radius: 999px; background: var(--primary-wash); font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+.ckh-map-sheets { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.kz a.ckh-map-sheet { position: relative; display: block; padding: 14px 40px 14px 18px; border: 1px solid var(--line); border-left: 6px solid var(--sheet); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); text-decoration: none; }
+.kz a.ckh-map-sheet:hover { border-color: var(--sheet); background: var(--sheet-wash); }
+.ckh-map-sheet b { display: block; font-size: 18px; line-height: 1.5; }
+.ckh-map-sheet small { display: block; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+.ckh-map-sheet svg { position: absolute; right: 14px; top: 50%; margin-top: -9px; color: var(--ink-muted); }
+.ckh-map-start { display: inline-block; margin-bottom: 4px; padding: 1px 10px; border-radius: 999px; background: var(--sheet); color: #fff; font-size: 12px; font-weight: 700; }
+.ckh-map-stress { --sheet: var(--q-stress); --sheet-wash: var(--q-stress-wash); }
+.ckh-map-utsu { --sheet: var(--q-phq); --sheet-wash: var(--q-phq-wash); }
+.ckh-map-fuan { --sheet: var(--q-gad); --sheet-wash: var(--q-gad-wash); }
+.ckh-map-jikokouteikan { --sheet: var(--q-rse); --sheet-wash: var(--q-rse-wash); }
+.ckh-map-note { margin-top: 16px; font-size: 15px; line-height: 1.8; }

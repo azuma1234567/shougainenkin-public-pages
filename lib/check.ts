@@ -1,9 +1,10 @@
 /* セルフチェックの計算。ここは計算だけ(画面の部品は読みこまない)。
    アプリ(kokoro-care の src/lib/stress.ts と、くわしく測るの計算)と同じ決まり。 */
-import { UTSU_OPTIONAL_INDEX, type Band, type MeasureKind } from "@/data/check/questions";
+import { RSE_REVERSED, UTSU_OPTIONAL_INDEX, type Band, type MeasureKind } from "@/data/check/questions";
 
-export type CheckKind = "stress" | "utsu" | "fuan";
-export const CHECK_KINDS: CheckKind[] = ["stress", "utsu", "fuan"];
+export type CheckKind = "stress" | "utsu" | "fuan" | "jikokouteikan";
+/* 順番の図(/check のいちばん上)の並び。1 ストレス → 2 うつ・不安 → 3 自分への見方 */
+export const CHECK_KINDS: CheckKind[] = ["stress", "utsu", "fuan", "jikokouteikan"];
 
 export function isCheckKind(value: string): value is CheckKind {
   return (CHECK_KINDS as string[]).includes(value);
@@ -75,4 +76,31 @@ export function strongReactions(work: boolean, answers: number[]): number[] {
 /** 仕事の負担・支えの少なさが「多め」「少なめ」か(6〜24点の、16点以上)。 */
 export function causeHigh(score: number): boolean {
   return score >= 16;
+}
+
+/* ---- 自分を認める気持ち(ローゼンバーグ自尊感情尺度) ----
+   アプリ(kokoro-care の src/lib/rse.ts)と同じ決まり。答えは「どのくらいそう思うか」(3〜0)。
+   逆にする質問は 3 - 答え。合計は 0〜30点で、高いほど、自分を認める気持ちが強い。 */
+export function rseTotal(answers: number[]): number {
+  return answers.reduce((total, answer, i) => total + (RSE_REVERSED.includes(i) ? 3 - answer : answer), 0);
+}
+
+/** 「そう思う」「とてもそう思う」と答えた質問の番号(0から)。 */
+export function rseAgreed(answers: number[]): number[] {
+  return answers.flatMap((answer, i) => (answer >= 2 ? [i] : []));
+}
+
+/* ---- 結果のあとの「次はこれ」 ----
+   アプリのすすめ方(design/1.0.4 の Flow)と同じ決まり。
+   - ストレス: 目安をこえた → うつ。こえない → 自分への見方。
+   - うつ・不安: 自分への見方(相談先を先に見せて、その下で)。
+   - うつが20点以上、または9問めに1点以上 → "stop"(次のチェックは案内しない。相談先と SOS だけ)。
+   - 自分への見方: 行き先を分けない(null)。 */
+export const UTSU_STOP_TOTAL = 20;
+
+export function nextCheck(kind: CheckKind, result: { over: boolean; total: number; q9?: number }): CheckKind | "stop" | null {
+  if (kind === "stress") return result.over ? "utsu" : "jikokouteikan";
+  if (kind === "utsu") return result.total >= UTSU_STOP_TOTAL || (result.q9 ?? 0) > 0 ? "stop" : "jikokouteikan";
+  if (kind === "fuan") return "jikokouteikan";
+  return null;
 }

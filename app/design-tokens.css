@@ -64,6 +64,8 @@
   --q-phq-wash: #e2eaf6;
   --q-gad: #8a63c2;
   --q-gad-wash: #ece4f7;
+  --q-rse: #d2932a;
+  --q-rse-wash: #fbefd6;
 
   /* ---- 書体(2026-12-18)。見出し(h1〜h3・頭のサイト名)は Noto Serif JP 700。
      --font-noto-serif は app/layout.tsx の next/font/local が html に注入する(サイトに出る文字だけのサブセット)。

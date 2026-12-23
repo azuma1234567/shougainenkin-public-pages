@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/check/stress",
     "/check/utsu",
     "/check/fuan",
+    "/check/jikokouteikan",
     "/quality",
     "/yougo",
     "/gokai",

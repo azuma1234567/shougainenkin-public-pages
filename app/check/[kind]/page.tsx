@@ -15,7 +15,7 @@ import "../check.css";
 
 type Props = { params: Promise<{ kind: string }> };
 
-/* /check/stress・/check/utsu・/check/fuan の3つだけを作る。ほかの住所は 404。 */
+/* /check/stress・/check/utsu・/check/fuan・/check/jikokouteikan の4つだけを作る。ほかの住所は 404。 */
 export const dynamicParams = false;
 export function generateStaticParams() {
   return CHECK_KINDS.map((kind) => ({ kind }));
@@ -80,9 +80,11 @@ function jsonLdFor(kind: CheckKind) {
 }
 
 /* せまい画面で、題名を折り返してよい所 */
-const H1_BREAK: Record<CheckKind, string> = { stress: "こころの", utsu: "うつの症状の", fuan: "不安の症状の" };
+const H1_BREAK: Record<CheckKind, string> = { stress: "こころの", utsu: "うつの症状の", fuan: "不安の症状の", jikokouteikan: "自己肯定感" };
 
+/* 自己肯定感チェックには、点数の区切りが無い(表を出さない) */
 function bandsFor(kind: CheckKind) {
+  if (kind === "jikokouteikan") return [];
   return kind === "stress" ? STRESS_METER.bands : MEASURES[kind].bands;
 }
 
@@ -118,7 +120,7 @@ export default async function Page({ params }: Props) {
           <details>
             <summary>{FOLD.read}</summary>
             <p>{page.readLead}</p>
-            <table className="ck-bands">
+            <table className="ck-bands" hidden={bandsFor(kind).length === 0}>
               <tbody>
                 {bandsFor(kind).map((b) => (
                   <tr key={b.name}>

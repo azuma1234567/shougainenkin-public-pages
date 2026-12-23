@@ -4,7 +4,7 @@ import Motion from "@/components/kz/Motion";
 import { Breakable, EndBox, rise, Shield } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
-import { CHECK_UPDATED, HUB, PAGES, TRUST } from "@/data/check/texts";
+import { CHECK_UPDATED, HUB, MAP, PAGES, TRUST } from "@/data/check/texts";
 import { CHECK_KINDS } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
 import { checkMetadata } from "@/lib/check-seo";
@@ -47,7 +47,7 @@ const jsonLd = {
 };
 
 /* セルフチェックの入口(2026-12-18 サイト刷新。design/site-2026-12/Check.html)。文は data/check/texts.ts。
-   スマホの幅が先の1列。3つのチェックは、気持ちの言葉から選ぶカード(カード全体が押せる)。
+   スマホの幅が先の1列。いちばん上は、4つのチェックの順番の図(2026-12-23。カード全体が押せる)。
    下書きにパンくずの表示は無いので、構造化データだけに入れている。 */
 export default function Page() {
   return (
@@ -60,22 +60,36 @@ export default function Page() {
           <h1 {...rise(0, true)}><Breakable text={HUB.h1} at="こころの" /></h1>
           <p>{HUB.lead}</p>
           <p className="ckh-terms">{HUB.terms}</p>
-          <h2 className={`kz-h2-plain kz-choose ${rise(1, true).className}`} style={rise(1, true).style}>{HUB.chooseTitle}</h2>
-          <div className="ckh-cards">
-            {CHECK_KINDS.map((kind, i) => {
-              const page = PAGES[kind];
-              const motion = rise(i + 2, true);
+          {/* 順番の図(アプリの design/1.0.4/Map.html と同じ形)。カードを押すと、そのチェックが始まる */}
+          <h2 className={`kz-h2-plain ckh-map-title ${rise(1, true).className}`} style={rise(1, true).style}>{MAP.title}</h2>
+          <ol className="ckh-map">
+            {MAP.steps.map((step, n) => {
+              const motion = rise(n + 2, true);
               return (
-                <Link key={kind} href={page.path} className={`ckh-card ${motion.className}`} style={motion.style}>
-                  <span className={`ckh-time ckh-time-${kind}`}><i className={`kz-dot-${kind}`} aria-hidden="true" />{page.time}</span>
-                  <span className="ckh-feel">{HUB.feel[kind]}</span>
-                  <h3>{page.cardName}</h3>
-                  <span className="ckh-text">{page.cardText}</span>
-                  <span className="ckh-go">{HUB.cardButton}</span>
-                </Link>
+                <li key={step.title} className={motion.className} style={motion.style}>
+                  {step.when ? <p className="ckh-map-when"><span aria-hidden="true">↓</span>{step.when}</p> : null}
+                  <div className="ckh-map-step">
+                    <span className="ckh-map-n" aria-hidden="true">{n + 1}</span>
+                    <h3>{step.title}</h3>
+                    <span className="ckh-map-time">{step.time}</span>
+                  </div>
+                  <div className="ckh-map-sheets">
+                    {step.kinds.map((kind) => (
+                      <Link key={kind} href={PAGES[kind].path} className={`ckh-map-sheet ckh-map-${kind}`}>
+                        {n === 0 ? <span className="ckh-map-start">{MAP.start}</span> : null}
+                        <b>{MAP.sheets[kind].name}</b>
+                        <small>{MAP.sheets[kind].sub}</small>
+                        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                          <path d="M6 3 L12 9 L6 15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </Link>
+                    ))}
+                  </div>
+                </li>
               );
             })}
-          </div>
+          </ol>
+          <p className="ckh-map-note">{MAP.note}</p>
           <p className="kz-note ckh-note">{HUB.note}</p>
         </div>
       </section>
