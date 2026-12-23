@@ -85,9 +85,32 @@ export function rseTotal(answers: number[]): number {
   return answers.reduce((total, answer, i) => total + (RSE_REVERSED.includes(i) ? 3 - answer : answer), 0);
 }
 
-/** 「そう思う」「とてもそう思う」と答えた質問の番号(0から)。 */
-export function rseAgreed(answers: number[]): number[] {
-  return answers.flatMap((answer, i) => (answer >= 2 ? [i] : []));
+/* 参考の目安(0〜30点)。0〜10点: 低め / 11〜19点: 平均的 / 20〜30点: 高め。
+   もとは、内田・上埜(2010)の大学生329人の調査(0〜30点では平均15.10)。正式な区切りではない。アプリと同じ(2026-12-23)。 */
+export const RSE_LOW_MAX = 10;
+export const RSE_HIGH_MIN = 20;
+export const RSE_MEAN = 15;
+export type RseLevel = "low" | "mid" | "high";
+
+export function rseLevel(total: number): RseLevel {
+  return total <= RSE_LOW_MAX ? "low" : total >= RSE_HIGH_MIN ? "high" : "mid";
+}
+
+/** 点の内わけ(どちらも 0〜15点。足すと全体の点)。accept: 1・3・4・7・10番。noBlame: 2・5・6・8・9番を逆にしたあと。 */
+export function rseParts(answers: number[]): { accept: number; noBlame: number } {
+  let accept = 0;
+  let noBlame = 0;
+  answers.forEach((answer, i) => {
+    if (RSE_REVERSED.includes(i)) noBlame += 3 - answer;
+    else accept += answer;
+  });
+  return { accept, noBlame };
+}
+
+/** 内わけの下の一言。blame: 責める気持ちのほうが強い / accept: よいところを認めにくい / same: 同じくらい。 */
+export function rsePartsNote(parts: { accept: number; noBlame: number }): "blame" | "accept" | "same" {
+  if (parts.accept === parts.noBlame) return "same";
+  return parts.accept > parts.noBlame ? "blame" : "accept";
 }
 
 /* ---- 結果のあとの「次はこれ」 ----
