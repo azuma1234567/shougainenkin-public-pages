@@ -151,6 +151,7 @@ table{width:100%;margin:16px 0;border-collapse:collapse;font-size:14px;line-heig
 th,td{padding:10px 12px;border:1px solid #D5E3D8;text-align:left;vertical-align:top}
 thead th{background:#E6F0E8}
 tbody th{width:34%;font-weight:700;background:#E6F0E8}
+.version{margin:12px 0 0;padding:10px 14px;border:1px solid #D5E3D8;border-radius:8px;background:#fff;font-size:14px}
 nav{margin-top:40px;padding-top:20px;border-top:1px solid #D5E3D8;font-size:14px}
 nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
 nav li{margin:0;padding:9px 0}
@@ -196,15 +197,32 @@ ${bodyHtml}
 `;
 }
 
-export function readKizukiContent(page: KizukiPage): string {
-  return readFileSync(path.join(process.cwd(), "content", "kizuki", `${page}.md`), "utf8");
+/* 利用規約とプライバシーポリシーの、次の版(2027年1月6日から)。
+   それまでは、今の版(content/kizuki/<page>.md)を /kizuki/<page> に残し、次の版(<page>-2027-01-06.md)は /kizuki/<page>/2027-01-06 で見られるようにする。
+   どちらのページにも、いちばん上に、もう一方への1行を出す。1月6日にやることは docs/kizuki-2027-01-06.md。 */
+export const NEXT_VERSION = "2027-01-06";
+const NEXT_PAGES: KizukiPage[] = ["privacy", "terms"];
+const VERSION_NOTE = {
+  current: { text: "2027年1月6日から、新しい版に変わります。", link: "新しい版を見る" },
+  next: { text: "2027年1月6日からの版です。それまでは、今の版が使われます。", link: "今の版を見る" },
+};
+
+export function readKizukiContent(page: KizukiPage, version: "current" | "next" = "current"): string {
+  const file = version === "next" ? `${page}-${NEXT_VERSION}.md` : `${page}.md`;
+  return readFileSync(path.join(process.cwd(), "content", "kizuki", file), "utf8");
 }
 
 /** 本文のファイル(content/kizuki/<page>.md)から、ページの応答を作る。 */
-export function kizukiResponse(page: KizukiPage): Response {
-  const source = readKizukiContent(page);
+export function kizukiResponse(page: KizukiPage, version: "current" | "next" = "current"): Response {
+  const source = readKizukiContent(page, version);
   const title = /^# (.*)$/m.exec(source)?.[1] ?? APP_NAME;
-  return new Response(renderPage(page, title, renderBody(source)), {
+  let body = renderBody(source);
+  if (NEXT_PAGES.includes(page)) {
+    const note = VERSION_NOTE[version];
+    const href = version === "next" ? `/kizuki/${page}` : `/kizuki/${page}/${NEXT_VERSION}`;
+    body = `<p class="version">${escapeHtml(note.text)}<a href="${href}">${escapeHtml(note.link)}</a></p>\n${body}`;
+  }
+  return new Response(renderPage(page, title, body), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "X-Robots-Tag": "noindex, nofollow",

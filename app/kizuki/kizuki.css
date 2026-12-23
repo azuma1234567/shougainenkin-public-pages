@@ -66,3 +66,6 @@ html:has(.kp-bar[data-shown]) { scroll-padding-bottom: 80px; }
   .kp-bar { transition: transform 0.25s ease-out, visibility 0s 0.25s; }
   .kp-bar[data-shown] { transition-delay: 0s; }
 }
+
+/* 審査中の間だけ出す1行(1.0.4 が出たら消す) */
+.kp-version { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line, #d5e3d8); border-radius: 8px; background: #fff; font-size: 14px; line-height: 1.7; text-align: left; }
