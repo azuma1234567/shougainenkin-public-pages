@@ -1,6 +1,12 @@
 /* 障害年金のアプリの紹介(/app)だけの形。共通の形は app/kizuki/kizuki.css。数字は design/site-2026-12/AppNenkin.html のとおり */
 .na-page .kp-name { word-break: keep-all; }
-.na-page .kp-phone { background: #f8e7d6; }
+.na-page .kp-phone { border-color: #3a2a1e; background: #f8e7d6; }
+
+/* 箱の色(2026-12-23)。アプリの画面があんず色なので、白い箱は浮いて見える。
+   地をページの地より少し明るい緑に、ふちを緑がかった灰色に、スマホの枠をこげ茶にする。/app だけ */
+.kz.na-page .kz-card, .kz.na-page .na-notice, .na-page .kp-pill, .na-page .kp-bar { background: #f9fcf7; }
+.kz.na-page .kz-card, .na-page .kp-pill { border-color: #c5d5c9; }
+.na-page .kp-bar { border-top-color: #c5d5c9; }
 /* 画面の絵は、下のボタンまで切らずに全部見せる(高さは絵の形のまま) */
 .na-page .kp-phone img, .na-page .kp-hero .kp-phone img { height: auto; }
 .na-page .kp-phone.na-small { width: 226px; }
