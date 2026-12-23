@@ -1,3 +1,4 @@
+import CheckBadges from "@/components/tools/CheckBadges";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,7 +6,7 @@ import { Breakable, rise, Shield } from "@/components/kz/Parts";
 import { PageDate } from "@/components/platform/Platform";
 import CheckTool from "@/components/tools/CheckTool";
 import { MEASURES, STRESS_METER } from "@/data/check/questions";
-import { CHECK_UPDATED, FOLD, HUB, PAGES, TOOL } from "@/data/check/texts";
+import { CHECK_UPDATED, FOLD, HUB, PAGES, TOOL, ORIGIN } from "@/data/check/texts";
 import { CHECK_KINDS, isCheckKind, type CheckKind } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
 import { checkMetadata } from "@/lib/check-seo";
@@ -102,6 +103,8 @@ export default async function Page({ params }: Props) {
         <p className="ck-meta">{TOOL.meta.replace("{時間}", page.time)}</p>
         <h1 {...rise(0, true)}><Breakable text={page.h1} at={H1_BREAK[kind]} /></h1>
         <p className="kz-muted ck-lead">{page.lead}</p>
+        <CheckBadges kind={kind} />
+        {ORIGIN[kind] ? <p className="ck-origin">{ORIGIN[kind]}</p> : null}
         <div className={`kz-trust ${rise(1, true).className}`} style={rise(1, true).style}>
           <Shield />
           <span>

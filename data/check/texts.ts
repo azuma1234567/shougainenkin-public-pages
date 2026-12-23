@@ -34,6 +34,8 @@ export const HUB = {
   /* ページのいちばん大きい見出しと、その下の2行 */
   h1: "こころのセルフチェック",
   lead: "質問に答えると、今の自分の精神的健康状態が分かります。",
+  /* 題のすぐ下の1行(2026-12-23) */
+  trustLine: "厚生労働省や医療の現場、世界の研究で使われている質問票です。",
   terms: "無料・アカウント登録不要",
   /* 3つのカードの上の見出しと、カードの中の気持ちの言葉 */
   chooseTitle: "いま気になることに、近いものから",
@@ -61,19 +63,41 @@ export const HUB = {
    はじめの3つの枠の文は、アプリの「質問票の信頼性」の画面(版 1.0.3)と同じ。1字も変えない。
    4つめ(ローゼンバーグ)の文は、アプリ(版 1.0.4)の同じ画面の文。WHO-5 の枠は外した(2026-12-23)。
    見出しの下の文と、いちばん下の注意は、下書き(design/site-2026-12/Check.html)のとおり(注意は「アプリ」を「サイト」にしている)。 */
+/* ---------- 信頼の札(カードと、はじめの画面) ----------
+   言葉は、アプリのホーム(kokoro-care の design/1.0.4/Home.html)の札と同じ。2026-12-23。 */
+export const BADGES: Record<CheckKind, string[]> = {
+  stress: ["厚生労働省の質問票"],
+  utsu: ["医療の現場で使用", "iPhoneのヘルスケアにも搭載"],
+  fuan: ["医療の現場で使用", "iPhoneのヘルスケアにも搭載"],
+  jikokouteikan: ["世界で広く使用"],
+};
+
+/* はじめの画面の、札の下の1行(出どころ)。同じ意味の文がもうあるページ(ストレスチェック、自己肯定感)には、出さない。 */
+export const ORIGIN: Partial<Record<CheckKind, string>> = {
+  utsu: "世界の医療の現場で使われている、うつ症状の質問票。iPhoneのヘルスケアにも、同じ質問票が入っています。",
+  fuan: "世界の医療の現場で使われている、不安の症状の質問票。iPhoneのヘルスケアにも、同じ質問票が入っています。",
+};
+
 export const TRUST = {
   title: "質問票の信頼性",
   lead: "医療や行政の現場で使われている質問票を、そのまま使っています。このサイトで使っている、4つの質問票です。",
   appTag: "アプリで使えます",
   note: "点数は診断ではありません。PHQ-9、GAD-7、ローゼンバーグ自尊感情尺度の日本語は、英語の原版をこのサイトが訳したものです。ローゼンバーグ自尊感情尺度の目安は、日本の大学生の調査をもとにした参考です。正式な区切りではありません。",
+  /* いちばん下の注意に足す2行(2026-12-23) */
+  notes: [
+    "厚生労働省や各団体が、このサイトをすすめているわけではありません。",
+    "iPhone、ヘルスケアは、Apple Inc. の商標です。Apple が、このサイトをすすめているわけではありません。",
+  ],
   sheets: [
     {
+      kind: "stress",
       name: "ストレスチェック",
       about: "心や体への負担度がわかる",
       points: ["厚生労働省が推奨している「職業性ストレス簡易調査票」の簡略版", "法律にもとづく職場のストレスチェック制度で使用"],
       source: "出典：厚生労働省「ストレスチェック制度実施マニュアル」",
     },
     {
+      kind: "utsu",
       name: "PHQ-9",
       about: "うつ症状の質問票",
       points: [
@@ -87,6 +111,7 @@ export const TRUST = {
       source: "出典：米国精神医学会、NHS England、BMJ（2021年）、Apple サポート",
     },
     {
+      kind: "fuan",
       name: "GAD-7",
       about: "不安の症状の質問票",
       points: [
@@ -97,6 +122,7 @@ export const TRUST = {
       source: "出典：NHS England、Spitzer ほか（2006年）、Apple サポート",
     },
     {
+      kind: "jikokouteikan",
       name: "ローゼンバーグ自尊感情尺度",
       about: "77の研究のまとめ",
       points: [
@@ -105,7 +131,7 @@ export const TRUST = {
       ],
       source: "出典：Rosenberg（1965）Society and the Adolescent Self-Image／Sowislo, Orth（2013）Psychological Bulletin 139巻 213-240",
     },
-  ] as { name: string; about: string; appOnly?: boolean; points: string[]; extra?: string; source: string }[],
+  ] as { kind: CheckKind; name: string; about: string; appOnly?: boolean; points: string[]; extra?: string; source: string }[],
 };
 
 /* ---------- 3つのチェックのページ ---------- */

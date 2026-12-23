@@ -49,14 +49,22 @@
 .kz .ckh-map-step h3 { font-size: 18px; line-height: 1.5; }
 .ckh-map-time { padding: 1px 10px; border-radius: 999px; background: var(--primary-wash); font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
 .ckh-map-sheets { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.kz a.ckh-map-sheet { position: relative; display: block; padding: 14px 40px 14px 18px; border: 1px solid var(--line); border-left: 6px solid var(--sheet); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); text-decoration: none; }
-.kz a.ckh-map-sheet:hover { border-color: var(--sheet); background: var(--sheet-wash); }
+.ckh-map-sheet { position: relative; display: block; padding: 14px 18px 16px; border: 1px solid var(--line); border-left: 6px solid var(--sheet); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); text-decoration: none; }
+.ckh-map-sheet:hover { border-color: var(--sheet); background: var(--sheet-wash); }
 .ckh-map-sheet b { display: block; font-size: 18px; line-height: 1.5; }
 .ckh-map-sheet small { display: block; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
-.ckh-map-sheet svg { position: absolute; right: 14px; top: 50%; margin-top: -9px; color: var(--ink-muted); }
 .ckh-map-start { display: inline-block; margin-bottom: 4px; padding: 1px 10px; border-radius: 999px; background: var(--sheet); color: #fff; font-size: 12px; font-weight: 700; }
 .ckh-map-stress { --sheet: var(--q-stress); --sheet-wash: var(--q-stress-wash); }
 .ckh-map-utsu { --sheet: var(--q-phq); --sheet-wash: var(--q-phq-wash); }
 .ckh-map-fuan { --sheet: var(--q-gad); --sheet-wash: var(--q-gad-wash); }
 .ckh-map-jikokouteikan { --sheet: var(--q-rse); --sheet-wash: var(--q-rse-wash); }
 .ckh-map-note { margin-top: 16px; font-size: 15px; line-height: 1.8; }
+
+/* 順番の図のカード: 名前のリンクをカードいっぱいに広げる。札は、その上に置く別のリンク(2026-12-23) */
+.kz a.ckh-map-go { color: var(--ink); text-decoration: none; }
+.ckh-map-go::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.ckh-map-sheet .ck-badges { position: relative; z-index: 1; }
+.ckh-trustline { margin-top: 6px; font-size: 15px; font-weight: 700; line-height: 1.7; }
+.ckh-trust-more { margin-top: 4px; }
+.ckh-sheet { scroll-margin-top: 16px; }
+.ckh-map-sheet:hover .ckh-go { background: var(--primary-deep); }

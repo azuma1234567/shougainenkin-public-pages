@@ -303,3 +303,6 @@
   .ck-rse-meter { width: 230px; }
   .ck-rse-alert, .ck-rse-parts { break-inside: avoid; }
 }
+
+.ck-top .ck-badges { margin-top: 10px; }
+.ck-origin { margin-top: 6px; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }

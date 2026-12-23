@@ -5,6 +5,7 @@ import { Breakable, EndBox, rise, Shield } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import { CHECK_UPDATED, HUB, MAP, PAGES, TRUST } from "@/data/check/texts";
+import CheckBadges from "@/components/tools/CheckBadges";
 import { CHECK_KINDS } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
 import { checkMetadata } from "@/lib/check-seo";
@@ -59,6 +60,7 @@ export default function Page() {
         <div className="kz-box kz-entry">
           <h1 {...rise(0, true)}><Breakable text={HUB.h1} at="こころの" /></h1>
           <p>{HUB.lead}</p>
+          <p className="ckh-trustline">{HUB.trustLine}</p>
           <p className="ckh-terms">{HUB.terms}</p>
           {/* 順番の図(アプリの design/1.0.4/Map.html と同じ形)。カードを押すと、そのチェックが始まる */}
           <h2 className={`kz-h2-plain ckh-map-title ${rise(1, true).className}`} style={rise(1, true).style}>{MAP.title}</h2>
@@ -75,14 +77,15 @@ export default function Page() {
                   </div>
                   <div className="ckh-map-sheets">
                     {step.kinds.map((kind) => (
-                      <Link key={kind} href={PAGES[kind].path} className={`ckh-map-sheet ckh-map-${kind}`}>
+                      /* カード全体が押せる(名前のリンクを、カードいっぱいに広げている)。札だけは、信頼性の段へ飛ぶ別のリンク */
+                      <div key={kind} className={`ckh-map-sheet ckh-map-${kind}`}>
                         {n === 0 ? <span className="ckh-map-start">{MAP.start}</span> : null}
-                        <b>{MAP.sheets[kind].name}</b>
+                        <Link href={PAGES[kind].path} className="ckh-map-go"><b>{MAP.sheets[kind].name}</b></Link>
                         <small>{MAP.sheets[kind].sub}</small>
-                        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                          <path d="M6 3 L12 9 L6 15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </Link>
+                        <CheckBadges kind={kind} />
+                        {/* 緑のボタン(入口を順番の図にする前の、カードのボタンと同じ見た目) */}
+                        <span className="ckh-go" aria-hidden="true">{HUB.cardButton}</span>
+                      </div>
                     ))}
                   </div>
                 </li>
@@ -110,7 +113,7 @@ export default function Page() {
             {TRUST.sheets.map((sheet, i) => {
               const motion = rise(i + 1);
               return (
-                <div key={sheet.name} className={`kz-card ckh-sheet ${motion.className}`} style={motion.style}>
+                <div key={sheet.name} id={`trust-${sheet.kind}`} className={`kz-card ckh-sheet ${motion.className}`} style={motion.style}>
                   <div className="ckh-sheet-name">
                     <h3>{sheet.name}</h3>
                     {sheet.appOnly ? <span className="kz-tag">{TRUST.appTag}</span> : null}
@@ -126,6 +129,7 @@ export default function Page() {
             })}
           </div>
           <p className="kz-note ckh-trust-note">{TRUST.note}</p>
+          {TRUST.notes.map((note) => <p key={note} className="kz-note ckh-trust-more">{note}</p>)}
         </div>
       </section>
 
