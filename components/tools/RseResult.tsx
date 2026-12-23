@@ -11,7 +11,7 @@ import type { CSSProperties } from "react";
 import { EndBox, Shield, rise } from "@/components/kz/Parts";
 import CheckShare from "@/components/tools/CheckShare";
 import { RSE_MAX } from "@/data/check/questions";
-import { FOLD, HUB, NEXT_CHECK, PAGES, RESULT, RSE_RESULT } from "@/data/check/texts";
+import { FOLD, HUB, PAGES, RESULT, RSE_RESULT } from "@/data/check/texts";
 import { RSE_HIGH_MIN, RSE_LOW_MAX, RSE_MEAN, rseLevel, rseParts, rsePartsNote, rseTotal } from "@/lib/check";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
 
@@ -105,7 +105,7 @@ export default function RseResult({ answers, onAgain }: { answers: (number | und
               <p>{RSE_RESULT.low.research}</p>
               <p><b>{RSE_RESULT.low.measure}</b></p>
               <div className="ck-rse-alert-buttons ck-noprint">
-                <Link className="ck-rse-alert-main" href={PAGES.utsu.path}>{NEXT_CHECK.utsu.button}</Link>
+                <Link className="ck-rse-alert-main" href={PAGES.utsu.path}>{RSE_RESULT.low.measureButton}</Link>
                 <Link className="ck-rse-alert-sub" href="/soudan">{RSE_RESULT.low.consult}</Link>
               </div>
             </div>
