@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AdCard, AdFromHere, AdLast, AdTop, AD_KENGAKU, Lines } from "@/components/ads/A8";
+import { A8Button, AdCard, AdFrame, AdTop, AD_KENGAKU, Lines } from "@/components/ads/A8";
 import { Back, NOTE, TsPage } from "@/components/tsuin/Parts";
 import { QaList, type Qa } from "@/components/tsuin/Qa";
 import { TSUIN_PAGES, tsuinJsonLd, tsuinMetadata } from "@/lib/tsuin";
@@ -48,8 +48,7 @@ export default function Page() {
           "地域障害者職業センターのリワーク支援。無料です。休職中の人が対象で、本人・会社・主治医の3者の同意がいります。期間の目安は3〜4か月で、センターによってちがいます。各都道府県にあります。公務員の人は使えません",
           "会社の産業医・人事の担当",
         ]} />
-        <AdFromHere />
-        <div className="ad-stack">
+        <AdFrame>
           <AdCard
             name="atGPジョブトレ うつ症状コース"
             lines={[
@@ -66,12 +65,10 @@ export default function Page() {
             ]}
             id="miratore" before={AD_KENGAKU}
           />
-        </div>
+          <QaList list={QA} />
+          <A8Button id="atgpUtsu" before={AD_KENGAKU} />
+        </AdFrame>
       </section>
-      <section className="ts-sec is-8" aria-label="よくある不安">
-        <QaList list={QA} />
-      </section>
-      <AdLast id="atgpUtsu" before={AD_KENGAKU} />
       <footer className="ts-foot">
         <p>{NOTE}</p>
       </footer>

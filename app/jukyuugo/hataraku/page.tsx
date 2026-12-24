@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AdCard, AdFromHere, AdLast, AdTop, AD_KENGAKU, Lines } from "@/components/ads/A8";
+import { AdCard, AdFrame, AdOutside, AdTop, AD_KENGAKU, Lines } from "@/components/ads/A8";
 import { Prose, sectionOf } from "@/components/column-compact/Parts";
 import { Items, NOTE, TsPage } from "@/components/tsuin/Parts";
 import { QaList, type Qa } from "@/components/tsuin/Qa";
@@ -69,8 +69,7 @@ export default function Page() {
       <section className="ts-sec" aria-labelledby="madoguchi">
         <h2 id="madoguchi">無料の公的な窓口</h2>
         <Lines list={lines("無料の公的な窓口")} />
-        <AdFromHere />
-        <div className="ad-stack">
+        <AdFrame>
           <AdCard
             name="atGPジョブトレ"
             lines={[
@@ -80,7 +79,7 @@ export default function Page() {
             id="atgp" before={AD_KENGAKU}
           />
           <AdCard name="dodaチャレンジ" lines={["障害者手帳を持っている人向けの転職サービスです。60歳以上の人は対象外です。"]} id="doda" />
-        </div>
+        </AdFrame>
       </section>
       <section className="ts-sec" aria-labelledby="hatarakikata">
         <h2 id="hatarakikata">まず、働き方が4つある</h2>
@@ -100,7 +99,8 @@ export default function Page() {
       <section className="ts-sec is-8" aria-label="よくある不安">
         <QaList list={QA_NEW} />
       </section>
-      <AdLast id="atgp" before={AD_KENGAKU} />
+      {/* 枠の外に残るボタン(ページの終わり)。すぐ上に小さく「広告」と出す */}
+      <AdOutside id="atgp" before={AD_KENGAKU} />
       <footer className="ts-foot">
         <p>出典：{sectionOf(content.source, "出典").split("\n").filter((l) => l.startsWith("- ")).map((l) => l.slice(2)).join("、")}</p>
         <p>最終更新 <time dateTime={content.dateModified}>{formatDate(content.dateModified)}</time></p>

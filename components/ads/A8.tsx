@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import "./ads.css";
 
 /* A8.net の広告リンク(掲載サイト「こころチェック」。2026-12-24 に取得したコード)。
@@ -30,22 +31,32 @@ export function A8Button({ id, before, first }: { id: A8Id; before?: string; fir
   );
 }
 
-/* 広告の表示(景品表示法のステマ規制)。ページのいちばん上、最初の広告の会社のすぐ上、下のボタンのすぐ下の3か所 */
+/* 広告の表示(景品表示法のステマ規制)。ページのいちばん上に1回、広告の枠のいちばん上に1回。
+   枠に入れられない場所のボタンには、すぐ上に小さく「広告」と出す(2026-12-24 に整理) */
 export const AD_TOP = "このページには、広告（アフィリエイト広告）が含まれます。";
-export const AD_FROM_HERE = "ここから下は、当サイトが紹介料を受け取る広告です。";
-export const AD_BUTTON = "このボタンの先は、当サイトが紹介料を受け取る広告です。";
+export const AD_FRAME = "この枠の中は、当サイトが紹介料を受け取る広告です。";
+export const AD_MARK = "広告";
 export const AD_KENGAKU = "見学については、下のページで見られます";
 export const AD_KIMOCHI = "くわしい内容と申し込みは、下のページで見られます";
 
 export const AdTop = () => <p className="ad-top">{AD_TOP}</p>;
-export const AdFromHere = () => <p className="ad-from">{AD_FROM_HERE}</p>;
-
-/* ページの下のボタン(上と同じ会社のコードを、もう一度使う) */
-export function AdLast({ id, before, first }: { id: A8Id; before?: string; first?: string }) {
+/* 広告の枠。うすい線で囲み、いちばん上に広告だという文を1回だけ出す。会社の説明・ボタン・その広告の質問を中に入れる */
+export function AdFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="ad-last">
-      <A8Button id={id} before={before} first={first} />
-      <p className="ad-small">{AD_BUTTON}</p>
+    <div className="ad-frame">
+      <p className="ad-frame-note">{AD_FRAME}</p>
+      {children}
+    </div>
+  );
+}
+
+/* 枠の外に残るボタン(上と同じ会社のコードを、もう一度使う)。すぐ上に小さく「広告」と出す */
+export function AdOutside({ id, before }: { id: A8Id; before?: string }) {
+  return (
+    <div className="ad-go">
+      {before ? <p>{before}</p> : null}
+      <p className="ad-mark">{AD_MARK}</p>
+      <div className="ad-a8" dangerouslySetInnerHTML={{ __html: CODES[id] }} />
     </div>
   );
 }

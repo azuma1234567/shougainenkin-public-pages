@@ -13,7 +13,7 @@ import { NENKIN_PATH, TOP_ROOT } from "@/lib/entrance";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
 import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { TSUIN_ROW } from "@/lib/tsuin";
-import { A8Button, AdFromHere, AdLast, AdTop, AD_KIMOCHI, Lines } from "@/components/ads/A8";
+import { A8Button, AdFrame, AdTop, AD_KIMOCHI, Lines } from "@/components/ads/A8";
 import "./soudan.css";
 
 /* 相談・受診の入口(2026-12-18 サイト刷新。design/site-2026-12/Soudan.html)。文はすべて data/soudan/texts.ts。
@@ -171,15 +171,17 @@ export default function Page() {
           <div className="sd-online-fit"><Lines list={ONLINE.fit} /></div>
 
           <p className="sd-small"><a href="#soudan">{ONLINE.back}</a></p>
-          <AdFromHere />
-          <div className="kz-card sd-place">
-            <h3>{ONLINE.company}</h3>
-            <Points list={ONLINE.companyPoints} />
-            <div className="sd-online-go"><A8Button id="kimochi" before={AD_KIMOCHI} first={ONLINE.age} /></div>
+          <div className="sd-online-frame">
+            <AdFrame>
+              <div className="sd-online-company">
+                <h3>{ONLINE.company}</h3>
+                <Points list={ONLINE.companyPoints} />
+              </div>
+              <A8Button id="kimochi" before={AD_KIMOCHI} first={ONLINE.age} />
+              <FaqList list={ONLINE.faq} />
+              <A8Button id="kimochi" before={AD_KIMOCHI} first={ONLINE.age} />
+            </AdFrame>
           </div>
-
-          <div className="sd-online-faq"><FaqList list={ONLINE.faq} /></div>
-          <div className="sd-online-go"><AdLast id="kimochi" before={AD_KIMOCHI} first={ONLINE.age} /></div>
         </div>
       </section>
 
