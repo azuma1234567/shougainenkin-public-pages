@@ -39,7 +39,7 @@ const SIGNS = [
 
 /* 測ったあとの3つの段階。行き先は、チェックの入口 → 相談の所 → 受診の所 */
 const STEPS = [
-  { href: "/check", feel: "「最近、なんとなく調子が悪い」", title: "いまの状態を測る", text: "質問に答えると、自分の今の精神健康状態が分かります。", go: "チェックするツールをえらぶ" },
+  { href: "/check", feel: "「最近、なんとなく調子が悪い」", title: "いまの状態を測る", text: "質問に答えると、いまのこころの状態が数字で分かります。", go: "チェックするツールをえらぶ" },
   { href: "/soudan#soudan", feel: "「病院に行くほどなのか、分からない」", title: "まず、無料で相談する", text: "電話・SNS・窓口。無料で相談できる場所をまとめています。", go: "相談先を見る" },
   { href: "/soudan#jushin", feel: "「病院に行くのは、気が重い」", title: "受診の準備をする", text: "聞かれること、持ち物、費用の目安。行く前の不安をへらします。", go: "準備を見る" },
 ];
@@ -86,14 +86,14 @@ export default function HomePage() {
           <ul className="kz-checks top-signs">
             {SIGNS.map((sign) => <li key={sign}><Tick /><span>{sign}</span></li>)}
           </ul>
-          <p className="top-signs-after">それは性格のせいでもありません。もっと自分に甘くし、まずは数字で確かめてみませんか？</p>
+          <p className="top-signs-after">それは、性格のせいではないかもしれません。自分を責める前に、まず数字で確かめてみませんか。</p>
         </div>
       </section>
 
       <section>
         <div className="kz-box">
           <h2 className={`kz-h2 ${rise().className}`}>ずっと勘違いしてました。</h2>
-          <p className="kz-muted top-story">このサイトの運営者は、自分の性格が変わったのだと思っていました。しかし、実際は別のところにありました</p>
+          <p className="kz-muted top-story">このサイトの運営者は、自分の性格が変わったのだと思っていました。でも、原因は別の所にありました。</p>
           <VideoCard video={VIDEO_CARDS.top} i={1} />
         </div>
       </section>
@@ -111,14 +111,14 @@ export default function HomePage() {
             <Shield />
             <span><b>医療や行政の現場で使われている質問票です。</b><br />厚生労働省、米国精神医学会、英国NHSなど。<Link href="/check#trust">質問票の信頼性を見る →</Link></span>
           </div>
-          <p className="kz-note top-note">医療機関の運営でありません。点数は診断ではありません。</p>
+          <p className="kz-note top-note">医療機関が運営しているサイトではありません。点数は診断ではありません。</p>
         </div>
       </section>
 
       <section>
         <div className="kz-box">
           <h2 className={`kz-h2 ${rise().className}`}>測ったあとできること</h2>
-          <p className="kz-muted top-sub">自分の段階は...</p>
+          <p className="kz-muted top-sub">いま、どれに近いですか</p>
           <div className="kz-stack">
             {STEPS.map((step, i) => <StepCard key={step.href} n={i + 1} i={i + 1} {...step} />)}
           </div>
