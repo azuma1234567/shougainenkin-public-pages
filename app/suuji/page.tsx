@@ -96,7 +96,7 @@ export default function SuujiPage() {
   return (
     <ListPage className="suuji-page">
       <section>
-        <ListTop crumbs={[{ href: "/jitsurei", label: "実例と数字" }, { label: TITLE }]} path="/suuji" h1={TITLE}>
+        <ListTop crumbs={[{ href: "/jitsurei", label: "実例と数字" }, { label: TITLE }]} path="/suuji" updated="2026-12-19" h1={TITLE}>
           <p>障害年金は、年に約{Math.round(latestNew["計"].value / 10000)}万人が新しく申請し、そのうち{formatPercent(latestNew["支給"].pct ?? 0)}が支給に至っています({stats.r07["年度"]})。更新で止まる人は100人に1人。精神の障害での申請が約{Math.round(typeTotals["精神障害"]["件数"].pct / 10)}割を占め、いちばん標準的なケースです。</p>
           <p>このページは、国が公表している2つの資料（日本年金機構の業務統計と、厚生労働省の認定状況調査）から、申請する人が「自分の位置」を知るための数字だけを取り出したものです。不安を煽るためでも、安心させるためでもなく、実態を見るために。数字は毎年、公表後に更新します。</p>
           <dl className="kz-numbers" data-yougo-skip="" aria-label={`大きな数字（${stats.r07["年度"]}）`}>

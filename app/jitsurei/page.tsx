@@ -97,7 +97,7 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
   return (
     <ListPage className="jitsurei-page">
       <section>
-        <ListTop crumbs={[{ label: "結論が変わった実例" }]} path="/jitsurei" h1="結論が変わった実例">
+        <ListTop crumbs={[{ label: "結論が変わった実例" }]} path="/jitsurei" updated="2026-12-22" h1="結論が変わった実例">
           <p>
             同じような状況なのに、結論が分かれた事例を{SAIKETSU_COUNTS.all}件集めています。体験談ではありません。<strong>国の再審査（社会保険審査会）の裁決</strong>から取ったもので、全件、裁決の原文（PDF）へのリンクつきです。<strong>通ったものだけを並べていません。</strong>通らなかったものも、同じ密度で載せています。通った話だけを見せられても、自分がどちらに近いかは分からないからです。
           </p>

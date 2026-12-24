@@ -91,7 +91,7 @@ export default function YougoPage() {
       <YougoAnchorLanding />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetJsonLd()).replace(/</g, "\\u003c") }} />
       <section>
-        <ListTop crumbs={[{ label: "用語辞典" }]} path="/yougo" h1="用語辞典" lead="障害年金でよく出てくる言葉を、むずかしくない言い方から説明します(40語)。" />
+        <ListTop crumbs={[{ label: "用語辞典" }]} path="/yougo" updated="2026-12-19" h1="用語辞典" lead="障害年金でよく出てくる言葉を、むずかしくない言い方から説明します(40語)。" />
       </section>
 
       <div className="kz-box yougo-content">

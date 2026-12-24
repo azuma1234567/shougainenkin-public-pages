@@ -1,3 +1,4 @@
+import { PageDate } from "@/components/platform/Platform";
 import type { ReactNode } from "react";
 import HashOpen from "@/components/kz/HashOpen";
 import Motion from "@/components/kz/Motion";
@@ -27,12 +28,14 @@ export function ListPage({ children, className = "", hashOpen = true }: { childr
 }
 
 /* いちばん上。h1 は、動かすときも、うすくしない */
-export function ListTop({ crumbs, path, jsonLd = true, h1, lead, children }: { crumbs: { href?: string; label: string }[]; path: string; jsonLd?: boolean; h1: string; lead?: ReactNode; children?: ReactNode }) {
+/* updated を渡すと、リードのすぐ下に「最終更新日」を出す(/gokai の一覧と同じ形)。日付は、そのページの文を最後に変えた日 */
+export function ListTop({ crumbs, path, jsonLd = true, h1, lead, updated, children }: { updated?: string; crumbs: { href?: string; label: string }[]; path: string; jsonLd?: boolean; h1: string; lead?: ReactNode; children?: ReactNode }) {
   return (
     <div className="kz-box kz-entry ls-top">
       <Breadcrumb items={[NENKIN_CRUMB, ...crumbs]} currentPath={path} jsonLd={jsonLd} separator=" ＞ " />
       <h1 className="kz-rise kz-now">{h1}</h1>
       {lead ? <p>{lead}</p> : null}
+      {updated ? <PageDate updated={updated} /> : null}
       {children}
     </div>
   );

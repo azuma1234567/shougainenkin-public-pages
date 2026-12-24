@@ -29,12 +29,6 @@ import { explainAmount, findAmounts, contextAround, amountTextFromHtml } from ".
 import { ASSUMED_EXAMPLE_AMOUNTS } from "./lib/amounts-assumed.mjs";
 import { checkSitemapDates } from "./lib/sitemap-dates-check.mjs";
 
-/* B-10b で数えない文(「確認日」という言葉で、サイトの作りを説明している文。直すかどうかは運営者が決める) */
-const CHECKED_WORD_ALLOWED = [
-  "各ページの末尾に、資料の名前と確認日を置いています。確認日が古くなったページは",
-  "確認日を出典に書いています",
-  "各ページに確認日を書いています",
-];
 const toNumber = (text) => Number(String(text).replace(/[,円]/g, ""));
 
 // B-2: 意図したハブは被リンク数の上限の対象外にする。件数は付記に必ず出し、
@@ -107,8 +101,7 @@ for (const p of sitemapPaths) {
     allLinks: [...new Set([...text.matchAll(/href="([^"]+)"/g)].map((m) => normalizePath(m[1])).filter(Boolean))],
     hasDate: /<time dateTime=|最終更新|更新日|確認日|改定日/.test(stripTags(main)),
     // B-10b 用: 画面に出ている「確認日」「最終確認日」「公開日」(2026-12-24。運営者の決まり: どこにも出さない)。
-    // 日付ではなく「確認日」という言葉を使って説明している文(下の3つ)は、運営者の返事待ちなので数えない。
-    checkedWords: (CHECKED_WORD_ALLOWED.reduce((s, ok) => s.split(ok).join(""), stripTags(main)).match(/最終確認日|確認日|公開日/g) ?? []),
+    checkedWords: (stripTags(main).match(/最終確認日|確認日|公開日/g) ?? []),
   });
 }
 const sitemapSet = new Set(pages.keys());

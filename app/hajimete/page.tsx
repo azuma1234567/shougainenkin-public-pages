@@ -112,7 +112,7 @@ export default function HajimetePage() {
   return (
     <ListPage className="hajimete-page">
       <section>
-        <ListTop crumbs={[{ label: "はじめての方へ" }]} path="/hajimete" h1="障害年金をゼロから学ぶ｜はじめての方へ" lead="「障害年金」という言葉を今日はじめて知った方のためのページです。むずかしい言葉を使っておりません。">
+        <ListTop crumbs={[{ label: "はじめての方へ" }]} path="/hajimete" updated="2026-12-22" h1="障害年金をゼロから学ぶ｜はじめての方へ" lead="「障害年金」という言葉を今日はじめて知った方のためのページです。むずかしい言葉を使っておりません。">
           <h2 className="kz-h2-plain kz-choose" id="inside-heading">このページで分かること</h2>
           <nav className="kz-stack" aria-labelledby="inside-heading">
             {INSIDE.map(([title, href]) => <a className="kz-row" href={href} key={href}><span className="kz-row-text">{title}</span><Chevron /></a>)}

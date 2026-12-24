@@ -40,7 +40,7 @@ export default function ShinseiRestyled() {
     <ListPage className="shinsei-page" hashOpen={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section>
-        <ListTop crumbs={[{ label: "申請の流れ" }]} path="/shinsei" h1="申請の流れ — 8つのステップ" lead={<>8つのステップで説明します。<br />いまの段階を押してやること見れます。</>}>
+        <ListTop crumbs={[{ label: "申請の流れ" }]} path="/shinsei" updated="2026-12-22" h1="申請の流れ — 8つのステップ" lead={<>8つのステップで説明します。<br />いまの段階を押してやること見れます。</>}>
           <StepPicker titles={TITLES} />
         </ListTop>
       </section>
