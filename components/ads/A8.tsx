@@ -20,9 +20,10 @@ const CODES = {
 export type A8Id = keyof typeof CODES;
 
 /* 広告のボタン。before は、ボタンのすぐ上に置くふつうの文(リンクの文を変えられない会社で使う) */
-export function A8Button({ id, before }: { id: A8Id; before?: string }) {
+export function A8Button({ id, before, first }: { id: A8Id; before?: string; first?: string }) {
   return (
     <div className="ad-go">
+      {first ? <p>{first}</p> : null}
       {before ? <p>{before}</p> : null}
       <div className="ad-a8" dangerouslySetInnerHTML={{ __html: CODES[id] }} />
     </div>
@@ -40,10 +41,10 @@ export const AdTop = () => <p className="ad-top">{AD_TOP}</p>;
 export const AdFromHere = () => <p className="ad-from">{AD_FROM_HERE}</p>;
 
 /* ページの下のボタン(上と同じ会社のコードを、もう一度使う) */
-export function AdLast({ id, before }: { id: A8Id; before?: string }) {
+export function AdLast({ id, before, first }: { id: A8Id; before?: string; first?: string }) {
   return (
     <div className="ad-last">
-      <A8Button id={id} before={before} />
+      <A8Button id={id} before={before} first={first} />
       <p className="ad-small">{AD_BUTTON}</p>
     </div>
   );

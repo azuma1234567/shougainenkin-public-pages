@@ -175,11 +175,11 @@ export default function Page() {
           <div className="kz-card sd-place">
             <h3>{ONLINE.company}</h3>
             <Points list={ONLINE.companyPoints} />
-            <div className="sd-online-go"><A8Button id="kimochi" before={AD_KIMOCHI} /></div>
+            <div className="sd-online-go"><A8Button id="kimochi" before={AD_KIMOCHI} first={ONLINE.age} /></div>
           </div>
 
           <div className="sd-online-faq"><FaqList list={ONLINE.faq} /></div>
-          <div className="sd-online-go"><AdLast id="kimochi" before={AD_KIMOCHI} /></div>
+          <div className="sd-online-go"><AdLast id="kimochi" before={AD_KIMOCHI} first={ONLINE.age} /></div>
         </div>
       </section>
 
