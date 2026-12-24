@@ -206,3 +206,6 @@
 
 /* チェックの説明が2行以上あるとき(必要書類の「入手先」「※」など) */
 .cc-check-line { display: block; }
+
+/* 見本の箱の中の番号つきの一覧(年金事務所で聞く質問)。番号を出す */
+.cc .cc-copy-body .ar-text ol { list-style: decimal; margin: 0; padding-left: 1.5em; }
