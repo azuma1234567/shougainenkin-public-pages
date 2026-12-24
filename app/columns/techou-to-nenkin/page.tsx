@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import ColumnArticle from "@/components/ColumnArticle";
+import SourcePage from "@/components/column-compact/FromSource";
 import { MHLW_REFERENCES, NENKIN_REFERENCES } from "@/components/ColumnFooter";
 import articleSource, { lead } from "@/content/columns/techou-to-nenkin";
 import { columnMetadata, getColumn } from "@/lib/columns";
 
+/* 新しい原稿(docs/columns-compact-2026-12-24/techou-to-nenkin.md)。デザインは無いので、原稿の本文を上から順にそのまま出す。
+   部品は、原稿の書き方だけで決まる(auto)。 */
 const column = { ...getColumn("techou-to-nenkin"), lead };
 export const metadata: Metadata = columnMetadata(column);
 
 export default function Page() {
   return (
-    <ColumnArticle
+    <SourcePage auto
       column={column}
       source={articleSource}
       relatedSlugs={[

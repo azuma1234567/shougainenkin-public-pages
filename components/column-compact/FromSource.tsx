@@ -12,6 +12,7 @@ import Pick from "./Pick";
    文は1字も書き足さない・削らない。節ごとに「どの部品で見せるか」だけを、ページから渡す(SectionOpts)。
    指定の無い節・段落は、今までのコラムと同じ組み方(Prose)で出るので、リンクや表・裁決の行・アプリの案内もそのまま出る。 */
 export type SectionOpts = {
+  auto?: boolean;                  // 原稿の書き方だけで決める: 番号つき→手順、□・☐→チェック、「---」ではさんだ所→見本の箱(「先生へ」で始まるものだけ「文をコピー」)
   steps?: boolean;                 // 番号つきの並び(1. 2. …)を、番号つきの手順の形に
   checks?: boolean;                // 箇条書き(「- 」「- □ 」「☐ 」)を、確認のチェックに
   boxes?: boolean;                 // 箇条書きを、小さな箱の並びに
@@ -46,7 +47,8 @@ type Chunk =
   | { kind: "prose" | "rule"; lines: string[] }
   | { kind: "quote" | "ol" | "ul" | "card"; lines: string[] }
   | { kind: "squares"; items: string[][] }
-  | { kind: "contrast"; line: string };
+  | { kind: "contrast"; line: string }
+  | { kind: "boxes"; items: string[] };
 
 /* 節の文を、上から順に「かたまり」に分ける。指定のある形だけを取り出し、残りは本文(prose)のまま */
 function chunks(text: string, opts: SectionOpts): Chunk[] {
@@ -57,7 +59,7 @@ function chunks(text: string, opts: SectionOpts): Chunk[] {
   const run = (start: number, test: (line: string) => boolean) => { let end = start; while (end < lines.length && test(lines[end].trim())) end += 1; return end; };
   for (let i = 0; i < lines.length;) {
     const line = lines[i].trim();
-    if (opts.copy === "rule" && line === "---") {
+    if ((opts.copy === "rule" || opts.auto) && line === "---") {
       const close = lines.findIndex((l, n) => n > i && l.trim() === "---");
       if (close > i) { flush(); out.push({ kind: "rule", lines: lines.slice(i + 1, close) }); i = close + 1; continue; }
     }
@@ -76,8 +78,13 @@ function chunks(text: string, opts: SectionOpts): Chunk[] {
       }
       flush(); out.push({ kind: "squares", items }); continue;
     }
+    /* auto: 「□ …」「- □ …」「☐ …」の行。1行に □ がいくつも並ぶときは、□ ごとに1項目にする(文は変えない) */
+    if (opts.auto && /^(?:-\s*)?[□☐]/.test(line)) {
+      const end = run(i, (l) => /^(?:-\s*)?[□☐]/.test(l));
+      flush(); out.push({ kind: "boxes", items: lines.slice(i, end).flatMap((l) => l.trim().replace(/^-\s*/, "").split(/[□☐]/).map((item) => item.trim()).filter(Boolean)) }); i = end; continue;
+    }
     if (opts.copy === "quote" && line.startsWith(">")) { const end = run(i, (l) => l.startsWith(">")); flush(); out.push({ kind: "quote", lines: lines.slice(i, end) }); i = end; continue; }
-    if (opts.steps && /^\d+\.\s/.test(line)) { const end = run(i, (l) => /^\d+\.\s/.test(l)); flush(); out.push({ kind: "ol", lines: lines.slice(i, end) }); i = end; continue; }
+    if ((opts.steps || opts.auto) && /^\d+\.\s/.test(line)) { const end = run(i, (l) => /^\d+\.\s/.test(l)); flush(); out.push({ kind: "ol", lines: lines.slice(i, end) }); i = end; continue; }
     if ((opts.checks || opts.boxes) && /^(?:-\s|☐)/.test(line)) { const end = run(i, (l) => /^(?:-\s|☐)/.test(l)); flush(); out.push({ kind: "ul", lines: lines.slice(i, end) }); i = end; continue; }
     if (opts.contrast && /^×.* → ○/.test(line)) { flush(); out.push({ kind: "contrast", line }); i += 1; continue; }
     prose.push(lines[i]); i += 1;
@@ -102,6 +109,7 @@ function Blocks({ text, opts, slug, title }: { text: string; opts: SectionOpts; 
           return <Checks key={i} items={items.map((item) => (item.title ? { title: item.title, text: item.text } : { title: item.text }))} />;
         }
         if (chunk.kind === "squares") return <Checks key={i} items={chunk.items.map(([head, ...rest]) => ({ title: inlineContent(head.replace(/^□\s*/, "")), text: rest.length ? rest.map((line, n) => <span key={n} className="cc-check-line">{inlineContent(line)}</span>) : undefined }))} />;
+        if (chunk.kind === "boxes") return <Checks key={i} items={chunk.items.map((item) => ({ title: inlineContent(item) }))} />;
         if (chunk.kind === "contrast") {
           const m = chunk.line.match(/^×(.*?) → ○(.*)$/)!;
           return (
@@ -126,15 +134,27 @@ function Blocks({ text, opts, slug, title }: { text: string; opts: SectionOpts; 
           const only = chunk.lines.map((line) => line.trim()).filter(Boolean).map((line) => stripNumber(line).split(" — ")[0]);
           return <CopyBox key={i} title={title} copy={only.join("\n")}><Prose source={inner} slug={slug} /></CopyBox>;
         }
-        return <CopyBox key={i} title={title} copy={withButton ? inner : undefined}><Prose source={inner} slug={slug} /></CopyBox>;
+        /* auto: 「先生へ」で始まる見本(医師に渡すメモ)だけ、コピーできる。記入例には付けない */
+        const button = opts.auto && opts.copy !== "rule" ? inner.startsWith("先生へ") : withButton;
+        return <CopyBox key={i} title={title} copy={button ? inner : undefined}><Prose source={inner} slug={slug} /></CopyBox>;
       })}
     </>
   );
 }
 
+function splitSubs(text: string): string[] {
+  const lines = text.split("\n");
+  const rules = lines.map((line, n) => (line.trim() === "---" ? n : -1)).filter((n) => n >= 0);
+  const inside = (n: number) => { for (let k = 0; k + 1 < rules.length; k += 2) if (n > rules[k] && n < rules[k + 1]) return true; return false; };
+  const parts: string[][] = [[]];
+  lines.forEach((line, n) => { if (line.startsWith("### ") && !inside(n)) parts.push([line.slice(4)]); else parts[parts.length - 1].push(line); });
+  return parts.map((part) => part.join("\n"));
+}
+
 /* 1つの節(## の中身)。### の小見出しがあれば、指定の形に分ける */
 export function Section({ text, opts = {}, slug, title }: { text: string; opts?: SectionOpts; slug: string; title: string }) {
-  const parts = text.split(/^### /m);
+  /* auto では、「---」ではさんだ見本の中の「### 」は小見出しにしない(見本の中身としてそのまま出す) */
+  const parts = opts.auto ? splitSubs(text) : text.split(/^### /m);
   const intro = parts[0].trim();
   const subs = parts.slice(1).map((part) => { const at = part.indexOf("\n"); return { title: (at < 0 ? part : part.slice(0, at)).trim(), body: at < 0 ? "" : part.slice(at + 1).trim() }; });
   let tail = "";
@@ -177,8 +197,8 @@ function sections(source: string): { preamble: string; list: { title: string; te
 }
 
 /* ページ全体。上から: パンくず・題・「まず、これだけ」(原稿の結論)・目次・本文・よくある質問・次に読む・関連記事・出典・最終更新 */
-export default function SourcePage({ column, source, references, relatedSlugs, sectionOpts = {}, extraJsonLd, faqFirst = 5 }: {
-  column: Column; source: string; references: Reference[]; relatedSlugs: string[];
+export default function SourcePage({ column, source, references, relatedSlugs, sectionOpts = {}, extraJsonLd, faqFirst = 5, auto = false }: {
+  column: Column; source: string; references: Reference[]; relatedSlugs: string[]; auto?: boolean;
   sectionOpts?: Record<string, SectionOpts>; extraJsonLd?: Record<string, unknown>[]; faqFirst?: number;
 }) {
   const { preamble, list } = sections(source);
@@ -200,7 +220,7 @@ export default function SourcePage({ column, source, references, relatedSlugs, s
         {preamble ? <Prose source={preamble} slug={column.slug} /> : null}
         {list.map((section) => (
           <SectionBlock key={section.title} id={idOf(section.title)} title={section.title}>
-            <Section text={section.text} opts={sectionOpts[section.title]} slug={column.slug} title={section.title} />
+            <Section text={section.text} opts={sectionOpts[section.title] ?? (auto ? { auto: true } : undefined)} slug={column.slug} title={section.title} />
           </SectionBlock>
         ))}
         <DouguCards placements={placements} position="after" />

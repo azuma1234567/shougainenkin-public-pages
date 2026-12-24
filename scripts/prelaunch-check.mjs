@@ -142,6 +142,22 @@ const extractContent = (src) => { const m = src?.match(/const (content|rawConten
   "shindansho-irai-timing",
   "hitsuyou-shorui-seishin",
   "shindansho-kaitekurenai",
+  "hatarakinagara",
+  "hattatsu-shougai",
+  "kousei-3kyu-hataraku",
+  "shindansho-shurojokyo",
+  "kazoku-enjo-kakikata",
+  "taishou-shoubyou-kyoukai",
+  "kiso-kousei-chigai",
+  "techou-to-nenkin",
+  "sagyousho-hajimeru-tsutaeru",
+  "fushikyu-85ken",
+  "shoshinbi-haiin",
+  "daisansha-shomei",
+  "jibun-de-shinsei",
+  "hatachi-mae",
+  "ikura-moraeru",
+  "koushin-hatarakinagara",
 ]);
   const rewritten = [];
   const shrunk = [];

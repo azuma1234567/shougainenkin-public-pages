@@ -44,6 +44,22 @@ const COMPACT = new Set([
   "shindansho-irai-timing",
   "hitsuyou-shorui-seishin",
   "shindansho-kaitekurenai",
+  "hatarakinagara",
+  "hattatsu-shougai",
+  "kousei-3kyu-hataraku",
+  "shindansho-shurojokyo",
+  "kazoku-enjo-kakikata",
+  "taishou-shoubyou-kyoukai",
+  "kiso-kousei-chigai",
+  "techou-to-nenkin",
+  "sagyousho-hajimeru-tsutaeru",
+  "fushikyu-85ken",
+  "shoshinbi-haiin",
+  "daisansha-shomei",
+  "jibun-de-shinsei",
+  "hatachi-mae",
+  "ikura-moraeru",
+  "koushin-hatarakinagara",
 ]);
 const assumedAmounts = [];
 const out = "docs/verification/columns-rewrite-2026-09-04";
@@ -65,6 +81,15 @@ for (const a of articles) {
   documents.set(a.slug, parse(await response.text()));
 }
 
+{
+  /* 新しい見せ方のコラムの画面に、架空の人の名前を出さない(2026-12-24 に原稿から消した。戻っていないかを見る) */
+  const { check, finish } = failures(21, "新しい見せ方のコラムに、架空の人の名前(ミナコ・タカシ・ケンジ・アキラ・ユカ・ソウタ・ヒロシ・アキ)が出ない");
+  for (const slug of COMPACT) {
+    const text = documents.get(slug).querySelector("body").textContent;
+    for (const name of ["ミナコ", "タカシ", "ケンジ", "アキラ", "ユカ", "ソウタ", "ヒロシ", "アキ"]) check(!text.includes(name), `${slug}: 「${name}」`);
+  }
+  finish();
+}
 {
   const { check, finish } = failures(1, "57記事すべてにlead 3〜5項目・原稿との完全一致");
   check(articles.length === 57, "記事数");

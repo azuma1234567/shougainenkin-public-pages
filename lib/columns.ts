@@ -215,7 +215,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の入口は「初診日にどの年金制度に加入していたか」だけで決まります。3級・障害手当金・配偶者加給がある障害厚生年金と、子の加算がある障害基礎年金の違い、退職日と初診日の1日差で生涯数百万円変わる仕組み、第3号被保険者の不利、3級の人の65歳の壁まで、令和8年度の金額で解説します。",
     datePublished: "2026-08-14",
-    dateModified: "2026-08-14",
+    dateModified: "2026-12-24",
     primaryCluster: "conditions",
     secondaryClusters: ["application"],
     category: "申請の前に",
@@ -229,7 +229,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "令和8年度の障害基礎年金は1級1,059,125円、2級847,300円。子の加算・配偶者加給・3級の最低保障・障害手当金・生活者支援給付金までを実際の数字で整理し、モデルケース3人分の試算、初回入金までの4〜5か月の流れ、遡及でまとまった額が入ったときの扱い、非課税と扶養の誤解まで解説します。",
     datePublished: "2026-08-14",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     secondaryClusters: ["conditions"],
     category: "申請の前に",
@@ -243,7 +243,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "カルテ廃棄や廃院で初診日の証明が取れないときに使う「初診日に関する第三者からの申立書」。20歳以降は2通以上と参考資料が必要で単独では通らないこと、医療従事者なら1通で足りること、「いつ知ったか」の5年ルール、頼み方の文例、書き方の良い例と悪い例までまとめました。",
     datePublished: "2026-08-14",
-    dateModified: "2026-08-14",
+    dateModified: "2026-12-24",
     primaryCluster: "conditions",
     secondaryClusters: ["application"],
     category: "初診日",
@@ -343,7 +343,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の病歴・就労状況等申立書に家族の援助をどう書くかを解説。単身生活想定ルールとの関係、7項目別の援助の棚卸しリスト、援助の3レベル(声かけ・代行・見守り)の書き分け、母の援助のフル記入例、家族が書く第三者メモの完成形、独居の人の書き方、NG例、よくある質問まで。",
     datePublished: "2026-07-29",
-    dateModified: "2026-07-29",
+    dateModified: "2026-12-24",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["mental"],
     category: "申立書",
@@ -529,7 +529,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "神経症(不安障害・パニック障害・強迫性障害など)は原則として障害年金の対象外ですが、精神病の病態を示していれば対象になります。診断名が変わったとき、うつ病などが併存するときの扱いと、診断書で確かめる欄をまとめました。",
     datePublished: "2026-07-21",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "conditions",
     secondaryClusters: ["mental", "depression"],
     category: "申請の前に",
@@ -641,7 +641,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "精神障害者保健福祉手帳と障害年金は、別の制度・別の審査です。手帳3級でも年金を受給できる場合があること、手帳がなくても年金申請できること、年金証書で手帳を取得できる制度を解説します。",
     datePublished: NEW_COLUMN_DATES["techou-to-nenkin"],
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "conditions",
     secondaryClusters: ["mental"],
     category: "申請の前に",
@@ -667,7 +667,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "発達障害(ADHD・ASD)の障害年金は、初診日をどこにするかで納付要件も基礎・厚生の別も変わります。診断書で確かめる欄、出生から書く申立書、働きながら申請するときの伝え方、遡及と更新まで具体例つきで説明します。",
     datePublished: NEW_COLUMN_DATES["hattatsu-shougai"],
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-24",
     primaryCluster: "mental",
     secondaryClusters: ["conditions"],
     category: "申請の前に",
@@ -681,7 +681,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "20歳前に初診日がある障害基礎年金は、保険料の納付要件がいりません。請求できる時期、本人の所得による支給制限、10代の通院や学校の記録を残しておく理由まで、家族が知っておくことを順に説明します。",
     datePublished: NEW_COLUMN_DATES["hatachi-mae"],
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "conditions",
     category: "申請の前に",
     orderInCategory: 80,
@@ -693,7 +693,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "厚生労働省が精神の障害の不支給85件を1件ずつ調べた結果、落ちた理由は4つの型に分かれます。4人に3人は診断書の目安表では2級の位置にいました。不支給率の推移、点検で覆った444件、これから申請する人と通知が来た人がやることを整理します。",
     datePublished: "2026-09-08",
-    dateModified: "2026-09-08",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "結果を待つ・不支給のとき",
     /* 結果を待つ・不支給のとき は読む順: 審査のしくみ → 申請期間 → この記事(理由) → 審査請求(手続き) */
@@ -720,7 +720,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の申請は自分でできる手続きです。自分で進める場合と社会保険労務士に依頼する場合の違い、費用の考え方、専門家に相談したほうがよいケースの判断基準を解説します。",
     datePublished: "2026-07-17",
-    dateModified: "2026-07-17",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "相談・進め方",
     orderInCategory: 30,
@@ -746,7 +746,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "働きながら障害年金は受け取れます。受給者の34.0%、精神障害の28.3%は仕事があります(厚労省・令和元年実態調査)。ただし「就労あり」だけが伝わると改善と読まれます。ガイドライン表2の就労状況の原文、審査職員が目安2級を3級にした実例、医師に伝える4点、就労状況メモの完成形、更新の90日前チェック。",
     datePublished: "2026-07-17",
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-24",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["mental"],
     category: "申立書",
@@ -801,7 +801,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の初診日を証明したい病院が廃院・閉院していたときの対処法。廃院を確認する5つのルート(保健所・医師会・法人登記・後継医療機関・元院長)、カルテの行き先、廃院でも証明が取れる3つのケース、取れない場合の代替資料と申立書の書き方、第三者証明の使い方まで。",
     datePublished: "2026-08-11",
-    dateModified: "2026-08-11",
+    dateModified: "2026-12-24",
     primaryCluster: "conditions",
     category: "初診日",
     orderInCategory: 30,
@@ -859,7 +859,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "精神の障害用の診断書の「現症時の就労状況」欄は、勤務先の種類・雇用体系・頻度・給与・援助の状況を主治医が書きます。国の記載要領は「仕事場の内外を問わず援助や配慮の状況をできるだけ記入」「過去1年の休職」「日常生活能力は単身を想定」と求めています。何を伝えれば実態が載るか、A4一枚のメモの項目と働き方別の例。",
     datePublished: "2026-09-13",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-24",
     primaryCluster: "medical-certificate",
     category: "診断書 — 主治医に伝える",
     orderInCategory: 110,
@@ -871,7 +871,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "働き始めても障害年金は自動では止まりません。決まるのは更新(障害状態確認届)のときで、令和7年度の更新208,177件のうち支給停止は1.0%・減額0.9%。見られるのは「働いているか」ではなく「どんな援助や配慮で働けているか」「仕事の外の生活が一人で回るか」。次回提出年月の確認、月1回の記録、更新3か月前に主治医へ渡すメモ、チェックリスト。",
     datePublished: "2026-09-13",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "受給が始まってから",
     orderInCategory: 60,
@@ -883,7 +883,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害厚生年金3級は「労働に著しい制限がある」等級で、働くことと両立します。最低保障額は令和8年度で年635,500円(月約53,000円)。基礎年金に3級はありません。更新で「配慮なしに働けている」と読まれると非該当、悪化したら額改定請求で2級、非該当でも3年・65歳までは受給権が残る。給付金・法定免除の対象外など3級だけの扱いも一覧に。",
     datePublished: "2026-09-13",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "受給が始まってから",
     orderInCategory: 70,
@@ -920,7 +920,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "作業所への通所は、審査で「援助のある活動」として読まれます。ガイドラインはA型・B型での就労を1級または2級の可能性を検討するとしています。不利になるのは、診断書に通所日数と援助の内容が載らなかったとき。主治医に通い始める前と後に伝えること、支援員に頼む文面、月1回の通所記録のテンプレート、種類別の診断書での扱い。",
     datePublished: "2026-09-13",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-24",
     primaryCluster: "medical-certificate",
     category: "診断書 — 主治医に伝える",
     orderInCategory: 120,
