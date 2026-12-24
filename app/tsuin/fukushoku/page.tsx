@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { A8Button, AdCard, AdFrame, AdTop, AD_KENGAKU, Lines } from "@/components/ads/A8";
+import { AdCard, AdFrame, AdTop, AD_KENGAKU, Lines } from "@/components/ads/A8";
 import { Back, NOTE, TsPage } from "@/components/tsuin/Parts";
 import { QaList, type Qa } from "@/components/tsuin/Qa";
 import { TSUIN_PAGES, tsuinJsonLd, tsuinMetadata } from "@/lib/tsuin";
@@ -66,7 +66,6 @@ export default function Page() {
             id="miratore" before={AD_KENGAKU}
           />
           <QaList list={QA} />
-          <A8Button id="atgpUtsu" before={AD_KENGAKU} />
         </AdFrame>
       </section>
       <footer className="ts-foot">

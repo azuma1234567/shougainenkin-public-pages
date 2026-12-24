@@ -179,7 +179,6 @@ export default function Page() {
               </div>
               <A8Button id="kimochi" before={AD_KIMOCHI} first={ONLINE.age} />
               <FaqList list={ONLINE.faq} />
-              <A8Button id="kimochi" before={AD_KIMOCHI} first={ONLINE.age} />
             </AdFrame>
           </div>
         </div>
