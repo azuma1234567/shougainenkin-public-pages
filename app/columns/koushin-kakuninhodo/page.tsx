@@ -11,7 +11,7 @@ export const metadata: Metadata = columnMetadata(column);
 
 const SECTIONS: Record<string, SectionOpts> = {
   "届いた日から出す日までの流れ": { steps: true },
-  "支給が止まった人に、よくある4つの経過": { subs: "folds", tail: "共通項は" },
+  "支給が止まった人に、よくある4つの経過": { subs: "folds", tail: "4つとも、症状がよくなったから" },
   "支給が止まったときに、戻す方法は2つ": { boxes: true },
 };
 
