@@ -187,7 +187,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金に所得税・住民税はかかりません。ただし健康保険の被扶養者の認定では収入に数えます。130万円と180万円の線引き、令和8年度の年金額を当てた早見表、扶養から外れたときに連鎖する国保切替えと自立支援医療の変更、生活保護や年金生活者支援給付金での扱いの違いまで整理しました。",
     datePublished: "2026-08-27",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     secondaryClusters: ["conditions"],
     category: "受給が始まってから",
@@ -257,7 +257,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "額改定請求は原則1年待機で、例外の27項目に精神障害は1つも含まれません。認められても増額は請求月の翌月分からで遡及なし、却下されると原則1年ロック、永久認定が有期認定に変わるリスクも。更新と同時に出す定石、3級から2級に必要な変化、65歳の期限まで解説します。",
     datePublished: "2026-08-14",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     secondaryClusters: ["medical-certificate"],
     category: "受給が始まってから",
@@ -327,7 +327,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の診断書の頼み方。診断書の作成は医師の通常業務で、日本年金機構は医師に「できる限り詳細かつ具体的に」書くよう求めています(医師向けページ・記載要領)。言い出せない人のための台本3パターン、頼むタイミング、渡すA4メモの完成形、依頼当日の流れ、言ってはいけないNGワード、文書料と期間の聞き方、オンライン診療や家族同席のときの頼み方まで。",
     datePublished: "2026-07-29",
-    dateModified: "2026-10-04",
+    dateModified: "2026-12-24",
     nextSlug: "shinsatsu-mae-memo",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["application"],
@@ -357,7 +357,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の診断書を書いてもらう前に、医師に伝えるべきことを全部リスト化。日常生活能力7項目・就労の実態・家族の援助・服薬しても残る症状・症状の波・危機対応の6分野を、伝える言葉の例つきで解説。伝えてはいけないこと、伝える順番、A4一枚にまとめる完成形、よくある質問まで。",
     datePublished: "2026-07-31",
-    dateModified: "2026-07-31",
+    dateModified: "2026-12-24",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["mental"],
     category: "診断書 — 主治医に伝える",
@@ -399,7 +399,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "病歴・就労状況等申立書の未受診期間(空白期間)の書き方を徹底解説。空白が「軽快」と読まれる理由、中断理由5パターン別のフル記入例、社会的治癒で初診日が動くリスク、証拠がないときの補強材料、認定日が未受診期間に重なる場合の対処、よくある質問まで。",
     datePublished: "2026-07-26",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "申立書",
     orderInCategory: 30,
@@ -427,7 +427,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の相談で年金事務所に持っていくものを、初回相談の持ち物チェックリストで解説。必ず持つもの・あると話が早いもの・不要なものの3分類、初診日や通院歴が整理できていない場合の準備、予約方法、当日聞かれること、代理の家族が行く場合まで。",
     datePublished: "2026-07-23",
-    dateModified: "2026-09-02",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "相談・進め方",
     orderInCategory: 20,
@@ -454,7 +454,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の診断書を依頼するベストタイミングを解説。請求日前3か月以内という現症日ルール、認定日請求で2枚必要なときの順番、依頼前に準備する3点セット、医師への伝え方の3ステップ台本、作成期間と費用、受け取り後の確認、更新時の依頼まで。「頼む日」ではなく「回収する日」にするための逆算術。",
     datePublished: "2026-07-23",
-    dateModified: "2026-07-31",
+    dateModified: "2026-12-24",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["application"],
     category: "診断書 — 主治医に伝える",
@@ -469,7 +469,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "精神疾患(うつ病・双極性障害・統合失調症・発達障害)の障害年金で請求に必要な書類を、全員共通/初診日の証明/人によって違う、の3段で整理しました。入手先・費用・期間の一覧表、取得順序と逆算スケジュール、有効期限の落とし穴、提出前の最終確認まで。",
     datePublished: "2026-07-23",
-    dateModified: "2026-07-23",
+    dateModified: "2026-12-24",
     primaryCluster: "mental",
     secondaryClusters: ["application", "depression"],
     category: "必要書類・提出",
@@ -600,7 +600,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "主治医に診断書を断られる理由は5つに分かれ、理由ごとに頼み方が変わります。口頭での頼み方、そのまま使える依頼文、家族や支援職に相談する方法、転院する前に確かめることを順に説明します。",
     datePublished: "2026-07-20",
-    dateModified: "2026-07-31",
+    dateModified: "2026-12-24",
     nextSlug: "shindansho-tanomikata",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["mental"],
@@ -815,7 +815,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "病歴・就労状況等申立書の書き方を、審査で落ちる書き方と伝わる書き方の違いから解説。うつ病の発病から現在までの期間別フル記入例、就労欄の落とし穴、未受診期間の扱い、よくある質問まで。",
     datePublished: "2026-07-17",
-    dateModified: "2026-07-31",
+    dateModified: "2026-12-24",
     primaryCluster: "mental",
     secondaryClusters: ["application", "depression"],
     category: "申立書",

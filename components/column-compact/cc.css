@@ -203,3 +203,6 @@
 .cc-toc-fold > summary::-webkit-details-marker { display: none; }
 .cc-toc-fold[open] > summary > svg { transform: rotate(180deg); }
 .cc-toc-fold > nav { padding-bottom: 14px; }
+
+/* チェックの説明が2行以上あるとき(必要書類の「入手先」「※」など) */
+.cc-check-line { display: block; }

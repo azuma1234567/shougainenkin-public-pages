@@ -15,10 +15,10 @@ export type SectionOpts = {
   steps?: boolean;                 // 番号つきの並び(1. 2. …)を、番号つきの手順の形に
   checks?: boolean;                // 箇条書き(「- 」「- □ 」「☐ 」)を、確認のチェックに
   boxes?: boolean;                 // 箇条書きを、小さな箱の並びに
-  copy?: "rule" | "quote";         // 「---」で囲んだ所／引用(>)を、見本の箱に
+  copy?: "rule" | "quote" | "card"; // 「---」で囲んだ所／引用(>)／[カード開始:…]〜[カード終了] を、見本の箱に。card でコピーするのは、番号と「 — 」よりあとを除いた文だけ
   copyFor?: string[];              // 「文をコピー」を付ける小見出し(はじまりの文)。省くと、見本の箱の全部に付ける
   contrast?: boolean;              // 「×… → ○…」の行を、× と ○ の対比に
-  subs?: "folds" | "pick" | "cards" | "steps"; // ### の小見出しごとに: 折りたたむ／選ぶと出る／小さな箱／番号つき
+  subs?: "folds" | "pick" | "cards" | "steps" | "checks"; // ### の小見出しごとに: 折りたたむ／選ぶと出る／小さな箱／番号つき／確認のチェック
   open?: number | null;            // folds で、はじめに開いておく番号(0 から)。null は全部閉じる。省くと 0
   tail?: string;                   // 最後の ### のあとに、ふつうの本文として出す段落のはじまりの文
   sub?: SectionOpts;               // ### の中身に当てる指定(省くと、この節の指定と同じ)
@@ -35,7 +35,8 @@ const titled = (item: string): { title?: ReactNode; text?: ReactNode } => {
 
 type Chunk =
   | { kind: "prose" | "rule"; lines: string[] }
-  | { kind: "quote" | "ol" | "ul"; lines: string[] }
+  | { kind: "quote" | "ol" | "ul" | "card"; lines: string[] }
+  | { kind: "squares"; items: string[][] }
   | { kind: "contrast"; line: string };
 
 /* 節の文を、上から順に「かたまり」に分ける。指定のある形だけを取り出し、残りは本文(prose)のまま */
@@ -50,6 +51,21 @@ function chunks(text: string, opts: SectionOpts): Chunk[] {
     if (opts.copy === "rule" && line === "---") {
       const close = lines.findIndex((l, n) => n > i && l.trim() === "---");
       if (close > i) { flush(); out.push({ kind: "rule", lines: lines.slice(i + 1, close) }); i = close + 1; continue; }
+    }
+    if (opts.copy === "card" && /^\[カード開始(:[^\]]+)?\]$/.test(line)) {
+      const close = lines.findIndex((l, n) => n > i && l.trim() === "[カード終了]");
+      if (close > i) { flush(); out.push({ kind: "card", lines: lines.slice(i + 1, close) }); i = close + 1; continue; }
+    }
+    /* 「□ 書類の名前」の行と、その下につづく説明の行(入手先・※)。空行をはさんで次の □ へつづく */
+    if (opts.checks && line.startsWith("□")) {
+      const items: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith("□")) {
+        const end = run(i + 1, (l) => l !== "" && !l.startsWith("□") && l !== "---" && !l.startsWith("#"));
+        items.push(lines.slice(i, end).map((l) => l.trim()));
+        i = end;
+        while (i < lines.length && lines[i].trim() === "" && lines.slice(i).find((l) => l.trim())?.trim().startsWith("□")) i += 1;
+      }
+      flush(); out.push({ kind: "squares", items }); continue;
     }
     if (opts.copy === "quote" && line.startsWith(">")) { const end = run(i, (l) => l.startsWith(">")); flush(); out.push({ kind: "quote", lines: lines.slice(i, end) }); i = end; continue; }
     if (opts.steps && /^\d+\.\s/.test(line)) { const end = run(i, (l) => /^\d+\.\s/.test(l)); flush(); out.push({ kind: "ol", lines: lines.slice(i, end) }); i = end; continue; }
@@ -73,6 +89,7 @@ function Blocks({ text, opts, slug, title }: { text: string; opts: SectionOpts; 
           if (opts.boxes) return <div key={i} className="cc-boxes">{items.map((item, n) => <div key={n} className="ts-card cc-box">{item.title ? <p className="cc-box-title">{item.title}</p> : null}{item.text ? <p>{item.text}</p> : null}</div>)}</div>;
           return <Checks key={i} items={items.map((item) => (item.title ? { title: item.title, text: item.text } : { title: item.text }))} />;
         }
+        if (chunk.kind === "squares") return <Checks key={i} items={chunk.items.map(([head, ...rest]) => ({ title: inlineContent(head.replace(/^□\s*/, "")), text: rest.length ? rest.map((line, n) => <span key={n} className="cc-check-line">{inlineContent(line)}</span>) : undefined }))} />;
         if (chunk.kind === "contrast") {
           const m = chunk.line.match(/^×(.*?) → ○(.*)$/)!;
           return (
@@ -93,6 +110,10 @@ function Blocks({ text, opts, slug, title }: { text: string; opts: SectionOpts; 
           );
         }
         const inner = chunk.lines.join("\n").trim();
+        if (chunk.kind === "card") {
+          const only = chunk.lines.map((line) => line.trim()).filter(Boolean).map((line) => stripNumber(line).split(" — ")[0]);
+          return <CopyBox key={i} title={title} copy={only.join("\n")}><Prose source={inner} slug={slug} /></CopyBox>;
+        }
         return <CopyBox key={i} title={title} copy={withButton ? inner : undefined}><Prose source={inner} slug={slug} /></CopyBox>;
       })}
     </>
@@ -123,6 +144,7 @@ export function Section({ text, opts = {}, slug, title }: { text: string; opts?:
         : opts.subs === "folds" ? <div className="cc-hfolds">{subs.map((sub, i) => <HeadFold key={sub.title} title={sub.title} open={i === open}><div className="cc-stack">{inner(sub)}</div></HeadFold>)}</div>
         : opts.subs === "pick" ? <Pick options={subs.map((sub) => ({ label: sub.title, panel: <div className="cc-stack">{inner(sub)}</div> }))} />
         : opts.subs === "cards" ? <div className="cc-boxes">{subs.map((sub) => <div key={sub.title} className="ts-card cc-box"><h3>{inlineContent(sub.title)}</h3>{inner(sub)}</div>)}</div>
+        : opts.subs === "checks" ? <Checks items={subs.map((sub) => ({ title: inlineContent(sub.title), text: sub.body ? sub.body.split(/\n{2,}/).map((block, n) => <span key={n} className="cc-check-line">{inlineContent(block.replace(/\n/g, " "))}</span>) : undefined }))} />
         : opts.subs === "steps" ? <Steps items={subs.map((sub) => ({ title: inlineContent(sub.title), text: inner(sub) }))} />
         : subs.map((sub) => {
           /* 見本の箱がある小見出しは、箱の題に見出しを出すので、h3 をくり返さない */

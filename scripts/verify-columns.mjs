@@ -34,6 +34,16 @@ const COMPACT = new Set([
   "teishutsusaki-yuusou", "moushitatesho-a4-insatsu", "shinsei-kikan",
   "jushinjokyo-shomeisho", "shinsatsu-mae-memo", "nichijo-seikatsu-7koumoku", "moushitatesho-kikan-kugiri",
   "koushin-kakuninhodo", "shindansho-kakunin", "shindansho-jittai-chigau",
+  "shindansho-ishi-ni-tsutaeru",
+  "moushitatesho-mijushin-kikan",
+  "gaku-kaitei-seikyuu",
+  "shindansho-tanomikata",
+  "nenkin-jimusho-soudan",
+  "hikazei-shuunyuu",
+  "moushitatesho-kakikata",
+  "shindansho-irai-timing",
+  "hitsuyou-shorui-seishin",
+  "shindansho-kaitekurenai",
 ]);
 const assumedAmounts = [];
 const out = "docs/verification/columns-rewrite-2026-09-04";

@@ -132,7 +132,17 @@ const extractContent = (src) => { const m = src?.match(/const (content|rawConten
     "koushin-kakuninhodo",
     "shindansho-kakunin",
     "shindansho-jittai-chigau",
-  ]);
+  "shindansho-ishi-ni-tsutaeru",
+  "moushitatesho-mijushin-kikan",
+  "gaku-kaitei-seikyuu",
+  "shindansho-tanomikata",
+  "nenkin-jimusho-soudan",
+  "hikazei-shuunyuu",
+  "moushitatesho-kakikata",
+  "shindansho-irai-timing",
+  "hitsuyou-shorui-seishin",
+  "shindansho-kaitekurenai",
+]);
   const rewritten = [];
   const shrunk = [];
   const lost = [];
