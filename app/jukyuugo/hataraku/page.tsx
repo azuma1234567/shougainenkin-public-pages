@@ -41,7 +41,7 @@ const jsonLd = {
 };
 
 const MORE = [
-  { title: "保険料 — 厚生年金に入ると、減るのではなく増える", href: "/jukyuugo/okane", label: "受給後のお金の設計" },
+  { title: "保険料 — 厚生年金に入ると、減るのではなく増える", href: "/jukyuugo/okane", label: "受給後のお金" },
   { title: "主治医に渡すメモの型", href: "/columns/shindansho-shurojokyo", label: "診断書の「就労状況」欄には何が書かれるのか" },
   { title: "書き方の型", href: "/joukyou/hatarakinagara", label: "働きながら申請する・受け取る" },
 ];

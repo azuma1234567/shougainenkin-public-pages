@@ -117,7 +117,7 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
                 障害年金の結果に納得できないとき、2段階の不服申立てがあります。①<strong>審査請求</strong>（社会保険審査官へ。決定を知った日の翌日から3か月以内）、②<strong>再審査請求</strong>（社会保険審査会へ。審査請求の決定書の謄本が送られた日の翌日から2か月以内）。ここに集めているのは、その<strong>2段階目の裁決</strong>です。
               </p>
               <p className="p-card-copy">
-                争いになった事例だけが集まっている場所なので、ふつうの申請より論点がはっきりしています。だから「<strong>何が判断を分けたのか</strong>」が読み取れます。
+                争いになった事例だけが集まっている場所なので、ふつうの申請より、争われた点がはっきりしています。だから「<strong>何が判断を分けたのか</strong>」が読み取れます。
               </p>
             </Fold>
             <Fold title={<h2>読み方 — どこを見るか</h2>}>
@@ -184,7 +184,7 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
               <li>自分と同じ争点の実例を3件読む</li>
               <li><Link href="/columns/tokyu-hantei-guideline">等級の目安を、国の表で確かめる</Link></li>
               <li><Link href="/suuji">数字で見る障害年金</Link>で、全体の分布を確認する</li>
-              <li><Link href="/nayami/fushikyu">不支給と言われたとき</Link>で、次の一手を決める</li>
+              <li><Link href="/nayami/fushikyu">不支給と言われたとき</Link>で、次にやることを決める</li>
             </ul>
             <p className="p-source">出典: 社会保険審査会 裁決例（厚生労働省が公開）／日本年金機構「障害年金業務統計(令和6年度決定分)」／社会保険審査官及び社会保険審査会法</p>
           </div>

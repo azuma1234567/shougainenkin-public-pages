@@ -33,7 +33,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const STEPS = [
   {
     label: "測る",
-    title: <>4つの質問票で、いまの状態を<br />数字に落とし込める</>,
+    title: <>4つの質問票で、いまの状態を<br />数字で確かめられる</>,
     text: "公開されていて、研究で使われてきた、4つの質問票です。ストレスチェック、PHQ-9（うつ症状）、GAD-7（不安の症状）、ローゼンバーグ自尊感情尺度（自分を認める気持ち）を、いつでも測れます。",
     image: "app_result",
     alt: "ストレスチェックの結果の画面。メーターと、33点という点数",
