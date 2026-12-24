@@ -188,7 +188,7 @@ export default function SuujiPage() {
             </dl>
             <small>取得日 {stats.tenken["取得日"]}</small>
           </div>
-          <p>読み方には注意が要ります。{formatPercent(tenkenNonPayment["支給へ変更"].pct ?? 0)}は「不支給の{formatPercent(tenkenNonPayment["支給へ変更"].pct ?? 0)}が誤りだった」と読むこともできるし、「{formatPercent((sampleNew["計"].pct ?? 0) - (tenkenNonPayment["支給へ変更"].pct ?? 0))}は点検しても変わらなかった」と読むこともできる。どちらにせよ、審査には公表された物差しがあり、それは誰でも読める。「どうせ運次第」ではない、という一点だけは、この数字が支えています。</p>
+          <p>読み方には注意が要ります。{formatPercent(tenkenNonPayment["支給へ変更"].pct ?? 0)}は「不支給の{formatPercent(tenkenNonPayment["支給へ変更"].pct ?? 0)}が誤りだった」と読むこともできるし、「{formatPercent((sampleNew["計"].pct ?? 0) - (tenkenNonPayment["支給へ変更"].pct ?? 0))}は点検しても変わらなかった」と読むこともできる。どちらにせよ、審査には公表された基準があり、それは誰でも読める。「どうせ運次第」ではない、という一点だけは、この数字が支えています。</p>
         </section>
 
         <section className="suuji-section" aria-labelledby="suuji-years">

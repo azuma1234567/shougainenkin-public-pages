@@ -11,7 +11,7 @@ assert.equal(HUBS.filter((hub) => hub.kind === "byoki" && hub.published).length,
 for (const slug of slugs) assert.doesNotMatch(data[slug].source, /執筆メモ|codex向け|X等への言及/);
 assert.doesNotMatch(data.ninchishou.source, /## 結論を分けた実例/);
 assert.match(data.ninchishou.source, /## 見られているのは、この3つ/);
-assert.match(data.kanzou.source, /## 評価の物差し/);
+assert.match(data.kanzou.source, /## 評価の基準/);
 
 /* 病気の並びの検査(前のトップの一覧)は、2026-12-18 のサイト刷新でトップから一覧が無くなったので外した。一覧は /byoki にある */
 

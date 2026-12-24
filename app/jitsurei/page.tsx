@@ -128,7 +128,7 @@ export default async function JitsureiPage({ searchParams }: { searchParams: Pro
                 <li>自分の状況と、どこが同じで、どこが違うか</li>
               </ul>
               <p className="p-card-copy">
-                <strong>認められなかった事例のほうが、学べることが多いこともあります。</strong>「職場の配慮を受けつつ一般雇用で週4日勤務し、日常生活能力も比較的保たれていた」——ここから、就労の中身がどう見られるかが分かります。
+                <strong>認められなかった事例のほうが、学べることが多いこともあります。</strong>「職場の配慮を受けつつ一般雇用で週4日勤務し、日常生活能力も比較的保たれていた」。ここから、就労の中身がどう見られるかが分かります。
               </p>
               <p className="p-note"><strong>自分と同じ争点の3件だけ</strong>読めば十分です。全部読む必要はありません。</p>
             </Fold>
