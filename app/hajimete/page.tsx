@@ -130,7 +130,7 @@ export default function HajimetePage() {
             <li><Tick /><span>これまで保険料を納めてきた人（または20歳前に障害を負った人）のための、<strong>制度上の正当な権利</strong>です。</span></li>
           </ul>
           <p className="ls-tip hj-gap"><strong>どのくらいの人が受け取っているか。</strong>令和7年度、新しく決まったのは <strong>144,107件</strong>。同じ年に更新（再認定）の対象になったのは <strong>208,177件</strong>。数十万人が受け取っている、めずらしくない制度です。</p>
-          <p className="p-source">出典: 日本年金機構「障害年金業務統計(令和7年度決定分)」(確認日 2026-12-22)・日本年金機構「障害年金ガイド」(確認日 2026-08-31)</p>
+          <p className="p-source">出典: 日本年金機構「障害年金業務統計(令和7年度決定分)」・日本年金機構「障害年金ガイド」</p>
         </div>
       </section>
 
@@ -171,7 +171,7 @@ export default function HajimetePage() {
               <p><strong>3級</strong>は障害厚生年金だけの等級で、最低保障 年{A.employeesGrade3Minimum}円があります。</p>
             </div>
           </div>
-          <p className="p-source">金額は毎年4月に改定されます。出典: 日本年金機構「障害年金ガイド」「年金生活者支援給付金」 ・ 確認日 2026-08-31</p>
+          <p className="p-source">金額は毎年4月に改定されます。出典: 日本年金機構「障害年金ガイド」「年金生活者支援給付金」</p>
 
           <h2 className="kz-h2-plain kz-choose" id="dougu-heading">自分の場合を、確かめる</h2>
           <p className="ls-note">{PRIVACY_LINE}</p>
@@ -233,7 +233,7 @@ export default function HajimetePage() {
             <li><RowLink href="/jitsurei" title={`結論が分かれた実例（${SAIKETSU_COUNTS.all}件）を見る`} i={2} /></li>
           </ul>
           <EndBox {...CHECK_BOX} />
-          <p className="p-source">出典: 日本年金機構「障害年金ガイド」／日本年金機構「障害年金業務統計(令和6年度決定分)」／厚生労働省「精神の障害に係る等級判定ガイドライン」／国民年金法・厚生年金保険法 ・ 確認日 2026-08-31</p>
+          <p className="p-source">出典: 日本年金機構「障害年金ガイド」／日本年金機構「障害年金業務統計(令和6年度決定分)」／厚生労働省「精神の障害に係る等級判定ガイドライン」／国民年金法・厚生年金保険法</p>
         </div>
       </section>
     </ListPage>

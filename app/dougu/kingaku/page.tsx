@@ -50,7 +50,7 @@ const FAQ = [
 ] as const;
 const faqLd = faqJsonLd(FAQ.map((f) => ({ question: f.q, answer: f.a })));
 
-const Source = () => <p className="dg-src" data-yougo-skip>出典: <a href={SRC.shougaiKisoGakuR08.url}>{SRC.shougaiKisoGakuR08.title}</a> / <a href={SRC.shougaiKouseiGakuR08.url}>{SRC.shougaiKouseiGakuR08.title}</a> / <a href={SRC.nenkingakuKaiteiR08.url}>{SRC.nenkingakuKaiteiR08.title}</a>(確認日 {SRC.shougaiKisoGakuR08.checkedAt})</p>;
+const Source = () => <p className="dg-src" data-yougo-skip>出典: <a href={SRC.shougaiKisoGakuR08.url}>{SRC.shougaiKisoGakuR08.title}</a> / <a href={SRC.shougaiKouseiGakuR08.url}>{SRC.shougaiKouseiGakuR08.title}</a> / <a href={SRC.nenkingakuKaiteiR08.url}>{SRC.nenkingakuKaiteiR08.title}</a></p>;
 
 /* 検索エンジンと AI に読める静的な本文。折りたたんであるが、文ははじめから HTML に入っている。 */
 function StaticBody() {

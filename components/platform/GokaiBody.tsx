@@ -4,6 +4,11 @@ import { isPublishedInternalPath } from "@/lib/gokai";
 import CaseLead from "@/components/platform/CaseLead";
 import { headingId } from "@/components/MarkdownArticle";
 import { ConclusionMore, NextRead } from "@/components/article/ArticleParts";
+import { stripCheckedDate } from "@/lib/checked-date";
+
+/* 出典の節では「確認日 …」を画面に出さない(データには残す) */
+const noChecked = (block: GokaiBlock): GokaiBlock =>
+  block.type === "ul" ? { ...block, items: block.items.map(stripCheckedDate) } : block.type === "p" ? { ...block, text: stripCheckedDate(block.text) } : block;
 
 // 原稿の文字列は保持し、承認された **太字** だけを要素へ変換する。
 function Inline({ text }: { text: string }) {
@@ -40,7 +45,7 @@ export function GokaiSection({ section }: { section: Body["sections"][number] })
       {section.heading === "結論" ? <>
         <Block block={section.blocks[0]} arrow />
         <ConclusionMore count={section.blocks.length - 1}>{section.blocks.slice(1).map((block, i) => <Block key={i} block={block} arrow />)}</ConclusionMore>
-      </> : section.blocks.map((block, i) => <Block key={i} block={block} arrow />)}
+      </> : section.blocks.map((block, i) => <Block key={i} block={section.heading === "出典" ? noChecked(block) : block} arrow />)}
     </section>
   );
 }

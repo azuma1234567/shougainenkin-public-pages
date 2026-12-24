@@ -1,3 +1,4 @@
+import { stripCheckedDate } from "@/lib/checked-date";
 import { apply2026Amounts } from "@/data/amounts";
 import byokiTougou from "@/data/hubs/byoki-tougou.json";
 import byokiChiteki from "@/data/hubs/byoki-chiteki.json";
@@ -106,7 +107,8 @@ export const HUB_CONTENT: Record<string, HubContent> = {
    path は「(/ で始まり ) で終わり、空白と ) を含まない」。すでに markdown 化された ](…) は触らない。
    索引(/jukyuugo)の本文も同じ規則で描く。 */
 export function prepareHubSource(source: string): string {
-  return apply2026Amounts(source)
+  /* 「確認日 …」は画面に出さない(lib/checked-date.ts)。元の文(HUB_CONTENT)には残す */
+  return stripCheckedDate(apply2026Amounts(source))
     .split("\n")
     .map((line) => {
       if (line.includes("→ ")) {

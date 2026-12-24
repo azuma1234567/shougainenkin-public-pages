@@ -26,7 +26,7 @@ export default function DiseaseHub({ data, showListings = false }: { data: Disea
           <div className="p-answer">
             <p className="p-answer-title"><CheckIcon size={20} />{data.answer}</p>
             <p className="p-card-copy">{data.intro}</p>
-            <p className="p-source">出典: {data.source} ・ 確認日 2026-08-31</p>
+            <p className="p-source">出典: {data.source}</p>
           </div>
         </div>
       </header>
@@ -39,7 +39,7 @@ export default function DiseaseHub({ data, showListings = false }: { data: Disea
               <Card key={point.title}>
                 <h3 className="p-card-title">{point.title}</h3>
                 <p className="p-card-copy">{point.copy}</p>
-                {point.source && <p className="p-source">出典: {point.source} ・ 確認日 2026-08-31</p>}
+                {point.source && <p className="p-source">出典: {point.source}</p>}
               </Card>
             ))}
           </div>

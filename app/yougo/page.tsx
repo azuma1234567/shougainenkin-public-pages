@@ -133,7 +133,7 @@ export default function YougoPage() {
         ))}
 
         <aside className="yougo-sources" data-yougo-skip>
-          <p>出典: 厚生労働省・日本年金機構の公表資料(確認日: 2026年9月2日)</p>
+          <p>出典: 厚生労働省・日本年金機構の公表資料</p>
         </aside>
 
         <div className="yougo-search-cta" data-yougo-skip>

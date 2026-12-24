@@ -46,11 +46,7 @@ export default function ColumnArticle({
         />
         <h1 {...rise(0, true)}>{column.title}</h1>
         <p className="ar-date">
-          公開日: {" "}
-          <time dateTime={column.datePublished}>
-            {formatDate(column.datePublished)}
-          </time>{" "}
-          / 最終更新: {" "}
+          最終更新: {" "}
           <time dateTime={column.dateModified}>
             {formatDate(column.dateModified)}
           </time>

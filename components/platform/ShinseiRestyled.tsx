@@ -87,7 +87,7 @@ export default function ShinseiRestyled() {
               <p>障害基礎年金は等級ごとに決まった額、障害厚生年金は加入期間と報酬に応じて一人ひとり変わります（令和8年4月分から）。</p>
               <div className="article-table-wrap" role="region" aria-labelledby="amount-heading" tabIndex={0}><table><thead><tr><th scope="col">等級</th><th scope="col">障害基礎年金（年額）</th><th scope="col">障害厚生年金（年額）</th></tr></thead><tbody>{AMOUNT_ROWS.map((row) => <tr key={row.grade}><th scope="row">{row.grade}</th><td>{row.kiso}</td><td>{row.kousei}</td></tr>)}</tbody></table></div>
               <p>子の加算額は2人目まで1人につき243,800円、3人目以降は81,300円です。障害厚生年金の配偶者加給年金額は243,800円、3級の最低保障額は635,500円です。</p>
-              <p className="p-source">出典: 日本年金機構 ・ 確認日 2026-04-01</p>
+              <p className="p-source">出典: 日本年金機構</p>
             </Fold>
             <Fold title={<h2 id="choice-heading">自分で進めるか、専門家に頼むか</h2>}>
               <p>どちらが正しいということはありません。初診日の証明の難しさと、窓口とのやりとりを体調的にこなせるかを目安にできます。</p>

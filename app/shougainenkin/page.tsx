@@ -36,7 +36,7 @@ const STEPS = [
 const FREE_TOOLS = [
   [["申立書をつくる"], TOOLS.moushitatesho.path],
   [["必要書類をしらべる"], TOOLS.shorui.path],
-  [["自分はあてはまるか", "等級を調べる"], TOOLS.mitate.path],
+  [["私は何級くらい？"], TOOLS.mitate.path],
   [["もらえる金額を", "計算する"], TOOLS.kingaku.path],
 ] as const;
 
@@ -121,7 +121,7 @@ export default function Page() {
 
       <section id="bridge">
         <div className="kz-box nk-bridge">
-          <EndBox title="いまの状態を、数字に落とし込む" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" />
+          <EndBox title="いまの状態を、数字で確かめる" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" />
           <div style={{ marginTop: 12 }}><RowLink {...TSUIN_ROW} /></div>
           <PageDate updated={SITEMAP_STATIC_DATES[NENKIN_PATH]} />
         </div>

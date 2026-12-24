@@ -78,11 +78,11 @@ function formatPageDate(date: string): string {
   const [y, m, d] = date.split("-");
   return `${y}年${Number(m)}月${Number(d)}日`;
 }
-export function PageDate({ updated, checked }: { updated: string; checked?: string }) {
+/* checked(確認日)は受け取るだけで、画面には出さない(2026-12-24) */
+export function PageDate({ updated }: { updated: string; checked?: string }) {
   return (
     <p className="p-page-date">
       <time dateTime={updated}>最終更新日 {formatPageDate(updated)}</time>
-      {checked ? <> ・ 確認日 <time dateTime={checked}>{formatPageDate(checked)}</time></> : null}
     </p>
   );
 }

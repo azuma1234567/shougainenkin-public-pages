@@ -85,8 +85,8 @@ export function ArticleEnd({ children, before, nenkin = true }: { children?: Rea
         {children}
         {before}
         <div className="ar-boxes" data-yougo-skip="">
-          {nenkin ? <EndBox title="次のステップ" text="今現在、自分は申請のどの段階にいるか確かめてみましょう。" href="/shinsei" go="申請の流れを見る" /> : null}
-          <EndBox title="いまの状態を、数字に落とし込む" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" i={nenkin ? 1 : 0} />
+          {nenkin ? <EndBox title="次のステップ" text="自分がいま、申請のどの段階にいるかを確かめられます。" href="/shinsei" go="申請の流れを見る" /> : null}
+          <EndBox title="いまの状態を、数字で確かめる" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" i={nenkin ? 1 : 0} />
         </div>
       </div>
     </div>

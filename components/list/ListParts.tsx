@@ -39,7 +39,7 @@ export function ListTop({ crumbs, path, jsonLd = true, h1, lead, children }: { c
 }
 
 /* 2つの枠の言葉は、下書き(Hub.html)のまま */
-export const CHECK_BOX = { title: "いまの状態を、数字に落とし込む", text: "通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。", href: "/check", go: "セルフチェックをする" };
+export const CHECK_BOX = { title: "いまの状態を、数字で確かめる", text: "通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。", href: "/check", go: "セルフチェックをする" };
 const FIND = { text: "困りごとや、いまの状況からも探せます。", href: "/nayami", go: "困りごと別へ" };
 
 export function ListEnd({ find = FIND, children }: { find?: { text: string; href: string; go: string }; children?: ReactNode }) {

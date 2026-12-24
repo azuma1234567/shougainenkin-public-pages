@@ -29,6 +29,12 @@ import { explainAmount, findAmounts, contextAround, amountTextFromHtml } from ".
 import { ASSUMED_EXAMPLE_AMOUNTS } from "./lib/amounts-assumed.mjs";
 import { checkSitemapDates } from "./lib/sitemap-dates-check.mjs";
 
+/* B-10b で数えない文(「確認日」という言葉で、サイトの作りを説明している文。直すかどうかは運営者が決める) */
+const CHECKED_WORD_ALLOWED = [
+  "各ページの末尾に、資料の名前と確認日を置いています。確認日が古くなったページは",
+  "確認日を出典に書いています",
+  "各ページに確認日を書いています",
+];
 const toNumber = (text) => Number(String(text).replace(/[,円]/g, ""));
 
 // B-2: 意図したハブは被リンク数の上限の対象外にする。件数は付記に必ず出し、
@@ -36,7 +42,7 @@ const toNumber = (text) => Number(String(text).replace(/[,円]/g, ""));
 const LINK_HUBS = {
   "/jitsurei": "裁決事例集。裁決を引用した記事・誤解カードが文末で戻す導線",
   "/shinsei": "申請クラスタの柱ページ。記事末尾の「このテーマの全体像」から戻る導線で、記事が増えるほど増える(2026-09-13 ユーザー承認)",
-  "/check": "セルフチェックの入口。障害年金の記事の足元に置く「いまの状態を、数字に落とし込む」の枠から集まる(2026-12-18 サイト刷新・運営者の指示)",
+  "/check": "セルフチェックの入口。障害年金の記事の足元に置く「いまの状態を、数字で確かめる」の枠から集まる(2026-12-18 サイト刷新・運営者の指示)",
 };
 
 const origin = (process.argv[2] ?? process.env.VERIFY_ORIGIN ?? "http://localhost:3000").replace(/\/$/, "");
@@ -100,6 +106,9 @@ for (const p of sitemapPaths) {
     countedLinks: [...new Set([...main.replace(/<nav[^>]*aria-label="パンくずリスト"[\s\S]*?<\/nav>/g, " ").replace(/<a[^>]*class="gokai-back"[^>]*>[\s\S]*?<\/a>/g, " ").matchAll(/href="([^"]+)"/g)].map((m) => normalizePath(m[1])).filter(Boolean))],
     allLinks: [...new Set([...text.matchAll(/href="([^"]+)"/g)].map((m) => normalizePath(m[1])).filter(Boolean))],
     hasDate: /<time dateTime=|最終更新|更新日|確認日|改定日/.test(stripTags(main)),
+    // B-10b 用: 画面に出ている「確認日」「最終確認日」「公開日」(2026-12-24。運営者の決まり: どこにも出さない)。
+    // 日付ではなく「確認日」という言葉を使って説明している文(下の3つ)は、運営者の返事待ちなので数えない。
+    checkedWords: (CHECKED_WORD_ALLOWED.reduce((s, ok) => s.split(ok).join(""), stripTags(main)).match(/最終確認日|確認日|公開日/g) ?? []),
   });
 }
 const sitemapSet = new Set(pages.keys());
@@ -321,6 +330,8 @@ const reservedPaths = HUBS.filter((hub) => !hub.published).map((hub) => hub.path
   const noDateByDesign = (p) => p === "/tsuin" || p.startsWith("/tsuin/") || p === "/dougu/shoubyou";
   const noDate = [...pages].filter(([p, page]) => p !== "/" && !noDateByDesign(p) && !page.hasDate).map(([p]) => p);
   record("B-10", "更新日が全ページに表示されている", noDate.length === 0, `更新日/確認日の表示なし ${noDate.length}`, noDate);
+  const checkedShown = [...pages].filter(([, page]) => page.checkedWords.length).map(([p, page]) => `${p}: ${page.checkedWords.join("・")}`);
+  record("B-10b", "「確認日」「最終確認日」「公開日」が画面に1つも出ない", checkedShown.length === 0, `出ているページ ${checkedShown.length}`, checkedShown);
 
   // B-11 デザインシステム(docs/design-system.md): globals.css に hex の直書きが増えていない。
   //      上限は第1段(2026-10-06)のトークン切り出し直後の数。新しい色は app/design-tokens.css に足して var() で使う。

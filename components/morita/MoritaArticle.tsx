@@ -41,8 +41,7 @@ export default function MoritaArticle({
         <Breadcrumb current={isHub ? "森田療法" : article.title} parents={isHub ? [] : [{ name: "森田療法", path: "/morita" }]} showColumns={false} root={TOP_ROOT} />
         <h1 {...rise(0, true)}>{article.title}</h1>
         <p className="ar-date">
-          公開日: <time dateTime={article.datePublished}>{formatDate(article.datePublished)}</time>
-          {" "}/ 最終確認日: <time dateTime={article.dateModified}>{formatDate(article.dateModified)}</time>
+          最終更新日 <time dateTime={article.dateModified}>{formatDate(article.dateModified)}</time>
         </p>
         <Conclusion count={lead.length - 1} first={<p>{lead[0]}</p>} more={lead.slice(1).map((line, index) => <p key={index}>{line}</p>)} />
         <MoritaSafetyNote />

@@ -221,9 +221,9 @@ export default function SuujiPage() {
         <section className="suuji-sources" aria-labelledby="suuji-sources">
           <h2 id="suuji-sources">出典</h2>
           <ul>
-            <li><a href={businessSource.url} target="_blank" rel="noopener noreferrer">{businessSource.title}</a>（{businessSource.publishedLabel}公表）・確認日 {businessSource.checkedAt}</li>
-            <li><a href={previousSource.url} target="_blank" rel="noopener noreferrer">{previousSource.title}</a>（{previousSource.publishedLabel}公表、{previousSource.correctionLabel}訂正）・確認日 {previousSource.checkedAt}</li>
-            <li><a href={researchSource.url} target="_blank" rel="noopener noreferrer">{researchSource.title}</a>（{researchSource.publishedLabel}公表）・確認日 {researchSource.checkedAt}</li>
+            <li><a href={businessSource.url} target="_blank" rel="noopener noreferrer">{businessSource.title}</a>（{businessSource.publishedLabel}公表）</li>
+            <li><a href={previousSource.url} target="_blank" rel="noopener noreferrer">{previousSource.title}</a>（{previousSource.publishedLabel}公表、{previousSource.correctionLabel}訂正）</li>
+            <li><a href={researchSource.url} target="_blank" rel="noopener noreferrer">{researchSource.title}</a>（{researchSource.publishedLabel}公表）</li>
             <li><a href={tenkenSource.url} target="_blank" rel="noopener noreferrer">{tenkenSource.title}</a>・取得日 {stats.tenken["取得日"]}</li>
           </ul>
         </section>

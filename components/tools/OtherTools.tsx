@@ -9,7 +9,7 @@ import { SHOUBYOU } from "@/lib/tsuin";
 const NAMES: [ToolId | "shoubyou", string[]][] = [
   ["moushitatesho", ["申立書をつくる"]],
   ["shorui", ["必要書類をしらべる"]],
-  ["mitate", ["自分はあてはまるか", "等級を調べる"]],
+  ["mitate", ["私は何級くらい？"]],
   ["kingaku", ["もらえる金額を", "計算する"]],
   ["madoguchi", ["年金事務所を探す"]],
   ["kougin", ["工賃・賃金と", "年金の計算"]],

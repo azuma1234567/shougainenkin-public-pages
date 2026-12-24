@@ -68,7 +68,7 @@ const LINK_HUBS = {
   "/gokai": "誤解カード48本が文末で戻す導線",
   "/jitsurei": "裁決事例集。裁決を引用した記事・誤解カードが文末で戻す導線",
   "/shinsei": "申請クラスタの柱ページ。記事末尾の「このテーマの全体像」から戻る導線で、記事が増えるほど増える(2026-09-13 ユーザー承認)",
-  "/check": "セルフチェックの入口。障害年金の記事の足元に置く「いまの状態を、数字に落とし込む」の枠から集まる(2026-12-18 サイト刷新・運営者の指示)",
+  "/check": "セルフチェックの入口。障害年金の記事の足元に置く「いまの状態を、数字で確かめる」の枠から集まる(2026-12-18 サイト刷新・運営者の指示)",
 };
 const overFifty = [...incoming].map(([path, sources]) => [path, sources.size]).filter(([path, count]) => !Object.hasOwn(LINK_HUBS, path) && count > 50).sort((a, b) => b[1] - a[1]);
 const linkHubs = Object.entries(LINK_HUBS).map(([path, reason]) => [path, incoming.get(path)?.size ?? 0, reason]);

@@ -197,15 +197,14 @@ export default function MadoguchiTool({ children }: { children?: ReactNode }) {
             <tr><th scope="row">いつの予約が取れるか</th><td>翌日以降<br /><span className="md-small">当日に相談したい場合は、直接年金事務所へ</span></td></tr>
             <tr><th scope="row">電話するとき手元に</th><td>基礎年金番号がわかるもの<br /><span className="md-small">または、通知書などに書かれた照会番号</span></td></tr>
             <tr><th scope="row">窓口の相談開始時間</th><td>平日 9:00〜16:00 ／ 土曜開所日 10:00〜15:00 ／ 延長開所日 9:00〜18:00</td></tr>
-            <tr><th scope="row">年金事務所の開所時間</th><td>平日(月曜〜金曜)8:30〜17:15<br /><span className="md-small">週初の開所日は 17:15〜19:00 まで時間延長、第2土曜日は 9:30〜16:00 に週末相談(<a href={KAISHO_URL} rel="noreferrer">受付時間のご案内</a>、確認日 {KAISHO_CHECKED})</span></td></tr>
+            <tr><th scope="row">年金事務所の開所時間</th><td>平日(月曜〜金曜)8:30〜17:15<br /><span className="md-small">週初の開所日は 17:15〜19:00 まで時間延長、第2土曜日は 9:30〜16:00 に週末相談(<a href={KAISHO_URL} rel="noreferrer">受付時間のご案内</a>)</span></td></tr>
             <tr><th scope="row">ネット予約</th><td>年金請求の手続きのみ(マイナポータル・ねんきんネット・インターネット予約サイト)<br /><span className="md-small">「老齢」「障害年金の請求に関する手続き」「遺族・未支給」の3つが対象。受付は全日 8:00〜23:30</span></td></tr>
           </tbody>
         </table>
         <p className="md-asof">
           出典: 日本年金機構{" "}
           <a href="https://www.nenkin.go.jp/section/tel/yoyaku.html" rel="noreferrer">予約受付専用電話</a>{" ・ "}
-          <a href="https://www.nenkin.go.jp/section/guidance/yoyaku.html" rel="noreferrer">予約相談について</a>{" "}
-          / 確認日 {CHECKED_ON}
+          <a href="https://www.nenkin.go.jp/section/guidance/yoyaku.html" rel="noreferrer">予約相談について</a>
         </p>
       </section>
 

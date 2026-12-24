@@ -75,7 +75,7 @@ function StaticBody() {
           <Faq items={FAQ} after={(q) => q === "国に払う手数料はありますか" && <> <Link href="/erabu/hiyou-souba">→ 障害年金にかかるお金の話</Link></>} />
         </Fold>
       </div>
-      <p className="dg-src" data-yougo-skip>出典: 日本年金機構 <a href={SHORUI_URLS.kisoSeikyuu} rel="noreferrer">障害基礎年金を請求するとき</a> ／ <a href={SHORUI_URLS.kouseiSeikyuu} rel="noreferrer">障害厚生年金を請求するとき</a> ／ <a href={SHORUI_URLS.shindanshoIndex} rel="noreferrer">障害年金の請求手続き等に使用する診断書・関連書類</a>(確認日 {CHECKED_ON})</p>
+      <p className="dg-src" data-yougo-skip>出典: 日本年金機構 <a href={SHORUI_URLS.kisoSeikyuu} rel="noreferrer">障害基礎年金を請求するとき</a> ／ <a href={SHORUI_URLS.kouseiSeikyuu} rel="noreferrer">障害厚生年金を請求するとき</a> ／ <a href={SHORUI_URLS.shindanshoIndex} rel="noreferrer">障害年金の請求手続き等に使用する診断書・関連書類</a></p>
     </>
   );
 }
