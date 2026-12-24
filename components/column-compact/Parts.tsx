@@ -81,15 +81,16 @@ export function Figure({ caption, children }: { caption: string; children: React
 /* デザインから写した図(components/column-compact/figures.ts) */
 export const Svg = ({ html }: { html: string }) => <div className="cc-svg" dangerouslySetInnerHTML={{ __html: html }} />;
 
-/* 番号つきの手順。説明は無くてもよい */
+/* 番号つきの手順・番号つきの一覧。数字だけを左に置き(丸で囲まない)、項目のあいだは細い線で区切る。
+   題と説明は2段。題の無い項目は、全文を1段で出す。数字は見た目だけで、順番は <ol> が伝える */
 export type Step = { title?: ReactNode; text?: ReactNode };
 export function Steps({ items }: { items: Step[] }) {
   return (
     <ol className="ts-card cc-steps">
       {items.map((item, i) => (
         <li key={i}>
-          <div aria-hidden="true"><span className="ts-sf">{i + 1}</span>{i < items.length - 1 ? <span /> : null}</div>
-          <div>{item.title ? <p className="cc-step-title">{item.title}</p> : null}{item.text ? <div className="cc-step-text">{item.text}</div> : null}</div>
+          <span className="cc-step-n" aria-hidden="true">{i + 1}</span>
+          <div>{item.title ? <p className="cc-step-title">{item.title}</p> : null}{item.text ? <div className={item.title ? "cc-step-text" : "cc-step-only"}>{item.text}</div> : null}</div>
         </li>
       ))}
     </ol>

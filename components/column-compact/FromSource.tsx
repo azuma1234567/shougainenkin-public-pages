@@ -27,8 +27,15 @@ export type SectionOpts = {
 const stripNumber = (line: string) => line.replace(/^\d+\.\s*/, "");
 const stripBullet = (line: string) => line.replace(/^(?:-\s*□\s*|-\s+|☐\s*)/, "");
 /* 「**太字。** つづき」を、題と説明に分ける(文は変えない) */
-const titled = (item: string): { title?: ReactNode; text?: ReactNode } => {
+const titled = (item: string, colon = false): { title?: ReactNode; text?: ReactNode } => {
   const m = item.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+  if (!m && colon) {
+    /* 番号つきの手順: 「題:説明」の1文は、最初の「:」の前を題、後ろを説明にする(「:」は出さない。文は変えない)。
+       リンクや URL の中の「:」、時刻(10:30)の「:」では分けない */
+    const at = item.search(/[:：]/);
+    const before = item.slice(0, at), after = item.slice(at + 1);
+    if (at > 0 && after.trim() && !/[\[(]/.test(before) && !after.startsWith("//") && !(/\d$/.test(before) && /^\d/.test(after))) return { title: inlineContent(before.trim()), text: inlineContent(after.trim()) };
+  }
   if (!m) return { text: inlineContent(item) };
   return { title: inlineContent(m[1]), text: m[2] ? inlineContent(m[2]) : undefined };
 };
@@ -83,7 +90,7 @@ function Blocks({ text, opts, slug, title }: { text: string; opts: SectionOpts; 
     <>
       {chunks(text, opts).map((chunk, i) => {
         if (chunk.kind === "prose") return <Prose key={i} source={chunk.lines.join("\n").trim()} slug={slug} />;
-        if (chunk.kind === "ol") return <Steps key={i} items={chunk.lines.map((line) => titled(stripNumber(line.trim())))} />;
+        if (chunk.kind === "ol") return <Steps key={i} items={chunk.lines.map((line) => titled(stripNumber(line.trim()), true))} />;
         if (chunk.kind === "ul") {
           const items = chunk.lines.map((line) => titled(stripBullet(line.trim())));
           if (opts.boxes) return <div key={i} className="cc-boxes">{items.map((item, n) => <div key={n} className="ts-card cc-box">{item.title ? <p className="cc-box-title">{item.title}</p> : null}{item.text ? <p>{item.text}</p> : null}</div>)}</div>;
