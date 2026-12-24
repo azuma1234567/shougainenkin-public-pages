@@ -32,6 +32,7 @@ export default function QualityPage() {
       <DocPage
         title="情報の作り方"
         crumb="情報の作り方"
+        meta={["最終更新日 2026年12月24日"]}
         points={[
           "事実の出典にするのは、日本年金機構・厚生労働省・法令(e-Gov)・社会保険審査会の公開裁決の4つだけです。",
           "判定と予測は書きません。",
