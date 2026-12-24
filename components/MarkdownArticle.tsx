@@ -136,11 +136,18 @@ type ArticleProps = {
   source: string;
   appCtaSlug: string;
   faqAccordion?: boolean;
+  /* よくある質問を、質問だけ見せて、押すと答えが開く形にする(型のページ。コラムと同じ形)。答えは閉じていても HTML に入っている */
+  faqFold?: boolean;
   columnStyle?: boolean;
   // リード(本文の最初のブロック)の直後に差し込む注記。
   // アフィリエイト広告の表示に使う。景表法が求める「目立つ位置」がここ。
   leadNotice?: ReactNode;
 };
+
+/* 折りたたみの矢印(コラムの折りたたみ components/tsuin/Parts.tsx の Down と同じ形) */
+export const FoldDown = () => (
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--ink-muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 8l5 5 5-5" /></svg>
+);
 
 /* 目次(components/ArticleToc.tsx)に出す、本文の h2 */
 export type ArticleHeading = { id: string; text: string };
@@ -159,6 +166,7 @@ function buildArticle({
   source,
   appCtaSlug,
   faqAccordion = false,
+  faqFold = false,
   columnStyle = false,
   leadNotice,
 }: ArticleProps): { node: ReactElement; headings: ArticleHeading[] } {
@@ -282,6 +290,11 @@ function buildArticle({
         if (/^\*\*Q[.．]/.test(next) || next.startsWith("## ")) break;
         answerLines.push(next);
         index += 1;
+      }
+      if (faqFold) {
+        /* 2026-12-24: 型のページは、コラムと同じ折りたたみ。.hub-faq-item .faq-question は検査(verify-aio)が見る印 */
+        blocks.push(<details className="hub-faq-item hub-fold" key={`faq-${index}`}><summary><h3 className="faq-question" data-yougo-skip id={uniqueHeadingId(question, `faq-${index}`)}>{inlineContent(question)}</h3><FoldDown /></summary><p>{inlineContent(answerLines.join(" "))}</p></details>);
+        continue;
       }
       /* 2026-10-13 デザイン第2段 候補 12: 開閉(details)をやめ、コラム・誤解カードと同じ h3.faq-question + p で全文を出す(AIO のため)。 */
       blocks.push(<div className="hub-faq-item" key={`faq-${index}`}><h3 className="faq-question" data-yougo-skip id={uniqueHeadingId(question, `faq-${index}`)}>{inlineContent(question)}</h3><p>{inlineContent(answerLines.join(" "))}</p></div>);

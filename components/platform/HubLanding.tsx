@@ -1,5 +1,6 @@
 import ArticleToc from "@/components/ArticleToc";
-import MarkdownArticle, { articleHeadings, headingId } from "@/components/MarkdownArticle";
+import MarkdownArticle, { articleHeadings, FoldDown, headingId } from "@/components/MarkdownArticle";
+import HashOpen from "@/components/kz/HashOpen";
 import { ArticleEnd, ArticlePage, Conclusion, NextRows, rise } from "@/components/article/ArticleParts";
 import { DouguCards } from "@/components/platform/DouguCard";
 import { PLACEMENTS } from "@/data/dougu";
@@ -53,6 +54,36 @@ const siblingLabels: Record<string, string> = {
   "/byoki/shikaku": "目の障害", "/byoki/choukaku": "耳の障害・めまい", "/byoki/gengo": "話す・食べる機能の障害", "/byoki/nanbyou": "難病・その他の病気",
 };
 
+/* 本文の章のうち、「数字で見ると」(「数字で見る、○○」をふくむ)と「出典」を折りたたむ(2026-12-24)。
+   文は1字も変えない。閉じていても HTML に入っている。目次から飛んだときは HashOpen が開く。
+   - 数字で見ると: 見出しは見えたまま、押すと中身が開く
+   - 出典: コラムの出典と同じ形(「出典を見る」を押すと開く。見出しは中にある) */
+function HubText({ source, text }: { source: string; text: { appCtaSlug: string; faqAccordion: boolean; faqFold: boolean } }) {
+  const groups: { kind: "plain" | "numbers" | "sources"; source: string }[] = [];
+  for (const section of source.split(/^(?=## )/m)) {
+    if (!section.trim()) continue;
+    const heading = /^## (.*)/.exec(section)?.[1].trim() ?? "";
+    const kind = /^数字で見/.test(heading) ? "numbers" : heading.startsWith("出典") ? "sources" : "plain";
+    const last = groups.at(-1);
+    /* 折りたたまない章どうし・出典どうしは、今までどおり1つにまとめて作る(見出しの目印が変わらないように) */
+    if (last && last.kind === kind && kind !== "numbers") last.source += section;
+    else groups.push({ kind, source: section });
+  }
+  return <>{groups.map((group, i) => {
+    if (group.kind === "numbers") {
+      const head = /^.*\n?/.exec(group.source)![0];
+      return (
+        <details className="hub-fold hub-hfold" key={i}>
+          <summary><MarkdownArticle source={head} {...text} /><FoldDown /></summary>
+          <div className="hub-fold-body"><MarkdownArticle source={group.source.slice(head.length)} {...text} /></div>
+        </details>
+      );
+    }
+    if (group.kind === "sources") return <details className="hub-src" key={i}><summary>出典を見る</summary><MarkdownArticle source={group.source} {...text} /></details>;
+    return <MarkdownArticle key={i} source={group.source} {...text} />;
+  })}</>;
+}
+
 export const HUB_RELATED_LIMIT = 8;
 
 /* ハブの関連記事: 逆引き(primary → secondary)→ relatedSlugs の順。重複は1枚、存在しない slug と未公開の記事は除き、上限8枚。 */
@@ -94,7 +125,7 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
   const [leadFirst, ...leadMore] = lead.split(/\n\s*\n/).map((block) => block.trim()).filter((block) => block && block !== "---");
   const { parts, outline, next } = hubLayout(body);
   const numbers = hubNumbers(hub.path, content.source);
-  const text = { appCtaSlug: `hub-${hub.path.split("/").filter(Boolean).join("-")}`, faqAccordion: true };
+  const text = { appCtaSlug: `hub-${hub.path.split("/").filter(Boolean).join("-")}`, faqAccordion: true, faqFold: true };
   const siblings = siblingLinks[hub.path] ?? [];
   const themeRows = <NextRows rows={themeColumns.map((column) => ({ href: `/columns/${column.slug}`, title: column.title, note: column.category }))} />;
   return (
@@ -114,7 +145,7 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
         {/* 道具カードは本文の前に置く。ハブ本文(data/hubs/*.json)は触らない。 */}
         <DouguCards placements={PLACEMENTS.hubs[hub.path]} variant="hub" />
         <div className="hub-content">
-          {parts.map((part, i) => part.kind === "text" ? <MarkdownArticle key={i} source={part.source} {...text} /> : part.items.map((item, n) => (
+          {parts.map((part, i) => part.kind === "text" ? <HubText key={i} source={part.source} text={text} /> : part.items.map((item, n) => (
             <div className="hub-stumble" key={`${i}-${n}`}><p className="hub-stumble-n">つまずき {n + 1}</p><MarkdownArticle source={item} {...text} /></div>
           )))}
         </div>
@@ -136,6 +167,7 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
         </nav> : null}
         {SHOW_LISTINGS && SHAROUSHI_LINK_HUBS.has(hub.path) ? <p className="sr-find-link">相談先を探す → <Link href="/sharoushi">社労士を探す</Link></p> : null}
       </ArticleEnd>
+      <HashOpen />
     </ArticlePage>
   );
 }

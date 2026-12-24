@@ -99,6 +99,24 @@
 .kz-article .ar-text .article-qmemo ol { max-width: none; }
 .kz-article .ar-text .ar-squares { padding-left: 1.4em; list-style: none; text-indent: -1.4em; }
 
+/* 型のページの折りたたみ(2026-12-24)。見た目は、コラムの折りたたみ(components/tsuin/tsuin.css の .ts-fold、components/column-compact/cc.css の .cc-src)と同じ数字 */
+.hub-fold { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.hub-fold > summary { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-1); min-height: 64px; padding: var(--space-2) var(--space-3); cursor: pointer; list-style: none; }
+.hub-fold > summary::-webkit-details-marker { display: none; }
+.hub-fold[open] > summary > svg { transform: rotate(180deg); }
+.kz-article .ar-text .hub-fold > summary > :is(h2, h3) { margin: 0; font-family: var(--font-body); font-size: var(--text-body); font-weight: 700; line-height: 1.55; letter-spacing: var(--tracking-body); color: var(--ink); }
+.kz-article .ar-text .hub-hfold { margin-top: 36px; }
+.hub-fold-body { padding: 0 var(--space-3) var(--space-3); }
+.kz-article .ar-text .hub-fold-body > :first-child { margin-top: 0; }
+.kz-article .ar-text .hub-faq-item { margin-top: var(--space-1); }
+.kz-article .ar-text h2 + .hub-faq-item { margin-top: 12px; }
+.kz-article .ar-text .hub-faq-item > p { max-width: none; margin: 0; padding: 0 var(--space-3) var(--space-3); font-size: var(--text-sm); line-height: 1.8; }
+.hub-src { margin-top: 36px; padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.hub-src > summary { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--ink-muted); cursor: pointer; list-style: none; }
+.hub-src > summary::-webkit-details-marker { display: none; }
+/* 見出しは目に見えないが、目次の行き先。飛んだときに「出典を見る」の行が画面の上に切れないよう、あきを取る */
+.kz-article .ar-text .hub-src h2 { scroll-margin-top: 72px; position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* 表の形は components/kz/kz.css */
 .kz-article .ar-text .article-table-hint { margin: 0 0 6px; font-size: 13px; color: var(--ink-muted); }
 
