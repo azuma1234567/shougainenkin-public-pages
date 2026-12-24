@@ -18,14 +18,14 @@
 .cc-figure .ts-bar { grid-template-columns: 76px minmax(0, 1fr) 52px; }
 
 /* 番号つきの手順 */
-.cc-steps { padding: var(--space-3) var(--space-3) 0; }
-.cc-steps > li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: var(--space-2); }
-.cc-steps > li > div:first-child { display: flex; flex-direction: column; align-items: center; }
-.cc-steps > li > div:first-child > span:first-child { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 2px solid var(--primary); border-radius: 50%; background: var(--paper-card); color: var(--primary); font-size: 16px; line-height: 1; }
-.cc-steps > li > div:first-child > span + span { flex: 1; width: 2px; background: var(--line-strong); }
-.cc-steps > li > div:last-child { display: flex; flex-direction: column; gap: 2px; padding-bottom: var(--space-3); }
-.cc-step-title { font-weight: 700; line-height: 1.7; }
-.cc-step-text { font-size: var(--text-sm); line-height: 1.8; }
+.cc .cc-steps { padding: 0 var(--space-3); }
+.cc-steps > li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: var(--space-1); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.cc-steps > li:last-child { border-bottom: 0; }
+.cc-step-n { color: var(--primary); font-weight: 700; line-height: var(--leading-body); }
+.cc-steps > li > div { display: flex; flex-direction: column; min-width: 0; }
+.cc-step-title { font-weight: 700; line-height: var(--leading-body); }
+.cc-step-text { color: var(--ink-muted); line-height: var(--leading-body); }
+.cc-step-only { line-height: var(--leading-body); }
 .cc-step-title + .cc-step-text { margin-top: 0; }
 
 /* 道具へのリンクの箱 */

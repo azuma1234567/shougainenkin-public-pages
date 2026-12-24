@@ -14,10 +14,7 @@ export default function Stages({ stages }: { stages: Stage[] }) {
     <ol>
       {stages.map((stage, i) => (
         <li key={stage.title} className={`ts-stage${picked === i ? " is-on" : ""}`}>
-          <div className="ts-stage-mark" aria-hidden="true">
-            <span className="ts-sf ts-stage-n">{i + 1}</span>
-            {i < stages.length - 1 ? <span className="ts-stage-line" /> : null}
-          </div>
+          <span className="ts-stage-n" aria-hidden="true">{i + 1}</span>
           <div className="ts-stage-body">
             <button type="button" className="ts-stage-button" aria-expanded={picked === i} onClick={() => setPicked(i)}>
               <span className="ts-stage-feel">{stage.feel}</span>

@@ -101,13 +101,11 @@
 /* ---- 入口(5つの段階) ---- */
 .ts-route { padding: 20px var(--space-3) 4px; }
 .ts-route > h2 { margin-bottom: var(--space-3); }
-.ts-stage { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--space-2); }
-.ts-stage-mark { display: flex; flex-direction: column; align-items: center; }
-.ts-stage-n { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 2px solid var(--primary); border-radius: 50%; background: var(--paper-card); color: var(--primary); font-size: 17px; line-height: 1; }
-.ts-stage.is-on .ts-stage-n { background: var(--primary); color: #fff; }
-.ts-stage-line { flex: 1; width: 2px; background: var(--line-strong); }
-.ts-stage-body { padding-bottom: 18px; }
-.ts-stage:last-child .ts-stage-body { padding-bottom: 14px; }
+.ts-stage { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: var(--space-1); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.ts-stage:first-child { padding-top: 0; }
+.ts-stage:last-child { padding-bottom: 0; border-bottom: 0; }
+.ts-stage-n { color: var(--primary); font-weight: 700; line-height: var(--leading-body); }
+.ts-stage-body { min-width: 0; }
 .ts-stage-button { display: flex; flex-direction: column; width: 100%; min-height: 44px; margin: 0; padding: 2px 0 var(--space-1); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .ts-stage-feel { font-size: var(--text-note); color: var(--ink-muted); line-height: 1.5; }
 .ts-stage-title { font-size: var(--text-h3); line-height: 1.5; }
