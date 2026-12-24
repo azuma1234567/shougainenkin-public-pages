@@ -17,6 +17,7 @@ import { HUB as CHECK_HUB, PAGES as CHECK_PAGES } from "@/data/check/texts";
 import { DRAFT as SOUDAN } from "@/data/soudan/texts";
 import { NENKIN_PATH } from "@/lib/entrance";
 import { NENKIN_APP } from "@/lib/nenkin-app";
+import { isTsuinPath, SHOUBYOU, TSUIN_PAGES } from "@/lib/tsuin";
 
 export const dynamic = "force-static";
 
@@ -63,6 +64,10 @@ const indexKind = (path: string) => path.slice(1) as keyof typeof HUB_INDEX;
 
 /* 1行分の「題名」と「説明」を、既にある文言から引く。見つからなければ説明なし。 */
 function entryFor(path: string): { title: string; description?: string } {
+  /* 通院ガイド。題名と説明は各ページの metadata と同じ(lib/tsuin.ts)。傷病手当金ツールだけは、一覧用の名前と紹介文 */
+  if (path === SHOUBYOU.path) return { title: SHOUBYOU.name, description: SHOUBYOU.blurb };
+  const tsuin = TSUIN_PAGES[path];
+  if (tsuin) return tsuin;
   const tool = toolByPath.get(path);
   if (tool) return { title: tool.name, description: tool.blurb };
 
@@ -106,7 +111,8 @@ export function GET() {
   const isColumn = (path: string) => path.startsWith("/columns/");
   /* こころチェックの入口側(トップ・セルフチェック・相談・受診・アプリの紹介) */
   const isKokoro = (path: string) => path === "/" || path === "/soudan" || path === KIZUKI_PATH || path === "/check" || path.startsWith("/check/");
-  const isMain = (path: string) => !isKokoro(path) && !isTool(path) && !isHub(path) && !isGokaiCard(path) && !isColumn(path);
+  const isTsuin = (path: string) => isTsuinPath(path);
+  const isMain = (path: string) => !isKokoro(path) && !isTsuin(path) && !isTool(path) && !isHub(path) && !isGokaiCard(path) && !isColumn(path);
 
   const body = `# 障害年金申請サポート
 
@@ -122,6 +128,10 @@ export function GET() {
 ## こころチェック
 
 ${pick(isKokoro).join("\n")}
+
+## 通院ガイド
+
+${pick(isTsuin).join("\n")}
 
 ## 障害年金申請サポートの主要ページと、運営者情報
 

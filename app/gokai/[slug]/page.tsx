@@ -6,6 +6,8 @@ import { GokaiNext, GokaiSection } from "@/components/platform/GokaiBody";
 import ArticleToc from "@/components/ArticleToc";
 import { headingId } from "@/components/MarkdownArticle";
 import { ArticleEnd, ArticlePage, rise } from "@/components/article/ArticleParts";
+import { RowLink } from "@/components/kz/Parts";
+import { SHIRARERU_ROW } from "@/lib/tsuin";
 import { GOKAI, GOKAI_UPDATED } from "@/data/gokai";
 import { GOKAI_BODIES, GOKAI_BODIES_UPDATED } from "@/data/gokai-bodies";
 import { gokaiCardBySlug } from "@/lib/gokai";
@@ -86,6 +88,8 @@ export default async function GokaiDetailPage({ params }: Props) {
       </div>
       <ArticleEnd>
         {next ? <GokaiNext section={next} /> : null}
+        {/* 会社に知られるカードだけ、通院ガイドの同じ話題へつなぐ(原稿の外に足す行。原稿は変えない) */}
+        {card.slug === "kaisha-ni-shirareru" ? <div style={{ marginTop: 12 }}><RowLink {...SHIRARERU_ROW} /></div> : null}
         <p className="ar-parent"><Link className="gokai-back" href="/gokai">よくある誤解の一覧へ戻る</Link></p>
       </ArticleEnd>
     </ArticlePage>

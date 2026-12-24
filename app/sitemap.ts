@@ -71,6 +71,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/dougu/moushitatesho",
     "/dougu/kougin",
     "/dougu/koushin",
+    // 通院ガイド(入口と11枚。傷病手当金の目安は /dougu の下)
+    "/tsuin",
+    "/tsuin/mayou",
+    "/tsuin/tsuinreki",
+    "/tsuin/shinsatsu-jikan",
+    "/tsuin/byoumei",
+    "/tsuin/itsumade",
+    "/tsuin/seido",
+    "/tsuin/kyushoku",
+    "/tsuin/shindansho",
+    "/tsuin/shirareru",
+    "/tsuin/awanai",
+    "/dougu/shoubyou",
   ].map((path) => ({
     url: `${SITE_URL}${path === "/" ? "" : path}`,
     /* 一覧に入れているがハブが中身を持つページ(/byoki/utsu-soukyoku など)は、ハブの日付を使う */

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AdLabel from "@/components/AdLabel";
 import Motion from "@/components/kz/Motion";
-import { Breakable, Chevron, EndBox, rise, StepCard } from "@/components/kz/Parts";
+import { Breakable, Chevron, EndBox, rise, RowLink, StepCard } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import { TOOLS } from "@/data/dougu";
@@ -13,6 +13,7 @@ import { SHOW_LISTINGS } from "@/lib/ads";
 import { SITE_URL } from "@/lib/constants";
 import { NENKIN_PATH, NENKIN_ROOT, TOP_ROOT } from "@/lib/entrance";
 import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { TSUIN_ROW } from "@/lib/tsuin";
 import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
 import "./shougainenkin.css";
 
@@ -121,6 +122,7 @@ export default function Page() {
       <section id="bridge">
         <div className="kz-box nk-bridge">
           <EndBox title="いまの状態を、数字に落とし込む" text="通院中の方も使えます。結果は、診察で今の状態を伝える材料になります。" href="/check" go="セルフチェックをする" />
+          <div style={{ marginTop: 12 }}><RowLink {...TSUIN_ROW} /></div>
           <PageDate updated={SITEMAP_STATIC_DATES[NENKIN_PATH]} />
         </div>
       </section>

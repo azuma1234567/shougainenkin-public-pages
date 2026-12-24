@@ -36,7 +36,7 @@ const failures = (number, label) => {
 /* ---------- 指示書 §1・§2 の表 ---------- */
 /* 頭は2種類(2026-12-18 サイト刷新。components/SiteHeader.tsx)。「SOS」のボタン(.site-sos)は数えない */
 const HEADER = {
-  "/": [["/check", "セルフチェック"], ["/soudan", "相談・受診"], ["/kizuki", "アプリ"]],
+  "/": [["/check", "セルフチェック"], ["/soudan", "相談・受診"], ["/tsuin", "通院ガイド"], ["/kizuki", "アプリ"]],
   "/columns": [["/shinsei", "申請の流れ"], ["/shougainenkin#tools", "無料のツール"], ["/columns", "コラム"], ["/app", "アプリ"]],
 };
 /* 足は下書きの3つのリンクだけ */

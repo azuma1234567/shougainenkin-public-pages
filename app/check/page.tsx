@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Motion from "@/components/kz/Motion";
-import { Breakable, EndBox, rise, Shield } from "@/components/kz/Parts";
+import { Breakable, EndBox, rise, RowLink, Shield } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import { CHECK_UPDATED, HUB, MAP, PAGES, TRUST } from "@/data/check/texts";
@@ -10,6 +10,7 @@ import { CHECK_KINDS } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
 import { checkMetadata } from "@/lib/check-seo";
 import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd } from "@/lib/seo";
+import { TSUIN_ROW } from "@/lib/tsuin";
 import { VIDEO_CARDS } from "@/data/videos";
 import { videoJsonLd } from "@/lib/video-jsonld";
 import { TOP_ROOT } from "@/lib/entrance";
@@ -136,6 +137,7 @@ export default function Page() {
       <section id="next">
         <div className="kz-box ckh-next">
           <EndBox title={HUB.nextTitle} text={HUB.nextText} href="/soudan#soudan" go={HUB.nextButton} />
+          <div style={{ marginTop: 12 }}><RowLink {...TSUIN_ROW} /></div>
           <PageDate updated={CHECK_UPDATED} />
         </div>
       </section>

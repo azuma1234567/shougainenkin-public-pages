@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { NENKIN_PATH, NENKIN_TOOLS_HREF } from "@/lib/entrance";
 
 /* サイトの頭は2種類(2026-12-18 サイト刷新。design/site-2026-12/ の下書きと Flow.html)。
-   - 「こころチェック」の頭: トップ、/check とその下、相談・受診(/soudan)、/kizuki、運営者情報・お問い合わせ・規約など
+   - 「こころチェック」の頭: トップ、/check とその下、相談・受診(/soudan)、通院ガイド(/tsuin とその下、/dougu/shoubyou)、/kizuki、運営者情報・お問い合わせ・規約など
    - 「障害年金申請サポート」の頭: 障害年金のページ全部(コラム・ツール・病気別など)と /app
    どちらにも「SOS、辛くて今すぐ相談する」を置き、連絡先の一覧(/soudan#sos)へつなぐ。
    スマホの幅では、どのページも2段(1段目: サイト名と SOS、2段目: メニュー)。ハンバーガーメニューにはしない。
@@ -14,12 +14,15 @@ import { NENKIN_PATH, NENKIN_TOOLS_HREF } from "@/lib/entrance";
 export type HeaderKind = "kokoro" | "nenkin";
 
 /* こころチェックの頭を出すページ。ここに無いページは、すべて障害年金の頭 */
-const KOKORO_PATHS = ["/check", "/soudan", "/kizuki", "/about", "/support", "/privacy", "/terms", "/tokushoho", "/ads", "/quality"];
+/* 通院ガイドの傷病手当金ツール(/dougu/shoubyou)は、/dougu の下だが通院ガイドの1枚なので、こころチェックの頭 */
+const KOKORO_PATHS = ["/check", "/soudan", "/tsuin", "/dougu/shoubyou", "/kizuki", "/about", "/support", "/privacy", "/terms", "/tokushoho", "/ads", "/quality"];
 
 /* 中身が1列・最大幅 720 のページ。広い画面でも、頭は2段・最大幅 720 のまま */
 const NARROW_PATHS = ["/", "/soudan", "/check", "/check/stress", "/check/utsu", "/check/fuan", "/about", "/kizuki", NENKIN_PATH];
 /* 記事のページ(コラム・病気別などのハブ・よくある誤解・森田療法)も同じ。components/article/ArticleParts.tsx の型 */
 const ARTICLE_PATH = /^\/(?:(?:columns|byoki|nayami|joukyou|okane|erabu|jukyuugo|gokai)\/[^/]+|morita(?:\/.*)?)$/;
+/* 通院ガイドの12枚も、1列・最大幅 720 */
+const TSUIN_PAGE = /^\/(?:tsuin(?:\/[^/]+)?|dougu\/shoubyou)$/;
 
 export function headerKind(pathname: string): HeaderKind {
   if (pathname === "/") return "kokoro";
@@ -36,6 +39,7 @@ const HEADERS = {
     items: [
       { href: "/check", label: "セルフチェック", match: ["/check"] },
       { href: "/soudan", label: "相談・受診", match: ["/soudan"] },
+      { href: "/tsuin", label: "通院ガイド", match: ["/tsuin", "/dougu/shoubyou"] },
       { href: "/kizuki", label: "アプリ", match: ["/kizuki"] },
     ],
   },
@@ -56,7 +60,7 @@ export default function SiteHeader() {
   const pathname = usePathname() ?? "/";
   const kind = headerKind(pathname);
   const header = HEADERS[kind];
-  const narrow = NARROW_PATHS.includes(pathname) || ARTICLE_PATH.test(pathname);
+  const narrow = NARROW_PATHS.includes(pathname) || ARTICLE_PATH.test(pathname) || TSUIN_PAGE.test(pathname);
   /* せまい幅では「SOS、辛くて」と「今すぐ相談する」の間で折り返す */
   const sos = (
     <Link className="site-sos" href={SOS_HREF}>

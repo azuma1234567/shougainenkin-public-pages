@@ -6,8 +6,8 @@
    ハブ(/byoki/utsu-soukyoku など)はここに置かない。data/hubs/*.json の dateModified を使う。 */
 export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/": "2026-12-23",
-  "/shougainenkin": "2026-12-20",
-  "/soudan": "2026-12-22",
+  "/shougainenkin": "2026-12-24",
+  "/soudan": "2026-12-24",
   "/hajimete": "2026-12-22",
   "/shinsei": "2026-12-22",
   "/jitsurei": "2026-12-22",
@@ -22,7 +22,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/app/privacy": "2026-12-22",
   "/app/terms": "2026-12-22",
   "/kizuki": "2026-12-23",
-  "/check": "2026-12-23",
+  "/check": "2026-12-24",
   "/check/stress": "2026-12-23",
   "/check/utsu": "2026-12-23",
   "/check/fuan": "2026-12-23",
@@ -44,6 +44,19 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/dougu/moushitatesho": "2026-12-24",
   "/dougu/kougin": "2026-12-21",
   "/dougu/koushin": "2026-12-21",
+  /* 通院ガイド(2026-12-24)。日付は画面には出さない */
+  "/tsuin": "2026-12-24",
+  "/tsuin/mayou": "2026-12-24",
+  "/tsuin/tsuinreki": "2026-12-24",
+  "/tsuin/shinsatsu-jikan": "2026-12-24",
+  "/tsuin/byoumei": "2026-12-24",
+  "/tsuin/itsumade": "2026-12-24",
+  "/tsuin/seido": "2026-12-24",
+  "/tsuin/kyushoku": "2026-12-24",
+  "/tsuin/shindansho": "2026-12-24",
+  "/tsuin/shirareru": "2026-12-24",
+  "/tsuin/awanai": "2026-12-24",
+  "/dougu/shoubyou": "2026-12-24",
   /* 森田療法のハブ。sitemap では lib/morita.ts の dateModified と下の ARTICLE_LAYOUT_DATE を使うが、dateFor の表引きが落ちないように置く */
   "/morita": "2026-12-20",
 };

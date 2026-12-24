@@ -259,7 +259,9 @@ const reservedPaths = HUBS.filter((hub) => !hub.published).map((hub) => hub.path
   const countCrumbLd = (page) => page.jsonLd.reduce((n, item) => n + (item["@type"] === "BreadcrumbList" ? 1 : 0) + (item["@graph"]?.filter((g) => g["@type"] === "BreadcrumbList").length ?? 0), 0);
   const dupCrumbLd = [...pages].filter(([, page]) => countCrumbLd(page) >= 2).map(([p, page]) => `BreadcrumbListが${countCrumbLd(page)}つ: ${p}`);
   record("B-9", "パンくずが全ページにある(BreadcrumbList を含む・二重なし)", noCrumb.length === 0 && noCrumbLd.length === 0 && dupCrumbLd.length === 0, `表示なし ${noCrumb.length}、BreadcrumbList(構造化データ)なし ${noCrumbLd.length}、2つ以上 ${dupCrumbLd.length}`, [...noCrumb, ...noCrumbLd.map((p) => `BreadcrumbListなし: ${p}`), ...dupCrumbLd], "表示のパンくずはあるが構造化データが無いページと、二重に出ているページを別に数える");
-  const noDate = [...pages].filter(([p, page]) => p !== "/" && !page.hasDate).map(([p]) => p);
+  /* 通院ガイド(/tsuin とその下、/dougu/shoubyou)は、確認日・更新日・公開日を画面に出さないと運営者が決めた(2026-12-24)。この検査から外す */
+  const noDateByDesign = (p) => p === "/tsuin" || p.startsWith("/tsuin/") || p === "/dougu/shoubyou";
+  const noDate = [...pages].filter(([p, page]) => p !== "/" && !noDateByDesign(p) && !page.hasDate).map(([p]) => p);
   record("B-10", "更新日が全ページに表示されている", noDate.length === 0, `更新日/確認日の表示なし ${noDate.length}`, noDate);
 
   // B-11 デザインシステム(docs/design-system.md): globals.css に hex の直書きが増えていない。

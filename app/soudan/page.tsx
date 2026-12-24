@@ -12,6 +12,7 @@ import { SITE_URL } from "@/lib/constants";
 import { NENKIN_PATH, TOP_ROOT } from "@/lib/entrance";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
 import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { TSUIN_ROW } from "@/lib/tsuin";
 import "./soudan.css";
 
 /* 相談・受診の入口(2026-12-18 サイト刷新。design/site-2026-12/Soudan.html)。文はすべて data/soudan/texts.ts。
@@ -220,6 +221,7 @@ export default function Page() {
         <div className="kz-box sd-end">
           <EndBox title={DRAFT.appTitle} text={DRAFT.appText} href={KIZUKI_PATH} go={DRAFT.appGo} />
           <EndBox plain title={DRAFT.nenkinTitle} text={DRAFT.nenkinText} href={NENKIN_PATH} go={DRAFT.nenkinGo} i={2} />
+          <div style={{ marginTop: 12 }}><RowLink {...TSUIN_ROW} /></div>
           <PageDate updated={SOUDAN_UPDATED} />
         </div>
       </section>

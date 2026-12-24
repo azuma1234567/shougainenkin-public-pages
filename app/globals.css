@@ -421,6 +421,13 @@ strong {
 
 /* 障害年金の頭は4つあるので、せまいスマホ(360)でも1段に収まるように間をつめる */
 .site-header-nenkin .site-nav { column-gap: clamp(12px, 5.9vw, 24px); }
+/* こころチェックの頭も4つ(通院ガイドを足した)。スマホの幅では字を14にして間をつめ、1段に収める */
+@media (max-width: 480px) {
+  .site-header-kokoro .site-nav { column-gap: clamp(6px, 3.4vw, 24px); font-size: 14px; }
+}
+@media (max-width: 350px) {
+  .site-header-kokoro .site-nav { column-gap: 6px; font-size: 13px; }
+}
 
 .site-nav a {
   color: var(--ink);
