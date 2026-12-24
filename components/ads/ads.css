@@ -24,8 +24,8 @@
 .ad-lines > li > b { display: block; font-weight: 700; line-height: 1.6; }
 .ad-lines > li > a { display: inline-block; padding-top: 4px; font-weight: 700; }
 
-/* 広告の枠(2026-12-24)。うすい線、白い地、角は箱と同じ丸み。濃い緑の面は使わない */
-.ad-frame { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; min-width: 0; }
+/* 広告のまとまり(2026-12-24)。囲む線と白い地は無い。本文と同じ地の上に並べる。会社ごとを区切る細い線だけ残す */
+.ad-frame { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .ad-frame-note { margin: 0; font-size: var(--text-note); line-height: 1.7; color: var(--ink-muted); }
 .ad-frame .ad-card { padding: var(--space-2) 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
 .ad-frame > .ad-go { padding-top: var(--space-2); border-top: 1px solid var(--line); }
