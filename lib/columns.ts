@@ -173,7 +173,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "社会的治癒は、治療が必要なくなり相当期間ふつうに社会生活を送れていた場合に、再発後の受診を新たな初診日として扱う考え方です。法律に明文の定義がないこと、年数の基準がないこと、見られる3つのポイント、初診日が動くと納付要件や基礎・厚生の別がどう変わるか、申立書と添付資料での主張のしかた、主張しないほうがよい場合まで解説します。",
     datePublished: "2026-08-27",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "conditions",
     secondaryClusters: ["application"],
     category: "初診日",
@@ -201,7 +201,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の受給が決まったあとに必要な手続きを一覧化。請求しないと受け取れない年金生活者支援給付金(令和8年度 1級 月7,025円・2級 月5,620円)、国民年金保険料の法定免除と老齢基礎年金への影響、健康保険の扶養の確認、20歳前傷病の所得制限、年金証書で申請できる障害者手帳、初回振込までの流れまで。",
     datePublished: "2026-08-27",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     secondaryClusters: ["conditions"],
     category: "受給が始まってから",
@@ -285,7 +285,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の申請は、電話・外出・待ち時間・診断書の費用が重なり、体調に波がある人ほど消耗します。しんどさの正体を7つに分解し、期限のあるもの・ないものの区別、工程別の消耗マップ、実際に完走した人たちのペース配分、止まってからの再開の仕方までまとめました。",
     datePublished: "2026-08-13",
-    dateModified: "2026-08-13",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     secondaryClusters: ["mental"],
     category: "相談・進め方",
@@ -299,7 +299,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の審査は、会ったことのない認定医が書類だけで行います。非該当の割合は令和6年度が13.0%(精神障害は12.1%)、令和7年度は10.6%。目安表に当てはまっても不支給になる理由、認定医が実際に見ている7つのポイント、就労の見られ方、落ちたあとにできること、提出前の最終チェックまで、わかりやすく解説します。",
     datePublished: "2026-08-13",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     secondaryClusters: ["medical-certificate", "mental"],
     category: "結果を待つ・不支給のとき",
@@ -385,7 +385,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "適応障害で障害年金を申請できるのか。病名だけで決まらない理由と、確認すべき順番を整理します。日常生活・就労・初診日・受診歴を書き出す4つのシート、記入例、休職中の人のタイムライン、並行して使える制度、主治医への3つの質問、よくある質問まで。",
     datePublished: "2026-07-30",
-    dateModified: "2026-07-30",
+    dateModified: "2026-12-24",
     primaryCluster: "mental",
     secondaryClusters: ["conditions"],
     category: "申請の前に",
@@ -412,7 +412,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "一人暮らしは障害年金の不支給理由になりません。受給者209.6万人の25.2%が独居です(厚労省・令和元年実態調査)。ただし「独居」とだけ書かれた書類は自立と読まれます。ガイドライン表2の生活環境の原文、援助の棚卸し・破綻の事実・独居の理由の3つの柱、主治医に渡すA4の完成形、裁決例。",
     datePublished: "2026-07-26",
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-24",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["mental"],
     category: "診断書 — 主治医に伝える",
@@ -515,7 +515,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "遡及請求は、障害認定日から1年以上経ってから行う認定日請求。認定日から3か月以内の状態を当時のカルテに基づいて書いた診断書があれば、時効の範囲で最大5年分をさかのぼれます。成功率は公表されていませんが、公表裁決24件の結論と、退けられた理由の型(当時の診療録に裏付けがない)から、通る条件は読めます。事後重症との併用、カルテがないときの手、時効の条文まで。",
     datePublished: "2026-07-21",
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     secondaryClusters: ["conditions"],
     category: "申請の前に",
@@ -543,7 +543,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害者雇用で働いていても障害年金は請求できます。見られるのは働いているかではなく、どんな配慮で働けているか、仕事の外の生活が回っているか。就労状況・職場の配慮・欠勤を診断書と申立書に反映する方法、更新時の注意を説明します。",
     datePublished: "2026-07-21",
-    dateModified: "2026-07-21",
+    dateModified: "2026-12-24",
     primaryCluster: "mental",
     secondaryClusters: ["medical-certificate"],
     category: "申請の前に",
@@ -614,7 +614,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害認定日請求は認定日にさかのぼって最大5年分、事後重症請求は請求した月の翌月分からです。どちらで出すかで受け取れる期間が変わります。認定日ごろの診断書が取れない場合の確かめ方、悪化したときの額改定請求まで説明します。",
     datePublished: NEW_COLUMN_DATES["ninteibi-jigojusho"],
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     secondaryClusters: ["conditions"],
     category: "申請の前に",
@@ -654,7 +654,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "傷病手当金と障害年金は同じ傷病だと両方満額は受け取れず、差額支給の調整が入ります。さかのぼって年金が決まると返還が生じることもあります。休職中に始めておきたい障害年金の準備と、手当金が終わる前後の手続きを説明します。",
     datePublished: NEW_COLUMN_DATES["shoubyou-teatekin"],
-    dateModified: "2026-08-14",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "申請の前に",
     orderInCategory: 90,
@@ -733,7 +733,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の等級を決めるのは医師の診断書で、社労士は診察室にいません。頼んでも変わらない3つと、初診日の証明・書類の整合・審査請求・体力の4つの頼むと変わることを、認定状況調査と裁決事例91件の数字で整理します。",
     datePublished: "2026-09-07",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "相談・進め方",
     /* 相談・進め方は読む順: 無理のない進め方 → 年金事務所 → 自分で申請 → この記事(jibun-de-shinsei の直後) */
@@ -760,7 +760,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金には保険料納付要件があります。3分の2要件と直近1年特例のしくみ、免除・学生納付特例の扱い、初診日より後に納めても間に合わない理由、納付状況の確認方法を解説します。",
     datePublished: "2026-07-17",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-24",
     primaryCluster: "conditions",
     category: "納付要件",
   },
@@ -895,7 +895,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "在宅ワーク・フリーランス・副業で収入を得ても障害年金は原則そのまま。収入で減るのは20歳前傷病の障害基礎年金だけで、前年所得3,761,000円超で2分の1停止、4,794,000円超で全額停止(扶養親族で加算、10月〜翌9月)。在宅の人は診断書で「自営」になり実態が見えないので、稼働時間・断った仕事・生活の援助を記録する。開業届・確定申告・失業給付・扶養の線も整理。",
     datePublished: "2026-09-13",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "受給が始まってから",
     orderInCategory: 80,
@@ -907,7 +907,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "B型の平均工賃は月24,141円(令和6年度・全国)、都道府県別では徳島30,231円〜大阪19,747円。A型の平均賃金は91,451円。障害基礎年金2級は月70,608円(令和8年度)。B型+2級で約95,000円、A型+2級で約162,000円。引かれる利用料(課税世帯で上限9,300円)・交通費・GHの家賃、足される給付金(2級 月5,620円)・家賃補助・手当、生活保護との併用の仕組み、見学で聞くお金の8項目。",
     datePublished: "2026-09-13",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-24",
     nextSlug: "sagyousho-hajimeru-tsutaeru",
     primaryCluster: "application",
     category: "受給が始まってから",
@@ -932,7 +932,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "社労士に数十万円払えなくても、申請を手伝ってくれる人は無料でいます。病院の相談室の精神保健福祉士、相談支援事業所の相談支援専門員、基幹相談支援センター、市の障害福祉課、年金事務所、就労移行やB型の支援員。それぞれ頼めること・頼めないこと、場面別に最初に行く場所、持ち物、そのまま使える最初の一言。社労士が要る4つの場面も。",
     datePublished: "2026-09-13",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "相談・進め方",
     orderInCategory: 50,
@@ -944,7 +944,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "作業所に通えない日が続いても、辞めても、障害年金は止まりません。通所は要件ではなく、通えなかった記録は審査で状態の証拠になります。休んだ日と理由の記録、支援員と主治医への伝え方、辞める前に使える3つの調整、受給者証の扱い、A型を辞めたときの雇用保険(就職困難者は給付日数が長い)、額改定請求、在宅型B型・地域活動支援センター・デイケアからの再開。",
     datePublished: "2026-09-13",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-24",
     primaryCluster: "application",
     category: "受給が始まってから",
     orderInCategory: 100,

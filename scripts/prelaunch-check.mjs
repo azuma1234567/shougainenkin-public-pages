@@ -158,6 +158,22 @@ const extractContent = (src) => { const m = src?.match(/const (content|rawConten
   "hatachi-mae",
   "ikura-moraeru",
   "koushin-hatarakinagara",
+  "hitorigurashi-furi",
+  "jukyuugo-tetsuduki",
+  "kougin-nenkin-tedori",
+  "muryou-soudan-psw",
+  "ninteibi-jigojusho",
+  "nofu-yoken",
+  "sagyousho-kayoenai",
+  "shakaiteki-chiyu",
+  "sharoushi-kawaranai-koto",
+  "shinsa-shikumi-nintei-i",
+  "shinsei-shindoi",
+  "shoubyou-teatekin",
+  "shougaisha-koyou-nenkin",
+  "sokyuu-seikyuu",
+  "tekio-shogai-shogai-nenkin",
+  "zaitaku-freelance-nenkin",
 ]);
   const rewritten = [];
   const shrunk = [];
