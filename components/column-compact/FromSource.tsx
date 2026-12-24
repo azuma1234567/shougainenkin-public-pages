@@ -4,7 +4,7 @@ import { DouguCards } from "@/components/platform/DouguCard";
 import { type Reference } from "@/components/ColumnFooter";
 import { PLACEMENTS } from "@/data/dougu";
 import { getColumn, type Column } from "@/lib/columns";
-import { Body, CcPage, Checks, Faq, First, Head, HeadFold, Jump, NextRead, Prose, Related, Sources, Steps, Toc, Updated } from "./Parts";
+import { Body, CcPage, Checks, Faq, First, Head, HeadFold, Jump, NextRead, Prose, Related, Sources, Steps, Toc, Updated, hasOwnNumber } from "./Parts";
 import CopyBox from "./CopyBox";
 import Pick from "./Pick";
 
@@ -26,15 +26,17 @@ export type SectionOpts = {
 
 const stripNumber = (line: string) => line.replace(/^\d+\.\s*/, "");
 const stripBullet = (line: string) => line.replace(/^(?:-\s*□\s*|-\s+|☐\s*)/, "");
+/* かっこが閉じていない(=「:」が、リンクやかっこの中にある) */
+const unclosed = (text: string) => [["(", ")"], ["（", "）"], ["[", "]"], ["「", "」"]].some(([a, b]) => text.split(a).length !== text.split(b).length);
 /* 「**太字。** つづき」を、題と説明に分ける(文は変えない) */
 const titled = (item: string, colon = false): { title?: ReactNode; text?: ReactNode } => {
   const m = item.match(/^\*\*(.+?)\*\*\s*(.*)$/);
   if (!m && colon) {
     /* 番号つきの手順: 「題:説明」の1文は、最初の「:」の前を題、後ろを説明にする(「:」は出さない。文は変えない)。
-       リンクや URL の中の「:」、時刻(10:30)の「:」では分けない */
+       リンクやかっこの中の「:」、URL の「:」、時刻(10:30)の「:」では分けない */
     const at = item.search(/[:：]/);
     const before = item.slice(0, at), after = item.slice(at + 1);
-    if (at > 0 && after.trim() && !/[\[(]/.test(before) && !after.startsWith("//") && !(/\d$/.test(before) && /^\d/.test(after))) return { title: inlineContent(before.trim()), text: inlineContent(after.trim()) };
+    if (at > 0 && after.trim() && !unclosed(before) && !after.startsWith("//") && !(/\d$/.test(before) && /^\d/.test(after))) return { title: inlineContent(before.trim()), text: inlineContent(after.trim()) };
   }
   if (!m) return { text: inlineContent(item) };
   return { title: inlineContent(m[1]), text: m[2] ? inlineContent(m[2]) : undefined };
@@ -74,7 +76,10 @@ function Blocks({ text, opts, slug, title }: { text: string; opts: SectionOpts; 
     <>
       {chunks(text, opts).map((chunk, i) => {
         if (chunk.kind === "prose") return <Prose key={i} source={chunk.lines.join("\n").trim()} slug={slug} />;
-        if (chunk.kind === "ol") return <Steps key={i} items={chunk.lines.map((line) => titled(stripNumber(line.trim()), true))} />;
+        if (chunk.kind === "ol") {
+          const heads = chunk.lines.map((line) => stripNumber(line.trim()));
+          return <Steps key={i} plain={heads.every(hasOwnNumber)} items={heads.map((head) => titled(head, true))} />;
+        }
         if (chunk.kind === "ul") {
           const items = chunk.lines.map((line) => titled(stripBullet(line.trim())));
           if (opts.boxes) return <div key={i} className="cc-boxes">{items.map((item, n) => <div key={n} className="ts-card cc-box">{item.title ? <p className="cc-box-title">{item.title}</p> : null}{item.text ? <p>{item.text}</p> : null}</div>)}</div>;
@@ -130,7 +135,7 @@ export function Section({ text, opts = {}, slug, title }: { text: string; opts?:
         : opts.subs === "folds" ? <div className="cc-hfolds">{subs.map((sub, i) => <HeadFold key={sub.title} title={sub.title} open={i === open}><div className="cc-stack">{inner(sub)}</div></HeadFold>)}</div>
         : opts.subs === "pick" ? <Pick options={subs.map((sub) => ({ label: sub.title, panel: <div className="cc-stack">{inner(sub)}</div> }))} />
         : opts.subs === "cards" ? <div className="cc-boxes">{subs.map((sub) => <div key={sub.title} className="ts-card cc-box"><h3>{inlineContent(sub.title)}</h3>{inner(sub)}</div>)}</div>
-        : opts.subs === "steps" ? <Steps items={subs.map((sub) => ({ title: inlineContent(sub.title), text: inner(sub) }))} />
+        : opts.subs === "steps" ? <Steps plain={subs.every((sub) => hasOwnNumber(sub.title))} items={subs.map((sub) => ({ title: inlineContent(sub.title), text: inner(sub) }))} />
         : subs.map((sub) => {
           /* 見本の箱がある小見出しは、箱の題に見出しを出すので、h3 をくり返さない */
           const boxed = subOpts.copy && chunks(sub.body, subOpts).some((chunk) => chunk.kind === "rule" || chunk.kind === "quote");

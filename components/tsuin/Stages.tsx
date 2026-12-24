@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Right } from "./Parts";
+import { Down, Right } from "./Parts";
 
 export type Stage = { feel: string; title: string; links: { href: string; title: string; note: string }[] };
 
@@ -14,20 +14,22 @@ export default function Stages({ stages }: { stages: Stage[] }) {
     <ol>
       {stages.map((stage, i) => (
         <li key={stage.title} className={`ts-stage${picked === i ? " is-on" : ""}`}>
-          <span className="ts-stage-n" aria-hidden="true">{i + 1}</span>
-          <div className="ts-stage-body">
-            <button type="button" className="ts-stage-button" aria-expanded={picked === i} onClick={() => setPicked(i)}>
+          {/* 行の全体(数字・文・矢印)が押せる。矢印は、開いている段階だけ上向き */}
+          <button type="button" className="ts-stage-button" aria-expanded={picked === i} onClick={() => setPicked(i)}>
+            <span className="ts-stage-n" aria-hidden="true">{i + 1}</span>
+            <span className="ts-stage-words">
               <span className="ts-stage-feel">{stage.feel}</span>
               <span className="ts-sf ts-stage-title">{stage.title}</span>
-            </button>
-            <ul className="ts-links ts-open" hidden={picked !== i}>
-              {stage.links.map((link) => (
-                <li key={link.title}>
-                  <Link href={link.href}><span><b>{link.title}</b><small>{link.note}</small></span><Right /></Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            </span>
+            <span className="ts-stage-arrow"><Down /></span>
+          </button>
+          <ul className="ts-links ts-open" hidden={picked !== i}>
+            {stage.links.map((link) => (
+              <li key={link.title}>
+                <Link href={link.href}><span><b>{link.title}</b><small>{link.note}</small></span><Right /></Link>
+              </li>
+            ))}
+          </ul>
         </li>
       ))}
     </ol>

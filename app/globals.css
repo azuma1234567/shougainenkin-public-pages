@@ -1799,14 +1799,7 @@ body:has(.kz-narrow) .footer-about-text { margin-top: 6px; }
 
 .lp-step-num {
   flex: none;
-  width: 2.2rem;
-  height: 2.2rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--green);
-  color: #ffffff;
-  border-radius: 50%;
+  color: var(--green);
   font-weight: 700;
   line-height: 1.4;
 }
