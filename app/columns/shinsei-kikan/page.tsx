@@ -28,7 +28,7 @@ export default function Page() {
       <First text="目安は、提出から約3か月。令和7年度は95.0%の人が3か月以内に届き、平均は68.9日でした。" />
       <Jump column={column} />
       <DayCount />
-      <Kuwashiku slug={SLUG} text={[pick(articleSource, null, { only: ["結果は郵送で届きます"] }), pick(articleSource, "いま何日目ですか — 日数で読む、起きていることと、できること")].join("\n\n")} />
+      <Kuwashiku slug={SLUG} text={[pick(articleSource, null, { only: ["結果は郵送で届きます", "「周りより遅い。落ちたのでは」"] }), pick(articleSource, "いま何日目ですか — 日数で読む、起きていることと、できること")].join("\n\n")} />
       <Toc items={[
         { id: "tel", text: "3か月を過ぎたら、電話で確かめる" },
         { id: "jisseki", text: "実際には、何日で届いているか" },
