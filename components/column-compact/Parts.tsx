@@ -84,12 +84,16 @@ export const Svg = ({ html }: { html: string }) => <div className="cc-svg" dange
 /* 番号つきの手順・番号つきの一覧。数字だけを左に置き(丸で囲まない)、項目のあいだは細い線で区切る。
    題と説明は2段。題の無い項目は、全文を1段で出す。数字は見た目だけで、順番は <ol> が伝える */
 export type Step = { title?: ReactNode; text?: ReactNode };
-export function Steps({ items }: { items: Step[] }) {
+/* 項目の題が、自分の番号から始まっているか(①、(1)、1.、Q1.、「原則1:」「パターン1」「ケースA」など) */
+const OWN_NUMBER = /^(?:[①-⑳]|[(（]\s*[0-9０-９]+\s*[)）]|[0-9０-９]+\s*[.．)）]|[QＱ]\s*[0-9０-９]+|(?:原則|条件|理由|パターン|例|ステップ|ケース|手順|方法|質問|ポイント|段階|場面|副作用|勘違い|誤解|準備|対処|対策|選択肢|ルート|タイプ|STEP|Step|step)\s*(?:[0-9０-９]+|[A-ZＡ-Ｚ](?![A-Za-z])|[①-⑳]))/;
+export const hasOwnNumber = (head: string) => OWN_NUMBER.test(head.trim().replace(/^\*\*/, "").replace(/^[「『]/, ""));
+/* plain: 項目がどれも自分の番号を持っているとき。緑の数字を出さず、題を左端から始める(<ol>・横線・字下げは同じ) */
+export function Steps({ items, plain = false }: { items: Step[]; plain?: boolean }) {
   return (
-    <ol className="ts-card cc-steps">
+    <ol className={`ts-card cc-steps${plain ? " is-plain" : ""}`}>
       {items.map((item, i) => (
         <li key={i}>
-          <span className="cc-step-n" aria-hidden="true">{i + 1}</span>
+          {plain ? null : <span className="cc-step-n" aria-hidden="true">{i + 1}</span>}
           <div>{item.title ? <p className="cc-step-title">{item.title}</p> : null}{item.text ? <div className={item.title ? "cc-step-text" : "cc-step-only"}>{item.text}</div> : null}</div>
         </li>
       ))}

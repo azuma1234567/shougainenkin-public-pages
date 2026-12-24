@@ -35,17 +35,13 @@
 /* ---- 順番の図(いちばん上)。形は、アプリの design/1.0.4/Map.html のとおり ---- */
 .kz .ckh-map-title { margin-top: 22px; font-size: 21px; line-height: 1.5; }
 .ckh-map { display: flex; flex-direction: column; margin-top: 16px; padding: 0; list-style: none; }
-.ckh-map > li { position: relative; padding-left: 44px; padding-bottom: 18px; }
-/* 段の丸をつなぐ、たての線 */
-.ckh-map > li::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--line-strong); }
-.ckh-map > li:first-child::before { top: 16px; }
+.ckh-map > li { position: relative; padding-left: 30px; padding-bottom: 18px; }
 .ckh-map > li:last-child { padding-bottom: 0; }
-.ckh-map > li:last-child::before { bottom: auto; height: 40px; }
-.ckh-map > li:last-child:not(:has(.ckh-map-when))::before { display: none; }
 .ckh-map-when { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--ink-muted); }
 .ckh-map-when span { color: var(--primary); }
 .ckh-map-step { display: flex; align-items: center; gap: 10px; min-height: 32px; }
-.ckh-map-n { position: absolute; left: 0; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 16px; font-weight: 700; }
+/* 段の番号。丸で囲まず、緑の数字だけを左に置く */
+.ckh-map-n { position: absolute; left: 0; display: flex; align-items: center; height: 32px; color: var(--primary); font-size: 18px; font-weight: 700; }
 .kz .ckh-map-step h3 { font-size: 18px; line-height: 1.5; }
 .ckh-map-time { padding: 1px 10px; border-radius: 999px; background: var(--primary-wash); font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
 .ckh-map-sheets { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }

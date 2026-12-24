@@ -119,10 +119,9 @@ html:has(.mt-bar) { scroll-padding-block: 104px 136px; }
 .mt-example li { padding: 6px 0; font-size: 14px; color: var(--ink-muted); }
 .mt-example p { margin-top: 6px; font-size: 14px; color: var(--ink-muted); }
 .mt-periods { margin: 0; padding: 0; list-style: none; }
-.mt-periods > li { display: flex; gap: 12px; }
-.mt-line { display: flex; flex-direction: column; align-items: center; }
-.mt-line b { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; }
-.mt-line::after { content: ""; flex: 1; width: 2px; background: var(--line-strong); }
+.mt-periods > li { display: flex; gap: 8px; }
+.mt-line { flex: none; width: 22px; }
+.mt-line b { color: var(--primary); font-weight: 700; }
 .mt-period { flex: 1; min-width: 0; margin-bottom: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
 .mt-from-to { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .mt-from-to > * { min-width: 0; }

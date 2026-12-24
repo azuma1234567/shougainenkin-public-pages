@@ -21,6 +21,7 @@
 .cc .cc-steps { padding: 0 var(--space-3); }
 .cc-steps > li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: var(--space-1); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 .cc-steps > li:last-child { border-bottom: 0; }
+.cc-steps.is-plain > li { grid-template-columns: minmax(0, 1fr); }
 .cc-step-n { color: var(--primary); font-weight: 700; line-height: var(--leading-body); }
 .cc-steps > li > div { display: flex; flex-direction: column; min-width: 0; }
 .cc-step-title { font-weight: 700; line-height: var(--leading-body); }
