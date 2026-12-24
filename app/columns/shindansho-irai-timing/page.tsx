@@ -10,7 +10,7 @@ const column = { ...getColumn("shindansho-irai-timing"), lead };
 export const metadata: Metadata = columnMetadata(column);
 
 const SECTIONS: Record<string, SectionOpts> = {
-  "だから、取得の順番はこうなる": { subs: "steps", tail: "診断書を最後に持ってくるのが" },
+  "だから、取得の順番はこうなる": { subs: "steps", tail: "診断書は、最後に頼みます。" },
   "依頼前に準備する3点セット": { subs: "steps", tail: "7項目以外にも" },
   "依頼は、3回の診察に分ける": { sub: { copy: "quote" }, tail: "3ステップに分ける最大の利点は" },
 };
