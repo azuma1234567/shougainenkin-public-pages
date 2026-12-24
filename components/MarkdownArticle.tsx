@@ -31,7 +31,7 @@ function sourceContent(text: string): ReactNode[] {
   return nodes;
 }
 
-function inlineContent(text: string, keyPrefix = "inline"): ReactNode[] {
+export function inlineContent(text: string, keyPrefix = "inline"): ReactNode[] {
   const nodes: ReactNode[] = [];
   const tokenPattern = /(\*\*.+?\*\*|\[[^\]]+\]\([^)]+\))/g;
   let lastIndex = 0;

@@ -1,0 +1,198 @@
+/* 新しい見せ方のコラム。土台は components/tsuin/tsuin.css(.ts-)。ここは足りない分だけ。
+   色・余白・文字は app/design-tokens.css の変数。変数に無い値だけ、デザインの値のまま書く。
+   濃い緑の面は、ボタンと、選んだ印だけ。 */
+
+.cc-category { font-size: var(--text-note); font-weight: 700; color: var(--ink-muted); }
+.ts h1.cc-h1 { font-size: 27px; line-height: 1.5; }
+.cc-first-more { font-size: var(--text-sm); line-height: 1.8; }
+.cc-body > h2 { scroll-margin-top: 1rem; }
+.cc-body > ul.cc-list { list-style: disc; padding-left: 20px; line-height: 1.9; }
+
+/* 図 */
+.cc-figure ul { list-style: disc; padding-left: 20px; font-size: var(--text-sm); line-height: 1.8; }
+.cc-figure > p { font-size: var(--text-note); color: var(--ink-muted); }
+.cc-svg svg { display: block; width: 100%; height: auto; }
+.cc-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.cc-two > div { display: flex; flex-direction: column; gap: 6px; }
+.cc-two > div > span { font-size: var(--text-note); font-weight: 700; text-align: center; }
+.cc-figure .ts-bar { grid-template-columns: 76px minmax(0, 1fr) 52px; }
+
+/* 番号つきの手順 */
+.cc-steps { padding: var(--space-3) var(--space-3) 0; }
+.cc-steps > li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: var(--space-2); }
+.cc-steps > li > div:first-child { display: flex; flex-direction: column; align-items: center; }
+.cc-steps > li > div:first-child > span:first-child { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 2px solid var(--primary); border-radius: 50%; background: var(--paper-card); color: var(--primary); font-size: 16px; line-height: 1; }
+.cc-steps > li > div:first-child > span + span { flex: 1; width: 2px; background: var(--line-strong); }
+.cc-steps > li > div:last-child { display: flex; flex-direction: column; gap: 2px; padding-bottom: var(--space-3); }
+.cc-step-title { font-weight: 700; line-height: 1.7; }
+.cc-step-text { font-size: var(--text-sm); line-height: 1.8; }
+.cc-step-title + .cc-step-text { margin-top: 0; }
+
+/* 道具へのリンクの箱 */
+.ts a.cc-tool { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; column-gap: var(--space-1); min-height: 64px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--primary-wash); color: var(--ink); text-decoration: none; }
+.cc-tool > span { display: flex; flex-direction: column; }
+.cc-tool > span > span:first-child { font-weight: 700; line-height: 1.5; }
+.cc-tool > span > span + span { font-size: var(--text-note); color: var(--ink-muted); line-height: 1.5; }
+
+/* 赤い注意の箱 */
+.cc-alert { display: flex; flex-direction: column; gap: 4px; padding: 14px var(--space-3); border: 1px solid var(--danger-line); border-radius: var(--radius); background: #fdf1ef; }
+.cc-alert > p:first-child { font-weight: 700; color: var(--danger); line-height: 1.6; }
+.cc-alert > p + p { font-size: var(--text-sm); line-height: 1.8; }
+
+/* 見本の文の箱(「文をコピー」つき) */
+.cc-copy { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); overflow: hidden; }
+.cc-copy-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-1); min-height: 40px; padding: 10px var(--space-3); border-bottom: 1px solid var(--line-strong); background: var(--primary-wash); }
+.cc-copy-head > span { font-size: 14px; font-weight: 700; }
+.cc-copy-head > button { min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius); background: var(--primary); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.cc-copy-head > button:hover { background: var(--primary-deep); }
+.cc-copy-body { display: flex; flex-direction: column; gap: 10px; padding: var(--space-3); font-size: 14px; line-height: 1.9; }
+.cc-copy-body .is-right { text-align: right; }
+.cc-copy-body .is-title { font-weight: 700; text-align: center; }
+
+/* 選ぶと出る部品 */
+.cc-pick-label { font-size: var(--text-sm); font-weight: 700; }
+.cc-picks { display: grid; gap: var(--space-1); }
+.cc-picks.is-1 { grid-template-columns: 1fr; }
+.cc-picks.is-2 { grid-template-columns: 1fr 1fr; }
+.cc-picks.is-3 { grid-template-columns: 1fr 1fr 1fr; }
+.ts-choice.cc-pick { padding: var(--space-1) 10px; font-size: var(--text-sm); line-height: 1.4; text-align: center; }
+.cc-picks.is-3 .cc-pick { padding: var(--space-1) 6px; }
+.cc-panel { display: flex; flex-direction: column; gap: var(--space-3); }
+.cc-out { display: flex; flex-direction: column; gap: 4px; padding: 14px var(--space-3); border: 1px solid var(--line-strong); border-left: 4px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
+.cc-out > p:nth-child(2) { font-size: var(--text-h3); line-height: 1.6; }
+.cc-out > p:last-child { font-size: var(--text-sm); line-height: 1.8; }
+
+/* 2つ並びの箱 */
+.cc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+.cc-pair > div { display: flex; flex-direction: column; gap: 4px; padding: 14px var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); }
+.cc-pair > div > span:first-child { font-size: 22px; color: var(--primary); line-height: 1; }
+.cc-pair > div > span:nth-child(2) { font-weight: 700; line-height: 1.6; }
+.cc-pair > div > span:last-child { font-size: 14px; line-height: 1.7; }
+
+/* 確認のチェック */
+.cc-checks { list-style: none; margin: 0; padding: 4px var(--space-3); }
+.cc-checks > li { border-bottom: 1px solid var(--line); }
+.cc-checks > li:last-child { border-bottom: 0; }
+.cc-checks label { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; min-height: 44px; padding: var(--space-2) 0; cursor: pointer; }
+.cc-checks input { width: 22px; height: 22px; margin: 4px 0 0; accent-color: var(--primary); }
+.cc-checks label > span { display: flex; flex-direction: column; }
+.cc-checks label > span > span:first-child { font-weight: 700; line-height: 1.7; }
+.cc-checks label > span > span + span { font-size: var(--text-sm); line-height: 1.75; }
+
+/* 表(コンビニの表、更新の目安の表) */
+.cc-table { padding: 4px var(--space-3); }
+.cc-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+.cc-table :is(th, td) { padding: 10px 6px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; vertical-align: top; }
+.cc-table thead :is(th, td) { border-bottom-color: var(--line-strong); font-weight: 700; }
+.cc-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.cc-table :is(th, td):first-child { padding-left: 0; }
+.cc-table :is(th, td):last-child { padding-right: 0; }
+.cc-table tbody th { width: 56px; font-size: var(--text-note); font-weight: 400; color: var(--ink-muted); }
+
+/* 電話の箱 */
+.cc-tel { display: flex; flex-direction: column; gap: 10px; padding: var(--space-3); }
+.cc-tel > p:first-child { font-size: var(--text-note); font-weight: 700; color: var(--ink-muted); }
+.ts a.cc-tel-button { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: var(--radius); background: var(--primary); color: #fff; font-size: 20px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
+.ts a.cc-tel-button:hover { background: var(--primary-deep); }
+.cc-tel > p { font-size: 14px; line-height: 1.75; }
+.cc-tel > p.is-muted { color: var(--ink-muted); }
+.cc-tel-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); font-size: 14px; line-height: 1.75; }
+.cc-tel-two p:first-child { font-weight: 700; }
+
+/* 何日目かが出る部品 */
+.cc-days { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); }
+.ts .cc-days > h2 { font-family: var(--font-body); font-size: var(--text-body); font-weight: 700; letter-spacing: var(--tracking-body); }
+.cc-days > label { font-size: 14px; font-weight: 700; }
+.cc-days > input { box-sizing: border-box; width: 100%; min-height: 52px; padding: var(--space-1) var(--space-2); border: 1px solid var(--line-input); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font: inherit; font-size: var(--text-body); }
+.cc-days-out { display: flex; flex-direction: column; gap: 14px; }
+.cc-days-out > p { line-height: 1.5; }
+.cc-days-out > p > span:first-child { font-size: 34px; }
+.cc-days-out > p > span:nth-child(2) { font-size: var(--text-body); font-weight: 700; }
+.cc-days-out > p > span:last-child { font-size: 14px; color: var(--ink-muted); }
+.cc-days-track { position: relative; height: 12px; border-radius: 6px; background: var(--primary-wash); }
+.cc-days-track > span:first-child { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--primary); }
+.cc-days-track > span:last-child { position: absolute; left: 75%; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.cc-days-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-muted); }
+.cc-days-ends > span:nth-child(2) { margin-left: 46%; }
+.cc-days-stage { display: flex; flex-direction: column; gap: 10px; }
+.cc-days-stage > div { display: flex; flex-direction: column; gap: 2px; }
+.cc-days-stage > div > span:first-child { font-size: var(--text-note); font-weight: 700; color: var(--primary); }
+.cc-days-stage > div > span:last-child { font-size: var(--text-sm); line-height: 1.8; }
+.cc-days-note { font-size: var(--text-note); color: var(--ink-muted); }
+
+/* 見出しを見せて折りたたむ */
+.cc-hfolds { display: flex; flex-direction: column; gap: var(--space-1); }
+.cc-hfold-body { padding: 0 var(--space-3) var(--space-3); }
+
+/* 原稿の文を、今までのコラムの組み方で出す所。箱の中なので、上下のあきだけ詰める */
+.cc .kz-article.cc-prose .ar-text { padding: 0; font-size: var(--text-sm); }
+.cc .kz-article.cc-prose .ar-text > :first-child { margin-top: 0; }
+.cc .kz-article.cc-prose .ar-text :is(p, ul, ol) { max-width: none; }
+
+/* よくある質問の「ほかの質問を見る」 */
+.cc-more > summary { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--primary); cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
+.cc-more > summary::-webkit-details-marker { display: none; }
+.cc-more[open] > summary { margin-bottom: var(--space-1); }
+
+/* 出典の折りたたみ */
+.cc-src { padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.cc-src > summary { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--ink-muted); cursor: pointer; list-style: none; }
+.cc-src > summary::-webkit-details-marker { display: none; }
+.cc-src .ar-text h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cc .cc-src .kz-article.cc-prose .ar-text { font-size: var(--text-note); line-height: 1.8; color: var(--ink-muted); }
+
+/* いちばん下の行 */
+.cc-updated { font-size: var(--text-note); line-height: 1.7; color: var(--ink-muted); }
+
+/* 印刷のときは、折りたたみも選んでいない中身も出す */
+@media print {
+  .cc [hidden] { display: block !important; }
+}
+
+/* 出典の中の「参考リンク」(今までのコラムと同じ部品) */
+.ts .cc-src .references { margin-top: var(--space-2); font-size: var(--text-note); line-height: 1.8; color: var(--ink-muted); }
+.ts .cc-src .references h2 { font-family: var(--font-body); font-size: var(--text-note); font-weight: 700; letter-spacing: var(--tracking-body); }
+.cc-src .references ul { list-style: disc; padding-left: 20px; }
+
+/* よくある質問の見出し。.faq-question は検査が見る印。全体の CSS(globals.css)が付ける上のあき・明朝体を、ここでは打ち消す */
+.cc .ts-fold > summary.faq-question { margin: 0; font-family: var(--font-body); font-size: var(--text-body); letter-spacing: var(--tracking-body); color: var(--ink); }
+.ts .cc-src .references .small-note { margin-top: var(--space-1); font-size: var(--text-note); line-height: 1.8; }
+
+/* パンくず(ほかのコラムと同じ形。components/article/article.css の .kz-article .breadcrumb と同じ値) */
+.cc .breadcrumb ol { display: block; margin: 0; padding: 0; list-style: none; }
+.cc .breadcrumb li { display: inline; }
+.cc .breadcrumb li + li::before { content: "＞"; margin: 0 4px; }
+
+/* 記事の上の、ページの中へのリンク */
+.cc-jump a { display: inline-block; padding: var(--space-1) 0; font-size: var(--text-sm); }
+
+/* 「くわしく」 */
+.cc-kuwashiku > summary { font-size: 14px; font-weight: 700; color: var(--primary); }
+.cc-kuwashiku > .cc-prose { padding-bottom: var(--space-3); }
+
+/* 「次に読む」の下の関連記事 */
+.cc-related { display: flex; flex-direction: column; gap: var(--space-4); }
+.ts .cc-related section > h2 { font-size: 20px; line-height: 1.5; }
+
+/* ---- デザインの無いコラム(FromSource.tsx)で足す形 ---- */
+.cc-stack, .cc-sub { display: flex; flex-direction: column; gap: var(--space-2); }
+.ts .cc-body h3 { font-family: var(--font-body); font-size: var(--text-body); font-weight: 700; line-height: 1.6; letter-spacing: var(--tracking-body); }
+.cc-copy-gap { display: block; height: var(--space-1); }
+.cc-copy-body .cc-prose .ar-text { font-size: 14px; }
+/* 小さな箱の並び */
+.cc-boxes { display: flex; flex-direction: column; gap: var(--space-1); }
+.cc-box { display: flex; flex-direction: column; gap: var(--space-1); padding: 14px var(--space-3); font-size: var(--text-sm); line-height: 1.8; }
+.cc-box-title { font-weight: 700; }
+/* × と ○ の対比 */
+.cc-vs { display: flex; flex-direction: column; gap: 6px; padding: 14px var(--space-3); font-size: var(--text-sm); line-height: 1.8; }
+.cc-vs > p { display: grid; grid-template-columns: 24px minmax(0, 1fr); }
+.cc-vs > p > span[aria-hidden] { font-weight: 700; }
+.cc-vs > p.is-ng { color: var(--ink-muted); }
+.cc-vs > p.is-ok { font-weight: 700; }
+.cc-vs > p.is-ok > span[aria-hidden] { color: var(--primary); }
+.cc-vs-arrow { align-self: flex-start; margin-left: 4px; color: var(--ink-muted); line-height: 1; transform: rotate(90deg); }
+.cc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* 引用の箱(原稿の「>」)。今までのコラムと同じ色 */
+.cc .cc-prose blockquote { margin: var(--space-2) 0 0; padding: var(--space-2) 18px; border: 0; border-radius: var(--radius); background: var(--paper-deep); }
+.cc .cc-prose > .ar-text > blockquote:first-child { margin-top: 0; }
+.cc-copy-head > button { flex-shrink: 0; white-space: nowrap; }

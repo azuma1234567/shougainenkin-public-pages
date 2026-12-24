@@ -28,6 +28,13 @@ const NO_TOOL_LINK = {
   "sagyousho-hajimeru-tsutaeru": "働く・作業所8本(2026-09-13)の原稿に /dougu/ へのリンクが無い",
   "sagyousho-kayoenai": "働く・作業所8本(2026-09-13)の原稿に /dougu/ へのリンクが無い",
 };
+/* 新しい見せ方のコラム(components/column-compact/)。結論の箱・目次・本文の入れ物の作りがちがうので、
+   検査1(結論の表示)・3(道具リンクを探す場所)・10(目次)だけ、この記事では見方を変える。ほかの検査は同じ。 */
+const COMPACT = new Set([
+  "teishutsusaki-yuusou", "moushitatesho-a4-insatsu", "shinsei-kikan",
+  "jushinjokyo-shomeisho", "shinsatsu-mae-memo", "nichijo-seikatsu-7koumoku", "moushitatesho-kikan-kugiri",
+  "koushin-kakuninhodo", "shindansho-kakunin", "shindansho-jittai-chigau",
+]);
 const assumedAmounts = [];
 const out = "docs/verification/columns-rewrite-2026-09-04";
 mkdirSync(out, { recursive: true });
@@ -55,7 +62,9 @@ for (const a of articles) {
     check(a.lead.length >= 3 && a.lead.length <= 5, a.slug);
     check(readFileSync(`content/columns/${a.slug}.ts`, "utf8") === generatedColumn(a), `${a.slug}: 生成結果に差異`);
     const lead = documents.get(a.slug).querySelectorAll(".ar-conclusion p").map(p => p.textContent);
-    check(JSON.stringify(lead) === JSON.stringify(a.lead), `${a.slug}: 結論の表示`);
+    /* 新しい見せ方では、冒頭はデザインの「まず、これだけ」。原稿の lead は画面に出さない */
+    if (COMPACT.has(a.slug)) check(documents.get(a.slug).querySelectorAll(".ts-first p").length >= 2, `${a.slug}: 「まず、これだけ」の箱`);
+    else check(JSON.stringify(lead) === JSON.stringify(a.lead), `${a.slug}: 結論の表示`);
   }
   finish();
 }
@@ -70,7 +79,7 @@ for (const a of articles) {
 }
 {
   const { check, finish } = failures(3, "道具リンク1本以上（指定3記事と、原稿に道具リンクが無い5記事を除く）");
-  for (const a of articles) if (!baseline.special[a.slug] && !NO_TOOL_LINK[a.slug]) check(documents.get(a.slug).querySelectorAll('.column-body a[href^="/dougu/"]').length > 0, a.slug);
+  for (const a of articles) if (!baseline.special[a.slug] && !NO_TOOL_LINK[a.slug]) check(documents.get(a.slug).querySelectorAll(`${COMPACT.has(a.slug) ? ".cc-body" : ".column-body"} a[href^="/dougu/"]`).length > 0, a.slug);
   finish();
 }
 {
@@ -175,8 +184,13 @@ for (const a of articles) {
     check(JSON.stringify(faqs[0]?.mainEntity.map(q => ({ question: q.name, answer: q.acceptedAnswer.text }))) === JSON.stringify(a.faqs), `${a.slug}: FAQPageと本文`);
     const qs = dom.querySelectorAll(".faq-question");
     check(qs.length === a.faqs.length, `${a.slug}: Q数`);
-    for (const [i, q] of qs.entries()) {
-      check(compact(q.textContent.replace(/^Q[.．]\s*/, "")) === compact(a.faqs[i]?.question ?? ""), `${a.slug}: Q${i + 1}`);
+    /* 新しい見せ方では、先に見せる質問が上に来るので、画面の順番は原稿とちがう。質問の文で原稿の組を探す(数・文の一致は同じに見る) */
+    const seen = new Set();
+    for (const [n, q] of qs.entries()) {
+      const question = compact(q.textContent.replace(/^Q[.．]\s*/, ""));
+      const i = COMPACT.has(a.slug) ? a.faqs.findIndex((faq, k) => !seen.has(k) && compact(faq.question) === question) : n;
+      seen.add(i);
+      check(question === compact(a.faqs[i]?.question ?? ""), `${a.slug}: Q${n + 1}`);
       const answerParts = [];
       let answer = q.nextElementSibling;
       while (answer && answer.tagName !== "H2" && answer.tagName !== "H3") {
@@ -197,10 +211,10 @@ for (const a of articles) {
       await page.goto(`${origin}/columns/${a.slug}`, { waitUntil: "networkidle" });
       const rejectAnalytics = page.getByRole("button", { name: "拒否する", exact: true });
       if (await rejectAnalytics.isVisible()) await rejectAnalytics.click();
-      await page.locator(".article-toc").waitFor();
+      await page.locator(COMPACT.has(a.slug) ? ".ts-toc" : ".article-toc").waitFor();
       const measurements = await page.evaluate(() => ({
         viewport: innerWidth, width: document.documentElement.scrollWidth,
-        tocOpen: document.querySelector(".article-toc").open,
+        tocOpen: document.querySelector(".article-toc")?.open ?? false,
         tables: [...document.querySelectorAll(".column-body table")].map(table => ({ width: table.scrollWidth, container: table.parentElement.clientWidth, overflow: getComputedStyle(table.parentElement).overflowX })),
       }));
       check(measurements.width <= measurements.viewport, `${a.slug}: ${JSON.stringify(measurements)}`);

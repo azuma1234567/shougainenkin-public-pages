@@ -50,7 +50,7 @@ export default function ColumnArticle({
           <time dateTime={column.datePublished}>
             {formatDate(column.datePublished)}
           </time>{" "}
-          / 最終確認日: {" "}
+          / 最終更新: {" "}
           <time dateTime={column.dateModified}>
             {formatDate(column.dateModified)}
           </time>

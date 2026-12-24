@@ -99,7 +99,7 @@ for (const p of sitemapPaths) {
     // 被リンク数の集計用: パンくず(nav[aria-label="パンくずリスト"])と誤解カードの「一覧へ戻る」(.gokai-back)は数えない(2026-09-02)
     countedLinks: [...new Set([...main.replace(/<nav[^>]*aria-label="パンくずリスト"[\s\S]*?<\/nav>/g, " ").replace(/<a[^>]*class="gokai-back"[^>]*>[\s\S]*?<\/a>/g, " ").matchAll(/href="([^"]+)"/g)].map((m) => normalizePath(m[1])).filter(Boolean))],
     allLinks: [...new Set([...text.matchAll(/href="([^"]+)"/g)].map((m) => normalizePath(m[1])).filter(Boolean))],
-    hasDate: /<time dateTime=|最終更新日|更新日|確認日|改定日/.test(stripTags(main)),
+    hasDate: /<time dateTime=|最終更新|更新日|確認日|改定日/.test(stripTags(main)),
   });
 }
 const sitemapSet = new Set(pages.keys());
@@ -119,6 +119,21 @@ const extractContent = (src) => { const m = src?.match(/const (content|rawConten
   }
   record("A-1", "既存記事のURLが1本も変わっていない", missing.length === 0, `${baselineSlugs.length - missing.length}/${baselineSlugs.length} が同一URLで200`, missing);
 
+  /* 運営者が原稿を作り直したコラム(docs/columns-compact-2026-12-24/)。新しい原稿は前より短いので、8割未満でも × にせず、別に数える。
+     記事の名前を1本ずつ書く(まとめて外す書き方にはしない)。 */
+  const REWRITTEN = new Set([
+    "teishutsusaki-yuusou",
+    "moushitatesho-a4-insatsu",
+    "shinsei-kikan",
+    "jushinjokyo-shomeisho",
+    "shinsatsu-mae-memo",
+    "nichijo-seikatsu-7koumoku",
+    "moushitatesho-kikan-kugiri",
+    "koushin-kakuninhodo",
+    "shindansho-kakunin",
+    "shindansho-jittai-chigau",
+  ]);
+  const rewritten = [];
   const shrunk = [];
   const lost = [];
   let compared = 0;
@@ -128,11 +143,12 @@ const extractContent = (src) => { const m = src?.match(/const (content|rawConten
     let after = null;
     try { after = extractContent(readFileSync(path.join(root, `content/columns/${slug}.ts`), "utf8")); } catch { /* 消えている */ }
     compared += 1;
-    if (after === null || after.length < before.length * 0.8) lost.push(`/columns/${slug} (${before.length} → ${after?.length ?? "本文なし"}字)`);
+    if (after !== null && REWRITTEN.has(slug)) rewritten.push(`/columns/${slug} (${before.length} → ${after.length}字)`);
+    else if (after === null || after.length < before.length * 0.8) lost.push(`/columns/${slug} (${before.length} → ${after?.length ?? "本文なし"}字)`);
     else if (after.length < before.length) shrunk.push(`/columns/${slug} (${before.length} → ${after.length}字, ${Math.round((after.length / before.length) * 100)}%)`);
   }
   globalThis.__shrunk = shrunk;
-  record("A-2", "既存記事の本文が消えていない(公開前の8割未満・本文なしを×)", lost.length === 0, `本文が消えた/8割未満 ${lost.length}、方針上の削除で減ったもの ${shrunk.length}(いずれも8割以上を維持)、${compared} 記事を比較`, lost.length ? lost : [], "main ブランチの本文文字列と比較。減少分は docs/verification/prelaunch-2026-09-02/RESULT.md 末尾に一覧");
+  record("A-2", "既存記事の本文が消えていない(公開前の8割未満・本文なしを×)", lost.length === 0, `本文が消えた/8割未満 ${lost.length}、方針上の削除で減ったもの ${shrunk.length}(いずれも8割以上を維持)、運営者が原稿を作り直したもの ${rewritten.length}(${rewritten.join("、")})、${compared} 記事を比較`, lost.length ? lost : [], "main ブランチの本文文字列と比較。減少分は docs/verification/prelaunch-2026-09-02/RESULT.md 末尾に一覧");
 }
 
 // A-3 内部リンク破損 / A-4 未公開(予約)slugへのリンク

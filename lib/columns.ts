@@ -314,7 +314,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の請求書類は年金事務所へ郵送で出せます。宛名は「◯◯年金事務所 御中」、簡易書留かレターパックプラスで、折らずに角形2号封筒へ。送付状の見本、用紙がもらえる場所、市区町村に出せる場合、更新の診断書の送り先、月末の注意まで、日本年金機構の案内をもとにまとめました。",
     datePublished: "2026-07-29",
-    dateModified: "2026-12-10",
+    dateModified: "2026-12-24",
     nextSlug: "shinsei-kikan",
     primaryCluster: "application",
     category: "必要書類・提出",
@@ -371,7 +371,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の診断書が実態と違う・軽く書かれたときの対処。訂正を頼めるのは事実の誤り。評価は頼めませんが、日本年金機構の記載要領は「単身で生活するとしたら可能か」「1年程度の変動」「家族の援助を踏まえ過大評価にならないよう」判断すると医師に求めており、そこから外れた評価は事実を足して確認を頼めます。伝え方の完成形、出す/出さないの判断、審査会が診断書を採用しなかった裁決15件の傾向まで。",
     datePublished: "2026-07-31",
-    dateModified: "2026-09-29",
+    dateModified: "2026-12-24",
     nextSlug: "moushitatesho-kakikata",
     primaryCluster: "medical-certificate",
     category: "診断書 — 主治医に伝える",
@@ -439,7 +439,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "受診状況等証明書は初診日を証明する書類で、初診の医療機関にカルテをもとに書いてもらいます(診断書とは別)。電話・郵送での頼み方の台本、文書料と期間の聞き方、受け取ったら見る様式⑩欄(本人の申し立てのみでは証明にならない)、カルテがないときの5つのルート(2番目の病院の前医記載・紹介状、カルテ以外の記録、手元の参考資料11項目、添付できない申立書、第三者証明)まで。",
     datePublished: "2026-07-23",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-24",
     nextSlug: "shindansho-irai-timing",
     primaryCluster: "conditions",
     secondaryClusters: ["application"],
@@ -484,10 +484,10 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の結果が届く目安は提出から約3か月。令和7年度の実績は3か月以内が95.0%、平均68.9日です。2026年は自治体のシステム更改で1〜2週間長くなることがあります。遅いときは審査状況確認専用ダイヤル(03-5155-1933)へ。更新の結果が届く時期、ねんきんネットで見られるか、不支給の通知の届き方も。",
     datePublished: "2026-07-23",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-24",
     /* もう書類を出した人の記事なので、次の段階(決まったあとに来る更新)へ。更新の結果を待っている人にも合う(2026-12-17) */
     nextSlug: "koushin-kakuninhodo",
-    jumpLink: { label: "更新（障害状態確認届）の結果を待っている方は、こちら", hash: "更新の結果はいつ届く" },
+    jumpLink: { label: "更新（障害状態確認届）の結果を待っている方は、こちら", hash: "koushin" },
     primaryCluster: "application",
     category: "結果を待つ・不支給のとき",
     orderInCategory: 20,
@@ -500,7 +500,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "病歴・就労状況等申立書の期間の区切り方。日本年金機構の記載要領は「発病から現在まで期間をあけずに」「1つの期間が5年を超える場合は3〜5年ごとに」「受診していない期間は『受診していない』に○」と定めています。転院・休職・退職・未受診で区切った設計図の完成形、続紙の使い方、裏面の障害認定日頃と現在の2欄、20歳前の簡素化ルールまで。",
     datePublished: "2026-07-21",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-24",
     nextSlug: "moushitatesho-kakikata",
     primaryCluster: "application",
     secondaryClusters: ["mental", "depression"],
@@ -557,7 +557,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金(精神)の「日常生活能力の判定」7項目を具体例で解説。食事・清潔保持・金銭管理・通院と服薬・対人関係・危機対応・社会性の7項目それぞれについて、「できる」と評価されやすい言い方と、実態が伝わる言い方を対比。単身生活を想定する評価ルール、本人メモ・家族メモの完成形、よくある質問まで。",
     datePublished: "2026-07-20",
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-24",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["mental", "depression"],
     category: "診断書 — 主治医に伝える",
@@ -585,7 +585,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の更新（障害状態確認届）は1〜5年ごと。誕生月の3か月前の月末に届き、誕生月末が期限。令和7年度の更新208,177件のうち継続96.5%・支給停止1.0%。ガイドラインは、等級を下げる前に前回の診断書を確認し本人・家族・医師へ照会するよう定めています。就労中の伝え方、止まったときの2つの復活ルート、裁決で覆った実例。",
     datePublished: "2026-07-20",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-24",
     nextSlug: "shindansho-kakunin",
     primaryCluster: "application",
     secondaryClusters: ["medical-certificate"],
@@ -628,7 +628,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の診断書は、開封して確認してから出してよい書類です(個別の指示がなければ)。提出後の修正は原則きかないので、受け取ったら見る7か所を順に。7項目は「単身で生活するとしたら可能か」「診察時の一時的な状態ではなく1年程度の変動」で判断すると機構の記載要領が医師に求めており、同居家族の援助で「できる」になっていないかが最大の確認点。就労欄・現症日・⑪⑫⑬の空欄、更新のときの前回との比較まで。",
     datePublished: NEW_COLUMN_DATES["shindansho-kakunin"],
-    dateModified: "2026-10-04",
+    dateModified: "2026-12-24",
     nextSlug: "shindansho-jittai-chigau",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["mental"],
@@ -828,7 +828,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "病歴・就労状況等申立書はA4用紙に印刷して提出できます。様式(PDF・エクセル)のダウンロード先、自宅のプリンターやスマートフォンからコンビニで印刷する手順、エクセル版で印刷が崩れるときの直し方、手書きの用紙と混ぜてよいかまで、順に説明します。",
     datePublished: "2026-07-17",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-24",
     nextSlug: "teishutsusaki-yuusou",
     primaryCluster: "application",
     category: "申立書",
@@ -843,7 +843,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の診断書のために主治医へ渡す「生活状況メモ」の書き方を具体例つきで解説。何を書くか(7項目・症状の波・家族の援助・就労)、書き方のコツ(頻度と具体例)、A4一枚の完成形、診察での渡し方の台本、渡せなかったときの対処、更新での使い方まで。",
     datePublished: "2026-07-17",
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-24",
     nextSlug: "shindansho-kakunin",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["mental"],

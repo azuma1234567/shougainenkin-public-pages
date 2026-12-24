@@ -103,6 +103,20 @@ const columnRow = (c: Column) => ({ href: `/columns/${c.slug}`, title: c.title, 
    次に読む 1 本(docs/site-audit-2026-10-05.md §2・§5-2)は、記事ごとに lib/columns.ts の nextSlug で手で選び、無ければ relatedSlugs の先頭。
    2026-12-19 までは結論のすぐ下の 1 行だった(検査は .column-next の中のリンクが 1 本であることを見る)。
    すぐ上に出した記事は、下の一覧でくり返さない。 */
+/* 新しい見せ方のコラム(components/column-compact/)用。「特に関係が近い記事」「あわせて読みたい」だけを出す。
+   選び方は下の ColumnNext と同じ。nextSlug は、すぐ上の「次に読む」の箱に出した記事(くり返さない)。 */
+export function ColumnRelated({ column, relatedSlugs, nextSlug }: { column: Column; relatedSlugs: string[]; nextSlug: string }) {
+  const siblings = siblingSlugs(column.slug).filter((slug) => slug !== nextSlug).map(getColumn);
+  const shown = new Set([nextSlug, ...siblings.map((c) => c.slug)]);
+  const others = relatedColumns(column.slug, relatedSlugs).filter((c) => !shown.has(c.slug));
+  return (
+    <>
+      {siblings.length > 0 && <section><h2>特に関係が近い記事</h2><NextRows rows={siblings.map((c) => columnRow(c))} /></section>}
+      {others.length > 0 && <section><h2>あわせて読みたい</h2><NextRows rows={others.map((c) => columnRow(c))} /></section>}
+    </>
+  );
+}
+
 export function ColumnNext({ column, relatedSlugs }: { column: Column; relatedSlugs: string[] }) {
   const nextSlug = column.nextSlug ?? relatedSlugs[0];
   const siblings = siblingSlugs(column.slug).filter((slug) => slug !== nextSlug).map(getColumn);
