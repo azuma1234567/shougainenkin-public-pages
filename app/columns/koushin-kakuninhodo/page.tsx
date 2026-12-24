@@ -33,5 +33,5 @@ const REFERENCES = [
 ];
 
 export default function Page() {
-  return <SourcePage column={column} source={articleSource} references={REFERENCES} relatedSlugs={RELATED} sectionOpts={SECTIONS} />;
+  return <SourcePage linksAfter={{ "働き始めた人の更新": { href: "/jukyuugo/hataraku", label: "更新のとき、働いていると不利になるのか" } }} column={column} source={articleSource} references={REFERENCES} relatedSlugs={RELATED} sectionOpts={SECTIONS} />;
 }

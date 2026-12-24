@@ -80,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tsuin/itsumade",
     "/tsuin/seido",
     "/tsuin/kyushoku",
+    "/tsuin/fukushoku",
     "/tsuin/shindansho",
     "/tsuin/shirareru",
     "/tsuin/awanai",

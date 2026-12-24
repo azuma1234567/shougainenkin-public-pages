@@ -197,7 +197,9 @@ function sections(source: string): { preamble: string; list: { title: string; te
 }
 
 /* ページ全体。上から: パンくず・題・「まず、これだけ」(原稿の結論)・目次・本文・よくある質問・次に読む・関連記事・出典・最終更新 */
-export default function SourcePage({ column, source, references, relatedSlugs, sectionOpts = {}, extraJsonLd, faqFirst = 5, auto = false }: {
+export default function SourcePage({ column, source, references, relatedSlugs, sectionOpts = {}, extraJsonLd, faqFirst = 5, auto = false, linksAfter = {} }: {
+  /* 節の終わりに足す、サイト内リンク(節の見出し → 行き先)。原稿には無い行なので、ページの側で持つ */
+  linksAfter?: Record<string, { href: string; label: string }>;
   column: Column; source: string; references: Reference[]; relatedSlugs: string[]; auto?: boolean;
   sectionOpts?: Record<string, SectionOpts>; extraJsonLd?: Record<string, unknown>[]; faqFirst?: number;
 }) {
@@ -221,6 +223,7 @@ export default function SourcePage({ column, source, references, relatedSlugs, s
         {list.map((section) => (
           <SectionBlock key={section.title} id={idOf(section.title)} title={section.title}>
             <Section text={section.text} opts={sectionOpts[section.title] ?? (auto ? { auto: true } : undefined)} slug={column.slug} title={section.title} />
+            {linksAfter[section.title] ? <Prose source={`→ ${linksAfter[section.title].label}(${linksAfter[section.title].href})`} slug={column.slug} /> : null}
           </SectionBlock>
         ))}
         <DouguCards placements={placements} position="after" />

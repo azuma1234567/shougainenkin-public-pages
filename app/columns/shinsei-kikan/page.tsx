@@ -79,6 +79,7 @@ export default function Page() {
         </div>
         <ToolLink href="/dougu/koushin" title="次の更新の日付を、先に出しておく" note="更新はいつ？" />
         <Kuwashiku slug={SLUG} text={pick(articleSource, "更新の結果はいつ届く?", { omit: ["| 誕生月(提出期限) | 結果の目安 |", "→ 次の更新の日付を先に出しておく"] })} />
+        <ToolLink href="/jukyuugo/hataraku" title="更新のとき、働いていると不利になるのか" />
 
         <h2 id="heranai">審査が長引いても、額は減らない</h2>
         <p>年金は、受給権が発生した月の翌月分から始まります。審査に4か月かかっても、その分は初回の振込にまとめて入ります。</p>

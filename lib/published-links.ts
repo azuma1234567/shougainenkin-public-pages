@@ -15,7 +15,7 @@ const CHECK_PATHS = CHECK_PUBLISHED ? ["/check", ...Object.values(PAGES).map((pa
 /* 2つの入口のうち障害年金の入口と、相談・受診(2026-12-18 サイト刷新) */
 const ENTRANCE_PATHS = ["/shougainenkin", "/soudan"];
 /* 通院ガイド(入口と11枚) */
-const TSUIN_PATHS = ["/tsuin", "/tsuin/mayou", "/tsuin/tsuinreki", "/tsuin/shinsatsu-jikan", "/tsuin/byoumei", "/tsuin/itsumade", "/tsuin/seido", "/tsuin/kyushoku", "/tsuin/shindansho", "/tsuin/shirareru", "/tsuin/awanai", "/dougu/shoubyou"];
+const TSUIN_PATHS = ["/tsuin", "/tsuin/mayou", "/tsuin/tsuinreki", "/tsuin/shinsatsu-jikan", "/tsuin/byoumei", "/tsuin/itsumade", "/tsuin/seido", "/tsuin/kyushoku", "/tsuin/fukushoku", "/tsuin/shindansho", "/tsuin/shirareru", "/tsuin/awanai", "/dougu/shoubyou"];
 const ALWAYS_PUBLISHED_PATHS = [...TSUIN_PATHS, ...SECTION_INDEX_PATHS, ...ENTRANCE_PATHS, ...CHECK_PATHS, "/jitsurei", "/dougu/moushitatesho", "/dougu/kingaku", "/dougu/mitate", "/dougu/shorui", "/dougu/madoguchi", "/dougu/kougin", "/dougu/koushin"];
 // 実装が入るまで非公開にしているページ。ここにある間は本文からリンクしない。
 const UNPUBLISHED_PATHS: string[] = [];

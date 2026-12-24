@@ -10,7 +10,7 @@ export const metadata: Metadata = columnMetadata(column);
 
 export default function Page() {
   return (
-    <SourcePage auto
+    <SourcePage auto linksAfter={{ "同じ状況の人が、どうなったか": { href: "/jukyuugo/hataraku", label: "働きはじめたら、障害年金は止まるのか" } }}
       column={column}
       source={articleSource}
       relatedSlugs={[

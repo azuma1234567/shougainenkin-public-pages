@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Choice from "@/components/tsuin/Choice";
 import { Back, First, Items, Next, NOTE, SimpleFold, TsPage } from "@/components/tsuin/Parts";
 import { TSUIN_PAGES, tsuinJsonLd, tsuinMetadata } from "@/lib/tsuin";
@@ -50,6 +51,7 @@ const OPTIONS = [
           { title: "いきなり元どおりでなくていい", text: "短い時間や、軽い仕事から戻れる会社があります。使える仕組みがあるか、人事に聞いてください。" },
           { title: "戻ったあとも、通院はつづける", text: "通院の日を先に会社へ伝えておくと、休みを取りやすくなります。" },
         ]} />
+        <Link className="ts-button-line" href="/tsuin/fukushoku">元の働き方に戻るのが怖いとき</Link>
       </>
     ),
   },

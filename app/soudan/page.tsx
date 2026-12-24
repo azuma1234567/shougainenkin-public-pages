@@ -5,7 +5,7 @@ import { Breakable, Chevron, EndBox, RowLink, rise, StepCard, Tick } from "@/com
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import SosContacts from "@/components/SosContacts";
-import { CONSULT, DRAFT, SOUDAN_UPDATED, SOURCE_PREFIX, VISIT, type Faq, type Source } from "@/data/soudan/texts";
+import { CONSULT, DRAFT, ONLINE, SOUDAN_UPDATED, SOURCE_PREFIX, VISIT, type Faq, type Source } from "@/data/soudan/texts";
 import { VIDEO_CARDS } from "@/data/videos";
 import { videoJsonLd } from "@/lib/video-jsonld";
 import { SITE_URL } from "@/lib/constants";
@@ -13,6 +13,7 @@ import { NENKIN_PATH, TOP_ROOT } from "@/lib/entrance";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
 import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { TSUIN_ROW } from "@/lib/tsuin";
+import { A8Button, AdFromHere, AdLast, AdTop, AD_KIMOCHI, Lines } from "@/components/ads/A8";
 import "./soudan.css";
 
 /* 相談・受診の入口(2026-12-18 サイト刷新。design/site-2026-12/Soudan.html)。文はすべて data/soudan/texts.ts。
@@ -86,6 +87,9 @@ export default function Page() {
         </div>
       </div>
 
+      {/* 広告の表示(1か所目)。広告は「オンラインで話す」のブロック(#online)にだけある */}
+      <div className="sd-ad-top"><AdTop /></div>
+
       <section>
         <div className="kz-box kz-entry">
           <h1 {...rise(0, true)}><Breakable text={DRAFT.h1} at="相談する・" /></h1>
@@ -156,8 +160,31 @@ export default function Page() {
         </div>
       </section>
 
+      {/* 2.5 オンラインカウンセリング(広告あり)。無料の窓口より下に置く */}
+      <section id="online">
+        <div className="kz-box sd-online">
+          <h2 className={`kz-h2 ${rise().className}`}>{ONLINE.title}</h2>
+          <p className="sd-lead">{ONLINE.lead}</p>
+
+          <h3>{ONLINE.whatTitle}</h3>
+          <Points list={ONLINE.whatPoints} />
+          <div className="sd-online-fit"><Lines list={ONLINE.fit} /></div>
+
+          <p className="sd-small"><a href="#soudan">{ONLINE.back}</a></p>
+          <AdFromHere />
+          <div className="kz-card sd-place">
+            <h3>{ONLINE.company}</h3>
+            <Points list={ONLINE.companyPoints} />
+            <div className="sd-online-go"><A8Button id="kimochi" before={AD_KIMOCHI} /></div>
+          </div>
+
+          <div className="sd-online-faq"><FaqList list={ONLINE.faq} /></div>
+          <div className="sd-online-go"><AdLast id="kimochi" before={AD_KIMOCHI} /></div>
+        </div>
+      </section>
+
       {/* 3. 受診の準備 */}
-      <section id="jushin">
+      <section id="jushin" className="kz-band">
         <div className="kz-box">
           <h2 className={`kz-h2 ${rise().className}`}>{VISIT.title}</h2>
           <p className="kz-muted sd-lead">{VISIT.lead}</p>

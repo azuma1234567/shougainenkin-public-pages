@@ -45,3 +45,9 @@
 .sd-end { padding-top: 0; padding-bottom: 48px; }
 
 .sd-end .p-page-date { margin: 4px 0 0; }
+
+/* オンラインカウンセリングのブロック(広告あり。2026-12-24) */
+.sd-ad-top { max-width: 760px; margin: 0 auto; padding: 10px 20px 0; }
+.sd-online-fit { margin-top: 16px; }
+.sd-online-go { margin-top: 16px; }
+.sd-online-faq { margin-top: 24px; }

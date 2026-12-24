@@ -204,9 +204,11 @@ const isContent = (url) => /^\/(byoki|joukyou|nayami|okane|erabu)\/|^\/gokai\/|^
 /* ---------- 7. 道具カードの配置 ---------- */
 {
   const { check, finish } = failures(7, "道具カードが指定の場所にある・同じページに同じ道具が2枚ない");
-  const cardsOn = (url) => pages.get(url).root.querySelectorAll(".mt-column-card")
-    .map((card) => card.querySelector("a")?.getAttribute("href"))
-    .filter((href) => href?.startsWith("/dougu/"));
+  /* /jukyuugo/hataraku は専用のページ(2026-12-24)。道具は通院ガイドと同じ箱(.ts-items)の中のリンクで出す */
+  const cardsOn = (url) => [
+    ...pages.get(url).root.querySelectorAll(".mt-column-card").map((card) => card.querySelector("a")?.getAttribute("href")),
+    ...(url === "/jukyuugo/hataraku" ? pages.get(url).root.querySelectorAll(".ts-items a").map((a) => a.getAttribute("href")) : []),
+  ].filter((href) => href?.startsWith("/dougu/"));
   /* /hajimete は復元(docs/restore-2026-09-05-instructions.md §2)で昨日の版のまま。
      道具は「自分の場合を、確かめる」の JibunCards 2枚(.jc)で、道具カード(.mt-column-card)は無い。 */
   const want = {

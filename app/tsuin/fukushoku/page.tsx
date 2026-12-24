@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { AdCard, AdFromHere, AdLast, AdTop, AD_KENGAKU, Lines } from "@/components/ads/A8";
+import { Back, NOTE, TsPage } from "@/components/tsuin/Parts";
+import { QaList, type Qa } from "@/components/tsuin/Qa";
+import { TSUIN_PAGES, tsuinJsonLd, tsuinMetadata } from "@/lib/tsuin";
+
+/* 休職のあと、元の働き方に戻るのが怖いとき(2026-12-24 に足した。広告のあるページ)。
+   文は運営者の指示文(shiji-koukoku-3page.md の4番)のまま。言い回しを変えない。
+   - 無料の窓口を、広告より上に置く。広告の会社は2社まで
+   - 広告のリンクは components/ads/A8.tsx のコードをそのまま使う */
+const PATH = "/tsuin/fukushoku";
+const { title: TITLE, description: DESCRIPTION } = TSUIN_PAGES[PATH];
+const H1 = "休んだあと、元の働き方に戻るのが怖い";
+
+export const metadata: Metadata = tsuinMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
+
+const QA: Qa[] = [
+  { q: "休職中でも、就労移行支援は使えますか", a: ["事業所によります。atGPジョブトレは、休職中の人も復職の練習として使えます。ミラトレは、会社に在籍中の人は使えません。"] },
+  { q: "毎日通えなくても、大丈夫ですか", a: ["事業所によって決まりがちがいます。atGPジョブトレは、平日に週4〜5日通える人が対象です。まだそこまで通える自信がないときは、見学の前に、主治医に「週に何日なら通えそうか」を聞いておくと安心です。"] },
+];
+
+export default function Page() {
+  return (
+    <TsPage jsonLd={tsuinJsonLd({ path: PATH, name: H1, faqs: QA })} close>
+      <div className="ts-head">
+        <AdTop />
+        <Back />
+        <h1>{H1}</h1>
+        <p className="ts-lead is-b">いきなり元どおりに戻らなくて大丈夫です。戻る前に、通う練習ができる場所があります。</p>
+      </div>
+      <section className="ts-sec" aria-labelledby="michi">
+        <h2 id="michi">いまの立場で、道が分かれます</h2>
+        <Lines list={[
+          "会社に籍がある（休職中） → リワーク：復職に向けて、決まった時間に通う練習をします",
+          "退職した・これから探す → 就労移行支援：働く準備を、通いながら練習します",
+        ]} />
+        <Lines list={[
+          "向いている人：朝起きて通えるか、まず試したい人",
+          "費用：就労移行支援は、前の年の所得で決まります。多くの人は無料です",
+          "使える地域：事業所のある地域に限られます。下の各社の「通える場所」を見てください",
+        ]} />
+      </section>
+      <section className="ts-sec" aria-labelledby="kiku">
+        <h2 id="kiku">まず、ここに聞く</h2>
+        <Lines list={[
+          "主治医（通っている病院にリワークがあるか）",
+          "地域障害者職業センターのリワーク支援。無料です。休職中の人が対象で、本人・会社・主治医の3者の同意がいります。期間の目安は12〜16週間。各都道府県にあります。公務員は、原則として対象外です",
+          "会社の産業医・人事の担当",
+        ]} />
+        <AdFromHere />
+        <div className="ad-stack">
+          <AdCard
+            name="atGPジョブトレ うつ症状コース"
+            lines={[
+              "同じ症状の人と一緒に練習する、就労移行支援です。休職中の人は、復職の練習（リワーク）として使えます。",
+              "通える場所：東京（大手町・お茶の水・秋葉原）、横浜、名古屋、大阪（梅田）。平日に週4〜5日通える人が対象です。",
+            ]}
+            id="atgpUtsu" before={AD_KENGAKU}
+          />
+          <AdCard
+            name="ミラトレ"
+            lines={[
+              "退職した人・これから仕事を探す人向けの、就労移行支援です。18歳から64歳までの人が対象で、会社に在籍中の人は使えません。",
+              "通える地域：東京、神奈川、埼玉、千葉、愛知（名古屋）、大阪（梅田）、兵庫（尼崎）",
+            ]}
+            id="miratore" before={AD_KENGAKU}
+          />
+        </div>
+      </section>
+      <section className="ts-sec is-8" aria-label="よくある不安">
+        <QaList list={QA} />
+      </section>
+      <AdLast id="atgpUtsu" before={AD_KENGAKU} />
+      <footer className="ts-foot">
+        <p>{NOTE}</p>
+      </footer>
+    </TsPage>
+  );
+}

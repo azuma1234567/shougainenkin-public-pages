@@ -40,6 +40,7 @@ const STAGES: Stage[] = [
     feel: "「休みたい。でも、お金が心配」", title: "仕事とお金",
     links: [
       { href: "/tsuin/kyushoku", title: "休職を考えたとき", note: "診断書が出たら、その日から休める" },
+      { href: "/tsuin/fukushoku", title: "元の働き方に戻るのが怖いとき", note: "リワークと就労移行支援" },
       { href: "/tsuin/shindansho", title: "診断書をもらいたいとき", note: "頼み方と、もらったあと" },
       { href: "/dougu/shoubyou", title: "休んでいる間のお金", note: "傷病手当金は、いつまで、いくら" },
       { href: "/tsuin/shirareru", title: "通院は、会社に知られる？", note: "伝わる場面と、伝わらない場面" },
@@ -50,6 +51,7 @@ const STAGES: Stage[] = [
     links: [
       { href: "/tsuin/itsumade", title: "いつまで通う？ 意味はある？", note: "薬をもらうだけになったとき" },
       { href: "/tsuin/awanai", title: "病院が合わないとき", note: "変えてよいこと、変える前に知ること" },
+      { href: "/tsuin/fukushoku", title: "元の働き方に戻るのが怖いとき", note: "リワークと就労移行支援" },
       { href: "/shougainenkin", title: "1年6か月たっても、働けない", note: "障害年金を申請できることがある" },
     ],
   },

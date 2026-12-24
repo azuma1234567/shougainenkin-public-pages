@@ -10,7 +10,7 @@ export const metadata: Metadata = columnMetadata(column);
 
 export default function Page() {
   return (
-    <SourcePage auto
+    <SourcePage auto linksAfter={{ "更新の90日前チェックリスト": { href: "/jukyuugo/hataraku", label: "受給が始まってから働くと、年金はどうなるか" } }}
       column={column}
       source={articleSource}
       relatedSlugs={[
