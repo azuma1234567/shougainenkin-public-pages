@@ -11,8 +11,8 @@ export const metadata: Metadata = columnMetadata(column);
 
 const SECTIONS: Record<string, SectionOpts> = {
   "頼むタイミング — いつ言うか、3つの条件": { subs: "steps", tail: "「診察のどのタイミングで言う" },
-  "切り出し方の台本 — 3パターン": { sub: { copy: "quote" } },
-  "言ってはいけないNGワード": { boxes: true },
+  "切り出し方の例 — 3つの場合": { sub: { copy: "quote" } },
+  "言わないほうがいい言葉": { boxes: true },
   "「頼めない」の正体を分解する": { subs: "folds", open: null },
 };
 

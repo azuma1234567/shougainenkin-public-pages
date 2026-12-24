@@ -12,7 +12,7 @@ export const metadata: Metadata = columnMetadata(column);
 
 const SECTIONS: Record<string, SectionOpts> = {
   "未受診の理由は、5つのパターンに分かれる": { subs: "steps", tail: "複数が重なることもあります" },
-  "パターン別の記入例": { subs: "pick", tail: "5つに共通する構造を" },
+  "パターン別の記入例": { subs: "pick", tail: "5つの例は、どれも同じ順番で" },
 };
 
 const RELATED = [

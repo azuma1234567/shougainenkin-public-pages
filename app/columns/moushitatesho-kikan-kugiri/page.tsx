@@ -13,7 +13,7 @@ const SECTIONS: Record<string, SectionOpts> = {
   "区切りの3原則": { subs: "steps" },
   "区切り目になりやすい出来事": { checks: true },
   "つまずきパターン別の区切り方": { subs: "folds" },
-  "区切りの落とし穴3つ": { subs: "cards", tail: "3つに共通するのは" },
+  "区切るときに気をつける3つ": { subs: "cards", tail: "3つに共通するのは" },
   "一気に書かない。5つの手順": { steps: true },
 };
 

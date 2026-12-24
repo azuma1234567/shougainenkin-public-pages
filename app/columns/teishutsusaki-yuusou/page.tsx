@@ -75,14 +75,14 @@ export default function Page() {
           { title: "日中つながる電話番号を書く", text: "審査中の問い合わせは、電話で来ることが多いです。" },
         ]} />
         <Alert title="月末が近い人へ">事後重症請求は、受け付けられた月の翌月分から年金が始まります。到着が翌月にずれると、1か月分が変わります。月末まで数日なら、窓口へ持ち込むか、早めに送ってください。</Alert>
-        <Kuwashiku slug={SLUG} text={pick(articleSource, "郵送で出すときの実務 — 5つの手順")} />
+        <Kuwashiku slug={SLUG} text={pick(articleSource, "郵送で出すときの5つの手順")} />
 
         <h2 id="soufu">送付状の見本</h2>
         <CopyBox title="送付状の見本" copy={LETTER.join("\n\n")}>
           {LETTER.map((text, i) => <p key={i} className={LETTER_CLASS[i]}>{lines(text)}</p>)}
         </CopyBox>
         <ToolLink href="/dougu/shorui" title="同封する書類を、自分の場合で出す" note="何をそろえればいい？" />
-        <Kuwashiku slug={SLUG} text={pick(articleSource, "送付状の見本", { only: ["そのまま雛形として使えます", "書くときのポイントは3つです"] })} />
+        <Kuwashiku slug={SLUG} text={pick(articleSource, "送付状の見本", { only: ["そのまま写して使えます", "書くときに気をつけることは3つです"] })} />
 
         <h2 id="saki">どこに出すか</h2>
         <p>出す先は、はじめて病院にかかった日（初診日）に、どの年金に入っていたかで決まります。</p>

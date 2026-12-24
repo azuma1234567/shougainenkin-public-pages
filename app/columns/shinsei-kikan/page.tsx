@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import articleSource, { lead } from "@/content/columns/shinsei-kikan";
 import { columnMetadata, getColumn } from "@/lib/columns";
 import { Items } from "@/components/tsuin/Parts";
-import { Body, CcPage, Faq, Figure, First, Head, Jump, Kuwashiku, NextRead, pick, Related, Sources, SourceFold, Steps, Toc, ToolLink, Updated } from "@/components/column-compact/Parts";
+import { Body, CcPage, Faq, Figure, First, Head, Jump, Kuwashiku, NextRead, pick, Prose, Related, Sources, SourceFold, Steps, Toc, ToolLink, Updated } from "@/components/column-compact/Parts";
 import DayCount from "@/components/column-compact/DayCount";
 
 /* 申請の結果はいつ届く(デザイン: docs/columns-compact-2026-12-24/design/shinsei-kikan.dc.html)。
@@ -26,9 +26,11 @@ export default function Page() {
     <CcPage column={column} source={articleSource} references={REFERENCES}>
       <Head column={column} lead="書類を出したあと、郵便受けを見るたびに落ち着かない。ほとんどの人が通る時間です。自分は遅いのか、ふつうなのかを確かめられます。" />
       <First text="目安は、提出から約3か月。令和7年度は95.0%の人が3か月以内に届き、平均は68.9日でした。" />
+      {/* いちばんの不安(遅い=落ちたのでは)への答え。折りたたまず、箱のすぐ下に本文として出す */}
+      <Prose source={pick(articleSource, null, { only: ["「周りより遅い。落ちたのでは」"] })} slug={SLUG} />
       <Jump column={column} />
       <DayCount />
-      <Kuwashiku slug={SLUG} text={[pick(articleSource, null, { only: ["結果は郵送で届きます", "「周りより遅い。落ちたのでは」"] }), pick(articleSource, "いま何日目ですか — 日数で読む、起きていることと、できること")].join("\n\n")} />
+      <Kuwashiku slug={SLUG} text={[pick(articleSource, null, { only: ["結果は郵送で届きます"] }), pick(articleSource, "いま何日目ですか — 日数で読む、起きていることと、できること")].join("\n\n")} />
       <Toc items={[
         { id: "tel", text: "3か月を過ぎたら、電話で確かめる" },
         { id: "jisseki", text: "実際には、何日で届いているか" },

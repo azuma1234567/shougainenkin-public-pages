@@ -12,7 +12,7 @@ export const metadata: Metadata = columnMetadata(column);
 const SECTIONS: Record<string, SectionOpts> = {
   "3つの質問で、自分の場合を確かめる": { subs: "steps" },
   "断られる理由は、おもに5つ": { subs: "folds" },
-  "口頭でお願いするときの台本": { copy: "quote" },
+  "口でお願いするときの言い方": { copy: "quote" },
   "口で言えないときは、手紙で渡す": { copy: "rule" },
   "断られた直後にやってはいけないこと": { boxes: true },
 };

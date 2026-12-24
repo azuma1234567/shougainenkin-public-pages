@@ -98,7 +98,7 @@ export default function Page() {
         <h2 id="copy">出す前に、全部コピーする</h2>
         <Items list={[
           { title: "診断書が封をされていても、開けて確かめていい", text: "障害年金の診断書は、本人が内容を確認して出すものです。" },
-          { title: "控えは、数年後の更新で効く", text: "前回何を書いたかを見返せる、唯一の資料です。", link: { href: "/columns/koushin-kakuninhodo", label: "更新の記事" } },
+          { title: "控えは、数年後の更新で役に立つ", text: "前回何を書いたかを見返せる、唯一の資料です。", link: { href: "/columns/koushin-kakuninhodo", label: "更新の記事" } },
           { title: "紙とデータの両方で残す", text: "コピーを1冊にまとめ、スマホでも全ページを撮っておきます。" },
         ]} />
         <Kuwashiku slug={SLUG} text={pick(articleSource, "出す前に、全部コピーする")} />

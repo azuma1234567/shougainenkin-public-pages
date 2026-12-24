@@ -1,10 +1,10 @@
 {
-  "origin": "http://localhost:3107",
+  "origin": "http://localhost:3262",
   "baseline": "76deb22",
   "results": [
     {
       "number": 1,
-      "label": "47記事すべてにlead 3〜5項目・原稿との完全一致",
+      "label": "57記事すべてにlead 3〜5項目・原稿との完全一致",
       "ok": true,
       "errors": []
     },
@@ -16,7 +16,7 @@
     },
     {
       "number": 3,
-      "label": "道具リンク1本以上（指定3記事を除く）",
+      "label": "道具リンク1本以上（指定3記事と、原稿に道具リンクが無い5記事を除く）",
       "ok": true,
       "errors": []
     },
@@ -64,28 +64,87 @@
     },
     {
       "number": 11,
-      "label": "止まり所のデータが docs と data で同一・47本×4件・h2昇順・lead 0..3を各1回",
+      "label": "lead 1行目の最初の句点までが80字以内",
       "ok": true,
       "errors": []
     },
     {
       "number": 12,
-      "label": "各記事に要約が4つ・中身が lead と完全一致・「今日は十分です」は先頭だけ",
-      "ok": true,
-      "errors": []
-    },
-    {
-      "number": 13,
-      "label": "要約が、指定した h2 の後・次の h2 の前にある",
+      "label": "description が80字以上・「*」なし・「道具」「個人で運営」「紹介料」なし",
       "ok": true,
       "errors": []
     }
   ],
   "assumedAmounts": [
     {
-      "value": 300000,
-      "reason": "shoubyou-teatekin: 標準報酬月額の平均(「30万円なら」)",
+      "value": 15000,
+      "reason": "kougin-nenkin-tedori: 例示(根拠なし)。当事者の例示「工賃15,000円+2級70,000円」の工賃",
       "used": true
+    },
+    {
+      "value": 22000,
+      "reason": "kougin-nenkin-tedori: 例示(根拠なし)。家計の例の工賃(「工賃22,000円+年金70,608円+給付金5,620円」)",
+      "used": true
+    },
+    {
+      "value": 24000,
+      "reason": "kougin-nenkin-tedori: 当事者の例示「時給200円、月約24,000円」(統計値ではない。2026-09-30 に調査元の表記を外した)",
+      "used": true
+    },
+    {
+      "value": 38000,
+      "reason": "kougin-nenkin-tedori: 例示(根拠なし)。家計の例の残額(98,000 − 家賃3万 − 食費光熱費3万)",
+      "used": true
+    },
+    {
+      "value": 65000,
+      "reason": "kougin-nenkin-tedori: 例示(根拠なし)。家計の例の残額(98,000 − 交通費3,000 − 家に3万)",
+      "used": true
+    },
+    {
+      "value": 70000,
+      "reason": "kougin-nenkin-tedori: 例示(根拠なし)。当事者の例示「2級70,000円」(70,608 を丸めた言い方)",
+      "used": true
+    },
+    {
+      "value": 91000,
+      "reason": "kougin-nenkin-tedori: 家計の例で A型の平均賃金 91,451 を千円単位に丸めた「賃金91,000円」",
+      "used": true
+    },
+    {
+      "value": 95000,
+      "reason": "kougin-nenkin-tedori: B型の平均工賃 24,141(令和6年度工賃実績) + basicGrade2 の月額 70,608 = 94,749 → 約95,000円",
+      "used": true
+    },
+    {
+      "value": 98000,
+      "reason": "kougin-nenkin-tedori: 例示の工賃 22,000 + basicGrade2 の月額 70,608 + supportGrade2Monthly 5,620 = 98,228 → 約98,000円",
+      "used": true
+    },
+    {
+      "value": 112000,
+      "reason": "kougin-nenkin-tedori: B型の平均工賃 24,141 + basicGrade1 の月額 88,260 = 112,401 → 約112,000円",
+      "used": true
+    },
+    {
+      "value": 144000,
+      "reason": "kougin-nenkin-tedori: A型の平均賃金 91,451 + employeesGrade3Minimum の月額 52,958 = 144,409 → 約144,000円",
+      "used": true
+    },
+    {
+      "value": 162000,
+      "reason": "kougin-nenkin-tedori: A型の平均賃金 91,451(令和6年度工賃実績) + basicGrade2 の月額 70,608 = 162,059 → 約162,000円",
+      "used": true
+    },
+    {
+      "value": 300000,
+      "reason": "shoubyou-teatekin: 標準報酬月額の平均(「30万円なら」)。dougu/kingaku: 試算例の標準報酬月額(「月300,000円・120月」)",
+      "used": true
+    },
+    {
+      "value": 493290,
+      "reason": "dougu/kingaku: 試算例の報酬比例部分 = 標準報酬月額 300,000 × 5.481/1000 × 300月(みなし) = 493,290",
+      "used": false
     },
     {
       "value": 600000,
@@ -110,12 +169,12 @@
       "missingHeadings": [],
       "missingLinks": [],
       "ctaOk": true,
-      "oldCharacters": 11054,
-      "newCharacters": 10813,
-      "ratio": 0.9781979373982269,
-      "leadCharacters": 295,
-      "withLeadCharacters": 11108,
-      "withLeadRatio": 1.0048851094626379
+      "oldCharacters": 5432,
+      "newCharacters": 5461,
+      "ratio": 1.005338733431517,
+      "leadCharacters": 293,
+      "withLeadCharacters": 5754,
+      "withLeadRatio": 1.059278350515464
     },
     {
       "slug": "moushitatesho-kikan-kugiri",
@@ -123,12 +182,12 @@
       "missingHeadings": [],
       "missingLinks": [],
       "ctaOk": true,
-      "oldCharacters": 10979,
-      "newCharacters": 11672,
-      "ratio": 1.0631205027780308,
-      "leadCharacters": 357,
-      "withLeadCharacters": 12029,
-      "withLeadRatio": 1.0956371254212587
+      "oldCharacters": 8199,
+      "newCharacters": 8337,
+      "ratio": 1.0168313208927917,
+      "leadCharacters": 276,
+      "withLeadCharacters": 8613,
+      "withLeadRatio": 1.0504939626783754
     },
     {
       "slug": "teishutsusaki-yuusou",
@@ -136,12 +195,12 @@
       "missingHeadings": [],
       "missingLinks": [],
       "ctaOk": true,
-      "oldCharacters": 8924,
-      "newCharacters": 9536,
-      "ratio": 1.0685791125056028,
-      "leadCharacters": 393,
-      "withLeadCharacters": 9929,
-      "withLeadRatio": 1.112617660242044
+      "oldCharacters": 5650,
+      "newCharacters": 5676,
+      "ratio": 1.0046017699115044,
+      "leadCharacters": 291,
+      "withLeadCharacters": 5967,
+      "withLeadRatio": 1.0561061946902655
     }
   ]
 }

@@ -10,7 +10,7 @@ const column = { ...getColumn("hikazei-shuunyuu"), lead };
 export const metadata: Metadata = columnMetadata(column);
 
 const SECTIONS: Record<string, SectionOpts> = {
-  "ケースで見る — 扶養に入っている3人の分岐": { subs: "pick", tail: "3人に共通するのは" },
+  "例で見る — 扶養に入っている3人の場合": { subs: "pick", tail: "3人に共通するのは" },
   "外れると、手続きが連鎖する": { steps: true },
 };
 
