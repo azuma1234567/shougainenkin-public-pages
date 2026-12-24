@@ -160,7 +160,7 @@ export default function SourcePage({ column, source, references, relatedSlugs, s
       <Head column={column} />
       {lead.length ? <First text={lead[0]} more={lead.slice(1)} /> : null}
       <Jump column={column} />
-      <Toc items={[...list.map((section) => ({ id: idOf(section.title), text: section.title })), { id: "faq", text: "よくある質問" }]} />
+      <Toc fold items={[...list.map((section) => ({ id: idOf(section.title), text: section.title })), { id: "faq", text: "よくある質問" }]} />
       <Body>
         <DouguCards placements={placements} position="before" />
         {preamble ? <Prose source={preamble} slug={column.slug} /> : null}

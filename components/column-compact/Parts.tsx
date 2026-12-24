@@ -59,7 +59,10 @@ export function Jump({ column }: { column: Column }) {
 }
 
 export type TocItem = { id: string; text: string };
-export function Toc({ items }: { items: TocItem[] }) {
+/* fold: はじめは閉じた <details> にする(デザインの無いコラム。ほかのコラムの目次と同じ扱い)。項目は閉じていても HTML に入っている */
+export function Toc({ items, fold = false }: { items: TocItem[]; fold?: boolean }) {
+  const list = <ol>{items.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.text}</a></li>)}</ol>;
+  if (fold) return <details className="ts-card ts-toc cc-toc-fold"><summary><span>この記事の内容</span><Down /></summary><nav aria-label="目次">{list}</nav></details>;
   return (
     <nav className="ts-card ts-toc" aria-label="目次">
       <p>この記事の内容</p>
