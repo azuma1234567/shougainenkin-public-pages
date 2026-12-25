@@ -18,9 +18,8 @@ export const ADSENSE_CLIENT = "ca-pub-7767241090011854";
 // 登録していない事業者の名前は書かないこと(/privacy 第7条)。
 // リンクを置いている所だけを書く(2026-12-25。コードは components/ads/A8.tsx)。
 export const AFFILIATE_ASPS: string[] = ["A8.net", "レントラックス"];
-// /terms 第3条と /about の収益源の列挙に、アフィリエイト広告を足すか。
-// /terms と /about の文を変える承認がまだ無いので false。承認が出たら AFFILIATE_ASPS.length > 0 に戻す。
-export const AFFILIATE_ENABLED: boolean = false;
+// 1件でもあれば、/terms 第3条と /about の収益源の列挙に、アフィリエイト広告が入る(2026-12-25 に承認)。
+export const AFFILIATE_ENABLED = AFFILIATE_ASPS.length > 0;
 
 // 社労士事務所などの掲載枠を出しているか。
 // 障害年金の入口の掲載枠(app/shougainenkin/page.tsx)の出し分けも、このフラグが決める。
