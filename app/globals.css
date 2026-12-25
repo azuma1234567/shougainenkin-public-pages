@@ -2623,6 +2623,7 @@ main a:not([class]):hover {
   /* 読了バー。@media print では animation-timeline の指定ごと打ち消す */
   body::after { content: none !important; display: none !important; }
   .analytics-preference-button,
+  .nayami-card,
   .lp-sticky-cta { display: none !important; }
 }
 /* 印刷画面では、画面のうえでも出さない(紙に出る前に見えていると紛らわしい)。

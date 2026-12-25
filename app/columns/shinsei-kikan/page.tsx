@@ -4,7 +4,6 @@ import { columnMetadata, getColumn } from "@/lib/columns";
 import { Items } from "@/components/tsuin/Parts";
 import { Body, CcPage, Faq, Figure, First, Head, Jump, Kuwashiku, NextRead, pick, Prose, Related, Sources, SourceFold, Steps, Toc, ToolLink, Updated } from "@/components/column-compact/Parts";
 import DayCount from "@/components/column-compact/DayCount";
-import NayamiIriguchi from "@/components/NayamiIriguchi";
 
 /* 申請の結果はいつ届く(デザイン: docs/columns-compact-2026-12-24/design/shinsei-kikan.dc.html)。
    画面の文はデザインのまま。よくある質問・出典・折りたたんだ節は、原稿(content/columns)の文のまま。 */
@@ -54,8 +53,6 @@ export default function Page() {
         </div>
         <p>審査の状況は、ねんきんネットでは見られません。問い合わせたことが、審査に影響することもありません。</p>
         <Kuwashiku slug={SLUG} text={pick(articleSource, "3か月を過ぎたら — 審査状況確認専用ダイヤル")} />
-
-        <NayamiIriguchi slug={SLUG} />
 
         <h2 id="jisseki">実際には、何日で届いているか</h2>
         <Figure caption="3か月以内に届いた人の割合">

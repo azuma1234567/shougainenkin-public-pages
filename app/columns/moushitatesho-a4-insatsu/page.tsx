@@ -5,7 +5,6 @@ import { columnMetadata, getColumn } from "@/lib/columns";
 import { Items } from "@/components/tsuin/Parts";
 import { Body, CcPage, Faq, Figure, First, Head, Kuwashiku, NextRead, pick, Prose, Related, Pair, sectionOf, Sources, SourceFold, Steps, Svg, Toc, ToolLink, Updated } from "@/components/column-compact/Parts";
 import Pick from "@/components/column-compact/Pick";
-import NayamiIriguchi from "@/components/NayamiIriguchi";
 import { A3_A4 } from "@/components/column-compact/figures";
 
 /* 申立書をA4で印刷する(デザイン: docs/columns-compact-2026-12-24/design/moushitatesho-a4-insatsu.dc.html)。
@@ -56,8 +55,6 @@ export default function Page() {
           ]} /> },
         ]} />
         <Kuwashiku slug={SLUG} text={pick(articleSource, "まず手順。3つの刷り方", { until: "### 刷る前に見るのは2つだけ" })} />
-
-        <NayamiIriguchi slug={SLUG} />
 
         <h2 id="futatsu">刷る前に見るのは2つだけ</h2>
         <Pair items={[

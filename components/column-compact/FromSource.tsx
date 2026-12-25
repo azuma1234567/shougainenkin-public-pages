@@ -7,7 +7,6 @@ import { getColumn, type Column } from "@/lib/columns";
 import { Body, CcPage, Checks, Faq, First, Head, HeadFold, Jump, NextRead, Prose, Related, Sources, Steps, Toc, Updated, hasOwnNumber } from "./Parts";
 import CopyBox from "./CopyBox";
 import Pick from "./Pick";
-import NayamiIriguchi from "@/components/NayamiIriguchi";
 
 /* デザインの無いコラム。原稿(content/columns/*.ts)の本文を、上から順にそのまま出す。
    文は1字も書き足さない・削らない。節ごとに「どの部品で見せるか」だけを、ページから渡す(SectionOpts)。
@@ -208,8 +207,6 @@ export default function SourcePage({ column, source, references, relatedSlugs, s
   for (const key of Object.keys(sectionOpts)) if (!list.some((section) => section.title === key)) throw new Error(`原稿に見出しがありません: ${key}`);
   const headings = articleHeadings(source, { columnStyle: true });
   const idOf = (title: string) => headings.find((heading) => heading.text === title)?.id ?? title;
-  /* 悩みの入口の行き先。見出しが原稿に無ければ、ビルドを止める */
-  const strictIdOf = (title: string) => { const hit = headings.find((heading) => heading.text === title); if (!hit) throw new Error(`原稿に見出しがありません(悩みの入口): ${title}`); return hit.id; };
   const lead = column.lead ?? [];
   const nextSlug = column.nextSlug ?? relatedSlugs[0];
   const next = getColumn(nextSlug);
@@ -223,8 +220,8 @@ export default function SourcePage({ column, source, references, relatedSlugs, s
       <Body>
         <DouguCards placements={placements} position="before" />
         {preamble ? <Prose source={preamble} slug={column.slug} /> : null}
-        {list.map((section, i) => (
-          <SectionBlock key={section.title} id={idOf(section.title)} title={section.title} before={i === 1 ? <NayamiIriguchi slug={column.slug} idOf={strictIdOf} /> : null}>
+        {list.map((section) => (
+          <SectionBlock key={section.title} id={idOf(section.title)} title={section.title}>
             <Section text={section.text} opts={sectionOpts[section.title] ?? (auto ? { auto: true } : undefined)} slug={column.slug} title={section.title} />
             {linksAfter[section.title] ? <Prose source={`→ ${linksAfter[section.title].label}(${linksAfter[section.title].href})`} slug={column.slug} /> : null}
           </SectionBlock>
@@ -242,8 +239,7 @@ export default function SourcePage({ column, source, references, relatedSlugs, s
   );
 }
 
-/* before: この節の h2 の直前に置くもの(悩みの入口。2つ目の節の前=最初の節が終わった直後) */
-function SectionBlock({ id, title, before, children }: { id: string; title: string; before?: ReactNode; children: ReactNode }) {
-  return <>{before}<h2 id={id}>{inlineContent(title)}</h2>{children}</>;
+function SectionBlock({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return <><h2 id={id}>{inlineContent(title)}</h2>{children}</>;
 }
 

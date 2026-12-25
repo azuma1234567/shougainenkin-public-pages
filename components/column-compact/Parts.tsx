@@ -9,6 +9,7 @@ import "@/components/kz/kz.css";
 import "@/components/article/article.css";
 import "@/components/tsuin/tsuin.css";
 import "./cc.css";
+import NayamiIriguchi from "@/components/NayamiIriguchi";
 
 /* 新しい見せ方のコラム(デザインは docs/columns-compact-2026-12-24/design/)。
    - 使うのは、作り直したコラムだけ。ほかのコラムは components/ColumnArticle.tsx のまま。
@@ -25,6 +26,8 @@ export function CcPage({ column, source, references, extraJsonLd = [], children 
     <article className="kz kz-narrow ts cc" data-yougo-skip="">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(columnJsonLd(column, references, { source, extra: extraJsonLd })).replace(/</g, "\\u003c") }} />
       <div className="ts-main">{children}</div>
+      {/* 悩みの入口(下から出るカード)。data/nayami-iriguchi.ts にあるコラムだけ */}
+      <NayamiIriguchi slug={column.slug} source={source} />
     </article>
   );
 }
