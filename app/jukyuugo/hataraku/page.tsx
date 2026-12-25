@@ -13,7 +13,7 @@ import { formatDate } from "@/lib/columns";
    上は運営者の指示文(shiji-koukoku-3page.md の3番)のまま。言い回しを変えない。
    その下に、前のページから残すと決めた中身(4つの働き方の表、道具2つ、質問8つ、関連ページへのリンク)を置く。
    文のもとは data/hubs/jukyuugo-hataraku.json(一覧・llms.txt・構造化データも同じ文を使う)。
-   - 無料の窓口を、広告より上に置く。広告の会社は2社まで
+   - 無料の窓口を、広告より上に置く。広告は3件(2026-12-25 に障害者雇用バンクを足した)
    - 広告のリンクは components/ads/A8.tsx のコードをそのまま使う */
 const hub = hubForRoute("jukyuugo", "hataraku");
 const content = getHubContent(hub.path)!;
@@ -69,8 +69,8 @@ export default function Page() {
       <section className="ts-sec" aria-labelledby="madoguchi">
         <h2 id="madoguchi">無料の公的な窓口</h2>
         <Lines list={lines("無料の公的な窓口")} />
-        <AdFrame>
-          <AdCard
+        <AdFrame title="障害者雇用の求人を探す">
+          <AdCard sub
             name="atGPジョブトレ"
             lines={[
               "うつ症状・発達障害など、症状ごとにコースが分かれた就労移行支援です。",
@@ -78,7 +78,8 @@ export default function Page() {
             ]}
             id="atgp" before={AD_KENGAKU}
           />
-          <AdCard name="dodaチャレンジ" lines={["障害者手帳を持っている人向けの転職サービスです。60歳以上の人は対象外です。"]} id="doda" />
+          <AdCard sub name="dodaチャレンジ" lines={["障害者手帳を持っている人向けの転職サービスです。60歳以上の人は対象外です。"]} id="doda" />
+          <AdCard sub name="自分で求人を見比べたい人に" lines={["障害のある人向けの求人サイトです。企業の求人、ハローワークの求人、支援施設をまとめて探せます。"]} id="koyoubank" />
         </AdFrame>
       </section>
       <section className="ts-sec" aria-labelledby="hatarakikata">

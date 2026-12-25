@@ -6,7 +6,7 @@ import { TSUIN_PAGES, tsuinJsonLd, tsuinMetadata } from "@/lib/tsuin";
 
 /* 休職のあと、元の働き方に戻るのが怖いとき(2026-12-24 に足した。広告のあるページ)。
    文は運営者の指示文(shiji-koukoku-3page.md の4番)のまま。言い回しを変えない。
-   - 無料の窓口を、広告より上に置く。広告の会社は2社まで
+   - 無料の窓口を、広告より上に置く。広告は3件(2026-12-25 にキズキビジネスカレッジを足した)
    - 広告のリンクは components/ads/A8.tsx のコードをそのまま使う */
 const PATH = "/tsuin/fukushoku";
 const { title: TITLE, description: DESCRIPTION } = TSUIN_PAGES[PATH];
@@ -64,6 +64,11 @@ export default function Page() {
               "通える地域：東京、神奈川、埼玉、千葉、愛知（名古屋）、大阪（梅田）、兵庫（尼崎）",
             ]}
             id="miratore" before={AD_KENGAKU}
+          />
+          <AdCard
+            name="うつや発達障害で仕事を離れた人に"
+            lines={["うつや発達障害で離職した人のための就労移行支援です。障害者手帳がなくても、医師の診断などがあれば利用できる場合があります。"]}
+            id="kizuki"
           />
           <QaList list={QA} />
         </AdFrame>

@@ -149,6 +149,16 @@ function getCheckLinkClick(target: EventTarget | null): { link: string } | null 
   return link && CHECK_LINK_VALUE.test(link) ? { link } : null;
 }
 
+/* 広告のボタン(components/ads/A8.tsx の data-ad-name)のクリック。送るのは、広告の名前と、押したページの住所だけ。 */
+const AD_NAME = /^[a-z_]{1,40}$/;
+
+function getAdClick(target: EventTarget | null): { ad_name: string; page_path: string } | null {
+  if (!(target instanceof Element)) return null;
+
+  const name = target.closest("a[href]")?.closest<HTMLElement>("[data-ad-name]")?.dataset.adName;
+  return name && AD_NAME.test(name) ? { ad_name: name, page_path: window.location.pathname } : null;
+}
+
 /* スクロール深度(docs/site-audit-2026-10-13.md §7-1)。記事本文(main の article、無ければ main)の高さを基準に、
    25/50/75/100% を 1 ページ各 1 回 scroll_depth {percent, slug} で送る。slug はコラムなら slug、それ以外はパス。
    読んでいる間に送信が無いと 30 分でセッションが切れる(10/9 の調査)ので、その対策も兼ねる。 */
@@ -374,17 +384,33 @@ export default function Analytics() {
       sendOrBuffer("check_link_click", params);
     };
 
+    /* 広告のボタン。数え方は上の2つと同じ。遷移は止めない(コードのリンクを、そのまま働かせる) */
+    const trackAdClick = (event: MouseEvent) => {
+      if (isExcludedFromAnalytics() || !window.gtag) return;
+      if (event.type === "auxclick" && event.button !== 1) return;
+      if (event.detail > 1) return;
+
+      const params = getAdClick(event.target);
+      if (!params) return;
+
+      sendOrBuffer("ad_click", params);
+    };
+
     document.addEventListener("click", trackAppStoreClick, true);
     document.addEventListener("click", trackNextReadClick, true);
     document.addEventListener("auxclick", trackNextReadClick, true);
     document.addEventListener("click", trackCheckLinkClick, true);
     document.addEventListener("auxclick", trackCheckLinkClick, true);
+    document.addEventListener("click", trackAdClick, true);
+    document.addEventListener("auxclick", trackAdClick, true);
     return () => {
       document.removeEventListener("click", trackAppStoreClick, true);
       document.removeEventListener("click", trackNextReadClick, true);
       document.removeEventListener("auxclick", trackNextReadClick, true);
       document.removeEventListener("click", trackCheckLinkClick, true);
       document.removeEventListener("auxclick", trackCheckLinkClick, true);
+      document.removeEventListener("click", trackAdClick, true);
+      document.removeEventListener("auxclick", trackAdClick, true);
     };
   }, [sendOrBuffer]);
 

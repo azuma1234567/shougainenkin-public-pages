@@ -7,7 +7,7 @@
 .ad-lines > li:last-child { border-bottom: 0; }
 
 .ad-card { display: flex; flex-direction: column; gap: 10px; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
-.ad-card > h3 { margin: 0; font-family: var(--font-body); font-size: var(--text-body); font-weight: 700; line-height: 1.6; }
+.ad-card > :is(h3, h4) { margin: 0; font-family: var(--font-body); font-size: var(--text-body); font-weight: 700; line-height: 1.6; }
 .ad-card > p { margin: 0; font-size: var(--text-sm); line-height: 1.75; }
 .ad-card > ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 1.2em; list-style: disc; font-size: var(--text-sm); line-height: 1.75; }
 
@@ -27,6 +27,7 @@
 /* 広告のまとまり(2026-12-24)。囲む線と白い地は無い。本文と同じ地の上に並べる。会社ごとを区切る細い線だけ残す */
 .ad-frame { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .ad-frame-note { margin: 0; font-size: var(--text-note); line-height: 1.7; color: var(--ink-muted); }
+.ad-frame > .ad-frame-title { margin: 0; font-family: var(--font-body); font-size: 18px; font-weight: 700; line-height: 1.6; }
 .ad-frame .ad-card { padding: var(--space-2) 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
 .ad-frame > .ad-go { padding-top: var(--space-2); border-top: 1px solid var(--line); }
 .ad-mark { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }

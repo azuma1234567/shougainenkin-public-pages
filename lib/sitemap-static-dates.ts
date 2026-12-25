@@ -7,7 +7,7 @@
 export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/": "2026-12-24",
   "/shougainenkin": "2026-12-24",
-  "/soudan": "2026-12-24",
+  "/soudan": "2026-12-25",
   "/hajimete": "2026-12-24",
   "/shinsei": "2026-12-24",
   "/jitsurei": "2026-12-24",
@@ -53,7 +53,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/tsuin/itsumade": "2026-12-24",
   "/tsuin/seido": "2026-12-24",
   "/tsuin/kyushoku": "2026-12-24",
-  "/tsuin/fukushoku": "2026-12-24",
+  "/tsuin/fukushoku": "2026-12-25",
   "/tsuin/shindansho": "2026-12-24",
   "/tsuin/shirareru": "2026-12-24",
   "/tsuin/awanai": "2026-12-24",

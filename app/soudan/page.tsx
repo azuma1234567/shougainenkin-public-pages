@@ -5,7 +5,7 @@ import { Breakable, Chevron, EndBox, RowLink, rise, StepCard, Tick } from "@/com
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import SosContacts from "@/components/SosContacts";
-import { CONSULT, DRAFT, ONLINE, SOUDAN_UPDATED, SOURCE_PREFIX, VISIT, type Faq, type Source } from "@/data/soudan/texts";
+import { CONSULT, DRAFT, ONLINE, ONLINE_CLINIC, SOUDAN_UPDATED, SOURCE_PREFIX, VISIT, type Faq, type Source } from "@/data/soudan/texts";
 import { VIDEO_CARDS } from "@/data/videos";
 import { videoJsonLd } from "@/lib/video-jsonld";
 import { SITE_URL } from "@/lib/constants";
@@ -13,7 +13,7 @@ import { NENKIN_PATH, TOP_ROOT } from "@/lib/entrance";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
 import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { TSUIN_ROW } from "@/lib/tsuin";
-import { A8Button, AdFrame, AdTop, AD_KIMOCHI, Lines } from "@/components/ads/A8";
+import { AdCard, AdFrame, AdTop, Lines } from "@/components/ads/A8";
 import "./soudan.css";
 
 /* 相談・受診の入口(2026-12-18 サイト刷新。design/site-2026-12/Soudan.html)。文はすべて data/soudan/texts.ts。
@@ -87,7 +87,7 @@ export default function Page() {
         </div>
       </div>
 
-      {/* 広告の表示(1か所目)。広告は「オンラインで話す」のブロック(#online)にだけある */}
+      {/* 広告の表示(1か所目)。広告は #online と #jushin-online の2か所 */}
       <div className="sd-ad-top"><AdTop /></div>
 
       <section>
@@ -172,13 +172,8 @@ export default function Page() {
 
           <p className="sd-small"><a href="#soudan">{ONLINE.back}</a></p>
           <div className="sd-online-frame">
-            <AdFrame>
-              <div className="sd-online-company">
-                <h3>{ONLINE.company}</h3>
-                <Points list={ONLINE.companyPoints} />
-              </div>
-              <A8Button id="kimochi" before={AD_KIMOCHI} first={ONLINE.age} />
-              <FaqList list={ONLINE.faq} />
+            <AdFrame title={ONLINE.adsTitle}>
+              {ONLINE.ads.map((ad) => <AdCard key={ad.id} sub id={ad.id} name={ad.name} lines={[ad.text]} />)}
             </AdFrame>
           </div>
         </div>
@@ -229,6 +224,13 @@ export default function Page() {
           </div>
           <p className="sd-small">{VISIT.findNote}</p>
           <SourceNote source={VISIT.findSource} />
+
+          {/* オンライン診療(広告)。公的な探し方(ナビイ・相談窓口)より下に置く */}
+          <div className="sd-clinic">
+            <AdFrame id="jushin-online">
+              <AdCard id="anycure" name={ONLINE_CLINIC.title} lines={[ONLINE_CLINIC.text]} />
+            </AdFrame>
+          </div>
 
           <h3 id="jushin-ichimai" {...rise()}>{VISIT.paperTitle}</h3>
           <div className="kz-card sd-paper">
