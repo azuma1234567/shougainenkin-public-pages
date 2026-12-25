@@ -44,7 +44,7 @@ export function AdButton({ id, before }: { id: AdId; before?: string }) {
 /* 広告の表示(景品表示法のステマ規制)。ページのいちばん上に1回、広告のまとまりのいちばん上に1回。
    枠の外には、広告のボタンを置かない(2026-12-25) */
 export const AD_TOP = "このページには、広告が含まれます。";
-export const AD_FRAME = "ここから下は、当サイトが紹介料を受け取る広告です。";
+export const AD_FRAME = "ここから下は広告です。";
 export const AD_KENGAKU = "見学については、下のページで見られます";
 
 export const AdTop = () => <p className="ad-top">{AD_TOP}</p>;

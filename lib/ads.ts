@@ -35,7 +35,7 @@ const AD_SOURCES = [
   {
     enabled: AFFILIATE_ENABLED,
     terms: "アフィリエイト広告",
-    about: "記事内のアフィリエイト広告",
+    about: "ページ内のアフィリエイト広告",
   },
   {
     enabled: SHOW_LISTINGS,

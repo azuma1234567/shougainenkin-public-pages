@@ -71,7 +71,7 @@ export default function ColumnArticle({
             column.affiliate ? (
               <p className="affiliate-notice" key="affiliate-notice">
                 <AdLabel kind="PR" />
-                <span>※本記事にはアフィリエイト広告(PR)を含みます</span>
+                <span>※本ページにはアフィリエイト広告(PR)を含みます</span>
               </p>
             ) : undefined
           }
