@@ -14,6 +14,7 @@ import {
 import { DouguCards } from "@/components/platform/DouguCard";
 import { PLACEMENTS } from "@/data/dougu";
 import AdLabel from "@/components/AdLabel";
+import ShitaCard from "@/components/ShitaCard";
 
 export default function ColumnArticle({
   column,
@@ -81,6 +82,8 @@ export default function ColumnArticle({
       </div>
 
       <ArticleEnd><ColumnNext column={column} relatedSlugs={relatedSlugs} /></ArticleEnd>
+      {/* 下から出るカード(どのコラムに何を出すかは data/tanomu.ts) */}
+      <ShitaCard slug={column.slug} />
     </ArticlePage>
   );
 }

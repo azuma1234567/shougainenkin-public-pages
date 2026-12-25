@@ -40,6 +40,9 @@
     "indexnow": "node scripts/indexnow-submit.mjs --since $(date -v-7d +%F)",
     "build:fonts": "node scripts/build-font-subset.mjs",
     "verify:fonts": "node scripts/verify-fonts.mjs",
+    "test:tanomu": "node --import ./scripts/lib/ts-alias.mjs --test tests/tanomu.test.mjs",
+    "verify:tanomu": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-tanomu.mjs",
+    "check:tanomu-links": "node --import ./scripts/lib/ts-alias.mjs scripts/check-tanomu-links.mjs",
     "check:saiketsu-urls": "node scripts/check-saiketsu-urls.mjs",
     "import:morita": "node --import ./scripts/lib/ts-alias.mjs scripts/import-morita.mjs",
     "import:morita:check": "node --import ./scripts/lib/ts-alias.mjs scripts/import-morita.mjs --check"

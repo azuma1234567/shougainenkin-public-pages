@@ -1,23 +1,25 @@
-/* 「悩みの入口」のカード。画面の下に固定。白地で、濃い色の面は使わない。
+/* 下から出るカードの見た目。「悩みの入口」と、社労士に頼むカード(足りない分は tanomu/tanomu-card.css)で使う。画面の下に固定。白地で、濃い色の面は使わない。
    見た目は、スマホ(767pxまで)とパソコン(768px から)で別々に決めてある(2026-12-25)。
    - スマホ: デザインの見本のままの値。下いっぱい。
-   - パソコン: 右下に、幅420pxまで。本文の右はしにかかってよい。スマホの見本には合わせない。 */
-.nayami-card { box-sizing: border-box; position: fixed; z-index: 80; display: flex; flex-direction: column; overflow-y: auto; background: var(--paper-card); }
+   - パソコン: 右下に、幅420pxまで。本文の右はしにかかってよい。スマホの見本には合わせない。
+   置くページの型(.ts のコラムと、ColumnArticle の .kz-article)で見た目が変わらないよう、文字の決まりもここに書く。 */
+.nayami-card { box-sizing: border-box; position: fixed; z-index: 80; display: flex; flex-direction: column; overflow-y: auto; background: var(--paper-card); font-size: var(--text-body); line-height: var(--leading-body); letter-spacing: var(--tracking-body); overflow-wrap: normal; }
 .nayami-card[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) { .nayami-card { animation: nayami-up 250ms ease-out; } }
 .nayami-head { display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: var(--space-1); }
-/* 見出し: Noto Serif JP の 700(.ts-sf。サイトの h2 と同じ書体・同じ太さ) */
-.ts .nayami-title { line-height: 1.5; color: var(--ink); }
+.nayami-card :is(a, button):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+/* 見出し: Noto Serif JP の 700(サイトの h2 と同じ書体・同じ太さ) */
+.nayami-card .nayami-title { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--tracking-heading); line-height: 1.5; color: var(--ink); }
 .nayami-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--ink-muted); font: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
 .nayami-list { display: flex; flex-direction: column; gap: 6px; list-style: none; padding: 0; }
-.ts a.nayami-row { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-2); min-height: 52px; background: var(--paper-card); color: var(--ink); font-weight: 700; text-decoration: none; }
+.nayami-card .nayami-row { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-2); min-height: 52px; background: var(--paper-card); color: var(--ink); font-weight: 700; text-decoration: none; }
 .nayami-row > span + span { color: var(--primary); font-size: 20px; line-height: 1; }
 .nayami-hoka { line-height: 1.6; }
-.ts .nayami-hoka a { display: inline-flex; align-items: center; }
+.nayami-card .nayami-hoka a { display: inline-flex; align-items: center; text-underline-offset: 4px; }
 /* 枠の色が変わるのは、マウスを乗せたときだけ。指で押す端末では変えない(触れた所が「乗せた」あつかいで残り、緑の枠に見えることがある)。
-   キーボードで動かしたときの緑の枠は、.ts の :focus-visible の決まりがそのまま出す。 */
+   キーボードで動かしたときの緑の枠は、上の :focus-visible の決まりが出す。 */
 @media (hover: hover) {
-  .ts a.nayami-row:hover { border-color: var(--primary); color: var(--ink); }
+  .nayami-card .nayami-row:hover { border-color: var(--primary); color: var(--ink); }
   .nayami-close:hover { color: var(--ink); }
 }
 
@@ -28,14 +30,14 @@
   /* 折り返す場所は指定しない(721px からは、サイト全体の p・li の指定が効くので、ここで打ち消す) */
   .nayami-card :is(p, li) { word-break: normal; text-wrap: wrap; }
   .nayami-head { align-items: start; }
-  .ts .nayami-title { font-size: 19px; }
+  .nayami-card .nayami-title { font-size: 19px; }
   /* ×: 押せる広さは 44px。印の右はしを、カードの内側の余白にそろえる */
   .nayami-close { margin: -8px -14px -8px 0; }
   .nayami-x-pc { display: none; }
-  .ts a.nayami-row { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 15px; line-height: 1.5; }
+  .nayami-card .nayami-row { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 15px; line-height: 1.5; }
   /* 下のリンクの押せる高さ(44px)の分、上下が広く見えないようにする */
   .nayami-hoka { margin-block: -11px; font-size: 14px; }
-  .ts .nayami-hoka a { min-height: 44px; }
+  .nayami-card .nayami-hoka a { min-height: 44px; }
   @keyframes nayami-up { from { transform: translateY(100%); } to { transform: none; } }
 }
 
@@ -43,14 +45,20 @@
 @media (min-width: 768px) {
   .nayami-card { right: var(--space-3); bottom: var(--space-3); gap: var(--space-1); width: min(420px, calc(100vw - 2 * var(--space-3))); padding: var(--space-1) var(--space-3) var(--space-2); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); }
   .nayami-head { align-items: center; }
-  .ts .nayami-title { font-size: 18px; }
+  .nayami-card .nayami-title { font-size: 18px; }
   .nayami-close { margin-right: -10px; }
   .nayami-x-sp { display: none; }
-  .ts a.nayami-row { padding: 10px var(--space-2); border: 1px solid var(--line); border-radius: var(--radius); line-height: 1.6; }
+  .nayami-card .nayami-row { padding: 10px var(--space-2); border: 1px solid var(--line); border-radius: var(--radius); line-height: 1.6; }
   /* 文節の区切りで折り返す。対応していないブラウザでは、ふつうの折り返し */
   .nayami-row > span:first-child { word-break: auto-phrase; text-wrap: balance; }
   .nayami-hoka { font-size: var(--text-sm); }
-  .ts .nayami-hoka a { min-height: 32px; }
+  .nayami-card .nayami-hoka a { min-height: 32px; }
   @keyframes nayami-up { from { transform: translateY(calc(100% + 16px)); } to { transform: none; } }
 }
+
+/* ---- 下に「目次／上へ戻る」の帯(.ar-bar)があるコラム ----
+   スマホ: カードが帯の上に重なるので、出ているあいだは帯をかくす(場所は残すので、ページは動かない)。
+   パソコン: 帯のボタンにかからないよう、帯の高さ(61px)の分だけ上に出す。 */
+@media (max-width: 767px) { .kz-article:has(.nayami-card:not([hidden])) .ar-bar { visibility: hidden; } }
+@media (min-width: 768px) { .kz-article .nayami-card { bottom: calc(61px + var(--space-3)); } }
 @media print { .nayami-card { display: none !important; } }

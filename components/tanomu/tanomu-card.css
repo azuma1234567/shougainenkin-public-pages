@@ -1,0 +1,49 @@
+/* 「部分的に社労士に頼む」のカード。土台は、悩みのカードと同じ(components/nayami-iriguchi.css)。ここは足りない分と、ちがう分だけ。
+   折り返す場所は指定しない(サイト全体の p・li の指定と、悩みのカードの行の指定を打ち消す)。
+   文字と行の大きさは、スマホもパソコンも同じ値。 */
+.nayami-card.tanomu-card { overflow-y: hidden; border-color: var(--line-strong); }
+.nayami-card.tanomu-card :is(p, li, span) { word-break: normal; text-wrap: wrap; }
+.tanomu-card .nayami-head { flex: none; }
+/* 1段目は、文字を大きくした端末などで 85% をこえたら、カードごと動かせる */
+.nayami-card.tanomu-card[data-dan="1"] { overflow-y: auto; }
+.nayami-card.tanomu-card .nayami-row { grid-template-columns: minmax(0, 1fr); width: 100%; margin: 0; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; font-family: inherit; font-size: 15px; letter-spacing: inherit; line-height: 1.5; text-align: left; cursor: pointer; }
+
+/* 2段目。「もどる」と × は上に残し、下だけを動かす */
+.tanomu-modoru { display: inline-flex; align-items: center; justify-self: start; gap: 4px; min-height: 44px; margin: 0; padding: 0 var(--space-1) 0 0; border: 0; border-radius: var(--radius); background: none; color: var(--primary); font: inherit; font-size: 15px; font-weight: 700; line-height: 1.5; cursor: pointer; }
+.tanomu-naka { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.tanomu-naka > * { flex: none; }
+.tanomu-naka .nayami-title:focus:not(:focus-visible) { outline: none; }
+/* 動く範囲のはしで、位置の印(輪)が切れないように、内側に出す */
+.nayami-card .tanomu-naka :is(a, .nayami-title):focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.nayami-card.tanomu-card .tanomu-saki { position: relative; row-gap: 2px; }
+.tanomu-saki .tanomu-setsumei { color: var(--ink-muted); font-size: 13px; font-weight: 400; line-height: 1.6; }
+.tanomu-saki .tanomu-ryoukin { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-1); row-gap: 2px; color: var(--ink); font-size: 13px; line-height: 1.6; }
+.tanomu-ryoukin b { font-weight: 700; }
+.tanomu-ryoukin small { padding: 0 var(--space-1); border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-muted); font-size: 11px; font-weight: 400; line-height: 1.7; }
+.tanomu-chuui { display: flex; flex-direction: column; gap: 4px; color: var(--ink-muted); font-size: 13px; line-height: 1.6; }
+.tanomu-kaihatsu { font-size: 15px; line-height: 1.8; }
+@media (hover: hover) { .tanomu-modoru:hover { color: var(--primary-deep); } }
+@media (max-width: 767px) {
+  /* 「もどる」の押せる高さ(44px)の分、上下が広く見えないようにする(× と同じ) */
+  .tanomu-modoru { margin-block: -8px; }
+  .tanomu-naka .nayami-hoka { margin-block: -11px 0; }
+}
+/* 広い画面: 右下に、幅420px。下が浮いているので、線と角の丸みは四方に付ける。
+   高さは画面の 85% まで。頭の「SOS」にかからないよう、上も少なくとも 88px あける */
+@media (min-width: 768px) {
+  .nayami-card.tanomu-card { --shita: var(--space-3); bottom: var(--shita); gap: 12px; max-height: min(85vh, calc(100vh - var(--shita) - 88px)); padding: 14px 18px 18px; border-color: var(--line-strong); border-radius: 18px; box-shadow: 0 -8px 28px rgba(34, 51, 43, 0.16); }
+  .kz-article .nayami-card.tanomu-card { --shita: calc(61px + var(--space-3)); }
+  .nayami-card.tanomu-card .nayami-head { align-items: start; }
+  .nayami-card.tanomu-card .nayami-title { font-size: 19px; }
+  .tanomu-card .nayami-close { margin: -8px -10px -8px 0; }
+  .tanomu-modoru { margin-block: -8px; }
+  .tanomu-card .nayami-hoka { margin-block: -8px; font-size: 14px; }
+  .tanomu-naka .nayami-hoka { margin-block: -8px 0; }
+  .nayami-card.tanomu-card .nayami-hoka a { min-height: 44px; }
+}
+
+/* ---- 運営者の確認用(?tanomu=kakunin のときだけ)。画面のいちばん下に並べ、カードはその上に出す ---- */
+.tanomu-kakunin { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; box-sizing: border-box; height: 120px; overflow: auto; padding: var(--space-1) var(--space-3); border-top: 1px solid var(--line-strong); background: var(--paper-card); color: var(--ink); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.tanomu-kakunin :is(p, ol) { margin: 0; padding: 0; list-style: none; }
+[data-tanomu-kakunin] .nayami-card.tanomu-card { bottom: 120px; max-height: calc(100vh - 208px); }
+@media print { .tanomu-kakunin { display: none; } }

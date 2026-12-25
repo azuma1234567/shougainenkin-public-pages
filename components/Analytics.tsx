@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isProductionHostname } from "@/lib/analytics-host";
 import { appStoreClick, type AppStoreClick } from "@/lib/app-store-click";
+import { setAnalyticsSender } from "@/lib/analytics-send";
 import { recordPathname } from "@/lib/nav-from";
 
 /* アクセス解析はオプトアウト方式(docs/analytics-optout-2026-09-08-instructions.md)。
@@ -269,6 +270,12 @@ export default function Analytics() {
     }
     window.gtag("event", name, params);
   }, []);
+
+  /* ほかの部品のイベント(lib/analytics-send.ts)も、同じ仕組みで送る。上の準備(window.gtag を作る)より後ろに置く。 */
+  useEffect(() => {
+    setAnalyticsSender(isExcludedFromAnalytics() ? () => {} : sendOrBuffer);
+    return () => setAnalyticsSender(null);
+  }, [sendOrBuffer]);
 
   /* scroll_depth: パスが変わるたびに送った % を空にし、スクロール・リサイズ・表示直後に測る。 */
   useEffect(() => {
