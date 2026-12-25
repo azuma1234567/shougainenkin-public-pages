@@ -111,7 +111,7 @@ export default function Page() {
         {/* デザインに無い原稿の節。見出しも文も原稿のまま、閉じて置く(目次には入れない) */}
         <div className="cc-hfolds">
           <SourceFold source={articleSource} heading="様式は、日本年金機構の最新版を使う" slug={SLUG} />
-          <SourceFold source={articleSource} heading="刷ったあと、書いたあとの確認" slug={SLUG} id="kakunin" />
+          <SourceFold source={articleSource} heading="刷ったあと、書いたあとの確認" slug={SLUG} />
         </div>
 
         <h2 id="faq">よくある質問</h2>

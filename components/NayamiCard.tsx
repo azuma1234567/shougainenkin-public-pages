@@ -2,20 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { withFrom } from "@/lib/nayami-from";
 import { trackNayamiCardDismiss, trackNayamiCardShow, trackNayamiClick, trackNayamiHokaClick } from "@/lib/nayami-track";
 
 /* 「悩みの入口」のカード。本文を読み終えたころに、画面の下から1回だけ出る。
    - 出す時期: 「よくある質問」の見出し(#faq)が画面に入ったとき。その見出しが無ければ、本文の8割まで進んだとき。
    - うしろは暗くしない。ページはそのまま動かせる。キーボードの位置も閉じこめない(出たときに位置を移さない)。
-   - 出たあとは、上へ戻っても出したまま。悩みを押すと消え、開き直すまで出さない。
+   - 出たあとは、上へ戻っても出したまま。悩みを押すと消えて、別のページへ移る。
    - ×(と、カードの中での Esc)で閉じると、7日間どのページでも出さない。この端末に残すのは、閉じた日付だけ。
-   - 節を指定して来た人(アドレスに # が付いている)には、そのページでは出さない。
+   - 節を指定して来た人(アドレスに # が付いている)と、このカードから来た人(?from=nayami)には、そのページでは出さない。
    - 画面の下にほかのもの(下に固定の広告など)が出ていれば、消えてから出す。重ねない。
    中身ははじめから HTML に入っていて、出すまでは hidden で隠す。 */
 const DISMISS_KEY = "nayami-card-dismissed";
 const DISMISS_DAYS = 7;
 /* 画面の下に出る、ほかのもの。いまは AdSense の下に固定の広告(自動広告のアンカー)だけ */
 const OTHER_BOTTOM = 'ins.adsbygoogle[data-anchor-status="displayed"]';
+
+const cameFromNayami = () => new URLSearchParams(window.location.search).get("from") === "nayami";
 
 const today = () => new Date().toISOString().slice(0, 10);
 function dismissedRecently(): boolean {
@@ -36,7 +39,7 @@ export default function NayamiCard({ slug, items, hoka }: { slug: string; items:
   /* 出す時期を待つ */
   useEffect(() => {
     if (state !== "wait") return;
-    if (window.location.hash || dismissedRecently()) { setState("gone"); return; }
+    if (window.location.hash || cameFromNayami() || dismissedRecently()) { setState("gone"); return; }
     let timer = 0;
     const show = () => {
       /* ほかのものが下に出ているあいだは待つ */
@@ -80,19 +83,10 @@ export default function NayamiCard({ slug, items, hoka }: { slug: string; items:
     setState("gone");
   }
 
-  /* 悩み・「どれでもない方」を押したとき。数えて、カードを消し、同じページの節ならキーボードの位置も移す */
-  const go = (href: string, nayamiId?: string) => () => {
-    if (nayamiId) trackNayamiClick(slug, nayamiId, href); else trackNayamiHokaClick(slug, href);
+  /* 悩み・「どれでもない方」を押したとき。数えて、カードを消す。行き先は別のページ(dest は、目印を付ける前の住所) */
+  const go = (dest: string, nayamiId?: string) => () => {
+    if (nayamiId) trackNayamiClick(slug, nayamiId, dest); else trackNayamiHokaClick(slug, dest);
     setState("gone");
-    if (!href.startsWith("#")) return;
-    const target = document.getElementById(decodeURIComponent(href.slice(1)));
-    if (!target) return;
-    /* 行き先が折りたたみの中なら、先に開く(閉じたままだと、そこまで動けない) */
-    for (let el: HTMLElement | null = target; el; el = el.parentElement) if (el instanceof HTMLDetailsElement) el.open = true;
-    const focusOn = target instanceof HTMLDetailsElement ? target.querySelector<HTMLElement>("summary") ?? target : target;
-    if (focusOn.tabIndex < 0 && !focusOn.hasAttribute("tabindex")) focusOn.setAttribute("tabindex", "-1");
-    /* 画面の移動は next/link に任せ、そのあとでキーボードの位置だけ移す(preventScroll で、動きを止めない) */
-    window.setTimeout(() => focusOn.focus({ preventScroll: true }), 0);
   };
 
   return (
@@ -101,20 +95,23 @@ export default function NayamiCard({ slug, items, hoka }: { slug: string; items:
       onKeyDown={(event) => { if (event.key === "Escape") dismiss(); }}>
       <div className="nayami-head">
         <p className="ts-sf nayami-title" id="nayami-title" role="heading" aria-level={2}>いま、こんなことで悩んでいませんか？</p>
-        <button type="button" className="nayami-close" aria-label="とじる" onClick={dismiss}><span aria-hidden="true">×</span></button>
+        <button type="button" className="nayami-close" aria-label="とじる" onClick={dismiss}>
+          {/* 印は、スマホは線、パソコンは文字(components/nayami-iriguchi.css) */}
+          <span className="nayami-x-pc" aria-hidden="true">×</span>
+          <svg className="nayami-x-sp" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" /></svg>
+        </button>
       </div>
       <ul className="nayami-list">
         {items.map((item) => (
           <li key={item.id}>
-            {/* 素の <a href="#…"> ではなく next/link を使う(理由は components/ArticleToc.tsx) */}
-            <Link className="nayami-row" href={item.href} onClick={go(item.href, item.id)}>
+            <Link className="nayami-row" href={withFrom(item.href)} onClick={go(item.href, item.id)}>
               <span>{item.text}</span>
               <span aria-hidden="true">›</span>
             </Link>
           </li>
         ))}
       </ul>
-      <p className="nayami-hoka"><Link href={hoka.href} onClick={go(hoka.href)}>どれでもない方は、{hoka.short}へ</Link></p>
+      <p className="nayami-hoka"><Link href={withFrom(hoka.href)} onClick={go(hoka.href)}>どれでもない方は、{hoka.short}へ</Link></p>
     </aside>
   );
 }

@@ -27,7 +27,7 @@ export function CcPage({ column, source, references, extraJsonLd = [], children 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(columnJsonLd(column, references, { source, extra: extraJsonLd })).replace(/</g, "\\u003c") }} />
       <div className="ts-main">{children}</div>
       {/* 悩みの入口(下から出るカード)。data/nayami-iriguchi.ts にあるコラムだけ */}
-      <NayamiIriguchi slug={column.slug} source={source} />
+      <NayamiIriguchi slug={column.slug} />
     </article>
   );
 }
@@ -145,10 +145,9 @@ export function Checks({ items }: { items: { title: ReactNode; text?: ReactNode 
 }
 
 /* 見出しを見せて、中身を折りたたむ。中身は閉じていても HTML に入っている */
-/* id: ページの中のリンクの行き先にするとき(悩みの入口など) */
-export function HeadFold({ title, open = false, id, children }: { title: string; open?: boolean; id?: string; children: ReactNode }) {
+export function HeadFold({ title, open = false, children }: { title: string; open?: boolean; children: ReactNode }) {
   return (
-    <details className="ts-fold cc-hfold" id={id} open={open || undefined}>
+    <details className="ts-fold cc-hfold" open={open || undefined}>
       <summary><span>{title}</span><Down /></summary>
       <div className="cc-hfold-body">{children}</div>
     </details>
@@ -202,8 +201,8 @@ export function Kuwashiku({ text, slug }: { text: string; slug: string }) {
 }
 
 /* 原稿の節を、見出しを見せて折りたたむ。見出しも文も原稿のまま */
-export function SourceFold({ source, heading, slug, open = false, id }: { source: string; heading: string; slug: string; open?: boolean; id?: string }) {
-  return <HeadFold title={heading} open={open} id={id}><Prose source={sectionOf(source, heading)} slug={slug} /></HeadFold>;
+export function SourceFold({ source, heading, slug, open = false }: { source: string; heading: string; slug: string; open?: boolean }) {
+  return <HeadFold title={heading} open={open}><Prose source={sectionOf(source, heading)} slug={slug} /></HeadFold>;
 }
 
 /* 原稿のよくある質問(リンクつきのまま)。構造化データは lib/columns.ts の extractColumnFaqs が同じ所から作る */
@@ -263,8 +262,8 @@ export function Sources({ source, slug, references = [] }: { source: string; slu
 }
 
 /* 「次に読む 1 本」。今までのコラムと同じ目印(.column-next)を付ける(サイトのつながりの検査が見る) */
-export function NextRead({ id, ...props }: Parameters<typeof Next>[0] & { id?: string }) {
-  return <div className="column-next" id={id}><Next {...props} /></div>;
+export function NextRead(props: Parameters<typeof Next>[0]) {
+  return <div className="column-next"><Next {...props} /></div>;
 }
 
 /* 「次に読む」の箱の下の「特に関係が近い記事」「あわせて読みたい」(ほかのコラムと同じ選び方・同じ行の形) */

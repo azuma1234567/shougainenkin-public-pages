@@ -113,7 +113,7 @@ export default function Page() {
           moreLabel={(n) => `ほかの質問を${n}個見る`}
         />
       </Body>
-      <NextRead id="fushikyu" label="結果が届いたら" title="不支給だったとき" href="/columns/fushikyuu-shinsa-seikyu" button="審査請求と、再請求" />
+      <NextRead label="結果が届いたら" title="不支給だったとき" href="/columns/fushikyuu-shinsa-seikyu" button="審査請求と、再請求" />
       <Related column={column} relatedSlugs={RELATED} nextSlug="fushikyuu-shinsa-seikyu" />
       <Sources source={articleSource} slug={SLUG} references={REFERENCES} />
       <Updated column={column} note="期間は個別のケースで変わります。" />

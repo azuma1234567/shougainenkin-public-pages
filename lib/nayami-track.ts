@@ -15,7 +15,7 @@ export const trackNayamiCardShow = (pageSlug: string) => send("nayami_card_show"
 /* ×(または Esc)で閉じたとき */
 export const trackNayamiCardDismiss = (pageSlug: string) => send("nayami_card_dismiss", { page_slug: pageSlug });
 
-/* 悩みの行を押したとき。dest は、同じページの節なら「#id」、ほかのページなら住所 */
+/* 悩みの行を押したとき。dest は、行き先のページの住所(節を指すときは「#…」つき。?from=nayami の目印は入れない) */
 export const trackNayamiClick = (pageSlug: string, nayamiId: string, dest: string) => send("nayami_click", { page_slug: pageSlug, nayami_id: nayamiId, dest, ui: UI });
 
 /* 「どれでもない方は、…へ」を押したとき */
