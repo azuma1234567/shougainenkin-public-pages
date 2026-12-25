@@ -173,7 +173,7 @@ export default function Page() {
           <p className="sd-small"><a href="#soudan">{ONLINE.back}</a></p>
           <div className="sd-online-frame">
             <AdFrame title={ONLINE.adsTitle}>
-              {ONLINE.ads.map((ad) => <AdCard key={ad.id} sub id={ad.id} name={ad.name} lines={[ad.text]} />)}
+              {ONLINE.ads.map((ad) => <AdCard key={ad.id} sub id={ad.id} name={ad.name} lines={[ad.text, ad.age]} />)}
             </AdFrame>
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function Page() {
           {/* オンライン診療(広告)。公的な探し方(ナビイ・相談窓口)より下に置く */}
           <div className="sd-clinic">
             <AdFrame id="jushin-online">
-              <AdCard id="anycure" name={ONLINE_CLINIC.title} lines={[ONLINE_CLINIC.text]} />
+              <AdCard id="anycure" name={ONLINE_CLINIC.title} lines={[ONLINE_CLINIC.text, ONLINE_CLINIC.age]} />
             </AdFrame>
           </div>
 

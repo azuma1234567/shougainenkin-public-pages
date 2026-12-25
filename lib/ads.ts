@@ -1,6 +1,6 @@
 // 広告の導入状況。
 //
-// /privacy 第6条・/terms 第3条・/about「運営のしかた」・フッターの開示行は、
+// /privacy 第6条・第7条・/terms 第3条・/about「運営のしかた」・フッターの開示行は、
 // すべてここのフラグから文面を組み立てる。タグを実際に入れる前に
 // 「利用しています」と書くと先行記載になり、逆に入れたのに書き換え忘れると
 // 開示漏れになる。導入・停止と同時にここを動かせば、4か所が一度にそろう。
@@ -16,9 +16,11 @@ export const ADSENSE_CLIENT = "ca-pub-7767241090011854";
 
 // 参加しているアフィリエイト・サービス・プロバイダ(ASP)。
 // 登録していない事業者の名前は書かないこと(/privacy 第7条)。
-// 1件でも入れた時点で、アフィリエイトを利用している扱いになる。
-export const AFFILIATE_ASPS: string[] = [];
-export const AFFILIATE_ENABLED = AFFILIATE_ASPS.length > 0;
+// リンクを置いている所だけを書く(2026-12-25。コードは components/ads/A8.tsx)。
+export const AFFILIATE_ASPS: string[] = ["A8.net", "レントラックス"];
+// /terms 第3条と /about の収益源の列挙に、アフィリエイト広告を足すか。
+// /terms と /about の文を変える承認がまだ無いので false。承認が出たら AFFILIATE_ASPS.length > 0 に戻す。
+export const AFFILIATE_ENABLED: boolean = false;
 
 // 社労士事務所などの掲載枠を出しているか。
 // 障害年金の入口の掲載枠(app/shougainenkin/page.tsx)の出し分けも、このフラグが決める。

@@ -41,11 +41,10 @@ export function AdButton({ id, before }: { id: AdId; before?: string }) {
   );
 }
 
-/* 広告の表示(景品表示法のステマ規制)。ページのいちばん上に1回、広告の枠のいちばん上に1回。
-   枠に入れられない場所のボタンには、すぐ上に小さく「広告」と出す(2026-12-24 に整理) */
+/* 広告の表示(景品表示法のステマ規制)。ページのいちばん上に1回、広告のまとまりのいちばん上に1回。
+   枠の外には、広告のボタンを置かない(2026-12-25) */
 export const AD_TOP = "このページには、広告が含まれます。";
 export const AD_FRAME = "ここから下は、当サイトが紹介料を受け取る広告です。";
-export const AD_MARK = "広告";
 export const AD_KENGAKU = "見学については、下のページで見られます";
 
 export const AdTop = () => <p className="ad-top">{AD_TOP}</p>;
@@ -57,17 +56,6 @@ export function AdFrame({ title, id, children }: { title?: string; id?: string; 
       <p className="ad-frame-note">{AD_FRAME}</p>
       {title ? <h3 className="ad-frame-title">{title}</h3> : null}
       {children}
-    </div>
-  );
-}
-
-/* 枠の外に残るボタン(上と同じ会社のコードを、もう一度使う)。すぐ上に小さく「広告」と出す */
-export function AdOutside({ id, before }: { id: AdId; before?: string }) {
-  return (
-    <div className="ad-go">
-      {before ? <p>{before}</p> : null}
-      <p className="ad-mark">{AD_MARK}</p>
-      <AdCode id={id} />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
 import { AnalyticsOptOutButton } from "@/components/Analytics";
 import { ADSENSE_ENABLED, AFFILIATE_ASPS, SHOW_LISTINGS } from "@/lib/ads";
-import { CONTACT_EMAIL, SITE_POLICY_UPDATED, SITE_NAME } from "@/lib/constants";
+import { CONTACT_EMAIL, PRIVACY_UPDATED, SITE_NAME } from "@/lib/constants";
 import { NENKIN_APP } from "@/lib/nenkin-app";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         title="プライバシーポリシー"
         crumb="プライバシーポリシー"
         tab="/privacy"
-        meta={[<>最終更新日: {SITE_POLICY_UPDATED}</>]}
+        meta={[<>最終更新日: {PRIVACY_UPDATED}</>]}
         guide={(
           <>
             iPhoneアプリ「{NENKIN_APP.name}」の記録・AI機能に関するプライバシーポリシーは、

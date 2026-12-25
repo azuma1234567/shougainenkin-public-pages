@@ -30,5 +30,3 @@
 .ad-frame > .ad-frame-title { margin: 0; font-family: var(--font-body); font-size: 18px; font-weight: 700; line-height: 1.6; }
 .ad-frame .ad-card { padding: var(--space-2) 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
 .ad-frame > .ad-go { padding-top: var(--space-2); border-top: 1px solid var(--line); }
-.ad-mark { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
-.ad-go > p.ad-mark { font-size: 12px; line-height: 1.5; }
