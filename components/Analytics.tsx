@@ -4,8 +4,9 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isProductionHostname } from "@/lib/analytics-host";
-import { appStoreClick, type AppStoreClick } from "@/lib/app-store-click";
+import { appStoreClick, appStorePlace, type AppStoreClick } from "@/lib/app-store-click";
 import { setAnalyticsSender } from "@/lib/analytics-send";
+import { recordSent } from "@/lib/kakunin";
 import { recordPathname } from "@/lib/nav-from";
 
 /* アクセス解析はオプトアウト方式(docs/analytics-optout-2026-09-08-instructions.md)。
@@ -318,8 +319,11 @@ export default function Analytics() {
   useEffect(() => {
     const trackAppStoreClick = (event: MouseEvent) => {
       const click = getAppStoreLink(event.target);
-      if (!click || !window.gtag) return;
+      if (!click) return;
       const { link, eventName, appId } = click;
+      const place = appStorePlace(window.location.pathname, link.dataset.place);
+      recordSent(eventName, { ...(appId ? { app_id: appId } : {}), place });
+      if (!window.gtag) return;
 
       const opensInCurrentPage =
         event.button === 0 &&
@@ -349,13 +353,19 @@ export default function Analytics() {
         );
       }
 
-      window.gtag("event", eventName, {
+      const params = {
         ...(appId ? { app_id: appId } : {}),
+        place,
         link_url: link.href,
         link_text: getLinkText(link),
         page_location: window.location.href,
         page_path: window.location.pathname,
         transport_type: "beacon",
+      };
+      /* 新しいタブで開くときは、このページが残る。開いてすぐ(最初の page_view の前)に押された分も落とさないよう、貯めてから送る */
+      if (!opensInCurrentPage) { sendOrBuffer(eventName, params); return; }
+      window.gtag("event", eventName, {
+        ...params,
         event_callback: continueNavigation,
         event_timeout: EVENT_SEND_TIMEOUT_MS,
       });

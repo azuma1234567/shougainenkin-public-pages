@@ -3,11 +3,11 @@
    手順は5つ(lib/moushitatesho-periods.ts の STAGES)。step は画面の番号で、4つめの手順だけ4画面ある。
      0 はじめ / 1 はじめの3つ / 2 期間に分ける / 3 期間ごとに書く / 4 いまの生活 / 5 1年6か月の頃も書くか / 6 その頃の生活 / 7 請求者 / 8 印刷
    - 保存の形(data/moushitatesho/types.ts の v3)は変えない。「この期間のひとこと」は、期間の文(waku.text)そのもの。
-   - 入力はこの端末の中だけ。どこにも送らない。alert と confirm は使わない。
+   - 入力した中身はこの端末の中だけ。どこにも送らない。計測(lib/moushitatesho-track.ts)に渡すのは、手順の番号と、押したボタンの種類だけ。alert と confirm は使わない。
    - 5年の注意・文字数の目安・印刷の前の確認は、知らせるだけ。どれも先に進むのを止めない。 */
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type SyntheticEvent } from "react";
+import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type SyntheticEvent } from "react";
 import { DAILY_ITEMS, DAILY_LEVELS_GENZAI, DAILY_LEVELS_NINTEI, REASON_OTHER_INDEX, TECHOU_KINDS, WORK_REASONS_GENZAI, WORK_REASONS_NINTEI, emptyBack, emptyState, emptyTechou, newWaku, ninteibiFrom, today, type BackSide, type MoushitateshoState, type Techou, type Waku } from "@/data/moushitatesho/types";
 import { CONT_FRONT, MAIN_BACK, MAIN_FRONT, MAIN_FRONT_ROWS } from "@/data/moushitatesho/layout";
 import { mihonState } from "@/data/moushitatesho/mihon";
@@ -15,6 +15,12 @@ import { clearMoushitatesho, forgetTab, forgetTabOnLeave, hasStoredMoushitatesho
 import { isOver5Years, printChecks, splitPeriod, STAGES, thisMonth } from "@/lib/moushitatesho-periods";
 import { TEL_HINT, splitTel } from "@/lib/moushitatesho-tel";
 import { Fold, rise, RowLink, Tick } from "@/components/kz/Parts";
+import Kakunin from "@/components/Kakunin";
+import CopyPageLink from "@/components/tools/CopyPageLink";
+import { AndroidFrame, AndroidLead, IphoneFrame, IRIGUCHI } from "@/components/tools/MoushitateshoIriguchi";
+import { kataOf, type Kata } from "@/lib/iriguchi";
+import { nameButton } from "@/lib/moushitatesho-early";
+import { trackMoushitate, trackStep, yesNo, type StepNumber } from "@/lib/moushitatesho-track";
 import Motion from "@/components/kz/Motion";
 import Capacity from "@/components/tools/MoushitateshoCapacity";
 import { cropOf, defaultTarget, forgetPaperHidden, loadPaperHidden, paperOf, resolveTarget, savePaperHidden, sheetLabel, type LiveTarget } from "@/lib/moushitatesho-live";
@@ -43,8 +49,22 @@ const periodCount = (n: number) => (n < 10 ? `期間 ${n}つ` : `期間 ${n}`);
 type Patch = (p: Partial<MoushitateshoState>) => void;
 type SetWaku = (id: string, p: Partial<Waku>) => void;
 
-/* top・about・paper は、はじめから HTML に入っている文(app/dougu/moushitatesho/page.tsx)。書きはじめたら隠す */
-export default function MoushitateshoTool({ top, about, paper }: { top: ReactNode; about: ReactNode; paper: ReactNode }) {
+/* 端末ごとの入口の入れ物。画面を描く前に、すぐ後ろのスクリプトが中身を入れる(lib/moushitatesho-early.ts) */
+function Slot({ className, script }: { className: string; script: string }) {
+  return (
+    <>
+      <div className={className} data-yougo-skip suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
+      <script dangerouslySetInnerHTML={{ __html: script }} />
+    </>
+  );
+}
+
+/* top・intro・about・paper は、はじめから HTML に入っている文(app/dougu/moushitatesho/page.tsx)。書きはじめたら隠す。
+   early は、端末ごとの入口を、画面を描く前に入れるスクリプト */
+export default function MoushitateshoTool({ top, intro, about, paper, early }: { top: ReactNode; intro: ReactNode; about: ReactNode; paper: ReactNode; early: { app: string; lead: string; pc: string } }) {
+  /* 開いた端末の形(lib/iriguchi.ts)。null は、まだ見分けていない(はじめの HTML)。
+     見分けたら、スクリプトが入れたものを、同じ形の部品に置きかえる。サイトの中のリンクで来たとき(スクリプトが動かないとき)も、描く前にここで決まる */
+  const [kata, setKata] = useState<Kata | null>(null);
   const [state, setState] = useState<MoushitateshoState>(SSR), [step, setStep] = useState(0), [period, setPeriod] = useState(0);
   const [hydrated, setHydrated] = useState(false), [hasDraft, setHasDraft] = useState(false), [started, setStarted] = useState(false);
   const [noSave, setNoSave] = useState(false), [saveOk, setSaveOk] = useState(true), [deleted, setDeleted] = useState(false);
@@ -66,7 +86,8 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
     if (held) { setNoSave(true); setStarted(true); setStep(8); }
     setPaperHidden(loadPaperHidden());
     /* /dougu/moushitatesho?mihon=1 で開いたら、はじめの画面を飛ばして見本を出す(はじめの HTML は同じ。切り替えはここ) */
-    if (new URLSearchParams(window.location.search).get("mihon") === "1") { own.current = draft ?? held ?? emptyState(); setMihon(true); setState(mihonState()); setStarted(false); setStep(1); setPeriod(0); }
+    if (new URLSearchParams(window.location.search).get("mihon") === "1") { own.current = draft ?? held ?? emptyState(); setMihon(true); setState(mihonState()); setStarted(false); setStep(1); setPeriod(0); countStart({ mihon: true }); }
+    setKata(kataOf(navigator));
     setHydrated(true);
     return forgetTabOnLeave;
   }, []);
@@ -78,7 +99,23 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   }, []);
   /* 「用紙をかくす」「用紙を出す」を押したあと、入れかわったほうのボタンにフォーカスを移す(キーボードの人が迷子にならないように) */
   useEffect(() => { if (refocus.current) { refocus.current = false; paperButton.current?.focus({ preventScroll: true }); } }, [paperHidden]);
-  const save = () => !mihon && setSaveOk(saveMoushitatesho({ ...state, moushitateDate: state.moushitateDate || today(), updatedAt: new Date().toISOString() }));
+  /* 計測(lib/moushitatesho-track.ts)。送るのは番号と種類だけ。入力した中身は、ここから先へ渡さない */
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (!kata || step > 0 || viewed.current) return;
+    viewed.current = true;
+    trackMoushitate("tool_iriguchi_view", { kata });
+  }, [kata, step]);
+  const stage = (step <= 3 ? step : step <= 7 ? 4 : 5) as StepNumber | 0;
+  useEffect(() => { if (stage) trackStep(stage, mihon); }, [mihon, stage]);
+  const countStart = (what: { mihon?: boolean; tsuzuki?: boolean }) => trackMoushitate("moushitate_start", { mihon: yesNo(!!what.mihon), tsuzuki: yesNo(!!what.tsuzuki) });
+  /* 残せたら true(見本のときは、残さない) */
+  const save = () => {
+    if (mihon) return false;
+    const saved = saveMoushitatesho({ ...state, moushitateDate: state.moushitateDate || today(), updatedAt: new Date().toISOString() });
+    setSaveOk(saved);
+    return saved;
+  };
   useEffect(() => {
     if (!hydrated || !started || noSave || mihon) return;
     const timer = setTimeout(() => setSaveOk(saveMoushitatesho({ ...state, moushitateDate: state.moushitateDate || today(), updatedAt: new Date().toISOString() })), 500);
@@ -100,13 +137,14 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
     mainRef.current?.focus({ preventScroll: true });
   });
 
-  const begin = () => { clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setDeleted(false); setStarted(true); go(1, 0); };
+  const resume = () => { countStart({ tsuzuki: true }); setStarted(true); setDeleted(false); go(1, 0); };
+  const begin = () => { countStart({}); clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setDeleted(false); setStarted(true); go(1, 0); };
   const erase = () => { clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setStarted(false); setDeleted(true); go(0, 0); };
   /* 「消して、残さない」。それまでの下書きを消し、本当に消えたときだけ、これからも保存しないに切り替える */
   const leaveNothing = () => { clearMoushitatesho(); forgetTab(); forgetPaperHidden(); if (!hasStoredMoushitatesho()) setNoSave(true); };
   const keep = !mihon && !noSave && saveOk;
   /* 見本を開く。自動の保存を止め(started を倒す)、見本の内容を画面に入れる */
-  const openMihon = () => { own.current = state; setMihon(true); setDeleted(false); setStarted(false); setState(mihonState()); go(1, 0); };
+  const openMihon = () => { countStart({ mihon: true }); own.current = state; setMihon(true); setDeleted(false); setStarted(false); setState(mihonState()); go(1, 0); };
   /* 見本を閉じる。預けておいた中身に戻す(見本の内容・打ち直した分は捨てる)。URL の ?mihon=1 も外す */
   const leaveMihon = () => {
     setMihon(false); setState(own.current ?? emptyState()); own.current = null;
@@ -114,8 +152,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   };
   const closeMihon = () => { leaveMihon(); go(0, 0); };
   /* 「自分の分を書きはじめる」。下書きがある人は「続きから」、無い人は「はじめる」と同じ */
-  const writeOwn = () => { leaveMihon(); if (hasDraft) { setStarted(true); go(1, 0); } else begin(); };
-  const stage = step <= 3 ? step : step <= 7 ? 4 : 5;
+  const writeOwn = () => { leaveMihon(); if (hasDraft) resume(); else begin(); };
   const focusRef = mainRef as Ref<never>;
 
   /* 触った入力欄を覚える(フォーカスと、ボタンの形の答えを押したとき) */
@@ -138,20 +175,46 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
   const beside = wide && !paperHidden && step < 8;
   const panel = spotTarget ?? defaultTarget(step, at, state);
 
+  /* 途中の保存。「中断する」は、書いたばかりの分も残してから、申請の流れへ行く。数えるのは、残せたときだけ */
+  const interrupt = () => { if (!noSave && save() && stage) trackMoushitate("moushitate_save", { shurui: "chudan", step: stage }); };
+
+  /* はじめの画面の並び。端末ごとの入口は h1 のすぐ下、導入の文はその下へ動く。前からの下書きがある iPhone の人には、「続きから」を枠より先に見せる。
+     置きかえる前は、CSS の order が同じ並びを作っている(moushitatesho.css)。key で、部品を作り直さずに動かす */
+  const early0 = kata === null, narrow = kata === "iphone" || kata === "android";
+  const parts = {
+    app: early0 ? <Slot className="mt-iri-1" script={early.app} /> : kata === "iphone" ? <div className="mt-iri-1" data-yougo-skip><IphoneFrame /></div> : null,
+    lead: early0 ? <Slot className="mt-iri-1" script={early.lead} /> : kata === "android" ? <div className="mt-iri-1" data-yougo-skip><AndroidLead /></div> : null,
+    start: (
+      <div className="mt-iri-2" data-yougo-skip>
+        <Start kata={kata} hydrated={hydrated} hasDraft={hasDraft} deleted={deleted} state={state} onContinue={resume} onNew={() => { if (kata === "iphone" && !hasDraft) trackMoushitate("tool_browser_start", {}); begin(); }} />
+        <p className="mt-mihon">
+          <button type="button" className="mt-link" onClick={openMihon} suppressHydrationWarning>{narrow ? IRIGUCHI.mihon : "見本で試す"}</button>
+          {!narrow && <span>架空の内容が入った状態で、画面を試せます。保存されません。</span>}
+          {early0 && <script dangerouslySetInnerHTML={{ __html: nameButton(null, IRIGUCHI.mihon) }} />}
+        </p>
+      </div>
+    ),
+    pc: early0 ? <Slot className="mt-iri-3" script={early.pc} /> : kata === "android" ? <div className="mt-iri-3" data-yougo-skip><AndroidFrame copy={<CopyPageLink />} /></div> : null,
+    intro: <div className="mt-iri-4">{intro}</div>,
+    promise: (
+      <ul className="kz-checks mt-promise">
+        {["30分から。何日かに分けて大丈夫", "書いたものはこの端末に残ります", "外部サーバーに送りません。"].map((t) => <li key={t}><Tick /><span>{t}</span></li>)}
+      </ul>
+    ),
+  };
+  const order: (keyof typeof parts)[] = !narrow ? ["app", "lead", "intro", "start", "pc", "promise"]
+    : kata === "iphone" && hasDraft ? ["start", "app", "lead", "pc", "intro", "promise"]
+    : ["app", "lead", "start", "pc", "intro", "promise"];
+
   return (
-    <div className="kz kz-narrow mt">
+    <div className="kz kz-narrow mt" data-kata={narrow ? kata : undefined} suppressHydrationWarning>
+      <Kakunin />
       {/* 書いている間は隠す。h1 だけは、読み上げのために残す(画面の題は h2。h1 はページに1つ) */}
       <div className={step > 0 ? "is-writing" : undefined}>
-        {/* data-draft は、画面を描く前に付く(lib/moushitatesho-early.ts) */}
+        {/* data-draft と、上の data-kata は、画面を描く前に付く(lib/moushitatesho-early.ts) */}
         <section className="kz-box kz-entry mt-start" suppressHydrationWarning>
           {top}
-          <div data-yougo-skip>
-            <Start hydrated={hydrated} hasDraft={hasDraft} deleted={deleted} state={state} onContinue={() => { setStarted(true); setDeleted(false); go(1, 0); }} onNew={begin} />
-            <p className="mt-mihon"><button type="button" className="mt-link" onClick={openMihon}>見本で試す</button><span>架空の内容が入った状態で、画面を試せます。保存されません。</span></p>
-          </div>
-          <ul className="kz-checks mt-promise">
-            {["30分から。何日かに分けて大丈夫", "書いたものはこの端末に残ります", "外部サーバーに送りません。"].map((t) => <li key={t}><Tick /><span>{t}</span></li>)}
-          </ul>
+          {order.map((name) => <Fragment key={name}>{parts[name]}</Fragment>)}
         </section>
         {about}
       </div>
@@ -188,10 +251,10 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
               : step === 6 ? <Life title={<>初診日から1年6か月<wbr />たった頃<wbr />({recognition(state.shoshin)}ごろ)の<wbr />生活のこと</>} value={state.back.nintei} formal={DAILY_LEVELS_NINTEI} change={(v) => patch({ back: { ...state.back, nintei: v } })} state={state} patch={patch} />
               : step === 7 ? <Seikyuusha state={state} patch={patch} />
               : mihon ? <MihonFinish state={state} go={go} onOwn={writeOwn} buttonRef={focusRef} />
-              : <Finish state={state} go={go} paper={paper} printRef={focusRef} onPrint={() => { if (!noSave) save(); }} noSave={noSave} onLeaveNothing={leaveNothing} onSaveAgain={() => setNoSave(false)} onImport={setState} onErase={erase} />}
+              : <Finish state={state} go={go} paper={paper} printRef={focusRef} onPrint={() => { if (!noSave) save(); }} noSave={noSave} onLeaveNothing={leaveNothing} onSaveAgain={() => setNoSave(false)} onExport={() => trackMoushitate("moushitate_save", { shurui: "file", step: 5 })} onImport={setState} onErase={erase} />}
             {/* 前の版で、書いている間もずっと見えていた約束の文。残らないときは「残ります」と書かない */}
             <p className="mt-calm">{keep ? "入力内容はこの端末の中にだけ残ります。送信しません。" : "外部サーバーに送りません。"}</p>
-            {step === 8 && <p className="mt-quiet"><button type="button" className="mt-link is-muted" onClick={back}>戻る</button>{mihon ? <button type="button" className="mt-link is-muted" onClick={closeMihon}>見本を閉じる</button> : <Interrupt keep={keep} onLeave={() => { if (!noSave) save(); }} />}</p>}
+            {step === 8 && <p className="mt-quiet"><button type="button" className="mt-link is-muted" onClick={back}>戻る</button>{mihon ? <button type="button" className="mt-link is-muted" onClick={closeMihon}>見本を閉じる</button> : <Interrupt keep={keep} onLeave={interrupt} />}</p>}
           </section>
           {beside && (
             <aside className="mt-lp-panel no-print">
@@ -217,7 +280,7 @@ export default function MoushitateshoTool({ top, about, paper }: { top: ReactNod
                 <button type="button" className="kz-button kz-button-outline" onClick={back}>戻る</button>
                 <button type="button" className="kz-button mt-next" ref={focusRef} onClick={next}>{step === 3 && at < last ? "次の期間へ" : "次へ"}</button>
               </div>
-              <p>{mihon ? <button type="button" className="mt-link is-muted" onClick={closeMihon}>見本を閉じる</button> : <Interrupt keep={keep} onLeave={() => { if (!noSave) save(); }} />}</p>
+              <p>{mihon ? <button type="button" className="mt-link is-muted" onClick={closeMihon}>見本を閉じる</button> : <Interrupt keep={keep} onLeave={interrupt} />}</p>
             </div>
           )}
         </div>
@@ -250,18 +313,21 @@ function Interrupt({ keep, onLeave }: { keep: boolean; onLeave: () => void }) {
 }
 
 /* ---- はじめの画面の、はじめる・続きから ---- */
-function Start({ hydrated, hasDraft, deleted, state, onContinue, onNew }: { hydrated: boolean; hasDraft: boolean; deleted: boolean; state: MoushitateshoState; onContinue: () => void; onNew: () => void }) {
+function Start({ kata, hydrated, hasDraft, deleted, state, onContinue, onNew }: { kata: Kata | null; hydrated: boolean; hasDraft: boolean; deleted: boolean; state: MoushitateshoState; onContinue: () => void; onNew: () => void }) {
   const [asking, setAsking] = useState(false);
   if (!hydrated || !hasDraft) {
     return (
       <>
         {deleted && <p className="mt-note-box" role="status">この端末の下書きを消しました。</p>}
-        <div className={hydrated ? undefined : "is-wait"}><button type="button" className={`kz-button mt-wide ${rise(1, true).className}`} style={rise(1, true).style} onClick={onNew}>はじめる</button></div>
+        <div className={hydrated ? undefined : "is-wait"}><button type="button" className={`kz-button mt-wide ${rise(1, true).className}${kata === "iphone" ? " kz-button-outline" : ""}`} style={rise(1, true).style} onClick={onNew} suppressHydrationWarning>{kata === "iphone" ? IRIGUCHI.browser : "はじめる"}</button>
+          {kata === null && <script dangerouslySetInnerHTML={{ __html: nameButton("iphone", IRIGUCHI.browser, true) }} />}
+        </div>
       </>
     );
   }
+  /* key: 上の入れ物(is-wait)を使い回さない。使い回すと、「動きを減らす」の設定の人の画面で、枠の余白が1コマ遅れて付いて、下がずれる */
   return (
-    <div className={`mt-resume ${rise(1, true).className}`} style={rise(1, true).style}>
+    <div key="resume" className={`mt-resume ${rise(1, true).className}`} style={rise(1, true).style}>
       <p className="mt-resume-title">前回の続きがあります</p>
       <p className="mt-resume-note">最終保存 {updated(state.updatedAt)} ・ {periodCount(state.waku.length)}</p>
       {!asking ? (
@@ -593,7 +659,7 @@ function Seikyuusha({ state, patch }: { state: MoushitateshoState; patch: Patch 
 }
 
 /* ---- 5. 印刷する ---- */
-function Finish({ state, go, paper, printRef, onPrint, noSave, onLeaveNothing, onSaveAgain, onImport, onErase }: { state: MoushitateshoState; go: (n: number, p?: number) => void; paper: ReactNode; printRef: Ref<never>; onPrint: () => void; noSave: boolean; onLeaveNothing: () => void; onSaveAgain: () => void; onImport: (v: MoushitateshoState) => void; onErase: () => void }) {
+function Finish({ state, go, paper, printRef, onPrint, noSave, onLeaveNothing, onSaveAgain, onExport, onImport, onErase }: { state: MoushitateshoState; go: (n: number, p?: number) => void; paper: ReactNode; printRef: Ref<never>; onPrint: () => void; noSave: boolean; onLeaveNothing: () => void; onSaveAgain: () => void; onExport: () => void; onImport: (v: MoushitateshoState) => void; onErase: () => void }) {
   const [asking, setAsking] = useState(false), [file, setFile] = useState<"" | "ok" | "ng">("");
   /* 「この端末に残さない」を選んで、まだ決めていない間。この間は、下書きはそのまま */
   const [leaving, setLeaving] = useState(false), leaveRef = useRef<HTMLDivElement>(null);
@@ -602,6 +668,7 @@ function Finish({ state, go, paper, printRef, onPrint, noSave, onLeaveNothing, o
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
     a.download = "moushitatesho-data.json"; a.click(); URL.revokeObjectURL(a.href);
+    onExport();
   };
   const importJson = (f: File) => {
     const reader = new FileReader();

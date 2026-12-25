@@ -1,0 +1,7 @@
+/* 運営者の確認用の一覧(?tanomu=kakunin のときだけ)。画面のいちばん下に並べ、下に貼りつく物は、その上に出す */
+.kakunin { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; box-sizing: border-box; height: 120px; overflow: auto; padding: var(--space-1) var(--space-3); border-top: 1px solid var(--line-strong); background: var(--paper-card); color: var(--ink); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.kakunin :is(p, ol) { margin: 0; padding: 0; list-style: none; }
+[data-kakunin] body { padding-bottom: 120px; }
+[data-kakunin] .mt-bar { bottom: 120px; }
+[data-kakunin] .nayami-card.tanomu-card { bottom: 120px; max-height: calc(100vh - 208px); }
+@media print { .kakunin { display: none; } [data-kakunin] body { padding-bottom: 0; } }

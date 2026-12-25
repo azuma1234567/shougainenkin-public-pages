@@ -18,6 +18,7 @@ const SOURCES = [
   "components/tools/MoushitateshoSheet.tsx", "components/tools/MoushitateshoCapacity.tsx",
   "components/tools/MoushitateshoLive.tsx", "lib/moushitatesho-live.ts", "data/moushitatesho/mihon.ts",
   "lib/moushitatesho-pdf.ts", "lib/moushitatesho-storage.ts", "lib/moushitatesho-sheets.ts", "lib/moushitatesho-tel.ts", "lib/moushitatesho-periods.ts", "lib/moushitatesho-early.ts",
+  "components/tools/MoushitateshoIriguchi.tsx", "components/tools/CopyPageLink.tsx", "lib/moushitatesho-track.ts", "lib/iriguchi.ts", "lib/copy-text.ts",
   "lib/wareki.ts", "data/moushitatesho/types.ts", "data/moushitatesho/layout.ts",
   "app/dougu/moushitatesho/page.tsx", "app/dougu/moushitatesho/insatsu/page.tsx",
 ];

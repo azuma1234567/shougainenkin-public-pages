@@ -11,8 +11,8 @@ import { asProductionSite } from "./lib/production-host.mjs";
 const origin = (process.argv[2] ?? process.env.VERIFY_ORIGIN ?? "http://localhost:3200").replace(/\/$/, "");
 const APP_STORE_EVENTS = ["app_store_click", "kokoro_app_store_click"];
 const CASES = [
-  { path: "/app", event: "app_store_click", appId: "6790402509" },
-  { path: "/kizuki", event: "kokoro_app_store_click", appId: "6845470737", href: "https://apps.apple.com/jp/app/id6845470737?pt=129162943&ct=site_kizuki&mt=8" },
+  { path: "/app", event: "app_store_click", appId: "6790402509", place: "app" },
+  { path: "/kizuki", event: "kokoro_app_store_click", appId: "6845470737", place: "kizuki", href: "https://apps.apple.com/jp/app/id6845470737?pt=129162943&ct=site_kizuki&mt=8" },
 ];
 
 const site = asProductionSite(origin);
@@ -58,13 +58,14 @@ async function clickBadges(path, { base = site.origin, automated = false, silent
 
 try {
   const shapes = [];
-  for (const { path, event, appId, href } of CASES) {
+  for (const { path, event, appId, place, href } of CASES) {
     const { count, events, sent } = await clickBadges(path);
     assert.ok(count > 0, `${path}: App Store のボタンが無い`);
     assert.equal(events.length, count, `${path}: 押した回数と送った回数`);
     for (const item of events) {
       assert.equal(item.event, event, `${path}: イベント名`);
       assert.equal(item.params.app_id, appId, `${path}: app_id`);
+      assert.equal(item.params.place, place, `${path}: 押した場所`);
       assert.equal(item.params.transport_type, "beacon");
       if (href) assert.equal(item.params.link_url, href, `${path}: リンク先`);
       shapes.push(Object.keys(item.params).sort().join(","));

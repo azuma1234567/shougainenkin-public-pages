@@ -1,0 +1,65 @@
+# 申立書の道具の入口と、数えていること（2026-12-26）
+
+## 入口の出し分け
+
+`/dougu/moushitatesho` は、開いた端末で入口だけが変わる。アドレスは1つ。
+
+| 形(kata) | だれに出るか | 主役のボタン |
+|---|---|---|
+| `iphone` | iPhone・iPad・iPod touch | App Store で、アプリを入れる（無料） |
+| `android` | Android のスマホ・タブレット | はじめる |
+| `hoka` | それ以外。見分けられないときと、検索エンジンの巡回も、ここ | はじめる |
+
+- 見分ける決まり: `lib/iriguchi.ts`
+- 文と形: `components/tools/MoushitateshoIriguchi.tsx`（ここだけ直せば、描く前のスクリプトにも効く）
+- 描く前に入れるしくみ: `lib/moushitatesho-early.ts`
+- サーバーが返す HTML は、どの端末でも同じ1つ。検索エンジンが読む本文には、iPhone 用・Android 用の文は入らない。
+- Android では、このページの中のアプリへのリンクを出さない（`components/tools/moushitatesho.css` のいちばん下の決まり）。Android 版のアプリが出たら、ここを外す。
+
+## 送るイベント
+
+入力した中身（文・氏名・傷病名・日付・期間の数・書けた量）は、どのイベントにも入れない。型は `lib/moushitatesho-track.ts`。
+
+| イベント | いつ | 値 |
+|---|---|---|
+| `tool_iriguchi_view` | はじめの画面が出たとき。ページを開いて1回 | `kata`: iphone / android / hoka |
+| `tool_browser_start` | iPhone の形で「このままブラウザで書く」を押した | なし |
+| `tool_link_copy` | Android の形で「このページのリンクをコピーする」を押した | なし |
+| `moushitate_start` | 書きはじめた（はじめる・続きから・見本） | `mihon`: true / false、`tsuzuki`: true（続きから）/ false |
+| `moushitate_step` | その手順の画面が、はじめて出た。同じ手順は1回だけ | `step`: 1〜5、`mihon`: true / false |
+| `moushitate_save` | 「中断する」で残した、または下書きをファイルに書き出した | `shurui`: chudan / file、`step`: 1〜5 |
+| `moushitate_insatsu` | 印刷のページを開いた、または PDF ができた（iPhone・iPad だけ） | `shurui`: page / pdf |
+| `app_store_click` | App Store へのリンクを押した（前からある）。`place` を足した | `place`: 下の表 |
+
+手順の番号は、画面の上の「1 / 5」と同じ。1 まず、3つだけ、2 期間に分ける、3 期間ごとに書く、4 働き方と、日常生活（中に2〜4画面ある）、5 印刷する。
+文字を打つたびの自動の保存は、数えない。印刷のページを読みこみ直したら、もう1回数える。
+
+### place の値
+
+リンクに `data-place` があればその値。無ければ、ページのアドレスのはじめの1つ。
+
+| 値 | 場所 |
+|---|---|
+| `tool_top` | 申立書の道具の、入口の枠（iPhone の形だけ） |
+| `tool_bottom` | 申立書の道具の、下の「申立書を、アプリで最後まで」 |
+| `app` / `about` / `shinsei` / `columns` / `gokai` / `kizuki` / `check` など | そのページ |
+| `top` | トップページ |
+
+`/kizuki` のアプリ（`kokoro_app_store_click`）にも、同じ決まりで `place` が付く。
+
+### GA4 で登録する値（カスタム ディメンション、範囲はイベント）
+
+`place`、`kata`、`mihon`、`tsuzuki`、`step`、`shurui`
+
+`shurui` は「社労士に頼む」カードのイベントでも使う名前。もう登録してあれば、そのままでよい（イベントの名前で見分ける）。
+
+## 自分の目で確かめる
+
+`/dougu/moushitatesho?tanomu=kakunin` で開くと、送ったイベントが画面の下に並ぶ。サイトの中を移っても続き、読みこみ直すと消える（印刷のページは `/dougu/moushitatesho/insatsu?tanomu=kakunin`）。
+
+## 検査
+
+```bash
+npm run test:iriguchi
+npm run verify:iriguchi -- http://localhost:3000
+```

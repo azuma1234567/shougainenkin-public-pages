@@ -1,11 +1,13 @@
 import Image from "next/image";
+import type { AppStorePlace } from "@/lib/app-store-click";
 import { NENKIN_APP } from "@/lib/nenkin-app";
 
-export default function AppStoreBadge({ href, appName = NENKIN_APP.name }: { href: string; appName?: string }) {
+export default function AppStoreBadge({ href, appName = NENKIN_APP.name, place }: { href: string; appName?: string; place?: AppStorePlace }) {
   return (
     <a
       className="app-store-badge-link"
       href={href}
+      data-place={place}
       target="_blank"
       rel="noopener noreferrer external"
       aria-label={`App Storeから${appName}をダウンロード（新しいタブで開きます）`}

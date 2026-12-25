@@ -329,13 +329,13 @@ const parts = {
   async "確認用の一覧(?tanomu=kakunin)"() {
     const { page, context } = await open(`/columns/${REI.moushitate}?tanomu=kakunin`);
     await read(page); await settle(page); await row(page, "miru").click(); await settle(page);
-    await page.locator(".tanomu-kakunin li").nth(1).waitFor({ timeout: 5000 }).catch(() => {});
-    const list = await texts(page, ".tanomu-kakunin li");
+    await page.locator(".kakunin li").nth(1).waitFor({ timeout: 5000 }).catch(() => {});
+    const list = await texts(page, ".kakunin li");
     ok("送ったイベントが、順に並ぶ", list.length === 2 && list[0].includes("tanomu_card_show") && list[1].includes('"saki_ari":"true"'), list);
-    ok("カードにかぶらない", await page.evaluate(() => document.querySelector(".tanomu-card").getBoundingClientRect().bottom <= document.querySelector(".tanomu-kakunin").getBoundingClientRect().top + 1));
+    ok("カードにかぶらない", await page.evaluate(() => document.querySelector(".tanomu-card").getBoundingClientRect().bottom <= document.querySelector(".kakunin").getBoundingClientRect().top + 1));
     await context.close();
     const plain = await open(`/columns/${REI.moushitate}`); await read(plain.page);
-    same("印が無ければ、出ない", await visible(plain.page, ".tanomu-kakunin"), 0); await plain.context.close();
+    same("印が無ければ、出ない", await visible(plain.page, ".kakunin"), 0); await plain.context.close();
   },
 };
 

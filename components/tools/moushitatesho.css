@@ -28,6 +28,40 @@
 .mt-resume .mt-center { margin: 4px 0 -10px; }
 .kz .mt-resume .mt-link { font-size: 16px; }
 .mt-promise { margin-top: 20px; }
+
+/* ---- 端末ごとの入口(2026-12-26)。.mt の data-kata は、画面を描く前に付く(lib/moushitatesho-early.ts)。いつもの形(パソコンなど)には付かない ----
+   iPhone: 枠 → ブラウザで書く → 導入の文。Android: 文 → はじめる → 枠 → 導入の文。
+   order は、部品が動きはじめるまでの並び。動きはじめたら、HTML の順番も同じになる(読み上げとキーボードの順) */
+.mt[data-kata] .mt-start { display: flex; flex-direction: column; padding-top: var(--space-3); }
+.mt[data-kata] .mt-iri-1 { order: 1; }
+.mt[data-kata] .mt-iri-2 { order: 2; }
+.mt[data-kata] .mt-iri-3 { order: 3; }
+.mt[data-kata] .mt-iri-4 { order: 4; }
+.mt[data-kata] .mt-promise { order: 5; }
+.mt[data-kata="iphone"] .mt-start[data-draft] .mt-iri-2 { order: 0; }
+.mt-iri-1:empty, .mt-iri-3:empty { display: none; }
+.mt[data-kata] .mt-page-h1 { margin-bottom: var(--space-2); }
+.mt[data-kata] .mt-mihon span { display: none; }
+.mt[data-kata] .mt-mihon { margin-top: 4px; }
+.mt[data-kata] .mt-iri-4 { margin-top: var(--space-4); }
+.mt[data-kata] .mt-iri-4 > p:last-child { margin-bottom: 0; }
+.mt-iri { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-card); }
+.mt-iri-app { margin-bottom: var(--space-2); border-color: var(--line-strong); }
+.kz .mt-iri h2 { font-family: var(--font-body); font-size: var(--text-sm); line-height: 1.6; }
+.kz .mt-iri-app h2 { font-family: var(--font-display); font-size: 18px; line-height: 1.5; }
+.mt-iri p { margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.7; }
+.mt-iri ul { margin: var(--space-1) 0 0; padding: 0; }
+.mt-iri li { position: relative; padding-left: 1em; font-size: var(--text-sm); line-height: 1.7; }
+.mt-iri li::before { content: "・"; position: absolute; left: 0; }
+.kz .mt-iri .kz-button { width: 100%; margin-top: var(--space-2); padding-inline: var(--space-2); font-size: 16px; word-break: keep-all; }
+.kz .mt-iri .kz-button-outline { min-height: 48px; font-size: var(--text-sm); }
+.mt-iri-lead { margin-bottom: var(--space-2); }
+.mt-iri-android { margin-top: var(--space-2); }
+.mt-iri .mt-iri-copied { color: var(--primary); font-weight: 700; text-align: center; }
+.mt-iri .mt-iri-copied:empty { margin: 0; }
+.mt-iri-url { display: block; box-sizing: border-box; width: 100%; min-height: 48px; margin-top: var(--space-1); padding: 0 var(--space-2); border: 1px solid var(--line-input); border-radius: var(--radius); background: var(--paper); color: var(--ink); font-size: 16px; }
+/* アプリは iPhone 用。Android では、アプリへの案内を出さない(下の「次にすること」「申立書を、アプリで最後まで」と、印刷の手順の「ここからできること」) */
+.mt[data-kata="android"] :is(.app-cta, a[href="/app"], a[href^="https://apps.apple.com/"]) { display: none; }
 .mt-about { padding-top: 32px; padding-bottom: 48px; }
 .mt-about > .kz-h2-plain { margin-top: 28px; margin-bottom: 10px; }
 .mt-about > h2:first-child { font-size: 20px; line-height: 1.5; }

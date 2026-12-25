@@ -1,16 +1,15 @@
 "use client";
 import Link from "next/link";
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { BAMEN, BUN, type Bamen, type Shurui } from "@/data/tanomu";
 import { OKIBA, type TanomuSaki } from "@/data/tanomu-saki";
+import Kakunin from "@/components/Kakunin";
 import { useShitaCard } from "@/components/useShitaCard";
 import { withFrom } from "@/lib/nayami-from";
 import { gyouFor, junOf, muryouHref, oldestMonth, sakiFor, sakiHref, shuffled } from "@/lib/tanomu";
-import { isKakunin, trackTanomu, type Dan } from "@/lib/tanomu-track";
+import { trackTanomu, type Dan } from "@/lib/tanomu-track";
 import "@/components/nayami-iriguchi.css";
 import "./tanomu-card.css";
-
-const Kakunin = lazy(() => import("./TanomuKakunin"));
 
 /* 「部分的に社労士に頼む」のカード。出す時期・×・余白などの土台は components/useShitaCard.ts(悩みのカードと同じ)。
    1段目: 頼み方をえらぶ行。2段目: その頼み方の先の一覧(先が無ければ「システム開発中」)。別のページへは移らず、中身だけが切りかわる。
@@ -26,9 +25,6 @@ export default function TanomuCard({ slug, bamen }: { slug: string; bamen: Bamen
   const { shown, hide, dismiss: close } = useShitaCard(card, { dismissKey: "tanomu-card-dismissed", onShow: () => trackTanomu("tanomu_card_show", common, {}) });
   const [dan2, setDan2] = useState<Dan2 | null>(null);
   const dan: Dan = dan2 ? 2 : 1;
-
-  const [kakunin, setKakunin] = useState(false);
-  useEffect(() => { setKakunin(isKakunin()); }, []);
 
   /* 切りかえ: 中身をふわっと出し、キーボードの位置を移す。高くなるときは、前の高さの所から上へすべらせる。
      高さそのものは動かさない(動かすと、毎回レイアウトを計算し直して重くなり、CLS にも数えられる)。from は、切りかえる前の高さと、押した行 */
@@ -124,7 +120,7 @@ export default function TanomuCard({ slug, bamen }: { slug: string; bamen: Bamen
           {muryou}
         </>
       )}
-      {kakunin ? <Suspense fallback={null}><Kakunin /></Suspense> : null}
+      <Kakunin />
     </aside>
   );
 }

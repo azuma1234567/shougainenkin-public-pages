@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MoushitateshoTool from "@/components/tools/MoushitateshoTool";
-import { MARK_DRAFT } from "@/lib/moushitatesho-early";
+import { AndroidFrame, AndroidLead, APP_CT, IphoneFrame } from "@/components/tools/MoushitateshoIriguchi";
+import { fillSlot, MARK_START } from "@/lib/moushitatesho-early";
 import OtherTools from "@/components/tools/OtherTools";
 import Motion from "@/components/kz/Motion";
 import { Fold, rise, RowLink } from "@/components/kz/Parts";
@@ -14,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-24";
+const UPDATED = "2026-12-26";
 const PATH = "/dougu/moushitatesho";
 const isPublished = isPublishedInternalPath(PATH);
 
@@ -82,16 +83,29 @@ const PAPER = (
 );
 
 /* 画面は design/site-2026-12/MoushiStart.html(2026-12-19 段階E-1)。下書きに無い今の文は、消さずに近い所へ置いた。
-   top と about は、書きはじめたら隠れる(components/tools/MoushitateshoTool.tsx)。 */
-export default function Page() {
+   top・intro・about は、書きはじめたら隠れる(components/tools/MoushitateshoTool.tsx)。
+   入口は、開いた端末で出し分ける(2026-12-26。lib/iriguchi.ts)。HTML の本文は、どの端末でも同じ1つ(いつもの形)。
+   iPhone 用・Android 用の中身は、画面を描く前のスクリプト(early)だけが持つ。 */
+export default async function Page() {
+  /* 部品を文字の形にするだけに使う。Next は、画面の部品からの決まった読みこみを止めるので、ここで読む */
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const early = {
+    app: fillSlot("iphone", renderToStaticMarkup(<IphoneFrame />)),
+    lead: fillSlot("android", renderToStaticMarkup(<AndroidLead />)),
+    pc: fillSlot("android", renderToStaticMarkup(<AndroidFrame />)),
+  };
   const top = (
     <>
-      <script dangerouslySetInnerHTML={{ __html: MARK_DRAFT }} />
+      <script dangerouslySetInnerHTML={{ __html: MARK_START }} />
       <Breadcrumb
         items={[NENKIN_CRUMB, { href: "/shinsei", label: "申請の流れ" }, { label: "申立書をつくる" }]}
         currentPath={PATH} separator=" ＞ "
       />
       <h1 className="mt-page-h1">{H1}</h1>
+    </>
+  );
+  const intro = (
+    <>
       <h2 className={`mt-ask ${rise(0, true).className}`}>申立書を、自分で書きたい</h2>
       <p>病歴・就労状況等申立書は、発病から今までを期間に分けて書く書類です。期間の区切り方から、各期間の書き方まで、順番に進めます。</p>
       <p>スマホでもパソコンでも、ブラウザだけで入力できます。エクセルやソフトは要りません。</p>
@@ -153,7 +167,7 @@ export default function Page() {
           <RowLink i={2} href="/app" title="スマホでは、アプリで書けます" />
         </div>
         <OtherTools current="moushitatesho" />
-        <AppCta ct="スマホで、質問に答えながら申立書を書く" />
+        <AppCta ct={APP_CT} place="tool_bottom" />
         <PageDate updated={UPDATED} />
       </div>
     </section>
@@ -163,7 +177,7 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Motion />
       <PrintOpen />
-      <MoushitateshoTool top={top} about={about} paper={PAPER} />
+      <MoushitateshoTool top={top} intro={intro} about={about} paper={PAPER} early={early} />
     </>
   );
 }

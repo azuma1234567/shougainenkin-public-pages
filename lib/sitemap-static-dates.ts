@@ -14,7 +14,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/columns": "2026-12-22",
   "/about": "2026-12-25",
   "/support": "2026-12-21",
-  "/privacy": "2026-12-25",
+  "/privacy": "2026-12-26",
   "/terms": "2026-12-25",
   "/ads": "2026-12-25",
   "/ads/sharoushi": "2026-12-25",
@@ -41,7 +41,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/dougu/kingaku": "2026-12-24",
   "/dougu/shorui": "2026-12-24",
   "/dougu/madoguchi": "2026-12-21",
-  "/dougu/moushitatesho": "2026-12-24",
+  "/dougu/moushitatesho": "2026-12-26",
   "/dougu/kougin": "2026-12-24",
   "/dougu/koushin": "2026-12-24",
   /* 通院ガイド(2026-12-24)。日付は画面には出さない */

@@ -14,6 +14,8 @@ import { FONT_SIZES, TEXT_DEFAULT_PT } from "@/data/moushitatesho/layout";
 import type { MoushitateshoState } from "@/data/moushitatesho/types";
 import { forgetTabOnLeave, hasStoredMoushitatesho, heldInTab, holdInTab, loadMoushitatesho, saveMoushitatesho } from "@/lib/moushitatesho-storage";
 import { planSheets } from "@/lib/moushitatesho-sheets";
+import { trackMoushitate } from "@/lib/moushitatesho-track";
+import Kakunin from "@/components/Kakunin";
 
 type Format = "a4" | "a3";
 
@@ -32,7 +34,10 @@ export default function MoushitateshoPrint() {
   useEffect(() => {
     const value = heldInTab() ?? loadMoushitatesho();
     if (!value) { setGone(true); router.replace("/dougu/moushitatesho"); }
-    else setState({ ...value, moushitateDate: value.moushitateDate || new Date().toISOString().slice(0, 10) });
+    else {
+      setState({ ...value, moushitateDate: value.moushitateDate || new Date().toISOString().slice(0, 10) });
+      trackMoushitate("moushitate_insatsu", { shurui: "page" });     // 送るのは、開いたことだけ
+    }
     return forgetTabOnLeave;
   }, [router]);
 
@@ -84,6 +89,7 @@ export default function MoushitateshoPrint() {
 
   return (
     <div className={`mt-print mt-format-${format}`}>
+      <Kakunin />
       {/* 紙(.mt-preview-stage)の外。ここは印刷に出ない */}
       <section className="no-print kz kz-narrow mt-print-controls" data-yougo-skip>
         <div className="kz-box">
@@ -159,6 +165,7 @@ function IosPdf({ stage, format }: { stage: RefObject<HTMLDivElement | null>; fo
       const file = new File([blob], `病歴・就労状況等申立書_${format === "a3" ? "A3" : "A4分割"}.pdf`, { type: "application/pdf" });
       setPdf({ file, url: URL.createObjectURL(file) });
       setStatus("idle");
+      trackMoushitate("moushitate_insatsu", { shurui: "pdf" });
     } catch { setStatus("failed"); }
   };
   const canShare = !!pdf && !!navigator.canShare?.({ files: [pdf.file] });
