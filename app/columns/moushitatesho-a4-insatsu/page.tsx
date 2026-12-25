@@ -3,8 +3,9 @@ import { NENKIN_REFERENCES } from "@/components/ColumnFooter";
 import articleSource, { lead } from "@/content/columns/moushitatesho-a4-insatsu";
 import { columnMetadata, getColumn } from "@/lib/columns";
 import { Items } from "@/components/tsuin/Parts";
-import { Body, CcPage, Faq, Figure, First, Head, Kuwashiku, NextRead, pick, Related, Pair, Sources, SourceFold, Steps, Svg, Toc, ToolLink, Updated } from "@/components/column-compact/Parts";
+import { Body, CcPage, Faq, Figure, First, Head, Kuwashiku, NextRead, pick, Prose, Related, Pair, sectionOf, Sources, SourceFold, Steps, Svg, Toc, ToolLink, Updated } from "@/components/column-compact/Parts";
 import Pick from "@/components/column-compact/Pick";
+import NayamiIriguchi from "@/components/NayamiIriguchi";
 import { A3_A4 } from "@/components/column-compact/figures";
 
 /* 申立書をA4で印刷する(デザイン: docs/columns-compact-2026-12-24/design/moushitatesho-a4-insatsu.dc.html)。
@@ -28,6 +29,7 @@ export default function Page() {
         { id: "kaku", text: "手書き・パソコン・スマホ、どれで書くか" },
         { id: "conv", text: "コンビニの料金と期限" },
         { id: "kireta", text: "欄が切れた・ずれたとき" },
+        { id: "naraberu", text: "診断書と、並べて読む" },
         { id: "copy", text: "出す前に、全部コピーする" },
         { id: "faq", text: "よくある質問" },
       ]} />
@@ -54,6 +56,8 @@ export default function Page() {
           ]} /> },
         ]} />
         <Kuwashiku slug={SLUG} text={pick(articleSource, "まず手順。3つの刷り方", { until: "### 刷る前に見るのは2つだけ" })} />
+
+        <NayamiIriguchi slug={SLUG} />
 
         <h2 id="futatsu">刷る前に見るのは2つだけ</h2>
         <Pair items={[
@@ -95,6 +99,10 @@ export default function Page() {
         ]} />
         <Kuwashiku slug={SLUG} text={pick(articleSource, "欄が切れた・ずれたとき")} />
 
+        {/* デザインに無い節(2026-12-25 に原稿へ足した)。見出しも文も原稿のまま */}
+        <h2 id="naraberu">診断書と、並べて読む</h2>
+        <Prose source={sectionOf(articleSource, "診断書と、並べて読む")} slug={SLUG} />
+
         <h2 id="copy">出す前に、全部コピーする</h2>
         <Items list={[
           { title: "診断書が封をされていても、開けて確かめていい", text: "障害年金の診断書は、本人が内容を確認して出すものです。" },
@@ -106,7 +114,7 @@ export default function Page() {
         {/* デザインに無い原稿の節。見出しも文も原稿のまま、閉じて置く(目次には入れない) */}
         <div className="cc-hfolds">
           <SourceFold source={articleSource} heading="様式は、日本年金機構の最新版を使う" slug={SLUG} />
-          <SourceFold source={articleSource} heading="刷ったあと、書いたあとの確認" slug={SLUG} />
+          <SourceFold source={articleSource} heading="刷ったあと、書いたあとの確認" slug={SLUG} id="kakunin" />
         </div>
 
         <h2 id="faq">よくある質問</h2>

@@ -5,6 +5,7 @@ import { Items } from "@/components/tsuin/Parts";
 import { Alert, Body, CcPage, Checks, Faq, Figure, First, Head, Kuwashiku, NextRead, pick, Related, Sources, SourceFold, Steps, Svg, Toc, ToolLink, Updated } from "@/components/column-compact/Parts";
 import CopyBox from "@/components/column-compact/CopyBox";
 import Pick from "@/components/column-compact/Pick";
+import NayamiIriguchi from "@/components/NayamiIriguchi";
 import { ENVELOPE_BACK, ENVELOPE_FRONT } from "@/components/column-compact/figures";
 
 /* 書類を年金事務所へ郵送する(デザイン: docs/columns-compact-2026-12-24/design/teishutsusaki-yuusou.dc.html)。
@@ -65,6 +66,8 @@ export default function Page() {
         </Figure>
 
         <Kuwashiku slug={SLUG} text={pick(articleSource, "先に答え: 郵送で出せます", { only: ["障害年金の請求書類は、郵送で提出できます", "送り先は、年金事務所です", "一つだけ、別の紙と間違えないでください"] })} />
+
+        <NayamiIriguchi slug={SLUG} />
 
         <h2 id="okuru">送り方 5つの手順</h2>
         <Steps items={[

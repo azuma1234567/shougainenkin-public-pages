@@ -828,7 +828,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "病歴・就労状況等申立書はA4用紙に印刷して提出できます。様式(PDF・エクセル)のダウンロード先、自宅のプリンターやスマートフォンからコンビニで印刷する手順、エクセル版で印刷が崩れるときの直し方、手書きの用紙と混ぜてよいかまで、順に説明します。",
     datePublished: "2026-07-17",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-25",
     nextSlug: "teishutsusaki-yuusou",
     primaryCluster: "application",
     category: "申立書",

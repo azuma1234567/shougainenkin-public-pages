@@ -1,0 +1,19 @@
+/* 「悩みの入口」。白いカード(.ts-card)。濃い緑の面はボタンだけ。スマホの幅が先で、広い画面では本文の幅のまま。 */
+.nayami { display: flex; flex-direction: column; gap: var(--space-2); padding: 20px var(--space-3); }
+.nayami-audience { font-size: 13px; font-weight: 700; color: var(--primary); line-height: 1.5; }
+.ts .nayami-title { font-size: 20px; line-height: 1.5; color: var(--ink); }
+.nayami-title > span { display: inline-block; white-space: nowrap; }
+/* 文節の区切りで折り返す。対応していないブラウザでは、今までどおりの折り返し */
+.nayami-title, .nayami-row > span:first-child, .nayami-hoka > p { word-break: auto-phrase; text-wrap: balance; }
+.nayami-list { display: flex; flex-direction: column; gap: var(--space-1); list-style: none; padding: 0; }
+.ts a.nayami-row { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-2); min-height: 52px; padding: 10px var(--space-2); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font-weight: 700; line-height: 1.6; text-decoration: none; }
+.ts a.nayami-row:hover { border-color: var(--primary); color: var(--ink); }
+.nayami-row > span + span { color: var(--primary); font-size: 20px; line-height: 1; }
+.nayami-hoka { display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.nayami-hoka-title { font-size: 15px; font-weight: 700; line-height: 1.6; }
+.nayami-hoka > p + p { line-height: 1.8; }
+.nayami-hoka > .ts-button { margin-top: 4px; }
+.nayami-stage { font-size: var(--text-note); line-height: 1.6; }
+/* キーボードの位置を移した先。見出しそのものには枠を出さない(押せるものではないので) */
+.cc :is(h2, div, section)[tabindex="-1"]:focus { outline: none; }
+@media print { .nayami { display: none !important; } }
