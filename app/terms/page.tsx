@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
+import { YAKUSOKU } from "@/data/tanomu";
 import { adSourceList, HAS_ACTIVE_ADS } from "@/lib/ads";
 import { CONTACT_EMAIL, SITE_POLICY_UPDATED, SITE_NAME } from "@/lib/constants";
 import { NENKIN_APP } from "@/lib/nenkin-app";
@@ -35,7 +36,11 @@ export default function TermsPage() {
         title="利用規約"
         crumb="利用規約"
         tab="/terms"
-        meta={[<>最終更新日: {SITE_POLICY_UPDATED}</>]}
+        meta={[
+          <>最終更新日: {SITE_POLICY_UPDATED}</>,
+          /* 変えたこと。次に改定したら、日付といっしょに書きかえる */
+          "2026年12月25日：障害年金の記事の下に出るカード（事務所などの一覧）について、説明を足しました。",
+        ]}
         guide={(
           <>
             iPhoneアプリ「{NENKIN_APP.name}」の利用規約は
@@ -46,7 +51,7 @@ export default function TermsPage() {
         points={[
           "本サイトの内容は一般的な情報提供です。医療上の診断、障害年金の受給可否や等級の判断、個別の申請に対する助言は行いません。",
           "広告・PR であるものには、その旨を表示します。",
-          "運営者は、広告主や掲載事務所を推薦・選定・保証しません。",
+          "広告や事務所の掲載は、おすすめや保証ではありません。",
         ]}
       >
       <p>
@@ -91,11 +96,15 @@ export default function TermsPage() {
         </li>
         <li>
           広告や掲載枠の内容は、広告主および掲載事務所の責任で作成されています。
-          運営者は、広告主や掲載事務所を推薦・選定・保証しません。掲載の有無や順序は、質や実績の評価ではありません。
+          広告や事務所の掲載は、おすすめや保証ではありません。掲載の有無や順序は、質や実績の評価ではありません。
         </li>
         <li>
-          利用者が広告や掲載枠を通じて外部のサービス、商品、事務所を利用する場合、
-          その契約は利用者と相手方との間で成立します。運営者は契約の当事者にならず、依頼の仲介や斡旋も行いません。
+          「部分的に社労士に頼む」のカードは、一部だけの業務と料金を公式のページに書いている事務所と、ココナラの出品を、
+          運営者がまとめたものです。{YAKUSOKU.okane}{YAKUSOKU.shikaku("本サイト")}
+        </li>
+        <li>
+          利用者が広告、掲載枠、カードを通じて外部のサービス、商品、事務所を利用する場合、
+          その契約は利用者と相手方との間で成立します。支払いも、相手方との間で行います。運営者は間に入りません。{YAKUSOKU.aida}
           相談内容、費用、結果、トラブルについて、運営者は責任を負いません。
         </li>
         <li>

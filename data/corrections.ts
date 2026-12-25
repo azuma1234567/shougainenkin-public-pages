@@ -16,6 +16,14 @@ export type Correction = {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: "2026-12-25",
+    page: "プライバシーポリシー",
+    path: "/privacy",
+    others: true,
+    what: "障害年金の記事の下に出るカード（事務所などの一覧）について、説明を足した。事務所の載せ方の約束の文を、今のやり方に合わせて直した。カードで数えていることの説明も足した",
+    why: "事務所などの一覧をカードで載せることにし、前の約束の文と合わなくなったため。先に出していた悩みのカードは、数えていることの説明が抜けていた",
+  },
+  {
     date: "2026-09-06",
     page: "申立書をつくる",
     path: "/dougu/moushitatesho",

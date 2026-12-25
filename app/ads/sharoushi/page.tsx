@@ -4,7 +4,7 @@ import DocPage from "@/components/doc/DocPage";
 import SharoushiApplyForm from "@/components/ads/SharoushiApplyForm";
 import { SHAROUSHI_TOPICS } from "@/data/sharoushi/options";
 import { SHAROUSHI_APPLY_OPEN, SHAROUSHI_DRAFT_DAYS, SHAROUSHI_FREE_MIN_MONTHS } from "@/lib/ads";
-import { CONTACT_EMAIL, SITE_LEGAL_UPDATED, SITE_NAME } from "@/lib/constants";
+import { CONTACT_EMAIL, ADS_UPDATED, SITE_NAME } from "@/lib/constants";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 /* 社労士事務所向けの掲載のご案内と申込みフォーム。
@@ -52,7 +52,7 @@ export default function AdsSharoushiPage() {
         title="社労士事務所の掲載のご案内"
         crumb="社労士事務所の掲載のご案内"
         parents={[{ href: "/", label: "トップ" }, { href: "/ads", label: "広告掲載について" }]}
-        meta={[<>最終更新日: {SITE_LEGAL_UPDATED}{SHAROUSHI_APPLY_OPEN && <> ／ 現在の掲載料: 無料</>}</>]}
+        meta={[<>最終更新日: {ADS_UPDATED}{SHAROUSHI_APPLY_OPEN && <> ／ 現在の掲載料: 無料</>}</>]}
         points={[
           "現在、掲載料は無料です。",
           "順位づけをしません。",
@@ -90,7 +90,7 @@ export default function AdsSharoushiPage() {
         </li>
         <li>
           <strong>紹介料・成果報酬はありません。</strong>
-          当サイトは相談者と事務所の仲介・斡旋をしません。相談者は事務所へ直接連絡します。相談件数や受任に連動する費用は、いまも将来も設定しません。
+          当サイトは、依頼の取りつぎや契約の代行をしません。相談者は事務所へ直接連絡します。相談件数や受任に連動する費用は、いまも将来も設定しません。
         </li>
       </ol>
 

@@ -85,7 +85,7 @@ export default async function OfficePage({ params }: { params: Promise<Params> }
         parents={[NENKIN_CRUMB, { href: "/sharoushi", label: "社労士を探す" }, { href: `/sharoushi/${p.pref}`, label: p.prefName }]}
         label={<>
           <p className="sr-prof-meta"><AdLabel kind="掲載(広告)" /><span className="sr-sub">掲載日 {o.registeredAt} ／ 更新日 {o.updatedAt}</span></p>
-          <p className="sr-sub sr-prof-disclaim">掲載内容は各事務所の申告です。当サイトは特定の事務所を推薦・選定しません。</p>
+          <p className="sr-sub sr-prof-disclaim">掲載内容は各事務所の申告です。掲載は、おすすめや保証ではありません。</p>
         </>}
         meta={[<>社会保険労務士 {o.person} ／ {p.prefName}{o.city}{o.addr ? o.addr : ""} ／ {o.kai}社会保険労務士会</>]}
       >
@@ -140,7 +140,7 @@ export default async function OfficePage({ params }: { params: Promise<Params> }
       )}
 
       <Disclose items={[
-        "このページの内容は事務所の申告にもとづきます。当サイトは内容の正確さを保証せず、特定の事務所を推薦・選定しません。",
+        "このページの内容は事務所の申告にもとづきます。当サイトは、内容の正確さを保証しません。掲載は、おすすめや保証ではありません。",
         <>受給率・実績件数・口コミは掲載していません(<Link href="/ads/sharoushi#nosenai">掲載の方針</Link>)。</>,
         <>内容の誤りに気づいた方は <Link href="/support">訂正窓口</Link> へ。</>,
       ]} />

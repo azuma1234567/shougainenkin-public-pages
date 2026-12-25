@@ -1,8 +1,9 @@
 // 「部分的に社労士に頼む」のカードの、決まりとデータの検査。
 //   npm run test:tanomu
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { BAMEN, BAMEN_IDS, BUN, MURYOU_SAKI, NASHI_KIJI, NAYAMI_KIJI, SHURUI_IDS, TANOMU_KIJI } from "../data/tanomu.ts";
+import { BAMEN, BAMEN_IDS, BUN, MURYOU_SAKI, NASHI_KIJI, NAYAMI_KIJI, SHURUI_IDS, TANOMU_KIJI, YAKUSOKU } from "../data/tanomu.ts";
 import { KAKAKU_IDS, OKIBA_IDS, TANOMU_SAKI } from "../data/tanomu-saki.ts";
 import { gyouFor, junOf, muryouHref, oldestMonth, sakiFor, sakiHref, shitaFor, shuffled } from "../lib/tanomu.ts";
 import { canShowMore, dismissedRecently } from "../lib/shita-card.ts";
@@ -111,7 +112,7 @@ test("印(utm)の付け方", () => {
 test("注意書きの年月: 出している先の、いちばん古い「確かめた日」", () => {
   assert.equal(oldestMonth([{ kakunin: "2026-12-25", dasu: true }, { kakunin: "2026-09-03", dasu: true }]), "2026年9月");
   assert.equal(oldestMonth([{ kakunin: "2026-12-25", dasu: true }, { kakunin: "2026-09-03", dasu: false }]), "2026年12月");
-  assert.ok(BUN.chuui("2026年9月")[2].startsWith("料金は2026年9月までに調べたものです。"));
+  assert.ok(BUN.chuui("2026年9月").at(-1).startsWith("料金は2026年9月までに調べたものです。"));
 });
 
 test("無料で聞ける所の行き先: 開いている記事と同じなら、もう1つのほう", () => {
@@ -135,4 +136,15 @@ test("カードから来た人の目印", () => {
   assert.equal(withFrom("/columns/a#b"), "/columns/a?from=nayami#b");
   assert.equal(withFrom("/columns/a", "tanomu"), "/columns/a?from=tanomu");
   assert.deepEqual(["?from=nayami", "?x=1&from=tanomu", "?from=x", ""].map(cameFromCard), [true, true, false, false]);
+});
+
+/* カードの中と、約束のページとで、言っていることが食いちがわない(文は data/tanomu.ts の YAKUSOKU だけ) */
+test("約束の文: カード・/about・/terms・/privacy が同じ文を読み、古い約束が残っていない", () => {
+  const card = BUN.chuui("2026年9月").join("");
+  assert.ok(card.includes(YAKUSOKU.okane) && card.includes(YAKUSOKU.shikaku()) && card.startsWith("一部だけの業務と料金を、公式のページに書いている先を載せています。"));
+  for (const page of ["about", "terms", "privacy"]) {
+    const source = readFileSync(new URL(`../app/${page}/page.tsx`, import.meta.url), "utf8");
+    for (const key of ["okane", "shikaku", "aida"]) assert.ok(source.includes(`YAKUSOKU.${key}`), `${page}: ${key}`);
+    assert.doesNotMatch(source, /推薦|選定しません|仲介|斡旋/, page);
+  }
 });

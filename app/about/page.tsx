@@ -8,6 +8,7 @@ import { ABOUT_VIDEOS, VIDEO_NOTE } from "@/data/videos";
 import { adSourceList, HAS_ACTIVE_ADS } from "@/lib/ads";
 import { APP_STORE_URL, CONTACT_EMAIL } from "@/lib/constants";
 import { NENKIN_PATH } from "@/lib/entrance";
+import { YAKUSOKU } from "@/data/tanomu";
 import { authorPersonJsonLd, breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
 import { videoJsonLd } from "@/lib/video-jsonld";
 import "./about.css";
@@ -121,7 +122,16 @@ export default function AboutPage() {
                   不安をあおって相談や契約へ誘導しません。「必ず受給できる」といった表現の広告は掲載しません。
                 </li>
                 <li>
-                  特定の事務所を推薦・選定しません。依頼の仲介や斡旋も行わず、閲覧された方の情報を事務所へ渡しません。
+                  障害年金の記事の下から、「部分的に社労士に頼む」というカードが出ることがあります。載せているのは、一部だけの業務と料金を公式のページに書いている事務所と、ココナラの出品です。当サイトで見つけたものだけで、すべてではありません。
+                </li>
+                <li>
+                  この一覧は、おすすめや保証ではありません。並び順は、開くたびに変わります。仕事の質や結果は、当サイトでは保証できません。{YAKUSOKU.shikaku()}
+                </li>
+                <li>
+                  {YAKUSOKU.okane}依頼、契約、支払いは、ご自身と事務所や出品者のあいだで行います。当サイトは間に入りません。{YAKUSOKU.aida}閲覧された方の個人情報を、事務所や出品者へ渡しません。
+                </li>
+                <li>
+                  載せている先は、カードの中で見られます。月に1回、リンクと料金の記載を確かめます。業務や料金の記載がなくなった先、ページが開けなくなった先は、一覧から外します。
                 </li>
                 <li>記事に何を書くかは、広告主から独立して決めます。</li>
               </ul>

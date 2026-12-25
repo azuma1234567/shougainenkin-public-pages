@@ -90,7 +90,7 @@ export const HUBS: HubDefinition[] = [
   // /sharoushi(社労士を探す。app/sharoushi/)の一覧テンプレートには次の2つを常時表示すること
   // (2026-09-03 の法務ページ刷新の指示書 §8-6)。無料掲載にも広告掲載規約が及ぶ。
   //   1. <AdLabel kind="掲載(広告)" /> と /ads(広告掲載について)へのリンク
-  //   2. 「当サイトは特定の事務所を推薦・選定しません」の免責
+  //   2. 「掲載は、おすすめや保証ではありません」の断り書き(2026-12-25 に言い方を直した)
   // 公開の手順(docs/claude-code-sharoushi-list-2026-09-16-instructions.md §4):
   //   lib/ads.ts の SHOW_LISTINGS を true にするとき、ここの "/sharoushi" を
   //   hub("/sharoushi", "社労士を探す", "社労士を探す", "existing", true) に置き換える。

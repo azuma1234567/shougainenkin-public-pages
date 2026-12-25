@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DocPage from "@/components/doc/DocPage";
-import { CONTACT_EMAIL, SITE_LEGAL_UPDATED, SITE_NAME } from "@/lib/constants";
+import { CONTACT_EMAIL, ADS_UPDATED, SITE_NAME } from "@/lib/constants";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 const DESCRIPTION =
@@ -32,7 +32,7 @@ export default function AdsPage() {
       <DocPage
         title="広告掲載について"
         crumb="広告掲載について"
-        meta={[<>最終更新日: {SITE_LEGAL_UPDATED}</>]}
+        meta={[<>最終更新日: {ADS_UPDATED}</>]}
         points={[
           "運営者は、掲載枠に「広告」または「PR」の表示を付けます。",
           "掲載の順序、見せ方、掲載枠の位置やデザインは運営者が決めます。",
@@ -111,7 +111,7 @@ export default function AdsPage() {
       <ul>
         <li>
           運営者は、掲載枠に「広告」または「PR」の表示を付けます。
-          あわせて「当サイトは特定の事務所を推薦・選定しません」の趣旨を表示します。
+          あわせて「掲載は、おすすめや保証ではありません」の趣旨を表示します。
           広告主はこれらの表示を外すよう求めることはできません。
         </li>
         <li>
@@ -186,7 +186,7 @@ export default function AdsPage() {
       <h3>9. 閲覧者との関係</h3>
       <ul>
         <li>
-          運営者は、閲覧者と広告主との間の相談、依頼、契約、費用のやり取りを仲介・斡旋しません。
+          相談、依頼、契約、支払いは、閲覧者と広告主のあいだで行います。運営者は間に入りません。依頼の取りつぎや契約の代行は行いません。
           閲覧者から広告主への連絡は、広告主が自ら用意する連絡先や自社サイトを通じて行われます。
         </li>
         <li>

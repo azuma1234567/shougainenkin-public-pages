@@ -107,7 +107,7 @@ export default function DiseaseHub({ data, showListings = false }: { data: Disea
               <Card>
                 <span className="p-label">掲載</span>
                 <h3 className="p-card-title">精神疾患の申請に対応する専門家</h3>
-                <p className="p-card-copy">当サイトは特定の事務所を推薦・選定しません。</p>
+                <p className="p-card-copy">掲載は、おすすめや保証ではありません。</p>
               </Card>
             )}
           </div>

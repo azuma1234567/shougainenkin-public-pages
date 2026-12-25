@@ -54,8 +54,8 @@ export default async function PrefPage({ params }: { params: Promise<Params> }) 
       <p className="srl-lead">{p.prefName}に事務所がある、または{p.prefName}を対応地域にしている事務所です。全国(オンライン・郵送)対応の事務所も含みます。</p>
 
       <Disclose items={[
-        "掲載内容は各事務所の申告です。当サイトは特定の事務所を推薦・選定しません。",
-        "連絡は事務所へ直接お願いします。当サイトは仲介・斡旋をしません。",
+        "掲載内容は各事務所の申告です。掲載は、おすすめや保証ではありません。",
+        "連絡は事務所へ直接お願いします。当サイトは、依頼の取りつぎや契約の代行をしません。",
       ]} />
 
       <OfficeFilter offices={offices} pref={p.pref} prefName={p.prefName} />

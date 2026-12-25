@@ -47,15 +47,16 @@ export const appStoreLink = (_ct: string) => APP_STORE_URL;
 // この定数はアプリ向け2ページだけが使う。
 export const LEGAL_VERSION = "2026年8月28日";
 
-// 公開サイト自身の広告掲載規約(/ads・/ads/sharoushi)と特定商取引法の表記(/tokushoho)の
-// 最終更新日。アプリ側の制定日(LEGAL_VERSION)とは系統が別で、混ぜないこと。
+// 特定商取引法の表記(/tokushoho)の最終更新日。アプリ側の制定日(LEGAL_VERSION)とは系統が別で、混ぜないこと。
 // サイト側は広告主・解析ツールの変更のたびに改定するため、独立して動かす。
 export const SITE_LEGAL_UPDATED = "2026年12月18日";
+// 広告掲載規約(/ads・/ads/sharoushi)の最終更新日。2026-12-25 に、第4条・第9条と案内の文を直した。
+export const ADS_UPDATED = "2026年12月25日";
 
 // 公開サイト自身の利用規約(/terms)の最終更新日。
-// 2026-12-25 に /terms の第3条(収益源にアフィリエイト広告)を直した。/privacy の日付は下の PRIVACY_UPDATED。
+// 2026-12-25 に /terms の第3条(収益源にアフィリエイト広告、下から出るカード)を直した。/privacy の日付は下の PRIVACY_UPDATED。
 export const SITE_POLICY_UPDATED = "2026年12月25日";
-// /privacy だけの改定日(2026-12-25 に第7条の ASP を直した)
+// /privacy だけの改定日(2026-12-25 に第7条の ASP と、第5条・第8条の下から出るカードを直した)
 export const PRIVACY_UPDATED = "2026年12月25日";
 
 export const CONTACT_EMAIL = "shougainenkinsupport@gmail.com";

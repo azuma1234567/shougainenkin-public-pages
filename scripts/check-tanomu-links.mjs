@@ -1,6 +1,11 @@
 // 「部分的に社労士に頼む」のカードの先(data/tanomu-saki.ts)のアドレスが、開けるかを見る。手で動かす(docs/tanomu-unyou.md)。
 //
 //   npm run check:tanomu-links
+//   npm run check:tanomu-links -- --hizuke          … 見たあとで、「確かめた日」(kakunin)を今日の日付に書きかえる
+//   npm run check:tanomu-links -- --hizuke=id,id    … 名前を書いた先だけ書きかえる
+//
+// 日付を書きかえるのは、人が料金と受付を見おわってから。書きかえるのは、出している先のうち「開けた」もの。
+// 「機械では確かめられない」と「要確認」の先は、人が見たうえで、名前(id)を書いたときだけ書きかえる。「開けない」先は書きかえない。
 //
 // 答えは、先ごとに3つのどれか。
 //   開けた                   … ページが返ってきた。事務所のサイトは、名前と料金の数字がページにあるかも見て、無ければ「要確認」と書く
@@ -9,7 +14,13 @@
 // ココナラの出品が「いま受け付けているか」は、機械では分からない。人が開いて確かめる。
 // 「開けない」が、出している先(dasu: true)に1つでもあれば、終わりの番号は1。
 // 1つのサイトに続けて何度も行かないよう、サイトごとに順番に、1秒あけて見る(同じアドレスは1回だけ)。
+import { readFileSync, writeFileSync } from "node:fs";
 import { TANOMU_SAKI } from "../data/tanomu-saki.ts";
+
+const hizuke = process.argv.slice(2).find((arg) => arg === "--hizuke" || arg.startsWith("--hizuke="));
+const only = hizuke?.includes("=") ? hizuke.slice("--hizuke=".length).split(",").filter(Boolean) : [];
+const unknown = [...process.argv.slice(2).filter((arg) => arg !== hizuke), ...only.filter((id) => !TANOMU_SAKI.some((saki) => saki.id === id))];
+if (unknown.length || (hizuke?.includes("=") && !only.length)) { console.error(`分からない書き方です: ${unknown.join(" ") || hizuke}`); process.exit(1); }
 
 const UA = "Mozilla/5.0 (compatible; link-check/1.0)";
 const REFUSED = new Set([401, 403, 405, 406, 408, 418, 425, 429, 503]);
@@ -49,12 +60,26 @@ await Promise.all([...hosts.values()].map(async (urls) => {
 }));
 
 let bad = 0;
+const naosu = [], nokori = [];
 for (const saki of TANOMU_SAKI) {
   const { result, why, note, text } = seen.get(saki.url);
   if (result === "開けない" && saki.dasu) bad += 1;
-  const extra = [note, ...(text ? doubts(saki, text).map((doubt) => `要確認: ${doubt}`) : []), saki.dasu ? "" : "いまは出していない"].filter(Boolean);
+  const doubt = text ? doubts(saki, text) : [];
+  if (hizuke && saki.dasu && (!only.length || only.includes(saki.id))) (result !== "開けない" && (only.length || (result === "開けた" && !doubt.length)) ? naosu : nokori).push(saki.id);
+  const extra = [note, ...doubt.map((why) => `要確認: ${why}`), saki.dasu ? "" : "いまは出していない"].filter(Boolean);
   console.log(`${result}(${why})  ${saki.id}  ${saki.url}${extra.length ? `\n    ${extra.join(" / ")}` : ""}`);
 }
 const count = (result) => TANOMU_SAKI.filter((saki) => seen.get(saki.url).result === result).length;
 console.log(`\n${TANOMU_SAKI.length}件: 開けた ${count("開けた")} / 開けない ${count("開けない")} / 機械では確かめられない ${count("機械では確かめられない")}`);
+if (hizuke) {
+  const file = new URL("../data/tanomu-saki.ts", import.meta.url);
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+  let source = readFileSync(file, "utf8");
+  for (const id of naosu) {
+    source = source.replace(new RegExp(`(id: "${id}",[\\s\\S]*?kakunin: ")\\d{4}-\\d{2}-\\d{2}"`), `$1${today}"`);
+  }
+  writeFileSync(file, source);
+  console.log(`\n確かめた日を ${today} にした: ${naosu.length}件`);
+  if (nokori.length) console.log(`日付をそのままにした: ${nokori.join(", ")}(人が見て、よければ --hizuke=名前 で書きかえる)`);
+}
 if (bad) { console.error(`出している先のうち ${bad}件が開けません。data/tanomu-saki.ts の dasu を false にしてください。`); process.exit(1); }

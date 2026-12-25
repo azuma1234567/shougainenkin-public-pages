@@ -114,7 +114,7 @@ export default function Page() {
           </div>
           {/* 掲載(広告)の入口。lib/ads.ts の SHOW_LISTINGS が true のときだけ(前のトップの Listings の引っこし先) */}
           {SHOW_LISTINGS ? (
-            <p className="kz-note nk-listing"><AdLabel kind="掲載(広告)" /> <Link href="/sharoushi">社労士を探す</Link> 当サイトは特定の事務所を推薦・選定しません。掲載の条件は<Link href="/ads">広告掲載について</Link>をご覧ください。</p>
+            <p className="kz-note nk-listing"><AdLabel kind="掲載(広告)" /> <Link href="/sharoushi">社労士を探す</Link> 掲載は、おすすめや保証ではありません。掲載の条件は<Link href="/ads">広告掲載について</Link>をご覧ください。</p>
           ) : null}
         </div>
       </section>
