@@ -62,6 +62,7 @@
 .mt-iri-url { display: block; box-sizing: border-box; width: 100%; min-height: 48px; margin-top: var(--space-1); padding: 0 var(--space-2); border: 1px solid var(--line-input); border-radius: var(--radius); background: var(--paper); color: var(--ink); font-size: 16px; }
 /* アプリは iPhone 用。Android では、アプリへの案内を出さない(下の「次にすること」「申立書を、アプリで最後まで」と、印刷の手順の「ここからできること」) */
 .mt[data-kata="android"] :is(.app-cta, a[href="/app"], a[href^="https://apps.apple.com/"]) { display: none; }
+.mt[data-kata="android"] .app-cta + .p-page-date { margin-top: var(--space-4); }
 .mt-about { padding-top: 32px; padding-bottom: 48px; }
 .mt-about > .kz-h2-plain { margin-top: 28px; margin-bottom: 10px; }
 .mt-about > h2:first-child { font-size: 20px; line-height: 1.5; }

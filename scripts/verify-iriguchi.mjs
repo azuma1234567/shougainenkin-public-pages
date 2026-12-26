@@ -52,7 +52,8 @@ async function open(form, { path = PATH, width = form === "hoka" ? 1280 : 390, h
   return { page, context };
 }
 const EVENTS = /^(tool_|moushitate_|app_store_click)/;
-const events = (page) => page.evaluate((source) => (window.dataLayer ?? []).filter((e) => e?.[0] === "event" && new RegExp(source).test(String(e[1]))).map((e) => [e[1], { ...e[2] }]), EVENTS.source);
+/* イベントは、最初の page_view を送るまで貯めてある(components/Analytics.tsx)。送られるのを待ってから読む */
+const events = async (page) => { await page.waitForFunction(() => (window.dataLayer ?? []).some((e) => e?.[0] === "event" && e[1] === "page_view"), null, { timeout: 8000 }); return page.evaluate((source) => (window.dataLayer ?? []).filter((e) => e?.[0] === "event" && new RegExp(source).test(String(e[1]))).map((e) => [e[1], { ...e[2] }]), EVENTS.source); };
 const lines = (page, selector = "main") => page.evaluate((s) => document.querySelector(s).innerText.split("\n").map((t) => t.trim()).filter(Boolean), selector);
 /* 画面に出ているアプリへのリンク(ページのいちばん上の、全ページ共通のメニューは別) */
 const appLinks = (page) => page.evaluate(() => [...document.querySelectorAll('a[href="/app"], a[href*="apps.apple.com"]')].filter((a) => !a.closest("header") && a.getClientRects().length).map((a) => a.getAttribute("href")));
