@@ -6,6 +6,7 @@
 // App Store のページも開かない。仕組みは scripts/prelaunch-check.mjs の B-12 と同じ。
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { seki } from "./lib/seki.mjs";
 import { asProductionSite } from "./lib/production-host.mjs";
 
 const origin = (process.argv[2] ?? process.env.VERIFY_ORIGIN ?? "http://localhost:3200").replace(/\/$/, "");
@@ -16,6 +17,7 @@ const CASES = [
 ];
 
 const site = asProductionSite(origin);
+await seki(1); /* 1枚ずつ開く */
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: site.args });
 
 /* App Store のボタンを全部1回ずつ押し、dataLayer に積まれたイベントと、GA4 へ送ろうとした中身を返す。

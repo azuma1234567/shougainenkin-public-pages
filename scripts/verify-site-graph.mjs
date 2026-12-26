@@ -19,6 +19,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { parse } from "node-html-parser";
 import { chromium } from "playwright";
+import { seki } from "./lib/seki.mjs";
 
 const origin = process.argv[2] ?? process.env.VERIFY_ORIGIN ?? "http://localhost:3205";
 const out = "docs/verification/site-structure-2026-09-05";
@@ -245,6 +246,7 @@ const isContent = (url) => /^\/(byoki|joukyou|nayami|okane|erabu)\/|^\/gokai\/|^
 }
 
 /* ---------- 8・9. ブラウザで見る ---------- */
+await seki(1); /* 1枚ずつ開く */
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 {
   const { check, finish } = failures(8, "ヘッダーの aria-current が正しく付く");

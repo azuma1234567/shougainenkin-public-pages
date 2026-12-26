@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { parse } from "node-html-parser";
 import ts from "typescript";
 import { chromium } from "playwright";
+import { seki } from "./lib/seki.mjs";
 import { parseColumns, generatedColumn, plain } from "./import-columns.mjs";
 import { explainAmount, contextAround } from "./lib/amounts-derive.mjs";
 import { ASSUMED_EXAMPLE_AMOUNTS } from "./lib/amounts-assumed.mjs";
@@ -255,6 +256,7 @@ for (const a of articles) {
 }
 {
   const { check, finish } = failures(10, "375pxでページ横スクロールなし・目次は閉じた状態");
+  await seki(1); /* 1枚ずつ開く */
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 1 });

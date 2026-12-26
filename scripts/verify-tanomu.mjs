@@ -11,6 +11,7 @@ import { gyouFor, muryouHref, oldestMonth, sakiFor, sakiHref, shitaFor } from ".
 import { COLUMNS } from "../lib/columns.ts";
 import { asProductionSite } from "./lib/production-host.mjs";
 import { sortBrowserErrors } from "./lib/browser-errors.mjs";
+import { each, seki } from "./lib/seki.mjs";
 
 const origin = (process.argv[2] ?? process.env.VERIFY_ORIGIN ?? "http://localhost:3000").replace(/\/$/, "");
 const site = asProductionSite(origin);
@@ -24,8 +25,8 @@ const KEY = "tanomu-card-dismissed", NAYAMI_KEY = "nayami-card-dismissed", COUNT
 const results = [], errors = [];
 const ok = (label, pass, note = "") => results.push({ label, pass: Boolean(pass), note: pass ? "" : typeof note === "string" ? note : JSON.stringify(note) });
 const same = (label, got, want) => ok(label, JSON.stringify(got) === JSON.stringify(want), `${JSON.stringify(got)} ≠ ${JSON.stringify(want)}`);
-const each = (list, lanes, run) => Promise.all(Array.from({ length: lanes }, async (_, n) => { for (const item of list.filter((_, i) => i % lanes === n)) await run(item); }));
 
+await seki(8); /* 同時に開くのは 8 枚まで。ほかの検査と重なったら待つ */
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: site.args });
 const ready = async (page) => { const slug = new URL(page.url()).pathname.replace("/columns/", ""); if (shitaFor(slug).dasu !== "nashi") await page.locator(".nayami-card").waitFor({ state: "attached", timeout: 10000 }).catch(() => {}); await page.waitForTimeout(300); };
 /* measured: 本番の住所で開き、計測を動かす(送信はしない) */
@@ -89,7 +90,7 @@ const layout = (page) => page.evaluate(() => {
 
 const parts = {
   async "全コラム: 決めたものが1つだけ出る"() {
-    await each(COLUMNS.map((c) => c.slug), 6, async (slug) => {
+    await each(COLUMNS.map((c) => c.slug), 4, async (slug) => {
       const shita = shitaFor(slug);
       const { page, context, card } = await open(`/columns/${slug}`);
       ok(`${slug} 開いてすぐは出ていない`, (await visible(page)) === 0);
@@ -116,7 +117,7 @@ const parts = {
 
   async "2段目: 場面×頼み方×幅"() {
     const jobs = Object.entries(REI).flatMap(([bamen, slug]) => [320, 375, 430, 768, 1280].map((width) => ({ bamen, slug, width })));
-    await each(jobs, 5, async ({ bamen, slug, width }) => {
+    await each(jobs, 4, async ({ bamen, slug, width }) => {
       const { page, context, card } = await open(`/columns/${slug}`, { width, height: width === 320 ? 568 : width >= 768 ? 800 : 812 });
       await read(page); await settle(page);
       for (const { shurui, text } of gyouFor(bamen)) {
@@ -194,7 +195,10 @@ const parts = {
     const first = card.locator(".tanomu-saki").first(), saki = await id();
     for (const [name, press] of [["中ボタン", () => first.click({ button: "middle" })], ["Cmd/Ctrl", () => first.click({ modifiers: ["ControlOrMeta"] })], ["Enter", () => first.press("Enter")], ["ダブルクリック", () => first.dblclick()]]) {
       const opened = []; const on = (p) => opened.push(p); context.on("page", on);
-      await press(); await page.waitForTimeout(500); context.off("page", on);
+      await press();
+      /* 新しいタブが開くのを待つ。開いたあとも 0.5 秒見て、2つめが開かないことまで確かめる */
+      for (let i = 0; i < 100 && !opened.length; i += 1) await page.waitForTimeout(100);
+      await page.waitForTimeout(500); context.off("page", on);
       for (const p of opened) await p.close();
       want.push(["tanomu_out_click", saki]);
       same(`${name}: 1回だけ数え、1つだけ開く`, [(await events(page)).length, opened.length], [want.length, 1]);
@@ -208,8 +212,8 @@ const parts = {
     const common = { page_slug: REI.koushin, bamen: "koushin" }, dest = "/columns/nenkin-jimusho-soudan";
     const go = async (options = {}) => { const o = await open(`/columns/${REI.koushin}`, { measured: true, ...options }); await o.page.waitForFunction(() => (window.dataLayer ?? []).some((e) => e?.[1] === "page_view"), null, { timeout: 15000 }).catch(() => {}); await read(o.page); await settle(o.page); return o; };
     const click = (shurui, ari) => ["tanomu_shurui_click", { ...common, shurui, saki_ari: ari }], show = ["tanomu_card_show", common];
-    await Promise.all([
-      (async () => {
+    await each([
+      async () => {
         const { page, context } = await go();
         await row(page, "miru").dblclick(); await settle(page);
         same("行のダブルクリック: 2段目が開くだけ", [await events(page), await visible(page, ".tanomu-kaihatsu")], [[show, click("miru", "false")], 1]);
@@ -221,14 +225,14 @@ const parts = {
         await page.goto(`${site.origin}/columns/${NAYAMI_KIJI[0]}`); await ready(page); await read(page);
         same("悩みのカードは、別の日付なので出る", await visible(page), 1);
         await context.close();
-      })(),
-      (async () => {
+      },
+      async () => {
         const { page, context } = await go();
         await page.locator(".tanomu-card .nayami-close").click();
         same("1段目で ×。dan は1", (await events(page)).at(-1), ["tanomu_card_dismiss", { ...common, dan: 1 }]);
         await context.close();
-      })(),
-      (async () => {
+      },
+      async () => {
         const { page, context, card } = await go();
         const [popup] = await Promise.all([context.waitForEvent("page"), card.locator(".nayami-hoka a").click({ modifiers: ["ControlOrMeta"] })]); await popup.close();
         same("無料の行き先を新しいタブで: 数えて、カードは残る", [(await events(page)).at(-1), await visible(page)], [["tanomu_free_click", { ...common, dan: 1, dest }], 1]);
@@ -238,23 +242,23 @@ const parts = {
         await page.waitForTimeout(600); await read(page);
         same("着いた先では、カードを出さない", await visible(page), 0);
         await context.close();
-      })(),
-    ]);
+      },
+    ], 2, (run) => run());
   },
 
   async "7日・3回・節を指定・保存を止めた端末・下に広告"() {
     const at = async (label, want, path, options = {}) => { const { page, context } = await open(path, options); await read(page, 600); same(label, await visible(page), want); await context.close(); };
     const url = `/columns/${REI.shindansho}`;
-    await Promise.all([
-      at("閉じて6日目は、出ない", 0, url, { local: { [KEY]: day(6) } }),
-      at("閉じて8日目は、出る", 1, url, { local: { [KEY]: day(8) } }),
-      at("悩みのカードを閉じた日付は、かかわらない", 1, url, { local: { [NAYAMI_KEY]: day(1) } }),
-      at("この訪問で2回出たあとは、出る", 1, url, { session: { [COUNT]: "2" } }),
-      at("この訪問で3回出たあとは、出ない", 0, url, { session: { [COUNT]: "3" } }),
-      at("節を指定して来た人には、出さない", 0, `${url}#faq`),
-      at("保存を止めた端末でも、出る", 1, url, { init: () => { for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(window, k, { get() { throw new Error("no"); } }); } }),
-      (async () => { const { page, context } = await open(url, { javaScriptEnabled: false }); same("JavaScript が動かないときは、出ない", await page.locator(".nayami-card").isVisible(), false); await context.close(); })(),
-      (async () => {
+    await each([
+      () => at("閉じて6日目は、出ない", 0, url, { local: { [KEY]: day(6) } }),
+      () => at("閉じて8日目は、出る", 1, url, { local: { [KEY]: day(8) } }),
+      () => at("悩みのカードを閉じた日付は、かかわらない", 1, url, { local: { [NAYAMI_KEY]: day(1) } }),
+      () => at("この訪問で2回出たあとは、出る", 1, url, { session: { [COUNT]: "2" } }),
+      () => at("この訪問で3回出たあとは、出ない", 0, url, { session: { [COUNT]: "3" } }),
+      () => at("節を指定して来た人には、出さない", 0, `${url}#faq`),
+      () => at("保存を止めた端末でも、出る", 1, url, { init: () => { for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(window, k, { get() { throw new Error("no"); } }); } }),
+      async () => { const { page, context } = await open(url, { javaScriptEnabled: false }); same("JavaScript が動かないときは、出ない", await page.locator(".nayami-card").isVisible(), false); await context.close(); },
+      async () => {
         const { page, context } = await open(url);
         await page.evaluate(() => { const ad = document.createElement("ins"); ad.className = "adsbygoogle"; ad.dataset.anchorStatus = "displayed"; document.body.append(ad); });
         await read(page, 700); same("下に広告が出ているあいだは、待つ", await visible(page), 0);
@@ -262,14 +266,14 @@ const parts = {
         await page.waitForTimeout(1300); same("広告が消えたら、出る", await visible(page), 1);
         await page.emulateMedia({ media: "print" }); same("印刷では出さない", await visible(page), 0);
         await context.close();
-      })(),
-      (async () => {
+      },
+      async () => {
         const slugs = [REI.shoshinbi, REI.fushikyu, REI.hajime, REI.koushin], got = [];
         const { page, context } = await open(`/columns/${slugs[0]}`);
         for (const slug of slugs) { await page.goto(`${origin}/columns/${slug}`); await ready(page); await read(page); got.push(await visible(page)); }
         same("続けて読むと、3本目までは出て、4本目は出ない", got, [1, 1, 1, 0]); await context.close();
-      })(),
-    ]);
+      },
+    ], 2, (run) => run());
   },
 
   async "キーボードだけで動かす"() {

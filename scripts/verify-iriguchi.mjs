@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { chromium } from "playwright";
 import { asProductionSite } from "./lib/production-host.mjs";
 import { sortBrowserErrors } from "./lib/browser-errors.mjs";
+import { each, seki } from "./lib/seki.mjs";
 import { SAMPLES } from "./verify-moushitatesho/samples.mjs";
 import { APP_STORE_URL } from "../lib/constants.ts";
 
@@ -25,6 +26,7 @@ const results = [], errors = [];
 const ok = (label, pass, note = "") => results.push({ label, pass: Boolean(pass), note: pass ? "" : typeof note === "string" ? note : JSON.stringify(note) });
 const same = (label, got, want) => ok(label, JSON.stringify(got) === JSON.stringify(want), `${JSON.stringify(got)} ≠ ${JSON.stringify(want)}`);
 
+await seki(8); /* 同時に開くのは 8 枚まで。ほかの検査と重なったら待つ */
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: site.args });
 /* measured: 本番の住所で開き、計測を動かす(送信はしない)。chunks: false で、部品が動きはじめる前の画面のまま止める */
 async function open(form, { path = PATH, width = form === "hoka" ? 1280 : 390, height = 664, measured = false, draft, chunks = true, init, ...options } = {}) {
@@ -71,7 +73,7 @@ const parts = {
       android: ["ブラウザだけで入力できます。エクセルやソフトは要りません。", "はじめる", "見本で試す（保存されません）", "スマホだと書きにくい場合があります。", "申立書は、1回では書き終わりません。パソコンがあれば、同じ画面をパソコンで開くと書きやすいです。", "このページのリンクをコピーする", "アプリは iPhone 用です。Android 版は今開発中です。", "申立書を、自分で書きたい"],
       hoka: ["申立書を、自分で書きたい", "病歴・就労状況等申立書は、発病から今までを期間に分けて書く書類です。期間の区切り方から、各期間の書き方まで、順番に進めます。", "スマホでもパソコンでも、ブラウザだけで入力できます。エクセルやソフトは要りません。", "はじめる", "見本で試す"],
     };
-    for (const form of FORMS) await Promise.all((form === "hoka" ? [320, 375, 1280] : [320, 360, 375, 390, 412, 430]).map(async (width) => {
+    for (const form of FORMS) await each(form === "hoka" ? [320, 375, 1280] : [320, 360, 375, 390, 412, 430], 4, async (width) => {
       const { page, context } = await open(form, { width }), at = `${form} ${width}px`;
       const read = await page.evaluate(() => {
         const start = document.querySelector(".mt-start");
@@ -92,20 +94,20 @@ const parts = {
         ok(`${at}: いちばん大事なボタンが、最初の画面に入る(下の端 ${Math.round(bottom)})`, bottom <= 664 - 84, bottom);
       }
       await context.close();
-    }));
+    });
   },
 
   async "3つの形: 部品が動きはじめる前と後で、見た目がずれない"() {
     /* 位置・高さ・文を、前(スクリプトが入れたもの)と後(部品)でくらべる */
     const shape = (page) => page.evaluate(() => [...document.querySelectorAll(".mt-start :is(h1, h2, p, li, button, a, section)")].filter((e) => e.getClientRects().length && !e.matches(".mt-iri-copied, .mt-iri-4 a")).map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.left, r.width, r.height].map((n) => Math.round(n * 2) / 2).join(",") + e.textContent.trim().slice(0, 12) + getComputedStyle(e).backgroundColor; }).sort());
-    await Promise.all(FORMS.flatMap((form) => [undefined, SAMPLES.typical].map(async (draft) => {
+    await each(FORMS.flatMap((form) => [undefined, SAMPLES.typical].map((draft) => [form, draft])), 2, async ([form, draft]) => {
       const at = `${form}${draft ? " 下書きあり" : ""}`;
       const a = await open(form, { chunks: false, draft, reducedMotion: "reduce" }), b = await open(form, { draft, reducedMotion: "reduce" });
       const before = await shape(a.page), after = await shape(b.page);
       if (!draft) same(`${at}: 前と後が同じ`, before.filter((x, i) => x !== after[i]), []);
       ok(`${at}: 前から中身がある`, before.length > 5, before.length); ok(`${at}: CLS`, await b.page.evaluate(() => window.__cls) < 0.005, await b.page.evaluate(() => window.__cls));
       await a.context.close(); await b.context.close();
-    })));
+    });
   },
 
   async "検索エンジン: いつもの形で、端末用の文が無い"() {

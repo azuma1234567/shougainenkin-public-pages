@@ -347,6 +347,8 @@ const reservedPaths = HUBS.filter((hub) => !hub.published).map((hub) => hub.path
     const { chromium } = await import("playwright");
     const { asProductionSite } = await import("./lib/production-host.mjs");
     const site = asProductionSite(origin);
+    const { seki } = await import("./lib/seki.mjs");
+    await seki(1); /* 1枚ずつ開く */
     const pagesToScroll = ["/columns/shinsatsu-mae-memo", "/gokai/chokin-ga-aru", "/byoki/utsu-soukyoku", "/morita"];
     const browser = await chromium.launch({
       executablePath: process.env.CHROME_PATH,

@@ -9,6 +9,7 @@
 // 3. 各ページで読み込まれるフォントファイルは、見出しの1本だけ(本文は端末の書体。重くしないため)
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { chromium } from "playwright";
+import { seki } from "./lib/seki.mjs";
 
 const origin = (process.argv[2] ?? process.env.VERIFY_ORIGIN ?? "http://localhost:3200").replace(/\/$/, "");
 const failures = [];
@@ -29,6 +30,7 @@ const sizes = WOFF2.filter((f) => existsSync(`public/fonts/${f}`)).map((f) => [f
 const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, "") || "/");
 
+await seki(1); /* 1枚ずつ開く */
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 const missingByPage = [];

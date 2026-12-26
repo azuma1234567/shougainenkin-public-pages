@@ -8,6 +8,7 @@ import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import { asProductionSite } from "./lib/production-host.mjs";
 import { sortBrowserErrors } from "./lib/browser-errors.mjs";
+import { each, seki } from "./lib/seki.mjs";
 import { SAMPLES } from "./verify-moushitatesho/samples.mjs";
 import * as T from "../data/moushitatesho/tasuke.ts";
 import { DAILY_LEVELS_GENZAI, DAILY_LEVELS_NINTEI } from "../data/moushitatesho/types.ts";
@@ -19,6 +20,7 @@ const PATH = "/dougu/moushitatesho", DRAFT = "shougainenkin-note:moushitatesho:v
 const results = [], errors = [];
 const ok = (label, pass, note = "") => results.push({ label, pass: Boolean(pass), note: pass ? "" : typeof note === "string" ? note : JSON.stringify(note) });
 const same = (label, got, want) => ok(label, JSON.stringify(got) === JSON.stringify(want), `${JSON.stringify(got)} ≠ ${JSON.stringify(want)}`);
+await seki(5); /* 同時に開くのは 5 枚まで。ほかの検査と重なったら待つ */
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: site.args });
 
 const today = new Date(), iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -233,7 +235,7 @@ const parts = {
   },
 
   async "幅320〜430・パソコン: はみ出し・押せる高さ・画面が飛ばない"() {
-    await Promise.all([320, 375, 390, 430, 1280].map(async (width) => {
+    await each([320, 375, 390, 430, 1280], 3, async (width) => {
       const { page, context } = await open({ width, at: 3 });
       const look = async (at) => same(`${width}px ${at}: はみ出し・押せる高さ`, await page.evaluate(() => [
         document.documentElement.scrollWidth - innerWidth,
@@ -256,7 +258,7 @@ const parts = {
       await work.getByRole("radio", { name: "働いていない", exact: true }).check(); await page.getByRole("button", { name: T.SITE.open1 }).click(); await look("働いていない");
       for (let i = 0; i < 3; i += 1) { await page.locator(".mt-next").click(); await page.waitForTimeout(80); } await look("見比べ");
       await context.close();
-    }));
+    });
   },
 };
 

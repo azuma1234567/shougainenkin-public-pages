@@ -9,6 +9,7 @@
    5. 期間の状況の本文が、枠の右端(本紙 279.1 / 続紙 188.9)を超えない
    0. (2026-09-04 指示書 §4) 背景SVG 4枚が整形式で、合計 2MB 未満 */
 import { chromium } from "playwright";
+import { seki } from "./lib/seki.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -40,6 +41,7 @@ for (let i = 0; i < 90; i += 1) {
 }
 if (!ready) { server.kill("SIGTERM"); throw new Error("検証用サーバーが起動しない"); }
 
+await seki(1); /* 1枚ずつ開く */
 const browser = await chromium.launch({ headless: true, executablePath: CHROME });
 
 /* ---- 0. 背景SVG(指示書 §4)。Chrome 自身の XML パーサで見る ---- */

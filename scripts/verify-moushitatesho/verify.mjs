@@ -3,6 +3,7 @@
    位置の検証は scripts/verify-moushitatesho-layout.mjs のほう。
    2026-09-04 に v2 用へ書き直した(旧版は v1 のデータと旧クラス名を前提にしていた)。 */
 import { chromium, devices } from "playwright";
+import { seki } from "../lib/seki.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { SAMPLES } from "./samples.mjs";
@@ -41,6 +42,7 @@ for (let i = 0; i < 90; i += 1) {
   await sleep(1000);
 }
 if (!ready) { server.kill("SIGTERM"); throw new Error("検証用サーバーが起動しない"); }
+await seki(1); /* 1枚ずつ開く */
 const browser = await chromium.launch({ headless: true, executablePath: CHROME });
 
 /* 1. 外部へ何も送らない */
