@@ -95,6 +95,10 @@ test("計測: 名前と値が決まったとおりで、同じ手順は1回だ�
   trackStep(1, true); trackStep(1, true);
   trackMoushitate("moushitate_save", { shurui: "chudan", step: 3 });
   trackMoushitate("moushitate_insatsu", { shurui: "pdf" });
+  trackMoushitate("moushitate_tasuke_open", { basho: "nyuyoku" });
+  trackMoushitate("moushitate_bun", { basho: "nyuyoku", ireta: yesNo(true) });
+  trackMoushitate("moushitate_bango", { basho: "nyuyoku" });
+  trackMoushitate("moushitate_mikurabe", { shurui: "ato" });
   assert.deepEqual(sent, [
     ["tool_iriguchi_view", { kata: "android" }],
     ["tool_link_copy", {}],
@@ -103,6 +107,10 @@ test("計測: 名前と値が決まったとおりで、同じ手順は1回だ�
     ["moushitate_step", { step: 1, mihon: "true" }],
     ["moushitate_save", { shurui: "chudan", step: 3 }],
     ["moushitate_insatsu", { shurui: "pdf" }],
+    ["moushitate_tasuke_open", { basho: "nyuyoku" }],
+    ["moushitate_bun", { basho: "nyuyoku", ireta: "true" }],
+    ["moushitate_bango", { basho: "nyuyoku" }],
+    ["moushitate_mikurabe", { shurui: "ato" }],
   ]);
 });
 

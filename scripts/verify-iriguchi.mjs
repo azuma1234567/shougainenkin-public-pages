@@ -59,7 +59,9 @@ const lines = (page, selector = "main") => page.evaluate((s) => document.querySe
 const appLinks = (page) => page.evaluate(() => [...document.querySelectorAll('a[href="/app"], a[href*="apps.apple.com"]')].filter((a) => !a.closest("header") && a.getClientRects().length).map((a) => a.getAttribute("href")));
 const step = (page) => page.evaluate(() => document.querySelector(".mt-progress-text")?.innerText.replace(/\s+/g, " ") ?? "");
 /* 手順の終わりの画面まで「次へ」で進む */
-const walk = async (page, each) => { for (let i = 0; i < 12 && await page.locator(".mt-next").count(); i += 1) { await each?.(); await page.locator(".mt-next").click(); await page.waitForTimeout(60); } };
+const walk = async (page, each) => { for (let i = 0; i < 12 && await page.locator(".mt-next").count(); i += 1) { await each?.(); await page.locator(".mt-next").click(); await page.waitForTimeout(60); }
+  /* 印刷の前の「診断書と見比べる」(2026-12-26) */
+  if (await page.getByRole("button", { name: "印刷へ進む" }).count()) { await each?.(); await page.getByRole("button", { name: "印刷へ進む" }).click(); await page.waitForTimeout(60); } };
 
 const TOP = { iphone: "App Store で、アプリを入れる（無料）", android: "はじめる", hoka: "はじめる" };
 const parts = {
@@ -127,7 +129,7 @@ const parts = {
     await walk(page); ok("最後の手順まで動く", (await step(page)).endsWith("5 / 5"), await step(page));
     ok("最後の画面に、アプリの案内がある(前と同じ)", (await appLinks(page)).includes("/app"));
     const sent = await events(page);
-    same("送ったイベントの順", sent.map(([name, p]) => [name, p.kata ?? p.place ?? p.step ?? ""]), [["tool_iriguchi_view", "iphone"], ["app_store_click", "tool_top"], ["app_store_click", "tool_bottom"], ["tool_browser_start", ""], ["moushitate_start", ""], ...[1, 2, 3, 4, 5].map((s) => ["moushitate_step", s])]);
+    same("送ったイベントの順", sent.map(([name, p]) => [name, p.kata ?? p.place ?? p.step ?? ""]), [["tool_iriguchi_view", "iphone"], ["app_store_click", "tool_top"], ["app_store_click", "tool_bottom"], ["tool_browser_start", ""], ["moushitate_start", ""], ...[1, 2, 3, 4, 5].map((s) => ["moushitate_step", s]), ["moushitate_mikurabe", ""]]);
     await page.goto(`${site.origin}${PATH}/insatsu`); await page.waitForTimeout(500);
     same("印刷のページ", (await events(page)).map(([n, p]) => [n, p.shurui]), [["moushitate_insatsu", "page"]]);
     same("印刷のページに、アプリへのリンクは無い", await appLinks(page), []);
@@ -163,7 +165,7 @@ const parts = {
     await page.evaluate(() => document.querySelectorAll(".mt-screen details").forEach((d) => { d.open = true; }));
     await page.getByRole("button", { name: /下書きをファイルに書き出す/ }).click(); ok("ファイルに書き出せる", await download);
     const sent = await events(page);
-    same("送ったイベント(戻っても、同じ手順は1回だけ)", sent, [["tool_iriguchi_view", { kata: "android" }], ["moushitate_start", { mihon: "false", tsuzuki: "false" }], ...[1, 2, 3, 4, 5].map((s) => ["moushitate_step", { step: s, mihon: "false" }]), ["moushitate_save", { shurui: "file", step: 5 }]].map(([n, p]) => [n, p]));
+    same("送ったイベント(戻っても、同じ手順は1回だけ)", sent, [["tool_iriguchi_view", { kata: "android" }], ["moushitate_start", { mihon: "false", tsuzuki: "false" }], ...[1, 2, 3, 4, 5].map((s) => ["moushitate_step", { step: s, mihon: "false" }]), ["moushitate_mikurabe", { shurui: "insatsu" }], ["moushitate_mikurabe", { shurui: "insatsu" }], ["moushitate_save", { shurui: "file", step: 5 }]].map(([n, p]) => [n, p]));
     ok("入力した中身は、どこにも入っていない", !/架空|2020/.test(await page.evaluate(() => JSON.stringify((window.dataLayer ?? []).map((e) => [...(Array.isArray(e) ? e : Object.values(e))])))));
     await page.goto(`${site.origin}${PATH}/insatsu`); await page.waitForTimeout(500); await none("印刷のページ");
     same("印刷のページを開いた印", (await events(page)).map(([n, p]) => [n, p.shurui]), [["moushitate_insatsu", "page"]]);

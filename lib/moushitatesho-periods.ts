@@ -2,6 +2,7 @@
    どれも知らせるだけで、入力も印刷も止めない。紙に出す中身は変えない。 */
 import { TEXT_DEFAULT_PT, TEXT_LETTER_SPACING, TEXT_LINE_HEIGHT, type TextSlot } from "@/data/moushitatesho/layout";
 import { DAILY_ITEMS, newWaku, type BackSide, type MoushitateshoState, type Waku } from "@/data/moushitatesho/types";
+import { backSidesFor } from "@/lib/moushitatesho-sheets";
 
 /* はじめの画面の手順と、進み具合の名前 */
 export const STAGES = ["まず、3つだけ教えてください", "期間に分ける", "期間ごとに書く", "働き方と、日常生活", "印刷する"] as const;
@@ -48,7 +49,7 @@ export function printChecks(s: MoushitateshoState): CheckItem[] {
   const empty = s.waku.flatMap((w, i) => (w.text.trim() ? [] : [i]));
   const n = s.waku.length;
   const all = n === 1 ? "期間 1つ（記入あり）" : n < 10 ? `期間 ${n}つ（${n}つとも記入あり）` : `期間 ${n}（ぜんぶ記入あり）`;
-  const genzai = isBackDone(s.back.genzai), nintei = s.seikyuuType !== "sokyuu" || isBackDone(s.back.nintei);
+  const on = backSidesFor(s.seikyuuType), genzai = !on.genzai || isBackDone(s.back.genzai), nintei = !on.nintei || isBackDone(s.back.nintei);
   const person = [!s.seikyuusha.name.trim() && "氏名", !s.seikyuusha.address.trim() && "現住所", !s.seikyuusha.tel.trim() && "電話番号"].filter(Boolean);
   return [
     { ok: !first.length, step: 1, text: first.length ? `はじめの3つのうち、${first.join("・")}が、まだ空欄です。` : "はじめの3つ" },

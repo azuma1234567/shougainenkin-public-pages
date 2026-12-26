@@ -193,6 +193,44 @@ html:has(.mt-bar) { scroll-padding-block: 104px 136px; }
 .mt-techou { display: grid; gap: 24px; }
 .mt-techou fieldset > .mt-field, .mt-daihitsu > .mt-field { margin-top: 16px; }
 
+/* ---- 書くときの助け(2026-12-26)。components/tools/MoushitateshoTasuke.tsx ----
+   折りたたみの中は、うすい地の枠。できあがる文は、点線の枠。濃い色の大きな面は使わない */
+.mt .mt-q > .mt-tasuke, .mt-tasuke { margin-top: 6px; }
+.kz .mt-tasuke > .mt-link { display: flex; text-align: left; }
+.mt-tasuke-body { display: grid; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.mt-tasuke-body[hidden] { display: none; }
+.mt-tasuke-body > *, .mt-tasuke-card > * { min-width: 0; }
+.mt-tasuke-body .mt-calm { margin: 0; }
+.mt-tasuke-ask { margin-bottom: 8px; font-size: 15px; font-weight: 700; line-height: 1.6; }
+.mt-tasuke-at { display: grid; gap: 8px; font-size: 15px; line-height: 1.7; }
+.kz .mt-tasuke-at .kz-button { gap: 8px; min-height: 48px; font-size: 15px; }
+.kz .mt-tasuke-at .kz-button[aria-pressed="true"] { background: var(--primary-wash); }
+.mt-tasuke-card { display: grid; gap: 14px; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+.mt-tasuke-body > .mt-tasuke-card:first-child { padding-top: 0; border-top: 0; }
+.mt-tasuke-ue { font-size: 14px; line-height: 1.7; }
+.mt .mt-tasuke-body textarea { min-height: 56px; }
+.mt-tasuke-kazu > span:last-child { display: flex; align-items: center; gap: 10px; }
+.mt .mt-tasuke-kazu input { width: 96px; flex: none; }
+.mt-tasuke-kazu b { margin-top: 6px; font-weight: 400; }
+.mt-tasuke-dekita { display: grid; gap: 8px; }
+.mt-tasuke-dekita .mt-pair { margin-top: 0; }
+.mt-tasuke-dekita :is(.mt-warn, .mt-calm) { margin-top: 0; }
+.mt-tasuke-bun { padding: 12px 14px; border: 1px dashed var(--line-input); border-radius: var(--radius); background: var(--paper-card); font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+.mt-tasuke-room { display: block; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ink-muted); }
+.mt-tasuke-said { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-muted); }
+.mt .mt-tasuke-body .kz-button:disabled { border-color: var(--line-strong); background: var(--paper-deep); color: var(--ink-muted); cursor: default; }
+.mt-tasuke-more { padding: 12px; border-left: 4px solid var(--q-rse); border-radius: var(--radius-sm); background: var(--q-rse-wash); }
+.mt-tasuke-waku { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--paper-deep); font-size: 14px; line-height: 1.7; }
+.mt-cards > .mt-tasuke-waku { margin-top: 0; }
+.mt-card > :is(.mt-tasuke-note, .mt-tasuke) + :is(.mt-nums, .mt-reasons, .mt-field) { margin-top: 16px; }
+@media (max-width: 350px) {
+  .kz .mt-tasuke > .mt-link { padding-block: 6px; }
+  .mt-tasuke-dekita .mt-pair { grid-template-columns: 4fr 3fr; }
+  .kz .mt-tasuke-dekita .mt-pair > .kz-button { padding-inline: 4px; font-size: 14px; }
+}
+.mt-tasuke-five { padding-block: 10px; }
+.mt .mt-tasuke-go { margin-top: 12px; }
+
 /* ---- 印刷 ---- */
 .mt-done { margin-top: 16px; }
 .mt-done-title { margin-bottom: 4px; font-weight: 700; }

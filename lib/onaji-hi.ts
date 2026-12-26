@@ -16,3 +16,10 @@ export function sameDayAfter(v: string, months: number): string | null {
 
 /* 日まで入っているのに、1年6か月後に同じ日が無いか。画面に、空欄の理由を出すとき */
 export const hasNoNinteibi = (shoshin: string) => /^\d{4}-\d{2}-\d{2}$/.test((shoshin ?? "").trim()) && sameDayAfter(shoshin, NINTEI_MONTHS) === null;
+
+/* 今日(now)が、障害認定日から1年たっていないか。「1だけ書く」を出すとき(記載要領: 1年以上離れているときは、1と2の両方)。
+   障害認定日がまだ来ていない・入っていないときは false */
+export function within1Year(ninteibi: string, now: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ninteibi) || now < ninteibi) return false;
+  return now < (sameDayAfter(ninteibi, 12) ?? `${Number(ninteibi.slice(0, 4)) + 1}-03-01`);   // 2月29日の1年後だけ、同じ日が無い
+}

@@ -15,7 +15,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const SOURCES = [
   "components/tools/MoushitateshoTool.tsx", "components/tools/MoushitateshoPrint.tsx",
-  "components/tools/MoushitateshoSheet.tsx", "components/tools/MoushitateshoCapacity.tsx",
+  "components/tools/MoushitateshoSheet.tsx", "components/tools/MoushitateshoCapacity.tsx", "components/tools/MoushitateshoTasuke.tsx", "components/tools/AutoText.tsx", "data/moushitatesho/tasuke.ts",
   "components/tools/MoushitateshoLive.tsx", "lib/moushitatesho-live.ts", "data/moushitatesho/mihon.ts",
   "lib/moushitatesho-pdf.ts", "lib/moushitatesho-storage.ts", "lib/moushitatesho-sheets.ts", "lib/moushitatesho-tel.ts", "lib/moushitatesho-periods.ts", "lib/moushitatesho-early.ts",
   "components/tools/MoushitateshoIriguchi.tsx", "components/tools/CopyPageLink.tsx", "lib/moushitatesho-track.ts", "lib/iriguchi.ts", "lib/copy-text.ts",
@@ -248,7 +248,7 @@ check(1, "外部へ何も送らない", () => {
     let wrong = 0;
     while (!(await page.getByRole("link", { name: "印刷プレビューを開く" }).count())) {
       wrong += await page.getByText("この枠に収まりません").count();
-      await page.getByRole("button", { name: /^(次へ|次の期間へ)$/ }).click();
+      await page.getByRole("button", { name: /^(次へ|次の期間へ|印刷へ進む)$/ }).click();
     }
     await ctx.close();
     if (wrong) bad.push(`動きの設定 ${reducedMotion}: 収まっている文に注意が ${wrong}回`);
@@ -279,7 +279,7 @@ check(1, "外部へ何も送らない", () => {
     });
     const isPrintLink = (e) => e.href === "/dougu/moushitatesho/insatsu";
     if (isPrintLink(el)) { reached = true; break; }
-    if (["はじめる", "次へ", "次の期間へ", "続きから"].includes(el.text)) {
+    if (["はじめる", "次へ", "次の期間へ", "続きから", "印刷へ進む"].includes(el.text)) {
       await page.keyboard.press("Enter");
       await sleep(250);
       /* 最後の画面は印刷リンクに自動でフォーカスが移る。Tab で通り過ぎる前に見る */

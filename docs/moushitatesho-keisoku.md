@@ -29,11 +29,21 @@
 | `moushitate_step` | その手順の画面が、はじめて出た。同じ手順は1回だけ | `step`: 1〜5、`mihon`: true / false |
 | `moushitate_save` | 「中断する」で残した、または下書きをファイルに書き出した | `shurui`: chudan / file、`step`: 1〜5 |
 | `moushitate_insatsu` | 印刷のページを開いた、または PDF ができた（iPhone・iPad だけ） | `shurui`: page / pdf |
+| `moushitate_tasuke_open` | 書くときの助け（折りたたみ）を開いた。閉じたときは数えない。見本では送らない | `basho`: 下の表 |
+| `moushitate_bun` | 「この文を入れる」「入れない」「答えを文にして入れる」を押した。見本では送らない | `basho`、`ireta`: true / false |
+| `moushitate_bango` | 「この番号にする」を押した。どの番号かは送らない。見本では送らない | `basho` |
+| `moushitate_mikurabe` | 診断書と見比べる画面で進んだ。見本では送らない | `shurui`: insatsu（印刷へ進む）/ ato（まだ診断書がない） |
 | `app_store_click` | App Store へのリンクを押した（前からある）。`place` を足した | `place`: 下の表 |
 | `tool_link_click` | 記事から、この道具へのリンクを押した（`data-tool-place` の付いたリンク。`components/Analytics.tsx`） | `place`: a4_top（図の下の案内）/ a4_dore_pc（「パソコンで入力する」）/ a4_dore_card（道具のカード）/ a4_sumaho（「スマホで入力する」）|
 
 手順の番号は、画面の上の「1 / 5」と同じ。1 まず、3つだけ、2 期間に分ける、3 期間ごとに書く、4 働き方と、日常生活（中に2〜4画面ある）、5 印刷する。
 文字を打つたびの自動の保存は、数えない。印刷のページを読みこみ直したら、もう1回数える。
+
+### basho の値
+
+kigae（着替え）/ senmen（洗面）/ toire（トイレ）/ nyuyoku（入浴）/ shokuji（食事）/ sanpo（散歩）/ suiji（炊事）/ sentaku（洗濯）/ souji（掃除）/ kaimono（買物）/ shigoto（仕事の欄）/ fuben（不便の欄）/ kikan（期間ごとに書く）
+
+入力した中身・選んだ番号・回数の数字は、送らない。障害認定日ごろと現在のどちらかも、送らない。
 
 ### place の値
 
@@ -50,7 +60,7 @@
 
 ### GA4 で登録する値（カスタム ディメンション、範囲はイベント）
 
-`place`、`kata`、`mihon`、`tsuzuki`、`step`、`shurui`
+`place`、`kata`、`mihon`、`tsuzuki`、`step`、`shurui`、`basho`、`ireta`
 
 `shurui` は「社労士に頼む」カードのイベントでも使う名前。もう登録してあれば、そのままでよい（イベントの名前で見分ける）。
 

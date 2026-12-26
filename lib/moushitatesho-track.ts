@@ -3,6 +3,7 @@
    **入力した中身(文・氏名・傷病名・日付・期間の数・書けた量)は、どのイベントにも入れない。**
    計測を止めている人・本番の住所でないときは、送られない(components/Analytics.tsx)。 */
 import { sendAnalyticsEvent } from "@/lib/analytics-send";
+import type { Basho } from "@/data/moushitatesho/tasuke";
 import type { Kata } from "@/lib/iriguchi";
 import { recordSent } from "@/lib/kakunin";
 
@@ -26,6 +27,14 @@ export type MoushitateEvents = {
   moushitate_save: { shurui: "chudan" | "file"; step: StepNumber };
   /* 印刷。page は印刷のページを開いた、pdf は PDF ができた(iPhone・iPad だけ) */
   moushitate_insatsu: { shurui: "page" | "pdf" };
+  /* 書くときの助け(2026-12-26)。どの所を開いたか・押したか、だけ。入力した中身・選んだ番号・回数は、送らない。見本では送らない */
+  moushitate_tasuke_open: { basho: Basho };
+  /* 「この文を入れる」(true)・「入れない」(false)。期間は「答えを文にして入れる」 */
+  moushitate_bun: { basho: Basho; ireta: YesNo };
+  /* 「この番号にする」。どの番号かは送らない */
+  moushitate_bango: { basho: Basho };
+  /* 見比べる画面で進んだ */
+  moushitate_mikurabe: { shurui: "insatsu" | "ato" };
 };
 export type MoushitateEventName = keyof MoushitateEvents;
 

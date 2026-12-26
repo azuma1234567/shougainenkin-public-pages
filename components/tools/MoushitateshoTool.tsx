@@ -13,7 +13,9 @@ import { CONT_FRONT, MAIN_BACK, MAIN_FRONT, MAIN_FRONT_ROWS } from "@/data/moush
 import { mihonState } from "@/data/moushitatesho/mihon";
 import { clearMoushitatesho, forgetTab, forgetTabOnLeave, hasStoredMoushitatesho, heldInTab, holdInTab, loadMoushitatesho, normalize, saveMoushitatesho } from "@/lib/moushitatesho-storage";
 import { isOver5Years, printChecks, splitPeriod, STAGES, thisMonth } from "@/lib/moushitatesho-periods";
-import { hasNoNinteibi } from "@/lib/onaji-hi";
+import { hasNoNinteibi, within1Year } from "@/lib/onaji-hi";
+import { SHIGOTO, SITE, zenbuIchi } from "@/data/moushitatesho/tasuke";
+import { backSidesFor } from "@/lib/moushitatesho-sheets";
 import { TEL_HINT, splitTel } from "@/lib/moushitatesho-tel";
 import { Fold, rise, RowLink, Tick } from "@/components/kz/Parts";
 import Kakunin from "@/components/Kakunin";
@@ -24,12 +26,14 @@ import { nameButton } from "@/lib/moushitatesho-early";
 import { trackMoushitate, trackStep, yesNo, type StepNumber } from "@/lib/moushitatesho-track";
 import Motion from "@/components/kz/Motion";
 import Capacity from "@/components/tools/MoushitateshoCapacity";
+import AutoText from "@/components/tools/AutoText";
+import { ChoushiTasuke, FubenTasuke, Fudan, KikanTasuke, Mikurabe, NichijouTasuke, Omoidasu, RiyuuTasuke, TasukeCtx, Zenbu } from "@/components/tools/MoushitateshoTasuke";
 import { cropOf, defaultTarget, forgetPaperHidden, loadPaperHidden, paperOf, resolveTarget, savePaperHidden, sheetLabel, type LiveTarget } from "@/lib/moushitatesho-live";
 import "./moushitatesho.css";
 
 const SSR: MoushitateshoState = { version: 3, byoumei: "", hatsubyou: "", shoshin: "", ninteibi: "", waku: [], back: { nintei: emptyBack(), genzai: emptyBack() }, techou: null, techouList: [], seikyuusha: { name: "", address: "", tel: "" }, moushitateDate: "", daihitsu: null, seikyuuType: null, fontPt: 10.5, updatedAt: "" };
 const PLAIN = ["ひとりでできる", "だいたいできるが、ときどき助言や手助けがいる", "助言や手助けがあればできる", "助言や手助けがあっても、できない・しない"] as const;
-const QUESTIONS = ["着替えは、自分でできていますか", "顔を洗ったり、身だしなみを整えたりできますか", "トイレは、自分でできていますか", "お風呂には、自分で入れていますか", "食事は、自分で用意して食べられていますか", "外へ出たり、散歩したりできていますか", "料理は、自分でできていますか", "洗濯は、自分でできていますか", "掃除は、自分でできていますか", "買い物は、自分でできていますか"] as const;
+const QUESTIONS = ["着替えは、自分でできていますか", "顔を洗ったり、身だしなみを整えたりできますか", "トイレは、自分でできていますか", "お風呂には、自分で入れていますか", SITE.shokuji, "外へ出たり、散歩したりできていますか", "料理は、自分でできていますか", "洗濯は、自分でできていますか", "掃除は、自分でできていますか", "買い物は、自分でできていますか"] as const;
 const PRINT_PATH = "/dougu/moushitatesho/insatsu";
 
 /* 用紙のライブプレビュー(2026-12-23)。紙を描く部品は、「はじめる」「続きから」を押してから読み込む(はじめの表示を遅くしない)。
@@ -76,6 +80,8 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
   /* ライブプレビュー。spot は最後に触った入力欄の名前(data-lp)、zoom は大きく開いている紙 */
   const [wide, setWide] = useState(false), [paperHidden, setPaperHidden] = useState(false);
   const [spot, setSpot] = useState<string | null>(null), [zoom, setZoom] = useState<(LiveTarget & { framed: boolean }) | null>(null);
+  /* 印刷の画面(step 8)の前に、「診断書と見比べる」を1画面はさむ(2026-12-26)。しるしは、下書きには残さない */
+  const [mikurabe, setMikurabe] = useState(false), [marks, setMarks] = useState<boolean[]>([]), memo = useRef<Record<string, string>>({});
   const lastField = useRef<HTMLElement | null>(null), returnTo = useRef<HTMLElement | null>(null);
   const paperButton = useRef<HTMLButtonElement>(null), refocus = useRef(false);
 
@@ -126,9 +132,9 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
   const patch: Patch = (p) => setState((s) => ({ ...s, ...p }));
   const setWaku: SetWaku = (id, p) => patch({ waku: state.waku.map((w) => (w.id === id ? { ...w, ...p } : w)) });
   const last = Math.max(0, state.waku.length - 1), at = Math.min(period, last);
-  const go = (n: number, p?: number) => { moved.current = true; setSpot(null); lastField.current = null; setStep(Math.max(0, Math.min(8, n))); if (p !== undefined) setPeriod(p); };
-  const next = () => (step === 3 && at < last ? go(3, at + 1) : go(step === 5 && state.seikyuuType !== "sokyuu" ? 7 : step + 1, at));
-  const back = () => (step === 3 && at > 0 ? go(3, at - 1) : go(step === 7 && state.seikyuuType !== "sokyuu" ? 5 : step - 1, at));
+  const go = (n: number, p?: number) => { moved.current = true; setSpot(null); lastField.current = null; setStep(Math.max(0, Math.min(8, n))); setMikurabe(n >= 8); if (p !== undefined) setPeriod(p); };
+  const next = () => (step === 3 && at < last ? go(3, at + 1) : go(step === 5 && !backSidesFor(state.seikyuuType).nintei ? 7 : step + 1, at));
+  const back = () => (step === 8 && !mikurabe ? go(8) : step === 3 && at > 0 ? go(3, at - 1) : go(step === 7 && !backSidesFor(state.seikyuuType).nintei ? 5 : step - 1, at));
 
   /* 画面が変わったら、上から見せて、次へ進むボタンに合わせる(キーボードの人のため) */
   useLayoutEffect(() => {
@@ -221,7 +227,7 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
       </div>
 
       {step > 0 && (
-        <div className={beside ? "mt-step has-paper" : "mt-step"} data-yougo-skip key={`${step}-${step === 3 ? at : 0}`} onFocus={touch} onClick={touch}>
+        <div className={beside ? "mt-step has-paper" : "mt-step"} data-yougo-skip key={`${step}-${step === 3 ? at : mikurabe ? "m" : 0}`} onFocus={touch} onClick={touch}>
           <Motion within=".mt-step" />
           <div className="mt-progress">
             <div className="mt-progress-inner">
@@ -234,6 +240,7 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
           </div>
 
           <LiveCtx.Provider value={{ wide, state, open: openPaper }}>
+          <TasukeCtx.Provider value={{ mihon, memo: memo.current }}>
           <div className="mt-row">
           <section className="kz-box mt-screen">
             {step < 8 && (wide ? paperHidden : !HAS_CROP.includes(step)) && (
@@ -251,6 +258,7 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
               : step === 5 ? <Retro state={state} patch={patch} />
               : step === 6 ? <Life title={<>初診日から1年6か月<wbr />たった頃<wbr />({recognition(state.shoshin)}ごろ)の<wbr />生活のこと</>} value={state.back.nintei} formal={DAILY_LEVELS_NINTEI} change={(v) => patch({ back: { ...state.back, nintei: v } })} state={state} patch={patch} />
               : step === 7 ? <Seikyuusha state={state} patch={patch} />
+              : mikurabe ? <Mikurabe title={(text) => <Title>{text}</Title>} zenbu={allOne(state)} marks={marks} onMarks={setMarks} onNext={() => { moved.current = true; setMikurabe(false); }} buttonRef={focusRef} />
               : mihon ? <MihonFinish state={state} go={go} onOwn={writeOwn} buttonRef={focusRef} />
               : <Finish state={state} go={go} paper={paper} printRef={focusRef} onPrint={() => { if (!noSave) save(); }} noSave={noSave} onLeaveNothing={leaveNothing} onSaveAgain={() => setNoSave(false)} onExport={() => trackMoushitate("moushitate_save", { shurui: "file", step: 5 })} onImport={setState} onErase={erase} />}
             {/* 前の版で、書いている間もずっと見えていた約束の文。残らないときは「残ります」と書かない */}
@@ -273,9 +281,10 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
             </aside>
           )}
           </div>
+          </TasukeCtx.Provider>
           </LiveCtx.Provider>
 
-          {step === 8 ? <FromHere /> : (
+          {step === 8 ? !mikurabe && <FromHere /> : (
             <div className="mt-bar">
               <div className="mt-bar-inner">
                 <button type="button" className="kz-button kz-button-outline" onClick={back}>戻る</button>
@@ -496,7 +505,8 @@ function Period({ state, index, setWaku, patch }: { state: MoushitateshoState; i
           <Crop lp={`p:${index}:body`} />
           <Capacity meter slot={row.body} text={w.text} fontPt={state.fontPt} hint="期間を分けて続紙へ送るか、文字を小さめ(9pt)にすると収まります。" />
           {!!work && <p className="mt-calm">「仕事の内容」の文も、同じ欄に入ります。</p>}
-          <Fold className="mt-hint" title="書けないときは" note="いつ・どこで・何が・どれくらい、の順に短く"><p>いつ・どこで・何が・どれくらい、の順に短く書きます。</p></Fold>
+          <KikanTasuke key={w.id} id={w.id} jushin={w.jushin} care={care} work={work} onText={(c, v) => setWaku(w.id, { text: joinText(c, v) })} />
+          <Omoidasu from={w.from} />
         </Card>
       </div>
     </>
@@ -505,7 +515,9 @@ function Period({ state, index, setWaku, patch }: { state: MoushitateshoState; i
 
 /* ---- 4. 働き方と、日常生活(いまの生活 → 1年6か月の頃も書くか → その頃の生活 → 請求者) ---- */
 function Retro({ state, patch }: { state: MoushitateshoState; patch: Patch }) {
-  const options = [["sokyuu", "書く"], ["jigojuushou", "書かない(いまの状態だけで請求する)"], [null, "あとで決める"]] as const;
+  /* 「1だけ」は、障害認定日から1年たっていない人にだけ出す(記載要領。1年以上離れているときは、1と2の両方を書く)。選んだあとに条件からはずれても、選んだものは見せておく */
+  const only1 = state.seikyuuType === "honrai" || within1Year(state.ninteibi, today());
+  const options = [["sokyuu", "書く"], ...(only1 ? [["honrai", SITE.honrai] as const] : []), ["jigojuushou", "書かない(いまの状態だけで請求する)"], [null, "あとで決める"]] as const;
   return (
     <>
       <Title>初診日から1年6か月<wbr />たった頃の状態も、<wbr />書きますか</Title>
@@ -514,6 +526,7 @@ function Retro({ state, patch }: { state: MoushitateshoState; patch: Patch }) {
         <div className="mt-choices is-one" role="group" aria-label="初診日から1年6か月たった頃の状態も、書きますか">
           {options.map(([key, label]) => <button type="button" key={label} aria-pressed={state.seikyuuType === key} className="mt-choice" onClick={() => patch({ seikyuuType: key })}>{label}</button>)}
         </div>
+        {state.seikyuuType === "honrai" && <p className="mt-calm" role="status">{SITE.honraiNote}</p>}
         {state.seikyuuType !== "jigojuushou" && (
           <Card i={1}>
             <Field lp="n:ninteibi" label="障害認定日(初診日から1年6か月たった日。ちがう日なら直してください)"><input type="date" value={state.ninteibi} onChange={(e) => patch({ ninteibi: e.target.value })} /></Field>
@@ -540,6 +553,7 @@ function Work({ value, change, side, fontPt, reasons }: { value: BackSide; chang
           <Capacity slot={slots.job} text={value.job} fontPt={fontPt} />
           <Field lp={`b:${side}:commuteMethod`} label="通勤方法"><input value={value.commuteMethod} onChange={(e) => set({ commuteMethod: e.target.value })} /></Field>
           <Capacity slot={slots.commuteMethod} text={value.commuteMethod} fontPt={fontPt} />
+          <p className="mt-calm mt-tasuke-note">{SHIGOTO.tsuukin}</p>
           <fieldset className="mt-nums"><legend>通勤時間(片道)</legend>
             <label data-lp={`b:${side}:commuteHours`}><input inputMode="numeric" value={value.commuteHours} onChange={(e) => set({ commuteHours: num(e.target.value) })} /><span>時間</span></label>
             <label data-lp={`b:${side}:commuteMinutes`}><input inputMode="numeric" value={value.commuteMinutes} onChange={(e) => set({ commuteMinutes: num(e.target.value) })} /><span>分</span></label>
@@ -548,16 +562,23 @@ function Work({ value, change, side, fontPt, reasons }: { value: BackSide; chang
             <label data-lp={`b:${side}:daysPrev`}><input inputMode="numeric" value={value.daysPrev} onChange={(e) => set({ daysPrev: num(e.target.value) })} /><span>{when}の前月</span></label>
             <label data-lp={`b:${side}:daysPrevPrev`}><input inputMode="numeric" value={value.daysPrevPrev} onChange={(e) => set({ daysPrevPrev: num(e.target.value) })} /><span>{when}の前々月</span></label>
           </fieldset>
+          <p className="mt-calm mt-tasuke-note">{SHIGOTO.nissuu}</p>
           <Field lp={`b:${side}:cond`} label={past ? "仕事中や仕事が終わった時の身体の調子はどうでしたか" : "仕事中や仕事が終わった時の身体の調子はどうですか"}><AutoText className="is-short" value={value.cond} onChange={(v) => set({ cond: v })} /></Field>
           <Crop lp={`b:${side}:cond`} />
           <Capacity slot={slots.cond} text={value.cond} fontPt={fontPt} />
+          <ChoushiTasuke side={side} text={value.cond} onText={(cond) => set({ cond })} slot={slots.cond} fontPt={fontPt} />
         </>
       )}
       {value.work === false && (
         <>
+          <p className="mt-calm mt-tasuke-note">{SHIGOTO.kyuushoku}</p>
           <fieldset className="mt-reasons" data-lp={`b:${side}:reasons`}><legend>{past ? "働いていなかった理由(あてはまるものすべて)" : "働いていない理由(あてはまるものすべて)"}</legend>
             {reasons.map((r, i) => <Check key={r} checked={value.reasons.includes(i)} onChange={() => set({ reasons: value.reasons.includes(i) ? value.reasons.filter((x) => x !== i) : [...value.reasons, i].sort() })}>{r}</Check>)}
           </fieldset>
+          <p className="mt-calm mt-tasuke-note">{SHIGOTO.riyuu}</p>
+          {/* 「その理由」の欄より上に置く。押して「その他」にしるしが付いても、押したボタンの位置が動かない */}
+          <RiyuuTasuke side={side} text={value.reasonsOther} slot={slots.reasonOther} fontPt={fontPt}
+            onText={(reasonsOther) => set({ reasonsOther, reasons: value.reasons.includes(REASON_OTHER_INDEX) ? value.reasons : [...value.reasons, REASON_OTHER_INDEX].sort() })} />
           {value.reasons.includes(REASON_OTHER_INDEX) && (
             <>
               <Field lp={`b:${side}:reasonOther`} label="その理由"><input value={value.reasonsOther} onChange={(e) => set({ reasonsOther: e.target.value })} /></Field>
@@ -571,20 +592,27 @@ function Work({ value, change, side, fontPt, reasons }: { value: BackSide; chang
 }
 
 function Life({ title, value, formal, change, state, patch, notebook = false }: { title: ReactNode; value: BackSide; formal: readonly string[]; change: (v: BackSide) => void; state: MoushitateshoState; patch: Patch; notebook?: boolean }) {
-  const side = notebook ? 1 : 0;
+  const side = notebook ? 1 : 0, slot = MAIN_BACK.sections[side].sonota;
+  const setDaily = (i: number, level: 1 | 2 | 3 | 4) => change({ ...value, daily: { ...value.daily, [i]: level } });
   return (
     <>
       <Title>{title}</Title>
+      <Fudan />
       <div className="mt-cards">
         <Work value={value} change={change} side={side} fontPt={state.fontPt} reasons={notebook ? WORK_REASONS_GENZAI : WORK_REASONS_NINTEI} />
         {DAILY_ITEMS.map((item, i) => (
-          <Question key={item} lp={`b:${side}:daily${i}`} i={i + 2} title={QUESTIONS[i]} note={item} one name={`daily-${notebook ? "now" : "then"}-${i}`} choices={PLAIN} small={formal}
-            selected={(value.daily[i] ?? 0) - 1} choose={(j) => change({ ...value, daily: { ...value.daily, [i]: (j + 1) as 1 | 2 | 3 | 4 } })} />
+          <Question key={item} lp={`b:${side}:daily${i}`} i={i + 2} title={QUESTIONS[i]} note={i === 4 ? SITE.shokujiNote : item} one name={`daily-${notebook ? "now" : "then"}-${i}`} choices={PLAIN} small={formal}
+            selected={(value.daily[i] ?? 0) - 1} choose={(j) => setDaily(i, (j + 1) as 1 | 2 | 3 | 4)}>
+            <NichijouTasuke i={i} side={side} words={formal} level={value.daily[i]} choose={(v) => setDaily(i, v)} sonota={value.sonota} onSonota={(v) => change({ ...value, sonota: v })} slot={slot} fontPt={state.fontPt} />
+          </Question>
         ))}
+        {zenbuIchi(value.daily) && <Zenbu />}
         <Card i={12}>
-          <Field lp={`b:${side}:sonota`} label={notebook ? "そのほかに、日常生活で不便に感じていること" : "そのほかに、日常生活で不便に感じていたこと"}><AutoText className="is-short" value={value.sonota} onChange={(v) => change({ ...value, sonota: v })} /></Field>
+          <Field lp={`b:${side}:sonota`} label={notebook ? "そのほかに、日常生活で不便に感じていること" : "そのほかに、日常生活で不便に感じたこと"}><AutoText className="is-short" value={value.sonota} onChange={(v) => change({ ...value, sonota: v })} /></Field>
+          <p className="mt-calm mt-tasuke-note">{SITE.fubenShita}</p>
           <Crop lp={`b:${side}:sonota`} />
-          <Capacity slot={MAIN_BACK.sections[side].sonota} text={value.sonota} fontPt={state.fontPt} />
+          <Capacity slot={slot} text={value.sonota} fontPt={state.fontPt} />
+          <FubenTasuke side={side} text={value.sonota} onText={(v) => change({ ...value, sonota: v })} slot={slot} fontPt={state.fontPt} />
         </Card>
         {notebook && (
           <Question lp="t:kofu" i={13} title="障害者手帳を持っていますか" choices={["持っている", "持っていない", "申請中"]} selected={state.techou === "ari" ? 0 : state.techou === "nashi" ? 1 : state.techou === "shinsei" ? 2 : -1}
@@ -769,6 +797,9 @@ function FromHere() {
   );
 }
 
+/* 用紙に出る区画のどれかで、10項目が全部1番目の選択肢か */
+const allOne = (s: MoushitateshoState) => { const on = backSidesFor(s.seikyuuType); return (on.nintei && zenbuIchi(s.back.nintei.daily)) || (on.genzai && zenbuIchi(s.back.genzai.daily)); };
+
 /* ---- 小さな部品 ---- */
 const pick = (v: boolean | null) => (v === true ? 0 : v === false ? 1 : -1);
 
@@ -813,18 +844,6 @@ function Question({ title, note, choices, small, selected, choose, i, one, name,
       {children}
     </fieldset>
   );
-}
-
-/* 書いた分だけ縦にのびる欄。長い文の下書きも、はじめから全部見える */
-function AutoText({ value, onChange, className = "", placeholder }: { value: string; onChange: (v: string) => void; className?: string; placeholder?: string }) {
-  const ref = useRef<HTMLTextAreaElement>(null);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || CSS.supports("field-sizing", "content")) return;   // できるブラウザでは CSS だけで伸びる
-    el.style.height = "auto";
-    el.style.height = `${el.scrollHeight + 2}px`;
-  }, [value]);
-  return <textarea ref={ref} className={className} rows={1} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />;
 }
 
 function recognition(v: string) {
