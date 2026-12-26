@@ -42,7 +42,7 @@ export default function Page() {
       <Head column={column} lead="診断書も申立書もそろった。あとは出すだけ、というところで手が止まる人のためのページです。" />
       <First text="郵送で出せます。宛名は「◯◯年金事務所 御中」。郵送だからといって、審査で不利にはなりません。" />
       <Toc items={[
-        { id: "fuutou", text: "封筒の書き方" },
+        { id: "fuutou", text: "封筒の書き方（宛名は「年金事務所 御中」）" },
         { id: "okuru", text: "送り方 5つの手順" },
         { id: "soufu", text: "送付状の見本" },
         { id: "saki", text: "どこに出すか" },
@@ -51,7 +51,7 @@ export default function Page() {
         { id: "faq", text: "よくある質問" },
       ]} />
       <Body>
-        <h2 id="fuutou">封筒の書き方</h2>
+        <h2 id="fuutou">封筒の書き方（宛名は「年金事務所 御中」）</h2>
         <Figure caption="封筒の書き方（角形2号）">
           <div className="cc-two">
             <div><Svg html={ENVELOPE_FRONT} /><span>表</span></div>

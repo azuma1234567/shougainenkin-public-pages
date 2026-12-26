@@ -30,6 +30,7 @@
 | `moushitate_save` | 「中断する」で残した、または下書きをファイルに書き出した | `shurui`: chudan / file、`step`: 1〜5 |
 | `moushitate_insatsu` | 印刷のページを開いた、または PDF ができた（iPhone・iPad だけ） | `shurui`: page / pdf |
 | `app_store_click` | App Store へのリンクを押した（前からある）。`place` を足した | `place`: 下の表 |
+| `tool_link_click` | 記事から、この道具へのリンクを押した（`data-tool-place` の付いたリンク。`components/Analytics.tsx`） | `place`: a4_top（図の下の案内）/ a4_dore_pc（「パソコンで入力する」）/ a4_dore_card（道具のカード）/ a4_sumaho（「スマホで入力する」）|
 
 手順の番号は、画面の上の「1 / 5」と同じ。1 まず、3つだけ、2 期間に分ける、3 期間ごとに書く、4 働き方と、日常生活（中に2〜4画面ある）、5 印刷する。
 文字を打つたびの自動の保存は、数えない。印刷のページを読みこみ直したら、もう1回数える。

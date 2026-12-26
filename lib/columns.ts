@@ -314,7 +314,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の請求書類は年金事務所へ郵送で出せます。宛名は「◯◯年金事務所 御中」、簡易書留かレターパックプラスで、折らずに角形2号封筒へ。送付状の見本、用紙がもらえる場所、市区町村に出せる場合、更新の診断書の送り先、月末の注意まで、日本年金機構の案内をもとにまとめました。",
     datePublished: "2026-07-29",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     nextSlug: "shinsei-kikan",
     primaryCluster: "application",
     category: "必要書類・提出",

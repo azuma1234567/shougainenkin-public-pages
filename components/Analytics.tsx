@@ -412,12 +412,13 @@ export default function Analytics() {
 
     /* 記事から申立書の道具へのリンク。どこのリンクかだけを送る */
     const trackToolLinkClick = (event: MouseEvent) => {
-      if (isExcludedFromAnalytics() || !window.gtag) return;
       if (event.type === "auxclick" && event.button !== 1) return;
       if (event.detail > 1) return;
 
       const params = getToolLinkClick(event.target);
       if (!params) return;
+      recordSent("tool_link_click", params);
+      if (isExcludedFromAnalytics() || !window.gtag) return;
 
       sendOrBuffer("tool_link_click", params);
     };
