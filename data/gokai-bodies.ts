@@ -1958,8 +1958,8 @@ export const GOKAI_BODIES: Record<string, GokaiBody> = {
           },
           {
             "type": "case",
-            "lead": "副腎白質ジストロフィー・全項目「改善」の診断書(令和6年、r06-03_05)",
-            "text": "進行性の疾患なのに、前回の診断書から全項目が「改善」となっている矛盾を審査会が指摘し、診断書は正確性に欠けるとして減額処分が取り消されました。更新で等級が下がったときに、その診断書の中身を確かめる意味があることを示しています。",
+            "lead": "副腎白質ジストロフィー・動作と足の筋力が、すべて「改善」の診断書(令和6年、r06-03_05)",
+            "text": "進行性の疾患なのに、前回の診断書から動作と足の筋力が、すべて「改善」となっている矛盾を審査会が指摘し、診断書は正確性に欠けるとして減額処分が取り消されました。更新で等級が下がったときに、その診断書の中身を確かめる意味があることを示しています。",
             "caseId": "r06-03_05"
           },
           {
@@ -2022,7 +2022,7 @@ export const GOKAI_BODIES: Record<string, GokaiBody> = {
         "blocks": [
           {
             "type": "link",
-            "label": "更新や額改定で困ったとき",
+            "label": "更新の結果を待っているとき",
             "href": "/nayami/koushin"
           },
           {
@@ -6237,8 +6237,8 @@ export const GOKAI_BODIES: Record<string, GokaiBody> = {
         "blocks": [
           {
             "type": "link",
-            "label": "更新が不安・下がった",
-            "href": "/nayami/koushin"
+            "label": "更新は何年ごと？落ちる確率と準備",
+            "href": "/columns/koushin-kakuninhodo"
           },
           {
             "type": "link",
@@ -6782,8 +6782,8 @@ export const GOKAI_BODIES: Record<string, GokaiBody> = {
           },
           {
             "type": "link",
-            "label": "更新が不安・下がった",
-            "href": "/nayami/koushin"
+            "label": "更新は何年ごと？落ちる確率と準備",
+            "href": "/columns/koushin-kakuninhodo"
           }
         ]
       },

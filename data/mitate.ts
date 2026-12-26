@@ -1,6 +1,6 @@
 /* 「等級の目安をしらべる」= /dougu/mitate の定数。
    出典: 精神の障害に係る等級判定ガイドライン(平成28年9月・厚生労働省/日本年金機構)
-        https://www.mhlw.go.jp/file/04-Houdouhappyou-12512000-Nenkinkyoku-Jigyoukanrika/0000130045.pdf
+        https://www.nenkin.go.jp/service/jukyu/seido/shougainenkin/ninteikijun/20160715.files/A.pdf
    目安表・7項目・程度は、アプリ repo の src/lib/mitateCore.ts をそのまま移植した
    (docs/mitate-tool-design-2026-09-02.md §5-1。定数名・関数名を変えないこと)。
    §7 の引用は原本PDFから転記し、scripts/verify-mitate/ で1字一致を機械検査している。
@@ -210,5 +210,5 @@ export const MITATE_GUIDE_LIMIT = 6;
 
 export const MITATE_SOURCE = {
   name: '精神の障害に係る等級判定ガイドライン(平成28年9月・厚生労働省/日本年金機構)',
-  url: 'https://www.mhlw.go.jp/file/04-Houdouhappyou-12512000-Nenkinkyoku-Jigyoukanrika/0000130045.pdf',
+  url: 'https://www.nenkin.go.jp/service/jukyu/seido/shougainenkin/ninteikijun/20160715.files/A.pdf',
 } as const;

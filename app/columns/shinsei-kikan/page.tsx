@@ -77,8 +77,9 @@ export default function Page() {
             </tbody>
           </table>
         </div>
+        <Prose source={pick(articleSource, "更新の結果はいつ届く?", { only: ["届いた書類の見分け方や、等級が下がったとき", "→ 更新の結果を待っているとき"] })} slug={SLUG} />
         <ToolLink href="/dougu/koushin" title="次の更新の日付を、先に出しておく" note="更新はいつ？" />
-        <Kuwashiku slug={SLUG} text={pick(articleSource, "更新の結果はいつ届く?", { omit: ["| 誕生月(提出期限) | 結果の目安 |", "→ 次の更新の日付を先に出しておく"] })} />
+        <Kuwashiku slug={SLUG} text={pick(articleSource, "更新の結果はいつ届く?", { omit: ["| 誕生月(提出期限) | 結果の目安 |", "→ 次の更新の日付を先に出しておく", "届いた書類の見分け方や、等級が下がったとき", "→ 更新の結果を待っているとき"] })} />
         <ToolLink href="/jukyuugo/hataraku" title="更新のとき、働いていると不利になるのか" />
 
         <h2 id="heranai">審査が長引いても、額は減らない</h2>

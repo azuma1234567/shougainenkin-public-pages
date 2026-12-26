@@ -132,6 +132,9 @@ function isTableDivider(line: string): boolean {
   return cells.length > 1 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
 }
 
+/* 表を、スマホの幅に収めて出すページ(更新の2ページ、2026-12-26 運営者の指示) */
+const FIT_TABLE_PAGES = new Set(["hub-nayami-koushin", "koushin-kakuninhodo"]);
+
 type ArticleProps = {
   source: string;
   appCtaSlug: string;
@@ -139,6 +142,8 @@ type ArticleProps = {
   /* よくある質問を、質問だけ見せて、押すと答えが開く形にする(型のページ。コラムと同じ形)。答えは閉じていても HTML に入っている */
   faqFold?: boolean;
   columnStyle?: boolean;
+  /* 番号つきの並び(1. 2. …)を、手順の形(緑の数字と、細い横線)で出す。型のページのうち、指定したページだけ */
+  steps?: boolean;
   // リード(本文の最初のブロック)の直後に差し込む注記。
   // アフィリエイト広告の表示に使う。景表法が求める「目立つ位置」がここ。
   leadNotice?: ReactNode;
@@ -168,6 +173,7 @@ function buildArticle({
   faqAccordion = false,
   faqFold = false,
   columnStyle = false,
+  steps = false,
   leadNotice,
 }: ArticleProps): { node: ReactElement; headings: ArticleHeading[] } {
   const lines = source.replace(/\r\n/g, "\n").split("\n");
@@ -318,15 +324,17 @@ function buildArticle({
       // 3列以上の表はスマホで横スクロールが必要になる。切れていることが
       // 分からないため、注記を添えたうえでスクロール領域をキーボード操作可能にする。
       // コラムの2列の表は画面の幅に収まるので(components/article/article.css)、スクロール領域にしない。
-      const isWide = headers.length >= 3;
-      const scrollRegion = isWide || !columnStyle
+      // 数字や短い言葉だけの表しか無いページ(FIT_TABLE_PAGES)では、3列以上でもスマホの幅に収めて、横にずらさずに読めるようにする。
+      const fits = headers.length >= 3 && FIT_TABLE_PAGES.has(appCtaSlug);
+      const isWide = headers.length >= 3 && !fits;
+      const scrollRegion = !fits && (isWide || !columnStyle)
         ? { role: "region", "aria-label": "表(横にスクロールできます)", tabIndex: 0 }
         : {};
       const isEpilepsyScale = headers[0]?.includes("発作の型と頻度") ?? false;
 
       blocks.push(
         <div
-          className={isWide ? "article-table-figure is-wide" : isEpilepsyScale ? "article-table-figure is-epilepsy-scale" : "article-table-figure"}
+          className={fits ? "article-table-figure is-fit" : isWide ? "article-table-figure is-wide" : isEpilepsyScale ? "article-table-figure is-epilepsy-scale" : "article-table-figure"}
           key={`table-${index}`}
         >
           {isWide ? <TableScrollHint /> : null}
@@ -433,7 +441,7 @@ function buildArticle({
         index += 1;
       }
       blocks.push(
-        <ol key={`ol-${index}`}>
+        <ol key={`ol-${index}`} className={steps ? "ar-steps" : undefined}>
           {items.map((item, itemIndex) => (
             <li key={itemIndex}>{inlineContent(item)}</li>
           ))}

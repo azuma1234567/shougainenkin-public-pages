@@ -84,7 +84,7 @@ export function calcKoushin(s: KoushinInput): KoushinResult {
   const daysToPrep = diffDays(prepStartDate, base);
 
   const steps: KoushinStep[] = [
-    { when: "提出年月の1年前(目安)", date: prepStart, days: daysToPrep, what: "記録を始める(1日1〜2行)。前回の診断書の控えを探す", href: "/nayami/koushin", label: "更新が不安なとき" },
+    { when: "提出年月の1年前(目安)", date: prepStart, days: daysToPrep, what: "記録を始める(1日1〜2行)。前回の診断書の控えを探す", href: "/columns/koushin-kakuninhodo", label: "更新は何年ごと？落ちる確率と準備" },
     { when: "用紙が届いたら、すぐ", date: formSent, days: daysToFormSent, what: "診察の予約。主治医に渡すメモ(A4一枚)を作る", href: "/jukyuugo/hataraku", label: "主治医に渡すメモの型" },
     { when: "現症日の期間に入ったら", date: genshoStart, days: daysToGensho, what: "診断書を依頼する(提出日前3か月以内の状態を書いたもの)" },
     { when: "受け取ったら、提出前に", date: null, days: null, what: "4か所を確認する", href: "/columns/shindansho-kakunin", label: "診断書の提出前確認" },

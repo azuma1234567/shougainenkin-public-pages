@@ -116,7 +116,7 @@
 - 障害年金は非課税 — でも「収入ゼロ扱い」ではありません(/columns/hikazei-shuunyuu)
 - 傷病手当金と障害年金は同時にもらえる?(/columns/shoubyou-teatekin)
 - 20歳前傷病の障害基礎年金 — 所得による調整(/columns/hatachi-mae)
-- 障害年金の更新 — 受給してからが本番という話(/columns/koushin-kakuninhodo)
+- 障害年金の更新は何年ごと？落ちる確率と、届いてから出すまでの準備(/columns/koushin-kakuninhodo)
 
 ### 出典
 - 厚生労働省「精神の障害に係る等級判定ガイドライン」(就労状況の評価、援助・配慮が常態化した環境の考慮) ・ 確認日 2026-08-31

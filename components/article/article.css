@@ -27,6 +27,8 @@
 @media (prefers-reduced-motion: no-preference) { .gk-answer.kz-rise.kz-now { animation-name: kz-up-h1; } }
 
 .ar-conclusion { margin-top: 20px; padding: 20px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
+/* 答えの枠の上に置く、はじめの段落 */
+.ar-top .hub-intro { margin-top: 20px; line-height: 1.8; }
 .kz-article .ar-conclusion h2 { font-family: var(--font-body); font-size: 14px; line-height: 1.8; color: var(--primary); }
 .ar-conclusion p { line-height: 1.8; }
 .kz-article .ar-conclusion p { margin-top: 12px; }
@@ -64,6 +66,12 @@
 .kz-article .ar-text li { margin-top: 8px; }
 .ar-text li::marker { color: var(--primary); }
 .ar-text :is(p, li, td) a:not([class]) { font-weight: 500; }
+/* 番号つきの手順。コラムの手順(cc-steps)と同じ、緑の数字と細い横線 */
+.kz-article .ar-text .ar-steps { padding: 0; list-style: none; counter-reset: ar-step; }
+.kz-article .ar-text .ar-steps > li { position: relative; margin: 0; padding: 14px 0 14px 28px; border-bottom: 1px solid var(--line); counter-increment: ar-step; }
+.kz-article .ar-text .ar-steps > li:last-child { border-bottom: 0; }
+.ar-steps > li::before { content: counter(ar-step); position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+.ar-steps > li > strong:first-child { display: block; }
 
 /* よくある質問。開いたまま出す(文と構造化データを変えない) */
 .kz-article .ar-text .faq-question { margin: 28px 0 0; color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }

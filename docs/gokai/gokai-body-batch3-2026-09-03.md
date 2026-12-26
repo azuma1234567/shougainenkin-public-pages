@@ -665,7 +665,7 @@ A. 更新で見られるのは障害の状態です。働いている事実は�
 
 ## 次に読む
 
-- 更新が不安・下がった(/nayami/koushin)
+- 更新は何年ごと？落ちる確率と準備(/columns/koushin-kakuninhodo)
 - 働きながら(/joukyou/hatarakinagara)
 - 決まったあとの手続きリスト(/columns/jukyuugo-tetsuduki)
 
@@ -928,7 +928,7 @@ A. 免除にすると、その期間の老齢基礎年金は2分の1で計算さ
 
 - 働きながら(/joukyou/hatarakinagara)
 - 会社に知られる?(/gokai/kaisha-ni-shirareru)
-- 更新が不安・下がった(/nayami/koushin)
+- 更新は何年ごと？落ちる確率と準備(/columns/koushin-kakuninhodo)
 
 ## 出典
 

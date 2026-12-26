@@ -26,8 +26,8 @@ export default function Page() {
           href: "https://www.mhlw.go.jp/file/04-Houdouhappyou-12512000-Nenkinkyoku-Jigyoukanrika/0000130048.pdf",
         },
         {
-          label: "厚生労働省「精神の障害に係る等級判定ガイドライン」",
-          href: "https://www.mhlw.go.jp/file/04-Houdouhappyou-12512000-Nenkinkyoku-Jigyoukanrika/0000130045.pdf",
+          label: "日本年金機構（厚生労働省の通知）「精神の障害に係る等級判定ガイドライン」",
+          href: "https://www.nenkin.go.jp/service/jukyu/seido/shougainenkin/ninteikijun/20160715.files/A.pdf",
         },
         {
           label: "日本年金機構「障害年金の請求手続き等に使用する診断書・関連書類」",

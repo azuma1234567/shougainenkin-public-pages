@@ -299,7 +299,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の審査は、会ったことのない認定医が書類だけで行います。非該当の割合は令和6年度が13.0%(精神障害は12.1%)、令和7年度は10.6%。目安表に当てはまっても不支給になる理由、認定医が実際に見ている7つのポイント、就労の見られ方、落ちたあとにできること、提出前の最終チェックまで、わかりやすく解説します。",
     datePublished: "2026-08-13",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     primaryCluster: "application",
     secondaryClusters: ["medical-certificate", "mental"],
     category: "結果を待つ・不支給のとき",
@@ -327,7 +327,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の診断書の頼み方。診断書の作成は医師の通常業務で、日本年金機構は医師に「できる限り詳細かつ具体的に」書くよう求めています(医師向けページ・記載要領)。言い出せない人のための台本3パターン、頼むタイミング、渡すA4メモの完成形、依頼当日の流れ、言ってはいけないNGワード、文書料と期間の聞き方、オンライン診療や家族同席のときの頼み方まで。",
     datePublished: "2026-07-29",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     nextSlug: "shinsatsu-mae-memo",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["application"],
@@ -371,7 +371,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の診断書が実態と違う・軽く書かれたときの対処。訂正を頼めるのは事実の誤り。評価は頼めませんが、日本年金機構の記載要領は「単身で生活するとしたら可能か」「1年程度の変動」「家族の援助を踏まえ過大評価にならないよう」判断すると医師に求めており、そこから外れた評価は事実を足して確認を頼めます。伝え方の完成形、出す/出さないの判断、審査会が診断書を採用しなかった裁決15件の傾向まで。",
     datePublished: "2026-07-31",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     nextSlug: "moushitatesho-kakikata",
     primaryCluster: "medical-certificate",
     category: "診断書 — 主治医に伝える",
@@ -485,7 +485,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の結果が届く目安は提出から約3か月。令和7年度の実績は3か月以内が95.0%、平均68.9日です。2026年は自治体のシステム更改で1〜2週間長くなることがあります。遅いときは審査状況確認専用ダイヤル(03-5155-1933)へ。更新の結果が届く時期、ねんきんネットで見られるか、不支給の通知の届き方も。",
     datePublished: "2026-07-23",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     /* もう書類を出した人の記事なので、次の段階(決まったあとに来る更新)へ。更新の結果を待っている人にも合う(2026-12-17) */
     nextSlug: "koushin-kakuninhodo",
     jumpLink: { label: "更新（障害状態確認届）の結果を待っている方は、こちら", hash: "koushin" },
@@ -580,13 +580,12 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
   },
   {
     slug: "koushin-kakuninhodo",
-    title:
-      "障害年金の更新（障害状態確認届）— 何年ごと？落ちたらどうなる？受給してからが本番という話",
-    metaTitle: "障害年金の更新は何年ごと？障害状態確認届の期限、止まる人は1%、落とす前に機構が確かめると決めていること",
+    title: "障害年金の更新は何年ごと？落ちる確率と、届いてから出すまでの準備",
+    metaTitle: "障害年金の更新は何年ごと？落ちる確率と、診断書が届いてからの準備",
     description:
-      "障害年金の更新（障害状態確認届）は1〜5年ごと。誕生月の3か月前の月末に届き、誕生月末が期限。令和7年度の更新208,177件のうち継続96.5%・支給停止1.0%。ガイドラインは、等級を下げる前に前回の診断書を確認し本人・家族・医師へ照会するよう定めています。就労中の伝え方、止まったときの2つの復活ルート、裁決で覆った実例。",
+      "障害年金の更新は1〜5年ごとで、人によって違います。令和7年度に更新で支給が止まった人は1.0%、精神の障害と知的障害では0.4%でした。診断書の用紙が届いてから出すまでに、何をすればいいかをまとめました。",
     datePublished: "2026-07-20",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     nextSlug: "shindansho-kakunin",
     primaryCluster: "application",
     secondaryClusters: ["medical-certificate"],
@@ -629,7 +628,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の診断書は、開封して確認してから出してよい書類です(個別の指示がなければ)。提出後の修正は原則きかないので、受け取ったら見る7か所を順に。7項目は「単身で生活するとしたら可能か」「診察時の一時的な状態ではなく1年程度の変動」で判断すると機構の記載要領が医師に求めており、同居家族の援助で「できる」になっていないかが最大の確認点。就労欄・現症日・⑪⑫⑬の空欄、更新のときの前回との比較まで。",
     datePublished: NEW_COLUMN_DATES["shindansho-kakunin"],
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     nextSlug: "shindansho-jittai-chigau",
     primaryCluster: "medical-certificate",
     secondaryClusters: ["mental"],
@@ -694,7 +693,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "厚生労働省が精神の障害の不支給85件を1件ずつ調べた結果、落ちた理由は4つの型に分かれます。4人に3人は診断書の目安表では2級の位置にいました。不支給率の推移、点検で覆った444件、これから申請する人と通知が来た人がやることを整理します。",
     datePublished: "2026-09-08",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     primaryCluster: "application",
     category: "結果を待つ・不支給のとき",
     /* 結果を待つ・不支給のとき は読む順: 審査のしくみ → 申請期間 → この記事(理由) → 審査請求(手続き) */
@@ -734,7 +733,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の等級を決めるのは医師の診断書で、社労士は診察室にいません。頼んでも変わらない3つと、初診日の証明・書類の整合・審査請求・体力の4つの頼むと変わることを、認定状況調査と裁決事例91件の数字で整理します。",
     datePublished: "2026-09-07",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     primaryCluster: "application",
     category: "相談・進め方",
     /* 相談・進め方は読む順: 無理のない進め方 → 年金事務所 → 自分で申請 → この記事(jibun-de-shinsei の直後) */

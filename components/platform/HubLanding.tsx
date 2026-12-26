@@ -58,7 +58,7 @@ const siblingLabels: Record<string, string> = {
    文は1字も変えない。閉じていても HTML に入っている。目次から飛んだときは HashOpen が開く。
    - 数字で見ると: 見出しは見えたまま、押すと中身が開く
    - 出典: コラムの出典と同じ形(「出典を見る」を押すと開く。見出しは中にある) */
-function HubText({ source, text }: { source: string; text: { appCtaSlug: string; faqAccordion: boolean; faqFold: boolean } }) {
+function HubText({ source, text }: { source: string; text: { appCtaSlug: string; faqAccordion: boolean; faqFold: boolean; steps: boolean } }) {
   const groups: { kind: "plain" | "numbers" | "sources"; source: string }[] = [];
   for (const section of source.split(/^(?=## )/m)) {
     if (!section.trim()) continue;
@@ -83,6 +83,9 @@ function HubText({ source, text }: { source: string; text: { appCtaSlug: string;
     return <MarkdownArticle key={i} source={group.source} {...text} />;
   })}</>;
 }
+
+/* 番号つきの手順を、緑の数字と細い横線の形で出すページ(2026-12-26) */
+const STEP_HUBS = new Set(["/nayami/koushin"]);
 
 export const HUB_RELATED_LIMIT = 8;
 
@@ -121,11 +124,11 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
      1ハブの上限は8枚(超える分は relatedSlugs の後ろから落とす)。 */
   const themeColumns = relatedColumnsOfHub(hub);
   /* 原稿のはじめの「リード(直答)」は、緑の線の枠「先に、答え」に入れる。残りは lib/hub-layout.ts が部品に分ける(文はそのまま) */
-  const { lead, body } = hubParts(content.source);
+  const { intro, lead, body } = hubParts(content.source);
   const [leadFirst, ...leadMore] = lead.split(/\n\s*\n/).map((block) => block.trim()).filter((block) => block && block !== "---");
   const { parts, outline, next } = hubLayout(body);
   const numbers = hubNumbers(hub.path, content.source);
-  const text = { appCtaSlug: `hub-${hub.path.split("/").filter(Boolean).join("-")}`, faqAccordion: true, faqFold: true };
+  const text = { appCtaSlug: `hub-${hub.path.split("/").filter(Boolean).join("-")}`, faqAccordion: true, faqFold: true, steps: STEP_HUBS.has(hub.path) };
   const siblings = siblingLinks[hub.path] ?? [];
   const themeRows = <NextRows rows={themeColumns.map((column) => ({ href: `/columns/${column.slug}`, title: column.title, note: column.category }))} />;
   return (
@@ -135,6 +138,7 @@ export default function HubLanding({ hub }: { hub: HubDefinition }) {
         <Breadcrumb items={crumbs} currentPath={hub.path} jsonLd={false} separator=" ＞ " />
         <h1 {...rise(0, true)}>{content.title}</h1>
         <PageDate updated={content.dateModified} />
+        {intro ? <div className="hub-intro"><MarkdownArticle source={intro} {...text} /></div> : null}
         <Conclusion title="先に、答え" count={leadMore.length} first={<MarkdownArticle source={leadFirst} {...text} />} more={<MarkdownArticle source={leadMore.join("\n\n")} {...text} />} />
         {numbers.length > 0 ? <dl className="kz-numbers" data-yougo-skip="">
           {numbers.map(({ value, label }, i) => <div key={value} {...rise(i + 2, true)}><dt>{label.replace(" | ", " ")}</dt><dd data-long={value.length > 6 ? "" : undefined}>{value}</dd></div>)}

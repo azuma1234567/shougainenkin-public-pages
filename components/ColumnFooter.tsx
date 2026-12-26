@@ -45,8 +45,8 @@ export const NENKIN_REFERENCES = {
 
 export const MHLW_REFERENCES = {
   seishinGuideline: {
-    label: "厚生労働省「精神の障害に係る等級判定ガイドライン」",
-    href: "https://www.mhlw.go.jp/stf/houdou/0000130041.html",
+    label: "日本年金機構（厚生労働省の通知）「精神の障害に係る等級判定ガイドライン」",
+    href: "https://www.nenkin.go.jp/service/jukyu/seido/shougainenkin/ninteikijun/20160715.html",
   },
 } as const satisfies Record<string, Reference>;
 

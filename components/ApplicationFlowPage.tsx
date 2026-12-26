@@ -1077,7 +1077,7 @@ export default function HomePage() {
           <p>
             →{" "}
             <Link href="/columns/koushin-kakuninhodo">
-              障害年金の更新(障害状態確認届)— 時期と支給停止への備え
+              障害年金の更新は何年ごと？落ちる確率と、届いてから出すまでの準備
             </Link>
           </p>
         </div>

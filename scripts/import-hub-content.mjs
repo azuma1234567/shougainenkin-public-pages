@@ -1,41 +1,21 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+/* 型のページ21本の本文を、原稿(docs/hub-genkou/*.md)から data/hubs/*.json に入れる。
+     node scripts/import-hub-content.mjs          本文(source)だけを入れかえる。題・説明・日付などは、いまの json のまま
+     node scripts/import-hub-content.mjs --check  書きかえずに、いまの json と同じになるかだけ見る
+   2026-12-26 までは、アプリのフォルダにある 2026-09-02 の原稿から作っていた。流すと、そのあとに直した本文が
+   全部もどってしまうので、いまの本文と1字ずつ合わせてある docs/hub-genkou/ から作る形にした。 */
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { HUB_GENKOU_NAMES, hubGenkou } from "./lib/hub-genkou.mjs";
 
-const sourceRoot = process.env.HUB_SOURCE_ROOT ?? resolve(process.cwd(), "../shougainenkin/docs");
-const files = [
-  ["byoki-tougou", "/byoki/tougou"], ["byoki-chiteki", "/byoki/chiteki"], ["byoki-tenkan", "/byoki/tenkan"],
-  ["byoki-jinzou-touseki", "/byoki/jinzou-touseki"], ["byoki-gan", "/byoki/gan"], ["byoki-shinzou", "/byoki/shinzou"],
-  ["byoki-tounyou", "/byoki/tounyou"],
-  ["byoki-shitai", "/byoki/shitai"],
-  ["byoki-hattatsu", "/byoki/hattatsu"], ["byoki-tekiou-fuan", "/byoki/tekiou-fuan"],
-  ["erabu-jibun-ka-irai", "/erabu/jibun-ka-irai"], ["joukyou-hatachi-mae", "/joukyou/hatachi-mae"],
-  ["joukyou-hatarakinagara", "/joukyou/hatarakinagara"], ["joukyou-hitorigurashi", "/joukyou/hitorigurashi"],
-  ["joukyou-shoubyou-teatekin-kara", "/joukyou/shoubyou-teatekin-kara"], ["nayami-koushin", "/nayami/koushin"],
-  ["nayami-shikyuu-teishi", "/nayami/shikyuu-teishi"], ["nayami-shindansho-komatta", "/nayami/shindansho-komatta"],
-  ["nayami-shoshinbi-karute", "/nayami/shoshinbi-karute"], ["nayami-sokyuu", "/nayami/sokyuu"],
-  ["okane-ikura", "/okane/ikura"],
-];
-
-const result = {};
-mkdirSync(resolve(process.cwd(), "data/hubs"), { recursive: true });
-for (const [name, path] of files) {
-  const raw = readFileSync(resolve(sourceRoot, `hub-${name}-2026-09-02.md`), "utf8").replace(/\r\n/g, "\n");
-  const h1s = [...raw.matchAll(/^# .+$/gm)];
-  if (h1s.length < 2) throw new Error(`${name}: 公開用H1がありません`);
-  const start = h1s[1].index;
-  const memo = raw.indexOf("\n## 執筆メモ", start);
-  if (memo < 0) throw new Error(`${name}: 執筆メモ境界がありません`);
-  const publicText = raw.slice(start, memo).trim();
-  const lines = publicText.split("\n");
-  const title = lines.shift().replace(/^# /, "");
-  const breadcrumbLine = lines.findIndex((line) => line.startsWith("パンくず:"));
-  const breadcrumb = lines[breadcrumbLine].replace(/^パンくず:\s*/, "").split(" > ");
-  lines.splice(breadcrumbLine, 1);
-  /* 原稿に無いキー(dateModified・metaTitle)は、いまの JSON から引き継ぐ(SEO 2026-09-15 §1) */
+const check = process.argv.includes("--check");
+const bad = [];
+for (const name of HUB_GENKOU_NAMES) {
   const target = resolve(process.cwd(), `data/hubs/${name}.json`);
-  const previous = existsSync(target) ? JSON.parse(readFileSync(target, "utf8")) : {};
-  result[path] = { ...previous, title, breadcrumb, source: lines.join("\n").trim() };
-  writeFileSync(target, `${JSON.stringify(result[path], null, 2)}\n`);
+  const before = readFileSync(target, "utf8");
+  const output = `${JSON.stringify({ ...JSON.parse(before), source: hubGenkou(name) }, null, 2)}\n`;
+  if (output === before) continue;
+  bad.push(name);
+  if (!check) writeFileSync(target, output);
 }
-
-console.log(`Imported ${Object.keys(result).length} hub manuscripts.`);
+if (check && bad.length) { console.error(`原稿と json がちがいます: ${bad.join(", ")}`); process.exit(1); }
+console.log(`型のページの原稿 ${HUB_GENKOU_NAMES.length}本: ${check ? "json と同じ" : `書きかえ ${bad.length}本`}`);

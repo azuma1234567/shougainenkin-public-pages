@@ -131,7 +131,7 @@ export const CHITEN: Record<ChitenId, Chiten> = {
         { text: "手取りでいくらになるのか知りたい", to: "kougin-nenkin-tedori" },
         { text: "働きはじめたら、止まるのか", to: "hatarakinagara" },
       ],
-      hoka: { short: "更新のしくみ", to: "koushin-kakuninhodo" },
+      hoka: { short: "更新の準備", to: "koushin-kakuninhodo" },
     },
   },
   i: {

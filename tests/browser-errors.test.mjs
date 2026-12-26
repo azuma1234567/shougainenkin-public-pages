@@ -24,6 +24,16 @@ test("自分のサイトのもの・止められたものは、不合格", () =>
   assert.equal(classifyBrowserError({ text: `[Report Only] Refused to load ${O}/_next/static/a.js`, url: "https://googleads.g.doubleclick.net/" }, O), "ng");
 });
 
+test("広告の通信の中断は、pagead2.googlesyndication.com の ERR_ABORTED だけ外す", () => {
+  const cut = { text: "net::ERR_ABORTED", url: "https://pagead2.googlesyndication.com/pagead/ping?e=1", kind: "requestfailed" };
+  assert.equal(classifyBrowserError(cut, O), "ad");
+  assert.equal(classifyBrowserError({ ...cut, text: "net::ERR_FAILED" }, O), "ask");
+  assert.equal(classifyBrowserError({ ...cut, text: "net::ERR_BLOCKED_BY_CLIENT" }, O), "ng");
+  assert.equal(classifyBrowserError({ ...cut, url: "https://googleads.g.doubleclick.net/pagead/ping" }, O), "ask");
+  assert.equal(classifyBrowserError({ ...cut, url: "https://pagead2.googlesyndication.com.example.com/ping" }, O), "ask");
+  assert.equal(classifyBrowserError({ ...cut, url: `${O}/_next/static/a.js` }, O), "ng");
+});
+
 test("Report Only でない外のエラーは、迷うもの", () => {
   assert.equal(classifyBrowserError({ text: "Uncaught ReferenceError: q is not defined", url: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" }, O), "ask");
 });

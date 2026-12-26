@@ -129,14 +129,17 @@ export function prepareHubSource(source: string): string {
 /* 原稿の1行目の「## リード(直答)」は、書くときの目印。画面には出さない(2026-12-18)。
    原稿(data/hubs/*.json)には残す: scripts/verify-hub-content.mjs が、この目印の下の1文目の長さを確かめている。 */
 export function hubBody(source: string): string {
-  return source.replace(/^## リード\(直答\)\n+/, "");
+  return source.replace(/^## リード\(直答\)\n+/m, "");
 }
 
-/* 画面では、はじめの「リード(直答)」の段落(最初の ## の前まで)を結論の枠に、残りを本文に分けて出す。文は変えない */
-export function hubParts(source: string): { lead: string; body: string } {
-  const text = hubBody(source);
+/* 画面では、はじめの「リード(直答)」の段落(最初の ## の前まで)を結論の枠に、残りを本文に分けて出す。文は変えない。
+   目印より前に文があれば(更新の結果待ち・初診日の2ページ)、枠の上に出す(intro。2026-12-26) */
+export function hubParts(source: string): { intro: string; lead: string; body: string } {
+  const mark = source.search(/^## リード\(直答\)$/m);
+  const intro = mark > 0 ? source.slice(0, mark).trim() : "";
+  const text = hubBody(mark > 0 ? source.slice(mark) : source);
   const at = text.search(/^## /m);
-  return at < 0 ? { lead: text, body: "" } : { lead: text.slice(0, at), body: text.slice(at) };
+  return at < 0 ? { intro, lead: text, body: "" } : { intro, lead: text.slice(0, at), body: text.slice(at) };
 }
 
 export function getHubContent(path: string): HubContent | null {

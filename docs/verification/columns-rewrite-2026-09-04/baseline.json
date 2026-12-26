@@ -287,11 +287,12 @@
       ]
     },
     "2026-12-26": {
-      "reason": "運営者の指示(記事4本の題)。h1 を変えたのは jushinjokyo-shomeisho だけ",
+      "reason": "運営者の指示(記事4本の題)。h1 を変えたのは jushinjokyo-shomeisho だけ / shiji-koushin.md 5-1: コラム「更新」の title・h1・metaTitle を新しい中身に合わせた",
       "slugs": [
         "shinsei-kikan",
         "teishutsusaki-yuusou",
-        "jushinjokyo-shomeisho"
+        "jushinjokyo-shomeisho",
+        "koushin-kakuninhodo"
       ],
       "fields": [
         "title",
@@ -537,10 +538,10 @@
     },
     {
       "slug": "koushin-kakuninhodo",
-      "title": "障害年金の更新（障害状態確認届）— 何年ごと？落ちたらどうなる？受給してからが本番という話",
-      "metaTitle": "障害年金の更新は何年ごと？障害状態確認届の期限、止まる人は1%、落とす前に機構が確かめると決めていること",
-      "h1": "障害年金の更新（障害状態確認届）— 何年ごと？落ちたらどうなる？受給してからが本番という話",
-      "htmlTitle": "障害年金の更新は何年ごと？障害状態確認届の期限、止まる人は1%、落とす前に機構が確かめると決めていること｜障害年金申請サポート",
+      "title": "障害年金の更新は何年ごと？落ちる確率と、届いてから出すまでの準備",
+      "metaTitle": "障害年金の更新は何年ごと？落ちる確率と、診断書が届いてからの準備",
+      "h1": "障害年金の更新は何年ごと？落ちる確率と、届いてから出すまでの準備",
+      "htmlTitle": "障害年金の更新は何年ごと？落ちる確率と、診断書が届いてからの準備｜障害年金申請サポート",
       "canonical": "https://shougainenkin-note.net/columns/koushin-kakuninhodo"
     },
     {

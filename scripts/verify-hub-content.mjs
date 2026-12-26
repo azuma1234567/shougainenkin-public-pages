@@ -1,18 +1,13 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { HUB_GENKOU_NAMES, hubGenkou } from "./lib/hub-genkou.mjs";
 
 const root = process.cwd();
-const names = ["byoki-tougou", "byoki-chiteki", "byoki-tenkan", "byoki-jinzou-touseki", "byoki-gan", "byoki-shinzou", "byoki-tounyou", "byoki-shitai", "byoki-hattatsu", "byoki-tekiou-fuan", "erabu-jibun-ka-irai", "joukyou-hatachi-mae", "joukyou-hatarakinagara", "joukyou-hitorigurashi", "joukyou-shoubyou-teatekin-kara", "nayami-koushin", "nayami-shikyuu-teishi", "nayami-shindansho-komatta", "nayami-shoshinbi-karute", "nayami-sokyuu", "okane-ikura"];
+const names = HUB_GENKOU_NAMES;
 const content = Object.fromEntries(names.map((name) => [`/${name.replace("-", "/")}`, JSON.parse(readFileSync(resolve(root, `data/hubs/${name}.json`), "utf8"))]));
-/* 原稿はこの repo の docs/hub-genkou/ が正(2026-12-26 から。わけは同じ所の README.md)。本文を直すときは、原稿と json の両方を直す。 */
-const expectedSource = (name) => {
-  const md = readFileSync(resolve(root, `docs/hub-genkou/${name}.md`), "utf8").trim();
-  if (name !== "nayami-shoshinbi-karute") return md;
-  /* この1本は、東さんの原稿のまま置いてある。「よくある質問」だけ、サイトの型(**Q. 質問** の次の行に答え)に直して比べる */
-  const [before, after] = md.split("## よくある質問\n");
-  const end = after.indexOf("\n## ");
-  return `${before}## よくある質問\n${after.slice(0, end).replace(/^\*\*(.+?)\*\*\n\n/gm, "**Q. $1**\n")}${after.slice(end)}`;
-};
+/* 原稿はこの repo の docs/hub-genkou/ が正(2026-12-26 から。わけは同じ所の README.md)。本文を直すときは、原稿と json の両方を直す。
+   東さんの原稿のまま置いてある2本(初診日・更新の結果待ち)は、書き方だけをサイトの型に直して比べる(scripts/lib/hub-genkou.mjs) */
+const expectedSource = (name) => hubGenkou(name, root);
 const reserved = ["/suuji", "/gokai", "/okane/zeikin", "/okane/chousei", "/erabu/irai-subeki-case", "/erabu/hiyou-souba", "/erabu/erabikata", "/erabu/fushikyu-no-ato", "/senmonka"];
 const failures = [];
 for (const [path, item] of Object.entries(content)) {

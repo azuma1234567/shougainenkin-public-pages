@@ -11,5 +11,5 @@ export const TOPIC_LINKS: Record<string, { href: string; hint: string }> = {
   "精神の障害・発達障害": { href: "/byoki", hint: "病気から探す →" },
   "身体の障害・内部の病気": { href: "/byoki", hint: "病気から探す →" },
   "不支給になったあと": { href: "/nayami/fushikyu", hint: "不支給と言われたとき →" },
-  "更新・支給停止のあと": { href: "/nayami/koushin", hint: "更新や額改定で困ったとき →" },
+  "更新・支給停止のあと": { href: "/nayami/koushin", hint: "更新の結果を待っているとき →" },
 };

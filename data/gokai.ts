@@ -274,7 +274,7 @@ export const GOKAI: GokaiCard[] = [
     "when": "この誤解で更新の書類を出せずにいるとき。出さないほうが、支払いが止まります。",
     "next": [
       {
-        "label": "更新が不安・下がった",
+        "label": "更新の結果を待っているとき",
         "href": "/nayami/koushin"
       }
     ],
@@ -909,8 +909,8 @@ export const GOKAI: GokaiCard[] = [
     "when": "「毎年審査に怯える制度」だと思い込んで、受給を負担に感じるとき。更新で審査されるのは障害の状態だけで、初診日や納付要件はやり直しません。",
     "next": [
       {
-        "label": "更新が不安・下がった",
-        "href": "/nayami/koushin"
+        "label": "更新は何年ごと？落ちる確率と準備",
+        "href": "/columns/koushin-kakuninhodo"
       }
     ],
     "sources": [

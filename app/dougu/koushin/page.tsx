@@ -12,7 +12,7 @@ import { formatCount, formatPercent, stats, type StatCell } from "@/lib/stats";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
 /* docs/dougu-2hon-2026-09-06-instructions.md §B-4 の文言をそのまま使う。 */
-const UPDATED = "2026-12-21";
+const UPDATED = "2026-12-26";
 const TITLE = "更新カウントダウン — 障害状態確認届の提出期限まで";
 const DESCRIPTION =
   "年金証書の「次回診断書提出年月」を入れると、用紙が届く時期、診断書の現症日として使える期間、提出期限が日付で出ます。準備の順番も日付つき。入力は送信されません。";
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const renewal = stats.r07["決定区分別件数"]["再認定・合計"];
 const mental = stats.r07["診断書種類別件数・再認定"]["精神障害・知的障害"];
 
-/* FAQ。答えは /nayami/koushin・/jukyuugo/hataraku と同じ。 */
+/* FAQ。答えは /jukyuugo/hataraku と同じ。 */
 const FAQ = [
   { q: "提出が遅れたらどうなりますか。", a: "提出が遅れると、支払いが一時止まることがあります。提出して障害の状態が確認されれば再開します。用紙が届いていないときは、年金事務所に連絡してください。" },
   { q: "更新で下がったら、それまでの年金を返すのですか。", a: "返しません。変わるのはその後の支払い分です(虚偽の申告など不正の場合は別)。" },
@@ -45,7 +45,8 @@ const SOURCES = [
 ];
 
 const NEXT = [
-  { title: "更新が不安なとき", note: "更新の仕組みと、下がった・止まったときの手続き", href: "/nayami/koushin" },
+  { title: "更新の結果を待っているとき", note: "届く時期の目安と、届いた書類の見分け方", href: "/nayami/koushin" },
+  { title: "更新は何年ごと？落ちる確率と準備", note: "診断書が届いてから出すまでにすること", href: "/columns/koushin-kakuninhodo" },
   { title: "働くと年金はどうなるか", note: "更新で見られるのは「どんな援助の中で、どう働けているか」。主治医に渡すメモの型", href: "/jukyuugo/hataraku" },
   ...TOOL_CROSS_LINKS.koushin.map((id) => ({ title: TOOLS[id].name, note: TOOLS[id].what, href: TOOLS[id].path })),
 ] as const;

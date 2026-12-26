@@ -172,7 +172,7 @@ export default function SuujiPage() {
             {renewalBars.map(({ name, cell }) => <PercentBar key={name} label={name} cell={cell} />)}
           </div>
           <p>100人が更新を迎えると、約97人はそのまま続き、残りの3人ほどが、上がる人・下がる人・止まる人に分かれます。「更新で切られる」不安は、数字で見ると1%の話です。ただし、その1%に入るかどうかは、更新の診断書に普段の状態が載っているかで決まります。</p>
-          <p className="suuji-links"><Link href="/nayami/koushin">更新が不安・下がったとき</Link></p>
+          <p className="suuji-links"><Link href="/columns/koushin-kakuninhodo">更新は何年ごと？落ちる確率と準備</Link></p>
         </section>
 
         <section className="suuji-section" aria-labelledby="suuji-denial">

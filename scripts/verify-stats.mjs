@@ -39,6 +39,30 @@ expect("R07 継続率", renewalR07["継続"].pct, 96.5);
 expect("R07 支給停止率", renewalR07["支給停止"].pct, 1.0);
 expect("R07 支給件数(診断書種類別の合計)", Object.values(r07["診断書種類別件数・新規裁定"]).reduce((sum, row) => sum + row["支給"].value, 0), 132568);
 
+/* 更新の結果(精神)と、更新までの年数(2026-12-26 に原文から足した)。
+   /nayami/koushin と /columns/koushin-kakuninhodo の表・文は原稿なので、この JSON と1つずつ見くらべる */
+{
+  const mental = r07["診断書種類別件数・再認定"]["精神障害・知的障害"];
+  expect("R07 再認定 精神 決定数", mental["計"].value, 165429);
+  for (const [name, row] of Object.entries(r07["診断書種類別件数・再認定"])) expect(`R07 再認定 ${name} 内訳の合計`, ["継続", "増額改定", "減額改定", "支給停止"].reduce((sum, key) => sum + row[key].value, 0), row["計"].value);
+  const years = r07["更新期間別支給件数"], spans = ["1年", "2年", "3年", "4年", "5年", "永久固定"];
+  expect("R07 更新期間 新規 計", years["新規裁定・合計"]["計"].value, 132176);
+  expect("R07 更新期間 再認定 計", years["再認定・合計"]["計"].value, 210632);
+  const pct = (value) => `${value.toFixed(1)}%`;
+  for (const [name, row] of Object.entries(years)) for (const span of spans) expect(`R07 更新期間 ${name} ${span} の割合`, (row[span].value / row["計"].value * 100).toFixed(1), row[span].pct.toFixed(1));
+  for (const [name, row] of Object.entries(years)) expect(`R07 更新期間 ${name} 内訳の合計`, spans.reduce((sum, span) => sum + row[span].value, 0), row["計"].value);
+  const column = readFileSync(join(root, "docs/columns-rewrite-2026-09-03/articles/koushin-kakuninhodo.md"), "utf8");
+  const lines = [
+    ...spans.map((span) => `| ${span === "永久固定" ? "更新なし（永久固定）" : span} | ${pct(years["新規裁定・合計"][span].pct)} | ${pct(years["再認定・合計"][span].pct)} |`),
+    ...[["そのまま続いた", "継続"], ["等級が上がった", "増額改定"], ["等級が下がった", "減額改定"], ["支給が止まった", "支給停止"]].map(([label, key]) => `| ${label} | ${pct(renewalR07[key].pct)} | ${pct(mental[key].pct)} |`),
+    `| 審査を受けた件数 | ${renewalR07["計"].value.toLocaleString("ja-JP")}件 | ${mental["計"].value.toLocaleString("ja-JP")}件 |`,
+    `令和7年度に更新の審査を受けた人では、${pct(years["再認定・合計"]["永久固定"].pct)}でした`,
+  ];
+  for (const line of lines) if (!column.includes(line)) failures.push({ label: "コラム「更新」の数字", expected: line, actual: "missing" });
+  const hub = JSON.parse(readFileSync(join(root, "data/hubs/nayami-koushin.json"), "utf8")).source;
+  for (const text of [`${pct(renewalR07["継続"].pct)}は同じ等級のまま続いています`, `支給が止まったのは${pct(renewalR07["支給停止"].pct)}でした`, `全体で${pct(renewalR07["支給停止"].pct)}でした`, `のうち${mental["支給停止"].value}件で、${pct(mental["支給停止"].pct)}です`]) if (!hub.includes(text)) failures.push({ label: "/nayami/koushin の数字", expected: text, actual: "missing" });
+}
+
 const mentalAverage = Math.round([r05, r06, r07].reduce((sum, year) => (
   sum + year["診断書種類別件数・新規裁定"]["精神障害・知的障害"]["決定"].value
 ), 0) / 3);

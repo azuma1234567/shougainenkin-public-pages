@@ -132,13 +132,13 @@
 ①なら、書いてあるものを出す。②なら、通知の日付から3か月後をカレンダーに書いて、不服申立てのページへ。③なら、翌年の所得の見通しを立てる。
 
 ②の不服申立て → 不支給・不服申立て(/nayami/fushikyu)
-更新の全体像 → 更新が不安・下がった(/nayami/koushin)
+更新の全体像 → 更新は何年ごと？落ちる確率と準備(/columns/koushin-kakuninhodo)
 
 受給が始まってから → 抜け出すロードマップ(/jukyuugo/nukedasu)
 
 ### 関連コラム
 - 障害年金が止まったら — 支給停止の原因と、復活させる手続き(/columns/shikyuu-teishi-fukkatsu)
-- 障害年金の更新(障害状態確認届)— 何年ごと?落ちたらどうなる?(/columns/koushin-kakuninhodo)
+- 障害年金の更新は何年ごと？落ちる確率と、届いてから出すまでの準備(/columns/koushin-kakuninhodo)
 - 障害年金が不支給になったら — 審査請求・再審査請求・再請求の選び方(/columns/fushikyuu-shinsa-seikyu)
 - 20歳前傷病の障害基礎年金 — 所得による調整(/columns/hatachi-mae)
 - 額改定請求(/columns/gaku-kaitei-seikyuu)

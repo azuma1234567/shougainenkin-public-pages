@@ -165,6 +165,13 @@ body:has(.kz:not(.kz-article))::after { content: none; }
 .kz .article-table-wrap table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
 .kz .article-table-figure.is-wide table { min-width: 520px; }
 .kz .article-table-wrap :is(th, td) { min-width: 7.5em; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+@media (max-width: 720px) {
+  .kz .article-table-figure.is-fit :is(th, td) { min-width: 0; padding: 10px 8px; }
+  .kz .article-table-figure.is-fit th:nth-child(2):nth-last-child(2) { width: 29%; }
+  .kz .article-table-figure.is-fit table:has(th:nth-child(4)) { table-layout: fixed; }
+  .kz .article-table-figure.is-fit th:nth-child(1):nth-last-child(4) { width: 40%; }
+  .kz .article-table-figure.is-fit th:nth-child(4) { width: 26%; }
+}
 .kz .article-table-wrap th { background: var(--paper-deep); color: var(--ink); font-family: inherit; font-weight: 700; letter-spacing: 0; }
 .kz .article-table-wrap tbody tr:last-child > * { border-bottom: 0; }
 

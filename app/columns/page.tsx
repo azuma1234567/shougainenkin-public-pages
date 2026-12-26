@@ -26,7 +26,7 @@ const WORRIES = [
   ["初診日がわからない", "/nayami/shoshinbi-karute"],
   ["診断書で困った", "/nayami/shindansho-komatta"],
   ["不支給と言われた", "/nayami/fushikyu"],
-  ["更新が不安", "/nayami/koushin"],
+  ["更新が不安", "/columns/koushin-kakuninhodo"],
   ["さかのぼって請求したい", "/nayami/sokyuu"],
   ["働きながら申請したい", "/joukyou/hatarakinagara"],
   ["いくらもらえる?", "/okane/ikura"],

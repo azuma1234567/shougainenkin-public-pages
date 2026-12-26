@@ -547,8 +547,8 @@ export const YOUGO: YougoEntry[] = [
     "category": "受給後",
     "related": [
       {
-        "label": "更新が不安・下がった",
-        "href": "/nayami/koushin"
+        "label": "更新は何年ごと？落ちる確率と準備",
+        "href": "/columns/koushin-kakuninhodo"
       }
     ]
   },
@@ -562,8 +562,8 @@ export const YOUGO: YougoEntry[] = [
     "category": "受給後",
     "related": [
       {
-        "label": "更新が不安・下がった",
-        "href": "/nayami/koushin"
+        "label": "更新は何年ごと？落ちる確率と準備",
+        "href": "/columns/koushin-kakuninhodo"
       }
     ]
   },
