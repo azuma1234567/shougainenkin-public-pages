@@ -144,6 +144,15 @@ function getNextReadClick(target: EventTarget | null): { from_slug: string; to_s
    送るのは、どのリンクかだけ。 */
 const CHECK_LINK_VALUE = /^[a-z_]{1,40}$/;
 
+/* 記事から申立書の道具へのリンク(data-tool-place)。1つの記事に何か所もあるので、場所の名前で分ける(a4_top など) */
+const TOOL_PLACE_VALUE = /^[a-z0-9_]{1,40}$/;
+
+function getToolLinkClick(target: EventTarget | null): { place: string } | null {
+  if (!(target instanceof Element)) return null;
+  const place = target.closest<HTMLAnchorElement>("a[data-tool-place]")?.dataset.toolPlace;
+  return place && TOOL_PLACE_VALUE.test(place) ? { place } : null;
+}
+
 function getCheckLinkClick(target: EventTarget | null): { link: string } | null {
   if (!(target instanceof Element)) return null;
 
@@ -401,7 +410,19 @@ export default function Analytics() {
       sendOrBuffer("check_link_click", params);
     };
 
-    /* 広告のボタン。数え方は上の2つと同じ。遷移は止めない(コードのリンクを、そのまま働かせる) */
+    /* 記事から申立書の道具へのリンク。どこのリンクかだけを送る */
+    const trackToolLinkClick = (event: MouseEvent) => {
+      if (isExcludedFromAnalytics() || !window.gtag) return;
+      if (event.type === "auxclick" && event.button !== 1) return;
+      if (event.detail > 1) return;
+
+      const params = getToolLinkClick(event.target);
+      if (!params) return;
+
+      sendOrBuffer("tool_link_click", params);
+    };
+
+    /* 広告のボタン。数え方は上の3つと同じ。遷移は止めない(コードのリンクを、そのまま働かせる) */
     const trackAdClick = (event: MouseEvent) => {
       if (isExcludedFromAnalytics() || !window.gtag) return;
       if (event.type === "auxclick" && event.button !== 1) return;
@@ -418,6 +439,8 @@ export default function Analytics() {
     document.addEventListener("auxclick", trackNextReadClick, true);
     document.addEventListener("click", trackCheckLinkClick, true);
     document.addEventListener("auxclick", trackCheckLinkClick, true);
+    document.addEventListener("click", trackToolLinkClick, true);
+    document.addEventListener("auxclick", trackToolLinkClick, true);
     document.addEventListener("click", trackAdClick, true);
     document.addEventListener("auxclick", trackAdClick, true);
     return () => {
@@ -426,6 +449,8 @@ export default function Analytics() {
       document.removeEventListener("auxclick", trackNextReadClick, true);
       document.removeEventListener("click", trackCheckLinkClick, true);
       document.removeEventListener("auxclick", trackCheckLinkClick, true);
+      document.removeEventListener("click", trackToolLinkClick, true);
+      document.removeEventListener("auxclick", trackToolLinkClick, true);
       document.removeEventListener("click", trackAdClick, true);
       document.removeEventListener("auxclick", trackAdClick, true);
     };

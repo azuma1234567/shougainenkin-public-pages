@@ -310,7 +310,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     title:
       "障害年金の書類を年金事務所へ郵送する — 宛名の書き方・送り方・送付状",
     metaTitle:
-      "障害年金の書類を年金事務所へ郵送｜宛名の書き方・簡易書留・送付状の見本",
+      "障害年金の書類を年金事務所へ郵送｜封筒の宛名は「御中」・簡易書留・送付状の見本",
     description:
       "障害年金の請求書類は年金事務所へ郵送で出せます。宛名は「◯◯年金事務所 御中」、簡易書留かレターパックプラスで、折らずに角形2号封筒へ。送付状の見本、用紙がもらえる場所、市区町村に出せる場合、更新の診断書の送り先、月末の注意まで、日本年金機構の案内をもとにまとめました。",
     datePublished: "2026-07-29",
@@ -434,12 +434,12 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
   },
   {
     slug: "jushinjokyo-shomeisho",
-    title: "受診状況等証明書とは？初診の病院への頼み方(電話・郵送)と、カルテがないときの5つのルート",
-    metaTitle: "受診状況等証明書とは？初診の病院への頼み方(電話・郵送)と、カルテがないときの5つのルート",
+    title: "受診状況等証明書とは？初診日を証明する書類｜病院への頼み方(電話・郵送)と、カルテがないとき",
+    metaTitle: "受診状況等証明書とは？初診日を証明する書類｜病院への頼み方(電話・郵送)と、カルテがないとき",
     description:
       "受診状況等証明書は初診日を証明する書類で、初診の医療機関にカルテをもとに書いてもらいます(診断書とは別)。電話・郵送での頼み方の台本、文書料と期間の聞き方、受け取ったら見る様式⑩欄(本人の申し立てのみでは証明にならない)、カルテがないときの5つのルート(2番目の病院の前医記載・紹介状、カルテ以外の記録、手元の参考資料11項目、添付できない申立書、第三者証明)まで。",
     datePublished: "2026-07-23",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     nextSlug: "shindansho-irai-timing",
     primaryCluster: "conditions",
     secondaryClusters: ["application"],
@@ -478,9 +478,10 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     slug: "shinsei-kikan",
     title: "障害年金の申請結果はいつ届く？審査期間と結果待ちの過ごし方",
     /* h1 は変えない約束なので、<title> だけ metaTitle で変える。「決定通知」を含む検索語は表示が無く、
-       表示が付いている「結果待ち」「結果」「審査状況」に寄せる(docs/claude-code-seo-2026-09-13-work4-instructions.md 4-1) */
+       表示が付いている「結果待ち」「結果」「審査状況」に寄せる(docs/claude-code-seo-2026-09-13-work4-instructions.md 4-1)。
+       「○か月」「○日」の「○」は、わざと伏せた字。数字に置きかえない(2026-12-26 運営者の決定) */
     metaTitle:
-      "障害年金の結果待ちが遅い？｜新規は平均68.9日、更新はいつ届く？確認の電話番号",
+      "障害年金の結果待ちが遅い｜目安は○か月（新規の方は平均○日）更新はいつ届く？電話での確かめ方",
     description:
       "障害年金の結果が届く目安は提出から約3か月。令和7年度の実績は3か月以内が95.0%、平均68.9日です。2026年は自治体のシステム更改で1〜2週間長くなることがあります。遅いときは審査状況確認専用ダイヤル(03-5155-1933)へ。更新の結果が届く時期、ねんきんネットで見られるか、不支給の通知の届き方も。",
     datePublished: "2026-07-23",
@@ -828,7 +829,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "病歴・就労状況等申立書はA4用紙に印刷して提出できます。様式(PDF・エクセル)のダウンロード先、自宅のプリンターやスマートフォンからコンビニで印刷する手順、エクセル版で印刷が崩れるときの直し方、手書きの用紙と混ぜてよいかまで、順に説明します。",
     datePublished: "2026-07-17",
-    dateModified: "2026-12-25",
+    dateModified: "2026-12-26",
     nextSlug: "teishutsusaki-yuusou",
     primaryCluster: "application",
     category: "申立書",

@@ -105,9 +105,9 @@ export function Steps({ items, plain = false }: { items: Step[]; plain?: boolean
 }
 
 /* 道具やほかのページへのリンクの箱 */
-export function ToolLink({ href, title, note }: { href: string; title: string; note?: string }) {
+export function ToolLink({ href, title, note, place }: { href: string; title: string; note?: string; place?: string }) {
   return (
-    <Link className="cc-tool" href={href}>
+    <Link className="cc-tool" href={href} data-tool-place={place}>
       <span><span>{title}</span>{note ? <span>{note}</span> : null}</span>
       <Right />
     </Link>

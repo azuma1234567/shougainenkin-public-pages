@@ -12,7 +12,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishedInternalPath } from "@/lib/published-links";
 import { NENKIN_CRUMB } from "@/lib/entrance";
 
-const UPDATED = "2026-12-21";
+const UPDATED = "2026-12-26";
 const TITLE = "年金事務所を探す — 管轄と予約のしかた";
 /* <title> は検索される言葉(どこでもいい・管轄・予約)で。h1 は TITLE のまま */
 const META_TITLE = "障害年金の年金事務所はどこでもいい？｜管轄の調べ方と予約の電話";
@@ -76,6 +76,7 @@ export default function Page() {
           currentPath="/dougu/madoguchi" separator=" ＞ "
         />
         <h1 className={rise(0, true).className}>{TITLE}</h1>
+        <p className="md-doko">相談は、どこの年金事務所でもできます。<br />書類を出すのは、原則として、住んでいる所の管轄の年金事務所です。下で、管轄を調べられます。</p>
         <p className="dg-lead">市区町村名を打つと、管轄の年金事務所が出ます。日本年金機構の公表({CHECKED_ON} 取得)によります。</p>
         <ToolMeta time={TOOLS.madoguchi.time} />
       </div>

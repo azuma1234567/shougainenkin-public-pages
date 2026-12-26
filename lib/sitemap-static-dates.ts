@@ -40,7 +40,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/dougu/mitate": "2026-12-21",
   "/dougu/kingaku": "2026-12-24",
   "/dougu/shorui": "2026-12-24",
-  "/dougu/madoguchi": "2026-12-21",
+  "/dougu/madoguchi": "2026-12-26",
   "/dougu/moushitatesho": "2026-12-26",
   "/dougu/kougin": "2026-12-24",
   "/dougu/koushin": "2026-12-24",

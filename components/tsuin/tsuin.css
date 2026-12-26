@@ -51,6 +51,9 @@
 .ts-items p { font-size: var(--text-sm); line-height: 1.75; }
 .ts-items.is-18 p { line-height: 1.8; }
 .ts-items a { align-self: flex-start; padding: 6px 0 0; font-size: var(--text-sm); font-weight: 700; }
+/* 1つの項目に、文とリンクが2組あるとき。長いリンクは、最後の1字だけが次の行に落ちないようにする */
+.ts-items a + p { margin-top: var(--space-1); }
+.ts-items a[data-tool-place] { text-wrap: balance; }
 .ts-wash { display: flex; flex-direction: column; gap: 6px; padding: var(--space-3); border-radius: var(--radius); background: var(--primary-wash); }
 .ts-wash b { font-weight: 700; line-height: 1.6; }
 .ts-wash p { font-size: var(--text-sm); line-height: 1.75; }

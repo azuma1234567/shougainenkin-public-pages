@@ -59,6 +59,9 @@
 .ts-choice.cc-pick { padding: var(--space-1) 10px; font-size: var(--text-sm); line-height: 1.4; text-align: center; }
 .cc-picks.is-3 .cc-pick { padding: var(--space-1) 6px; }
 .cc-panel { display: flex; flex-direction: column; gap: var(--space-3); }
+/* 選んだ中身のあとに置く、短い文とリンク(文字の大きさは .ts-items と同じ) */
+.cc-ato > p { font-size: var(--text-sm); line-height: 1.75; }
+.cc-ato > a { display: inline-block; padding: 6px 0 0; font-size: var(--text-sm); font-weight: 700; }
 .cc-out { display: flex; flex-direction: column; gap: 4px; padding: 14px var(--space-3); border: 1px solid var(--line-strong); border-left: 4px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); }
 .cc-out > p:nth-child(2) { font-size: var(--text-h3); line-height: 1.6; }
 .cc-out > p:last-child { font-size: var(--text-sm); line-height: 1.8; }

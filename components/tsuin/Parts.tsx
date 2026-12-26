@@ -25,8 +25,11 @@ export const Down = () => (
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--ink-muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 8l5 5 5-5" /></svg>
 );
 
-export type LinkTo = { href: string; label: string };
-const A = ({ to, className }: { to: LinkTo; className?: string }) => <Link className={className} href={to.href}>{to.label}</Link>;
+/* place: 申立書の道具へのリンクで、押された場所を数えるときの名前(components/Analytics.tsx の tool_link_click) */
+export type LinkTo = { href: string; label: string; place?: string };
+const A = ({ to, className }: { to: LinkTo; className?: string }) => /^https?:/.test(to.href)
+  ? <a className={className} href={to.href} target="_blank" rel="noopener noreferrer">{to.label}</a>
+  : <Link className={className} href={to.href} data-tool-place={to.place}>{to.label}</Link>;
 
 /* 「まず、これだけ」。記事と Q&A は左に緑の線、休職と診断書は線なし */
 export function First({ text, plain = false }: { text: string; plain?: boolean }) {
@@ -37,13 +40,13 @@ export function First({ text, plain = false }: { text: string; plain?: boolean }
   );
 }
 
-export type Item = { title: string; text: string; link?: LinkTo };
+export type Item = { title: string; text: string; link?: LinkTo; more?: { text: string; link: LinkTo } };
 /* 題と説明の行を、線で区切って1つの箱に並べる */
 export function Items({ list, wide = false }: { list: Item[]; wide?: boolean }) {
   return (
     <div className={`ts-card ts-items${wide ? " is-18" : ""}`}>
       {list.map((item) => (
-        <div key={item.title}><b>{item.title}</b><p>{item.text}</p>{item.link ? <A to={item.link} /> : null}</div>
+        <div key={item.title}><b>{item.title}</b><p>{item.text}</p>{item.link ? <A to={item.link} /> : null}{item.more ? <><p>{item.more.text}</p><A to={item.more.link} /></> : null}</div>
       ))}
     </div>
   );

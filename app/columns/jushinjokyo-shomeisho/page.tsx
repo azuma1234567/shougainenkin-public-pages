@@ -46,5 +46,5 @@ const REFERENCES = [
 ];
 
 export default function Page() {
-  return <SourcePage column={column} source={articleSource} references={REFERENCES} relatedSlugs={RELATED} sectionOpts={SECTIONS} extraJsonLd={[HOW_TO_JSON_LD]} />;
+  return <SourcePage column={column} source={articleSource} references={REFERENCES} relatedSlugs={RELATED} sectionOpts={SECTIONS} extraJsonLd={[HOW_TO_JSON_LD]} faqFirst={6} />;
 }

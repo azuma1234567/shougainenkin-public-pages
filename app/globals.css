@@ -61,6 +61,21 @@
   padding: 0;
 }
 
+/* 日付・年月・時刻の欄が、iPhone の Safari で右にはみ出さないようにする。
+   appearance を消していない欄は、幅が 100% でも、Safari が box-sizing を content-box に変え、最小の幅も付ける
+   (WebKit の RenderThemeIOS.mm。左右の余白と線の分だけ、枠より広くなる)。appearance を消すと、この計算は働かない。
+   display は flex: block にすると、中の日付が上に寄る。Safari は日付を中央に寄せるので、左にそろえる。 */
+input:is([type="date"], [type="month"], [type="time"], [type="datetime-local"], [type="week"]) {
+  -webkit-appearance: none;
+  appearance: none;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+input::-webkit-date-and-time-value { text-align: left; }
+
 html {
   font-size: 17px;
   -webkit-text-size-adjust: 100%;
