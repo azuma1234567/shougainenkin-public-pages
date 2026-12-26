@@ -39,6 +39,7 @@
 .mt[data-kata] .mt-iri-4 { order: 4; }
 .mt[data-kata] .mt-promise { order: 5; }
 .mt[data-kata="iphone"] .mt-start[data-draft] .mt-iri-2 { order: 0; }
+.mt[data-mada] .mt-iri-4 { visibility: hidden; }
 .mt-iri-1:empty, .mt-iri-3:empty, .mt-iri-note:empty { display: none; }
 .mt[data-kata] .mt-page-h1 { margin-bottom: var(--space-2); }
 .mt[data-kata] .mt-mihon span { display: none; }

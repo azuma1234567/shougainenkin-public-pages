@@ -8,8 +8,9 @@ const HAS = `[${[STORAGE_KEY, STORAGE_KEY_V2, STORAGE_KEY_V1].map((k) => JSON.st
 
 /* はじめの画面のいちばん上。
    - 下書きがあるときは「前回の続きがあります」の枠の高さを、先に空けておく(moushitatesho.css の [data-draft])
+   - data-mada は、上の部品がそろうまでの印(下の SOROTTA が外す)
    - 開いた端末を見分けて、.mt に印を付ける(data-kata。lib/iriguchi.ts)。いつもの形(hoka)のときは付けない */
-export const MARK_START = `(function(){var s=document.currentScript;try{if(${HAS})s.closest(".mt-start").setAttribute("data-draft","")}catch(e){}try{var k=${KATA_JS};if(k!=="hoka")s.closest(".mt").setAttribute("data-kata",k)}catch(e){}})()`;
+export const MARK_START = `(function(){var s=document.currentScript;try{if(${HAS})s.closest(".mt-start").setAttribute("data-draft","")}catch(e){}try{var k=${KATA_JS};if(k!=="hoka"){var m=s.closest(".mt");m.setAttribute("data-kata",k);m.setAttribute("data-mada","")}}catch(e){}})()`;
 
 /* 入口の出し分け(2026-12-26)。すぐ前の空の入れ物に中身を入れる。画面を描く前に済むので、ちらつかず、下もずれない。
    中身は HTML の本文に書かず、このスクリプトだけが持つ。検索エンジンが読む本文は、いつもの形のまま変わらない。
@@ -21,6 +22,10 @@ export const fillSlot = (kata: Exclude<Kata, "hoka">, html: string) => when(kata
 /* ボタンの字だけを変える。outline は、白地に線のボタンにするとき */
 export const nameButton = (kata: Exclude<Kata, "hoka"> | null, text: string, outline = false) =>
   when(kata, `var b=s.parentNode.querySelector("button");b.textContent=${js(text)};${outline ? 'b.classList.add("kz-button-outline")' : ""}`);
+
+/* 導入の文より上に来る部品が、全部 HTML から読めた。ここまでは、導入の文を見せない(2026-12-26)。
+   遅い端末では、ページを途中まで読んだ所で描くことがある。導入の文が先に出て、あとから入る枠に押されて下へとぶのを防ぐ */
+export const SOROTTA = `(function(){try{document.currentScript.closest(".mt").removeAttribute("data-mada")}catch(e){}})()`;
 
 /* 印刷の画面。下書きが無いのに直接開いたときは、すぐ入力の画面へ移る */
 export const LEAVE_WITHOUT_DRAFT = `(function(){try{if(window.name.indexOf("moushitatesho:")!==0&&!${HAS})location.replace("/dougu/moushitatesho")}catch(e){}})()`;

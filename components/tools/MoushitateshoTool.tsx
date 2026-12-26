@@ -22,7 +22,7 @@ import Kakunin from "@/components/Kakunin";
 import CopyPageLink from "@/components/tools/CopyPageLink";
 import { AndroidFrame, AndroidLead, BrowserNote, IphoneFrame, IRIGUCHI } from "@/components/tools/MoushitateshoIriguchi";
 import { kataOf, type Kata } from "@/lib/iriguchi";
-import { nameButton } from "@/lib/moushitatesho-early";
+import { nameButton, SOROTTA } from "@/lib/moushitatesho-early";
 import { trackMoushitate, trackStep, yesNo, type StepNumber } from "@/lib/moushitatesho-track";
 import Motion from "@/components/kz/Motion";
 import Capacity from "@/components/tools/MoushitateshoCapacity";
@@ -201,7 +201,7 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
         </p>
       </div>
     ),
-    pc: early0 ? <Slot className="mt-iri-3" script={early.pc} /> : kata === "android" ? <div className="mt-iri-3" data-yougo-skip><AndroidFrame copy={<CopyPageLink />} /></div> : null,
+    pc: early0 ? <><Slot className="mt-iri-3" script={early.pc} /><script dangerouslySetInnerHTML={{ __html: SOROTTA }} /></> : kata === "android" ? <div className="mt-iri-3" data-yougo-skip><AndroidFrame copy={<CopyPageLink />} /></div> : null,
     intro: <div className="mt-iri-4">{intro}</div>,
     promise: (
       <ul className="kz-checks mt-promise">
