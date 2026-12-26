@@ -4,6 +4,8 @@
    v1 との違い: 様式にあって v1 に無かった欄を足し、様式に無い seinengappi を捨てた。
    移行は lib/moushitatesho-storage.ts の migrate。 */
 
+import { hasNoNinteibi, NINTEI_MONTHS, sameDayAfter } from "@/lib/onaji-hi";
+
 /* work は「この期間、働いていましたか」。紙には出さず、仕事の欄を出すかの分岐だけに使う(最後の期間は back.genzai.work にも写す)。 */
 export type Waku = { id: string; from: string; to: string; jushin: boolean; kikan: string; text: string; work: boolean | null };
 
@@ -68,11 +70,13 @@ export const emptyState = (): MoushitateshoState => ({
   updatedAt: new Date().toISOString(),
 });
 
-/* 初診日 + 1年6か月。障害認定日の既定(§6-2)。 */
-export function ninteibiFrom(shoshin: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((shoshin ?? "").trim());
-  if (!m) return "";
-  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  d.setUTCMonth(d.getUTCMonth() + 18);
-  return d.toISOString().slice(0, 10);
+/* 初診日 + 1年6か月。障害認定日の既定(§6-2)。その月に同じ日が無いときは空欄(lib/onaji-hi.ts)。 */
+export const ninteibiFrom = (shoshin: string): string => sameDayAfter(shoshin, NINTEI_MONTHS) ?? "";
+
+/* 2026-12-26 までの計算は、同じ日が無いとき、次の月へずれた日を入れていた(2019-08-31 → 2021-03-03)。
+   その日がそのまま残っている下書きだけ、空欄に戻す。本人が直した日には触らない。 */
+export function fixNinteibi(shoshin: string, ninteibi: string): string {
+  if (!hasNoNinteibi(shoshin)) return ninteibi;
+  const [y, m, d] = shoshin.trim().split("-").map(Number);
+  return ninteibi === new Date(Date.UTC(y, m - 1 + NINTEI_MONTHS, d)).toISOString().slice(0, 10) ? "" : ninteibi;
 }

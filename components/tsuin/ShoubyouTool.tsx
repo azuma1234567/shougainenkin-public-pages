@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { shoubyou, today } from "@/lib/tsuin-dates";
+import { NO_NENKIN_DATE, shoubyou, today } from "@/lib/tsuin-dates";
 
 /* 傷病手当金の目安(設計: docs/design/tsuin/4-shoubyou.dc.html)。文と式は設計のまま。
    - 日付と月給は、はじめ空。支給がはじまった日を入れるまでは、結果の箱に設計の1文だけを出す
@@ -60,8 +60,9 @@ export default function ShoubyouTool() {
               </div>
               {result.nenkin ? (
                 <div className="ts-result-nenkin-out">
-                  <p className="ts-sf">{result.nenkin.label} ごろから</p>
+                  {result.nenkin.label ? <p className="ts-sf">{result.nenkin.label} ごろから</p> : null}
                   <p>{result.nenkin.note}</p>
+                  {result.nenkin.label ? null : <p>{NO_NENKIN_DATE}</p>}
                 </div>
               ) : null}
             </div>

@@ -1,7 +1,7 @@
 /* 申立書の保存と、v1 → v2 → v3 の移行(設計書 §6-1、docs/moushitatesho-kinyuu-ran-2026-09-06-instructions.md §1-2)。
    保存はこの端末の localStorage だけ。サーバーへは送らない。 */
 import {
-  emptyBack, emptyState, emptyTechou, newWaku, ninteibiFrom, today,
+  emptyBack, emptyState, emptyTechou, fixNinteibi, newWaku, ninteibiFrom, today,
   type BackSide, type MoushitateshoState, type Techou, type TechouKind, type Waku,
 } from "@/data/moushitatesho/types";
 
@@ -77,7 +77,7 @@ export function migrateV2(v2: Record<string, unknown>): MoushitateshoState {
     version: 3,
     hatsubyou: dateFromV2(v2.hatsubyou),
     shoshin: dateFromV2(v2.shoshin),
-    ninteibi: String(v2.ninteibi ?? ""),
+    ninteibi: fixNinteibi(dateFromV2(v2.shoshin), String(v2.ninteibi ?? "")),
     waku,
     back: { nintei: side(back.nintei), genzai: side(back.genzai) },
     seikyuusha: { ...base.seikyuusha, ...((v2.seikyuusha as object) ?? {}) },
@@ -96,6 +96,7 @@ export function normalize(value: unknown): MoushitateshoState | null {
     const backV = (v.back ?? {}) as Record<string, unknown>;
     return {
       ...base, ...(v as unknown as MoushitateshoState),
+      ninteibi: fixNinteibi(String(v.shoshin ?? ""), String(v.ninteibi ?? "")),
       waku: Array.isArray(v.waku) && v.waku.length ? (v.waku as Record<string, unknown>[]).map((w) => ({ ...newWaku(), ...w } as Waku)) : base.waku,
       back: { nintei: side(backV.nintei), genzai: side(backV.genzai) },
       seikyuusha: { ...base.seikyuusha, ...((v.seikyuusha as object) ?? {}) },

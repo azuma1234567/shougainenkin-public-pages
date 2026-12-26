@@ -13,6 +13,7 @@ import { CONT_FRONT, MAIN_BACK, MAIN_FRONT, MAIN_FRONT_ROWS } from "@/data/moush
 import { mihonState } from "@/data/moushitatesho/mihon";
 import { clearMoushitatesho, forgetTab, forgetTabOnLeave, hasStoredMoushitatesho, heldInTab, holdInTab, loadMoushitatesho, normalize, saveMoushitatesho } from "@/lib/moushitatesho-storage";
 import { isOver5Years, printChecks, splitPeriod, STAGES, thisMonth } from "@/lib/moushitatesho-periods";
+import { hasNoNinteibi } from "@/lib/onaji-hi";
 import { TEL_HINT, splitTel } from "@/lib/moushitatesho-tel";
 import { Fold, rise, RowLink, Tick } from "@/components/kz/Parts";
 import Kakunin from "@/components/Kakunin";
@@ -518,6 +519,7 @@ function Retro({ state, patch }: { state: MoushitateshoState; patch: Patch }) {
             <Field lp="n:ninteibi" label="障害認定日(初診日から1年6か月たった日。ちがう日なら直してください)"><input type="date" value={state.ninteibi} onChange={(e) => patch({ ninteibi: e.target.value })} /></Field>
             <p className="mt-calm">様式の「1．障害認定日（　年　月　日）頃」に入ります。</p>
             {state.shoshin && !hasDay(state.shoshin) && <p className="mt-calm">初診日の日が分かってから入れてください。手で入れることもできます。</p>}
+            {!state.ninteibi && hasNoNinteibi(state.shoshin) && <p className="mt-calm">1年6か月後の月に、初診日と同じ日がないため、日付を入れていません。何日になるかは、年金事務所で確かめられます。</p>}
           </Card>
         )}
       </div>

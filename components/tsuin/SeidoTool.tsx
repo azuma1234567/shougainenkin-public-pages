@@ -92,6 +92,7 @@ export default function SeidoTool() {
               <div><span>1年6か月後</span><br /><strong>障害年金</strong><br />{line.d18}</div>
             </div>
             <p className="ts-hint">{line.line}</p>
+            {line.note ? <p className="ts-hint">障害年金は、{line.note}</p> : null}
           </div>
         </div>
       </section>
