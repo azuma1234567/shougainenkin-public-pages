@@ -6,6 +6,7 @@ import { SITE_URL } from "../lib/constants.ts";
 import { HUBS } from "../lib/hubs.ts";
 import { extractHubFaqs, getHubContent } from "../lib/hub-content.ts";
 import { hubJsonLd } from "../lib/hub-jsonld.ts";
+import { TENSOU_COLUMNS } from "../lib/tensou.ts";
 
 const references = [{ label: "資料名", href: "https://www.nenkin.go.jp/" }];
 const ids = new Set();
@@ -27,7 +28,7 @@ for (const column of COLUMNS) {
 }
 console.log(`PASS: ${COLUMNS.length}記事の識別子・著者・発行元・引用・既存メタデータ`);
 
-/* docs/seo-aio-2026-09-16-instructions.md §4-2: コラム57本の FAQPage の Question 数が本文の FAQ 見出し数と一致し、
+/* docs/seo-aio-2026-09-16-instructions.md §4-2: コラムの FAQPage の Question 数が本文の FAQ 見出し数と一致し、
    content/columns/<slug>.ts の faqs 書き出しとも同じ内容であること。@graph の Person は1つで @id が著者と同じ。 */
 {
   const { readdirSync } = await import("node:fs");
@@ -35,6 +36,8 @@ console.log(`PASS: ${COLUMNS.length}記事の識別子・著者・発行元・�
   for (const file of readdirSync("content/columns")) {
     const slug = file.replace(/\.ts$/, "");
     const column = COLUMNS.find((c) => c.slug === slug);
+    /* 別のページへ転送したコラムは、原稿だけが残っている。一覧の表に戻っていないことを見る */
+    if (Object.hasOwn(TENSOU_COLUMNS, slug)) { assert.equal(column, undefined, `${slug}: 転送したのに一覧の表にある`); continue; }
     assert.ok(column, `${slug}: lib/columns.ts に無い`);
     const mod = await import(`../content/columns/${file}`);
     const source = mod.default;
@@ -52,6 +55,7 @@ console.log(`PASS: ${COLUMNS.length}記事の識別子・著者・発行元・�
     assert.equal(graph.filter((n) => n["@type"] === "BreadcrumbList").length, 1);
     count += 1;
   }
+  assert.equal(count, COLUMNS.length, "一覧の表のコラムを全部見た");
   console.log(`PASS: ${count}記事の FAQPage の Question 数が本文と一致`);
 }
 
