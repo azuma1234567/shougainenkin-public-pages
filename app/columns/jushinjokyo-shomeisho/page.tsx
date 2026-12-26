@@ -27,8 +27,6 @@ const SECTIONS: Record<string, SectionOpts> = {
 };
 
 const RELATED = [
-        "shoshinbi-wakaranai",
-        "shoshinbi-karute-nashi",
         "shoshinbi-haiin",
         "nenkin-jimusho-soudan",
         "hitsuyou-shorui-seishin",

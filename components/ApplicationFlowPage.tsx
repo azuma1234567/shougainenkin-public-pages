@@ -83,12 +83,8 @@ const STEPS: Step[] = [
     ],
     links: [
       {
-        href: "/columns/shoshinbi-wakaranai",
-        label: "初診日がわからないときの調べ方",
-      },
-      {
-        href: "/columns/shoshinbi-karute-nashi",
-        label: "カルテがない・破棄されたときの証明方法と代替資料",
+        href: "/nayami/shoshinbi-karute",
+        label: "初診日がわからない・カルテがないとき",
       },
     ],
     moreLinks: [
@@ -991,7 +987,7 @@ export default function HomePage() {
         </p>
         <nav className="worry-nav" aria-label="よくある悩み">
           {WORRY_SHORTCUTS.map((worry) => (
-            <Link key={worry.slug} href={`/columns/${worry.slug}`}>
+            <Link key={worry.href} href={worry.href}>
               {worry.label}
             </Link>
           ))}

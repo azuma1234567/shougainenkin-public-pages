@@ -14,7 +14,6 @@ export default function Page() {
       column={column}
       source={articleSource}
       relatedSlugs={[
-        "shoshinbi-wakaranai",
         "moushitatesho-mijushin-kikan",
         "nofu-yoken",
         "kiso-kousei-chigai",

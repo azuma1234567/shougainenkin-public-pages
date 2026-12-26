@@ -19,7 +19,6 @@ const RELATED = [
         "shindansho-kakunin",
         "tokyu-hantei-guideline",
         "shindansho-ishi-ni-tsutaeru",
-        "shoshinbi-wakaranai",
       ];
 const REFERENCES = [
         {

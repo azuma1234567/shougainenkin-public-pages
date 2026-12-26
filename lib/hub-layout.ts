@@ -5,7 +5,7 @@ import { apply2026Amounts } from "@/data/amounts";
 /* 病気・状況・悩み・お金・頼み方・受給後のページの原稿を、画面の部品に分ける(2026-12-19。design/site-2026-12/Disease.html)。
    変えるのは、並べる順番と見た目だけ。文は1字も変えない(scripts では、前の版と1字ずつくらべて確かめる)。
    - 「つまずいたところ」の章は、1つずつ枠にする
-   - 「次の一歩」の章は、本文の下の緑の帯へ。その中の「関連コラム」は行、「しんどくなったら」は枠にする
+   - 「次の一歩」(「今日、ひとつだけするなら」も同じ)の章は、本文の下の緑の帯へ。その中の「関連コラム」は行、「しんどくなったら」は枠にする
    - 「出典」は、本文のいちばん後ろ */
 
 export type HubLink = { href: string; title: string; note?: string };
@@ -52,7 +52,7 @@ export function hubLayout(body: string): HubLayout {
   let next = "";
   for (const section of sections) {
     const heading = headingOf(section);
-    if (/次の一歩$/.test(heading)) next = section;
+    if (/(?:次の一歩|今日、ひとつだけするなら)$/.test(heading)) next = section;
     else if (heading.startsWith("出典")) sources += section;
     else main.push(section);
   }

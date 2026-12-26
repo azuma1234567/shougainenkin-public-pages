@@ -2,32 +2,16 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
-const sourceRoot = resolve(root, "../shougainenkin/docs");
 const names = ["byoki-tougou", "byoki-chiteki", "byoki-tenkan", "byoki-jinzou-touseki", "byoki-gan", "byoki-shinzou", "byoki-tounyou", "byoki-shitai", "byoki-hattatsu", "byoki-tekiou-fuan", "erabu-jibun-ka-irai", "joukyou-hatachi-mae", "joukyou-hatarakinagara", "joukyou-hitorigurashi", "joukyou-shoubyou-teatekin-kara", "nayami-koushin", "nayami-shikyuu-teishi", "nayami-shindansho-komatta", "nayami-shoshinbi-karute", "nayami-sokyuu", "okane-ikura"];
 const content = Object.fromEntries(names.map((name) => [`/${name.replace("-", "/")}`, JSON.parse(readFileSync(resolve(root, `data/hubs/${name}.json`), "utf8"))]));
-/* 第2稿(2026-09-08)は公開サイト repo の docs/ にある原稿が正。frontmatter を除いた「## リード(直答)」以降を比較する
-   (docs/jukyuugo-links-2026-09-08/README §A-1・§D-1)。それ以外はアプリ repo の hub-*-2026-09-02.md。 */
-const secondDrafts = {
-  "nayami-koushin": "docs/jukyuugo-links-2026-09-08/nayami-koushin.md",
-  "nayami-shikyuu-teishi": "docs/jukyuugo-links-2026-09-08/nayami-shikyuu-teishi.md",
-  "joukyou-65sai-ijou": "docs/jukyuugo-links-2026-09-08/joukyou-65sai-ijou.md",
-  // 2026-12-20: アプリ 1.0.8(申立書だけのアプリ)に合わせて、アプリの説明の文だけを直した
-  "erabu-jibun-ka-irai": "docs/app-1.0.8-2026-12-20/erabu-jibun-ka-irai.md",
-};
+/* 原稿はこの repo の docs/hub-genkou/ が正(2026-12-26 から。わけは同じ所の README.md)。本文を直すときは、原稿と json の両方を直す。 */
 const expectedSource = (name) => {
-  if (secondDrafts[name]) {
-    const md = readFileSync(resolve(root, secondDrafts[name]), "utf8");
-    return md.slice(md.indexOf("## リード(直答)")).trim();
-  }
-  const raw = readFileSync(resolve(sourceRoot, `hub-${name}-2026-09-02.md`), "utf8");
-  const h1s = [...raw.matchAll(/^# .+$/gm)];
-  const start = h1s[1].index;
-  const memo = raw.indexOf("\n## 執筆メモ", start);
-  const publicText = raw.slice(start, memo).trim().split("\n");
-  publicText.shift();
-  const breadcrumb = publicText.findIndex((line) => line.startsWith("パンくず:"));
-  publicText.splice(breadcrumb, 1);
-  return publicText.join("\n").trim();
+  const md = readFileSync(resolve(root, `docs/hub-genkou/${name}.md`), "utf8").trim();
+  if (name !== "nayami-shoshinbi-karute") return md;
+  /* この1本は、東さんの原稿のまま置いてある。「よくある質問」だけ、サイトの型(**Q. 質問** の次の行に答え)に直して比べる */
+  const [before, after] = md.split("## よくある質問\n");
+  const end = after.indexOf("\n## ");
+  return `${before}## よくある質問\n${after.slice(0, end).replace(/^\*\*(.+?)\*\*\n\n/gm, "**Q. $1**\n")}${after.slice(end)}`;
 };
 const reserved = ["/suuji", "/gokai", "/okane/zeikin", "/okane/chousei", "/erabu/irai-subeki-case", "/erabu/hiyou-souba", "/erabu/erabikata", "/erabu/fushikyu-no-ato", "/senmonka"];
 const failures = [];

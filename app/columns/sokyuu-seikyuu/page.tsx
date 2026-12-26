@@ -13,7 +13,7 @@ export default function Page() {
     <SourcePage auto
       column={column}
       source={articleSource}
-      relatedSlugs={["ninteibi-jigojusho","shoshinbi-wakaranai","shindansho-kaitekurenai"]}
+      relatedSlugs={["ninteibi-jigojusho","shindansho-kaitekurenai"]}
       references={[
         {
                 "label": "日本年金機構「障害厚生年金を受けられるとき」",

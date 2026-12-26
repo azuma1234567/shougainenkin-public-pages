@@ -28,7 +28,7 @@ const checks = [
       "病名がついた日ではありません。その症状ではじめて医師にかかった日です",
     ],
     note: "思い出せなくても、あきらめないでください。何月何日まで特定できなくても、請求できる取り扱いがあります。",
-    href: "/columns/shoshinbi-wakaranai",
+    href: "/nayami/shoshinbi-karute",
     label: "初診日がわからないときの調べ方",
   },
   {
@@ -185,7 +185,7 @@ export default function HajimetePage() {
             <h2>最初の一歩は、ひとつだけ</h2>
             <p>「その症状で、いちばん最初に病院へ行ったのはいつだったか」を思い出してみてください。手がかりになるもの:</p>
             <ul className="ls-bullets">{clues.map((clue) => <li key={clue}>{clue}</li>)}</ul>
-            <Link className="kz-button" href="/columns/shoshinbi-wakaranai">初診日の思い出し方ガイドへ →</Link>
+            <Link className="kz-button" href="/nayami/shoshinbi-karute">初診日の思い出し方ガイドへ →</Link>
             <p className="kz-note">思い出せた範囲でメモしておくだけで、次に進めます。</p>
           </div>
           <div className="ls-folds">

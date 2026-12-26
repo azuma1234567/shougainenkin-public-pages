@@ -120,11 +120,12 @@ export function verifyBodyHtml(html, slug) {
   order.forEach((section, index) => {
     const rendered = sections[index];
     if (["出典", "同じ状況の人が、どうなったか"].includes(section.heading)) assert.ok(rendered.hasAttribute("data-yougo-skip"));
+    /* 2026-12-24 の決まり: 原稿には出典ごとの「・確認日 yyyy-mm-dd」を残し、画面には出さない。ほかの文字は1字も違わないこと */
     const expected = section.blocks.map(block => {
       if (block.type === "case") return blockText(block).replace(block.caseId, "原文(厚労省PDF)");
       if (block.type === "link") return isPublishedInternalPath(block.href) ? `${section.heading !== "次に読む" ? "→ " : ""}${block.label}` : "";
       return blockText(block);
-    }).join("");
+    }).join("").replace(/・確認日 \d{4}-\d{2}-\d{2}/g, "");
     const actual = rendered.textContent.slice(rendered.querySelector("h2").textContent.length);
     assert.equal(actual.replace(/\s/g, ""), stripBold(expected).replace(/\s/g, ""), `${slug}/${section.heading}: 表示本文の全字一致（空白・記法除く）`);
     for (const block of section.blocks.filter(block => block.type === "case")) {
@@ -134,6 +135,7 @@ export function verifyBodyHtml(html, slug) {
   });
   for (const q of dom.querySelectorAll(".gokai-faq h3")) assert.ok(q.hasAttribute("data-yougo-skip"));
   assert.doesNotMatch(dom.querySelector("article.gokai-detail").textContent, forbidden);
+  assert.doesNotMatch(dom.querySelector("article.gokai-detail").textContent, /確認日|公開日/, `${slug}: 「確認日」「公開日」が画面に出ている`);
 }
 
 export async function verifyBuiltBodies() {

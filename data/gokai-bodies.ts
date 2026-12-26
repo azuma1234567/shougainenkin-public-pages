@@ -1602,11 +1602,6 @@ export const GOKAI_BODIES: Record<string, GokaiBody> = {
           },
           {
             "type": "link",
-            "label": "初診日がわからないとき",
-            "href": "/columns/shoshinbi-wakaranai"
-          },
-          {
-            "type": "link",
             "label": "カルテが残っていないなら申請できない？",
             "href": "/gokai/karute-ga-nai-owari"
           }
@@ -1827,11 +1822,6 @@ export const GOKAI_BODIES: Record<string, GokaiBody> = {
             "type": "link",
             "label": "初診日のカルテがないとき",
             "href": "/nayami/shoshinbi-karute"
-          },
-          {
-            "type": "link",
-            "label": "初診日のカルテが残っていないとき",
-            "href": "/columns/shoshinbi-karute-nashi"
           },
           {
             "type": "link",
@@ -5690,11 +5680,6 @@ export const GOKAI_BODIES: Record<string, GokaiBody> = {
             "type": "link",
             "label": "初診日は病名がついた日？",
             "href": "/gokai/shindan-ga-tsuita-hi"
-          },
-          {
-            "type": "link",
-            "label": "初診日がわからないとき",
-            "href": "/columns/shoshinbi-wakaranai"
           }
         ]
       },

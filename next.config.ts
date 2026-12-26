@@ -46,6 +46,17 @@ const nextConfig: NextConfig = {
         destination: "/shinsei",
         permanent: true,
       },
+      // 初診日の3ページを、困りごと別の1本にまとめた(2026-12-26)。同じ表が lib/tensou.ts にある(検査が見る)。
+      {
+        source: "/columns/shoshinbi-wakaranai",
+        destination: "/nayami/shoshinbi-karute",
+        statusCode: 301,
+      },
+      {
+        source: "/columns/shoshinbi-karute-nashi",
+        destination: "/nayami/shoshinbi-karute",
+        statusCode: 301,
+      },
       // 道具ページの名称を /dougu に統一。旧候補URLは301で引き継ぐ。
       {
         source: "/tsukuru",

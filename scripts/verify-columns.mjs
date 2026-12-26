@@ -18,6 +18,7 @@ const amountSources = { reference: REFERENCE_AMOUNTS, statistics: STATISTICS };
 const { SAIKETSU_CASES } = await import("../lib/saiketsu.ts");
 const { isPublishedInternalPath } = await import("../lib/published-links.ts");
 const { GOKAI } = await import("../data/gokai.ts");
+const { TENSOU_COLUMNS } = await import("../lib/tensou.ts");
 
 const origin = process.argv[2] ?? process.env.VERIFY_ORIGIN ?? "http://localhost:3107";
 // 計算例の仮定値は scripts/lib/amounts-assumed.mjs(prelaunch-check.mjs の A-8 と共有)。
@@ -108,8 +109,8 @@ for (const a of articles) {
   finish();
 }
 {
-  const { check, finish } = failures(1, "57記事すべてにlead 3〜5項目・原稿との完全一致");
-  check(articles.length === 57, "記事数");
+  const { check, finish } = failures(1, "55記事すべてにlead 3〜5項目・原稿との完全一致");
+  check(articles.length === 55, "記事数");
   for (const a of articles) {
     check(a.lead.length >= 3 && a.lead.length <= 5, a.slug);
     check(readFileSync(`content/columns/${a.slug}.ts`, "utf8") === generatedColumn(a), `${a.slug}: 生成結果に差異`);
@@ -215,6 +216,7 @@ for (const a of articles) {
 {
   const { check, finish } = failures(8, "URL・slug・h1・title・metaTitleが作業前と一致");
   for (const previous of baseline.columns) {
+    if (Object.hasOwn(TENSOU_COLUMNS, previous.slug)) continue; /* 転送したコラムは、下の検査22で見る */
     const column = COLUMNS.find(column => column.slug === previous.slug);
     const dom = documents.get(previous.slug);
     check(Boolean(column), `${previous.slug}: slug`);
@@ -273,19 +275,19 @@ for (const a of articles) {
       check(measurements.width <= measurements.viewport, `${a.slug}: ${JSON.stringify(measurements)}`);
       check(!measurements.tocOpen, `${a.slug}: 目次が開いている`);
       check(measurements.tables.every(table => table.overflow === "auto"), `${a.slug}: 表のスクロール容器`);
-      if (["shoshinbi-wakaranai", "nichijo-seikatsu-7koumoku", "moushitatesho-a4-insatsu", "jibun-de-shinsei"].includes(a.slug)) {
+      if (["fushikyuu-shinsa-seikyu", "nichijo-seikatsu-7koumoku", "moushitatesho-a4-insatsu", "jibun-de-shinsei"].includes(a.slug)) {
         await page.screenshot({ path: `${out}/${a.slug}-375.png` });
         const table = page.locator(".column-body .article-table-figure").first();
         if (await table.count()) { await table.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${out}/${a.slug}-table-375.png` }); }
       }
     }
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(`${origin}/columns/shoshinbi-wakaranai`, { waitUntil: "networkidle" });
-    await page.screenshot({ path: `${out}/shoshinbi-wakaranai-1280.png` });
+    await page.goto(`${origin}/columns/fushikyuu-shinsa-seikyu`, { waitUntil: "networkidle" });
+    await page.screenshot({ path: `${out}/fushikyuu-shinsa-seikyu-1280.png` });
     const width = await page.locator(".column-body").evaluate(el => el.getBoundingClientRect().width);
     check(width >= 680 && width <= 720, `デスクトップ本文幅: ${width}`);
     await page.locator(".gokai-case").first().scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `${out}/shoshinbi-wakaranai-case-1280.png` });
+    await page.screenshot({ path: `${out}/fushikyuu-shinsa-seikyu-case-1280.png` });
   } finally { await browser.close(); }
   finish();
 }
@@ -301,9 +303,9 @@ for (const a of articles) {
   finish();
 }
 {
-  // SEO・AIO 2026-09-23 §3: Bing の「meta description が短すぎる」。57本すべて80字以上(上限は設けない。160字超の7本は削らない約束)
+  // SEO・AIO 2026-09-23 §3: Bing の「meta description が短すぎる」。55本すべて80字以上(上限は設けない。160字超の7本は削らない約束)
   const { check, finish } = failures(12, "description が80字以上・「*」なし・「道具」「個人で運営」「紹介料」なし");
-  check(COLUMNS.length === 57, `記事数 ${COLUMNS.length}`);
+  check(COLUMNS.length === 55, `記事数 ${COLUMNS.length}`);
   for (const column of COLUMNS) {
     const length = [...column.description].length;
     check(length >= 80, `${column.slug}: ${length}字 ${column.description}`);
@@ -311,6 +313,29 @@ for (const a of articles) {
     for (const word of ["道具", "個人で運営", "紹介料"]) check(!column.description.includes(word), `${column.slug}: 「${word}」`);
   }
   console.log(`description: ${COLUMNS.length}本の最短 ${Math.min(...COLUMNS.map(column => [...column.description].length))}字`);
+  finish();
+}
+{
+  /* 2026-12-26: 初診日のコラム2本を、困りごと別の1本にまとめた。
+     古い住所は1回の301で新しいページへ移り、一覧・サイトマップ・どのコラムの本文や関連記事にも残っていないこと。原稿は消していないこと */
+  const { check, finish } = failures(22, "転送したコラム: 301で新しいページへ・一覧/サイトマップ/コラムのリンクに残っていない・原稿は残っている");
+  const list = await (await fetch(`${origin}/columns`)).text();
+  const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
+  const manuscripts = Object.entries(TENSOU_COLUMNS);
+  check(manuscripts.length === 2, `転送したコラム ${manuscripts.length}本`);
+  for (const [slug, to] of manuscripts) {
+    const old = `/columns/${slug}`;
+    const response = await fetch(`${origin}${old}`, { redirect: "manual" });
+    const location = new URL(response.headers.get("location") ?? "/", origin).pathname;
+    check(response.status === 301 && location === to, `${old}: ${response.status} → ${location}`);
+    check((await fetch(`${origin}${to}`, { redirect: "manual" })).status === 200, `${to}: 200でない`);
+    check(!COLUMNS.some(column => column.slug === slug), `${slug}: 一覧の表に残っている`);
+    check(!list.includes(old), `${slug}: /columns に残っている`);
+    check(!sitemap.includes(old), `${slug}: サイトマップに残っている`);
+    check(sitemap.includes(to), `${to}: サイトマップに無い`);
+    for (const a of articles) check(!documents.get(a.slug).toString().includes(old), `${a.slug}: ${old} へのリンクが残っている`);
+    check(readFileSync(`content/columns/${slug}.ts`, "utf8").includes("export default content"), `${slug}: 原稿`);
+  }
   finish();
 }
 

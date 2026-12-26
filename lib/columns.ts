@@ -75,38 +75,38 @@ export const CATEGORY_LEADS: Record<ColumnCategory, string> = {
 // テーマ(クラスタ)でもなく、読者自身の言葉から記事1本へ直接つなぐ。
 // コラム一覧とトップで同じデータを使う。8本より増やさないこと
 // (増やすとただの一覧になり、ショートカットでなくなる)。
-export const WORRY_SHORTCUTS: { label: string; slug: string }[] = [
+export const WORRY_SHORTCUTS: { label: string; href: string }[] = [
   {
     label: "初診日がわからない・昔の病院がもうない",
-    slug: "shoshinbi-wakaranai",
+    href: "/nayami/shoshinbi-karute",
   },
   {
     label: "診断書が実態より軽く書かれた",
-    slug: "shindansho-jittai-chigau",
+    href: "/columns/shindansho-jittai-chigau",
   },
   {
     label: "診断書を書いてもらえない",
-    slug: "shindansho-kaitekurenai",
+    href: "/columns/shindansho-kaitekurenai",
   },
   {
     label: "働きながらの申請が不安",
-    slug: "hatarakinagara",
+    href: "/columns/hatarakinagara",
   },
   {
     label: "一人暮らしだと不利になる?",
-    slug: "hitorigurashi-furi",
+    href: "/columns/hitorigurashi-furi",
   },
   {
     label: "不支給になった・年金が止まった",
-    slug: "fushikyuu-shinsa-seikyu",
+    href: "/columns/fushikyuu-shinsa-seikyu",
   },
   {
     label: "この病名でも対象になる?",
-    slug: "taishou-shoubyou-kyoukai",
+    href: "/columns/taishou-shoubyou-kyoukai",
   },
   {
     label: "申請がしんどくて、進まない",
-    slug: "shinsei-shindoi",
+    href: "/columns/shinsei-shindoi",
   },
 ];
 
@@ -427,7 +427,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     description:
       "障害年金の相談で年金事務所に持っていくものを、初回相談の持ち物チェックリストで解説。必ず持つもの・あると話が早いもの・不要なものの3分類、初診日や通院歴が整理できていない場合の準備、予約方法、当日聞かれること、代理の家族が行く場合まで。",
     datePublished: "2026-07-23",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
     primaryCluster: "application",
     category: "相談・進め方",
     orderInCategory: 20,
@@ -766,34 +766,6 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     category: "納付要件",
   },
   {
-    slug: "shoshinbi-wakaranai",
-    title:
-      "障害年金の初診日がわからないときの調べ方｜証明できない場合も解説",
-    /* 本文の h2「方法1〜5」に合わせて数を入れる。h1 は変えない(監査 §4-3) */
-    metaTitle: "障害年金の初診日がわからないときの探し方5つ｜証明できなくても「この期間のどこか」で認められる規則と、裁決で認められた証拠",
-    description:
-      "初診日がわからなくても、調べる順番があります。診察券、お薬手帳、健康保険の記録、病院への照会、第三者証明、カルテがない場合の参考資料。日付を特定できなくても「一定期間内」にあると示せれば認められる厚労省通知の規定、単数の第三者証明が認められる条件、裁決35件で認められた証拠と退けられた主張の一覧。",
-    datePublished: "2026-07-17",
-    dateModified: "2026-09-28",
-    primaryCluster: "conditions",
-    category: "初診日",
-    orderInCategory: 10,
-  },
-  {
-    slug: "shoshinbi-karute-nashi",
-    title:
-      "障害年金の初診日 — カルテがない・破棄されたときの証明方法と、代替資料の一覧",
-    metaTitle:
-      "障害年金の初診日｜カルテがない・破棄されたときの証明方法【代替資料の一覧つき】",
-    description:
-      "障害年金の初診日を証明したいのにカルテがない・破棄された場合の対処法。5年の保存期間の実際、病院に確認する3つの質問、受診状況等証明書が添付できない申立書の書き方、診察券・お薬手帳・領収書など代替資料の一覧と強さ、第三者証明の使い方、2番目の病院から攻める方法まで。",
-    datePublished: "2026-08-11",
-    dateModified: "2026-08-11",
-    primaryCluster: "conditions",
-    category: "初診日",
-    orderInCategory: 20,
-  },
-  {
     slug: "shoshinbi-haiin",
     title:
       "障害年金の初診日 — 昔の病院が廃院しているときの調べ方と、行き先の探し方",
@@ -851,7 +823,7 @@ const BASE_COLUMNS: Omit<Column, "hubPrimary" | "hubSecondary" | "role" | "merge
     category: "診断書 — 主治医に伝える",
     orderInCategory: 60,
   },
-  /* 「働く」4本・「作業所」4本(50〜57本目)。原稿の正本は docs/columns-rewrite-2026-09-03/articles/
+  /* 「働く」4本・「作業所」4本。原稿の正本は docs/columns-rewrite-2026-09-03/articles/
      (docs/hataraku-sagyousho-2026-09-13/articles/ は 9/13 取り込み前の控え。編集しない) */
   {
     slug: "shindansho-shurojokyo",

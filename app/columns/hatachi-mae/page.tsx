@@ -18,7 +18,6 @@ export default function Page() {
       source={articleSource}
       relatedSlugs={[
         "hattatsu-shougai",
-        "shoshinbi-wakaranai",
         "moushitatesho-kakikata",
       ]}
       references={[

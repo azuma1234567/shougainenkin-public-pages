@@ -88,7 +88,7 @@ lead:
 - 受診状況等証明書が添付できない申立書
 - 参考資料(お薬手帳、診察券、健康保険の医療費のお知らせ、障害者手帳の申請時診断書など)
 - 第三者証明(要件あり)
-- ※詳しくは[受診状況等証明書の記事](/columns/jushinjokyo-shomeisho)と[障害年金の初診日がわからないときの調べ方](/columns/shoshinbi-wakaranai)へ
+- ※詳しくは[受診状況等証明書の記事](/columns/jushinjokyo-shomeisho)と[障害年金の初診日がわからないときの調べ方](/nayami/shoshinbi-karute)へ
 
 ### □ 20歳前傷病による障害基礎年金の場合
 

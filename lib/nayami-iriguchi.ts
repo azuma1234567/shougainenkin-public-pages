@@ -1,6 +1,7 @@
 import { CHITEN, type ChitenId } from "@/data/nayami-chiten";
 import { NAYAMI_IRIGUCHI } from "@/data/nayami-iriguchi";
 import { COLUMNS } from "@/lib/columns";
+import { isPublishedInternalPath } from "@/lib/published-links";
 
 /* そのコラムのカードに出す中身を決める(サーバー側だけで使う)。
    1. data/nayami-iriguchi.ts に個別の指定があれば、それをそのまま使う(kobetsu)。
@@ -16,7 +17,7 @@ export type NayamiCardData = {
   hoka: { short: string; href: string };
 };
 
-const column = (slug: string) => `/columns/${slug}`;
+const hrefOf = (to: string) => to.startsWith("/") ? to : `/columns/${to}`;
 
 export function nayamiCardData(slug: string): NayamiCardData | null {
   const chiten = (Object.keys(CHITEN) as ChitenId[]).find((id) => CHITEN[id].slugs.includes(slug));
@@ -27,13 +28,13 @@ export function nayamiCardData(slug: string): NayamiCardData | null {
 
   const kata = CHITEN[chiten].kata;
   if (!kata) return null;
-  const usable = ({ to }: { to: string }) => to !== slug && COLUMNS.some((item) => item.slug === to);
+  const usable = ({ to }: { to: string }) => to !== slug && (to.startsWith("/") ? isPublishedInternalPath(to.split("#")[0]) : COLUMNS.some((item) => item.slug === to));
   const yobi = kata.yobi.map((item, index) => ({ ...item, id: `${chiten}_yobi${index + 1}` })).filter(usable);
   const items = kata.nayami
     .map((item, index) => ({ ...item, id: `${chiten}${index + 1}` }))
     .map((item) => (usable(item) ? item : yobi.shift()))
-    .flatMap((item) => (item ? [{ id: item.id, text: item.text, href: column(item.to) }] : []));
+    .flatMap((item) => (item ? [{ id: item.id, text: item.text, href: hrefOf(item.to) }] : []));
   const hoka = [kata.hoka, kata.hokaJishin].find((item) => item && usable(item));
   if (items.length !== 3 || !hoka) throw new Error(`悩みのカードの中身がそろいません: ${slug}(地点 ${chiten})`);
-  return { chiten, kobetsu: false, items, hoka: { short: hoka.short, href: column(hoka.to) } };
+  return { chiten, kobetsu: false, items, hoka: { short: hoka.short, href: hrefOf(hoka.to) } };
 }

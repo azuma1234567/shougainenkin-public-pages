@@ -18,7 +18,7 @@ const site = asProductionSite(origin);
 const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 const ALL = Object.entries(TANOMU_KIJI).flatMap(([bamen, slugs]) => slugs.map((slug) => ({ slug, bamen })));
 /* 場面ごとに1本。型のちがうコラム(ColumnArticle)が入るようにする */
-const REI = { hajime: "hatachi-mae", shoshinbi: "shoshinbi-karute-nashi", shindansho: "shindansho-kaitekurenai", moushitate: "moushitatesho-kakikata", teishutsu: "teishutsusaki-yuusou", fushikyu: "fushikyuu-shinsa-seikyu", koushin: "koushin-kakuninhodo" };
+const REI = { hajime: "hatachi-mae", shoshinbi: "shoshinbi-haiin", shindansho: "shindansho-kaitekurenai", moushitate: "moushitatesho-kakikata", teishutsu: "teishutsusaki-yuusou", fushikyu: "fushikyuu-shinsa-seikyu", koushin: "koushin-kakuninhodo" };
 const day = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
 const KEY = "tanomu-card-dismissed", NAYAMI_KEY = "nayami-card-dismissed", COUNT = "nayami-card-count";
 

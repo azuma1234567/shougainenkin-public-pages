@@ -1,5 +1,5 @@
 // 森田療法の原稿(docs/morita-2026-10-06/articles/*.md)→ content/morita/<slug>.ts。
-// scripts/import-columns.mjs を元にした別スクリプト(columns は 57 本固定の assert があるので触らない)。
+// scripts/import-columns.mjs を元にした別スクリプト(columns は 55 本固定の assert があるので触らない)。
 //   node --import ./scripts/lib/ts-alias.mjs scripts/import-morita.mjs          生成
 //   node --import ./scripts/lib/ts-alias.mjs scripts/import-morita.mjs --check  再現性の確認
 // 原稿本文は変えない。パーサーの想定と違う箇所は assert で止める(docs/claude-code-morita-2026-10-06-instructions.md §0・§3)。

@@ -37,7 +37,7 @@ lead:
 - 健康診断だけでは原則、初診にならない(医師の診療を受けたかどうかがポイント)
 - 発達障害は、大人になってからの受診でも原則どおり「初めて医師の診察を受けた日」が初診日です
 
-初診日そのものがはっきりしないときは、[障害年金の初診日がわからないときの調べ方](/columns/shoshinbi-wakaranai)へ。
+初診日そのものがはっきりしないときは、[障害年金の初診日がわからないときの調べ方](/nayami/shoshinbi-karute)へ。
 
 → 「初診日は、病名がついた日」は誤解です(/gokai/shindan-ga-tsuita-hi)
 → 「健康診断で引っかかった日が、初診日」は誤解です(/gokai/kenshin-no-hi)
@@ -209,7 +209,7 @@ lead:
 - 初診日ごろの受診を直接見ていた医師・看護師などの医療従事者による証明は、1名でも医師の証明と同等に扱われます
 - 書けるのは、初診日ごろに直接見て知ったこと、または初診日ごろか請求の5年以上前に本人や家族から聞いたことだけです。申請のために最近聞いた話は認められません
 
-頼み方は[第三者証明の記事](/columns/daisansha-shomei)に、くわしい進め方は[カルテがないときの記事](/columns/shoshinbi-karute-nashi)と[廃院しているときの記事](/columns/shoshinbi-haiin)にまとめています。断られたときにできることは[診断書を書いてくれないときの記事](/columns/shindansho-kaitekurenai)へ。
+頼み方は[第三者証明の記事](/columns/daisansha-shomei)に、くわしい進め方は[カルテがないときの記事](/nayami/shoshinbi-karute)と[廃院しているときの記事](/columns/shoshinbi-haiin)にまとめています。断られたときにできることは[診断書を書いてくれないときの記事](/columns/shindansho-kaitekurenai)へ。
 
 ## 同じ状況の人が、どうなったか
 

@@ -21,7 +21,6 @@ const RELATED = [
         "moushitatesho-a4-insatsu",
         "shindansho-kakunin",
         "shindansho-ishi-ni-tsutaeru",
-        "shoshinbi-wakaranai",
       ];
 const REFERENCES = [
         MHLW_REFERENCES.seishinGuideline,

@@ -19,7 +19,7 @@ export const TANOMU_KIJI: Record<Bamen, readonly string[]> = {
     "shoubyou-teatekin", "hatachi-mae", "jibun-de-shinsei", "sharoushi-kawaranai-koto", "shinsei-shindoi", "muryou-soudan-psw",
   ],
   shoshinbi: [
-    "jushinjokyo-shomeisho", "shoshinbi-wakaranai", "shoshinbi-karute-nashi", "shoshinbi-haiin", "daisansha-shomei", "shakaiteki-chiyu",
+    "jushinjokyo-shomeisho", "shoshinbi-haiin", "daisansha-shomei", "shakaiteki-chiyu",
     "nofu-yoken", "hitsuyou-shorui-seishin", "nenkin-jimusho-soudan", "sokyuu-seikyuu", "ninteibi-jigojusho",
   ],
   shindansho: [

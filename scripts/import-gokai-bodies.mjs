@@ -8,7 +8,7 @@ export const CASE_ID = /\b[hr]\d\d(?:_\d\d)?(?:_r\d\d)?-\d\d_\d\d\b/g;
 const cases = JSON.parse(readFileSync(new URL("../data/saiketsu-cases-2026-08-26.json", import.meta.url), "utf8")).cases;
 // ユーザー承認済み: この8枚のみ原稿の固有節位置を固定して許可する。
 const ORDER_EXCEPTIONS = {
-  "shindan-ga-tsuita-hi": ["受診歴を、どう洗い出すか", "数字で見ると"],
+  "shindan-ga-tsuita-hi": ["受診歴を、どう書き出すか", "数字で見ると"],
   "karute-ga-nai-owari": ["家の中を、どこから探すか", "数字で見ると"],
   "koushin-de-henkin": ["更新で、何を準備するか", "数字で見ると"],
   "jikou-de-muri": ["初診日が古い人が、最初にやること", "数字で見ると"],

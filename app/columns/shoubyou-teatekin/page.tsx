@@ -13,7 +13,7 @@ export default function Page() {
     <SourcePage auto
       column={column}
       source={articleSource}
-      relatedSlugs={["ninteibi-jigojusho", "hatarakinagara", "shoshinbi-wakaranai"]}
+      relatedSlugs={["ninteibi-jigojusho", "hatarakinagara"]}
       references={[
         { label: "協会けんぽ「傷病手当金」", href: "https://www.kyoukaikenpo.or.jp/benefit/injury_and_sickness_allowance/index.html" },
         { label: "協会けんぽ「電子申請システムQ&A」", href: "https://www.kyoukaikenpo.or.jp/electronic_application/faq/index.html" },

@@ -15,8 +15,6 @@ export default function Page() {
       column={column}
       source={articleSource}
       relatedSlugs={[
-        "shoshinbi-wakaranai",
-        "shoshinbi-karute-nashi",
         "jushinjokyo-shomeisho",
         "nenkin-jimusho-soudan",
         "hatachi-mae",

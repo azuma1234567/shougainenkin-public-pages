@@ -1,7 +1,7 @@
 /* 悩みのカードの「地点」。コラムを、手続きのどのあたりで読むものかで9つに分け、地点ごとに1組(悩み3つ・予備2つ・どれでもない方の行き先)を持つ。
    - 1本だけ中身を変えたいときは、data/nayami-iriguchi.ts にそのスラッグを足す。そちらが優先される(ここの割り当ては、数えるときの地点の記号に使うので残す)。
    - 行き先が、開いている記事と同じ悩みは出さず、予備を出す。決まりは lib/nayami-iriguchi.ts。
-   - 行き先(to)は、すべてコラムのスラッグ。文は 2026-12-25 に決めたもの。 */
+   - 行き先(to)は、コラムのスラッグ。コラムでないページは「/」で始まる住所で書く(「#…」で、そのページの節へ行く)。文は 2026-12-25 に決めたもの。 */
 export type ChitenId = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i";
 export type ChitenNayami = { text: string; to: string };
 type Hoka = { short: string; to: string };
@@ -33,16 +33,16 @@ export const CHITEN: Record<ChitenId, Chiten> = {
         { text: "いくら受け取れるのか知りたい", to: "ikura-moraeru" },
         { text: "手帳がないと、申請できないのか", to: "techou-to-nenkin" },
       ],
-      hoka: { short: "初診日の確かめ方", to: "shoshinbi-wakaranai" },
+      hoka: { short: "初診日の確かめ方", to: "/nayami/shoshinbi-karute" },
     },
   },
   b: {
     name: "初診日と書類",
-    slugs: ["jushinjokyo-shomeisho", "shoshinbi-wakaranai", "shoshinbi-karute-nashi", "shoshinbi-haiin", "daisansha-shomei", "shakaiteki-chiyu", "nofu-yoken", "hitsuyou-shorui-seishin", "nenkin-jimusho-soudan", "sokyuu-seikyuu", "ninteibi-jigojusho"],
+    slugs: ["jushinjokyo-shomeisho", "shoshinbi-haiin", "daisansha-shomei", "shakaiteki-chiyu", "nofu-yoken", "hitsuyou-shorui-seishin", "nenkin-jimusho-soudan", "sokyuu-seikyuu", "ninteibi-jigojusho"],
     kata: {
       nayami: [
-        { text: "最初の病院に、もう記録がないと言われた", to: "shoshinbi-karute-nashi" },
-        { text: "どこが最初の病院なのか、はっきりしない", to: "shoshinbi-wakaranai" },
+        { text: "最初の病院に、もう記録がないと言われた", to: "/nayami/shoshinbi-karute#カルテはないと言われたらもうひとつ聞く" },
+        { text: "どこが最初の病院なのか、はっきりしない", to: "/nayami/shoshinbi-karute#最初の病院を思い出せないとき" },
         { text: "保険料を払っていない時期がある。それでも出せるのか", to: "nofu-yoken" },
       ],
       yobi: [

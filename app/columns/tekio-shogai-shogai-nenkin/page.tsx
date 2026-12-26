@@ -16,7 +16,6 @@ export default function Page() {
       source={articleSource}
       relatedSlugs={[
         "taishou-shoubyou-kyoukai",
-        "shoshinbi-wakaranai",
         "shoubyou-teatekin",
         "shinsatsu-mae-memo",
       ]}

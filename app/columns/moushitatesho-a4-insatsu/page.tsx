@@ -14,7 +14,7 @@ const SLUG = "moushitatesho-a4-insatsu";
 const column = { ...getColumn(SLUG), lead };
 export const metadata: Metadata = columnMetadata(column);
 
-const RELATED = ["moushitatesho-kikan-kugiri", "moushitatesho-mijushin-kikan", "moushitatesho-kakikata", "shindansho-kakunin", "shoshinbi-wakaranai"];
+const RELATED = ["moushitatesho-kikan-kugiri", "moushitatesho-mijushin-kikan", "moushitatesho-kakikata", "shindansho-kakunin"];
 const REFERENCES = [NENKIN_REFERENCES.moushitatesho, NENKIN_REFERENCES.seido];
 
 export default function Page() {

@@ -20,7 +20,6 @@ const RELATED = [
         "nichijo-seikatsu-7koumoku",
         "shindansho-kakunin",
         "shindansho-jittai-chigau",
-        "shoshinbi-wakaranai",
       ];
 const REFERENCES = [NENKIN_REFERENCES.diagnosis, MHLW_REFERENCES.seishinGuideline];
 

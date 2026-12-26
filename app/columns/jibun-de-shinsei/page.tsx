@@ -11,5 +11,5 @@ export const metadata: Metadata = columnMetadata(column);
 
 export default function Page() {
   return <SourcePage auto references={[NENKIN_REFERENCES.seido]} column={column} source={articleSource}
-    relatedSlugs={["sharoushi-kawaranai-koto", "shoshinbi-wakaranai", "nofu-yoken", "shinsei-shindoi"]} />;
+    relatedSlugs={["sharoushi-kawaranai-koto", "nofu-yoken", "shinsei-shindoi"]} />;
 }

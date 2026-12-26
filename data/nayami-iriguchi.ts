@@ -41,9 +41,9 @@ export const NAYAMI_IRIGUCHI: Record<string, NayamiIriguchiData> = {
   "jushinjokyo-shomeisho": {
     audience: "初診日を確かめているあなたへ",
     nayami: [
-      { id: "kiroku-nai", text: "最初の病院に、もう記録がないと言われた", to: "/columns/shoshinbi-karute-nashi" },
+      { id: "kiroku-nai", text: "最初の病院に、もう記録がないと言われた", to: "/nayami/shoshinbi-karute#カルテはないと言われたらもうひとつ聞く" },
       { id: "haiin", text: "最初の病院が、なくなっていた", to: "/columns/shoshinbi-haiin" },
-      { id: "dore-ga-saisho", text: "何軒も病院を変えていて、どこが最初なのか分からない", to: "/columns/shoshinbi-wakaranai" },
+      { id: "dore-ga-saisho", text: "何軒も病院を変えていて、どこが最初なのか分からない", to: "/nayami/shoshinbi-karute#最初の病院を思い出せないとき" },
     ],
     hoka: { text: "証明書を頼んだら、次は診断書を頼む準備です。", button: "診断書を頼む時期を読む", short: "診断書を頼む時期", to: "/columns/shindansho-irai-timing" },
   },

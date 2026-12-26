@@ -17,7 +17,6 @@ export default function Page() {
       relatedSlugs={[
         "nofu-yoken",
         "hatachi-mae",
-        "shoshinbi-wakaranai",
         "shougaisha-koyou-nenkin",
         "tokyu-hantei-guideline",
       ]}

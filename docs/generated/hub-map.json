@@ -15,7 +15,9 @@
       "hubPrimary": "/okane/ikura",
       "role": "core",
       "hubSecondary": [
-        "/gokai"
+        "/jukyuugo/okane",
+        "/joukyou/seikatsu-hogo",
+        "/okane/zeikin"
       ],
       "mergeCandidate": null
     },
@@ -24,7 +26,8 @@
       "hubPrimary": "/nayami/koushin",
       "role": "leaf",
       "hubSecondary": [
-        "/shinsei#step-8"
+        "/shinsei#step-8",
+        "/jukyuugo/okane"
       ],
       "mergeCandidate": null
     },
@@ -33,7 +36,9 @@
       "hubPrimary": "/byoki/tekiou-fuan",
       "role": "promote",
       "hubSecondary": [
-        "/gokai"
+        "/gokai",
+        "/byoki/tenkan",
+        "/byoki/izon"
       ],
       "mergeCandidate": "tekio-shogai-shogai-nenkin"
     },
@@ -67,7 +72,9 @@
       "hubPrimary": "/okane/ikura",
       "role": "promote",
       "hubSecondary": [
-        "/shinsei"
+        "/shinsei",
+        "/joukyou/seikatsu-hogo",
+        "/okane/zeikin"
       ],
       "mergeCandidate": null
     },
@@ -85,7 +92,8 @@
       "hubPrimary": "/shinsei#step-1",
       "role": "core",
       "hubSecondary": [
-        "/okane/ikura"
+        "/okane/ikura",
+        "/joukyou/shufu-mushoku"
       ],
       "mergeCandidate": null
     },
@@ -94,7 +102,9 @@
       "hubPrimary": "/joukyou/hatachi-mae",
       "role": "promote",
       "hubSecondary": [
-        "/shinsei#step-3"
+        "/shinsei#step-3",
+        "/jukyuugo/sagyousho",
+        "/joukyou/gakusei"
       ],
       "mergeCandidate": null
     },
@@ -121,25 +131,10 @@
       "hubPrimary": "/joukyou/hatarakinagara",
       "role": "core",
       "hubSecondary": [
-        "/jitsurei"
+        "/jitsurei",
+        "/jukyuugo/a-gata-heisa"
       ],
       "mergeCandidate": null
-    },
-    {
-      "slug": "shoshinbi-wakaranai",
-      "hubPrimary": "/nayami/shoshinbi-karute",
-      "role": "promote",
-      "hubSecondary": [
-        "/shinsei#step-2"
-      ],
-      "mergeCandidate": "shoshinbi-karute-nashi"
-    },
-    {
-      "slug": "shoshinbi-karute-nashi",
-      "hubPrimary": "/nayami/shoshinbi-karute",
-      "role": "core",
-      "hubSecondary": [],
-      "mergeCandidate": "shoshinbi-wakaranai"
     },
     {
       "slug": "shoshinbi-haiin",
@@ -160,7 +155,9 @@
       "hubPrimary": "/shinsei#step-3",
       "role": "core",
       "hubSecondary": [
-        "/joukyou/hatachi-mae"
+        "/joukyou/hatachi-mae",
+        "/joukyou/gakusei",
+        "/joukyou/shufu-mushoku"
       ],
       "mergeCandidate": null
     },
@@ -178,7 +175,9 @@
       "hubPrimary": "/shinsei#step-4",
       "role": "core",
       "hubSecondary": [
-        "/erabu/jibun-ka-irai"
+        "/erabu/jibun-ka-irai",
+        "/joukyou/kazoku-ga-tetsudau",
+        "/erabu/irai-subeki-case"
       ],
       "mergeCandidate": null
     },
@@ -187,7 +186,18 @@
       "hubPrimary": "/erabu/jibun-ka-irai",
       "role": "promote",
       "hubSecondary": [
-        "/shinsei"
+        "/shinsei",
+        "/erabu/irai-subeki-case"
+      ],
+      "mergeCandidate": null
+    },
+    {
+      "slug": "sharoushi-kawaranai-koto",
+      "hubPrimary": "/erabu/jibun-ka-irai",
+      "role": "promote",
+      "hubSecondary": [
+        "/erabu/irai-subeki-case",
+        "/nayami/shindansho-komatta"
       ],
       "mergeCandidate": null
     },
@@ -294,7 +304,8 @@
       "hubPrimary": "/byoki/utsu-soukyoku",
       "role": "core",
       "hubSecondary": [
-        "/shinsei#step-5"
+        "/shinsei#step-5",
+        "/byoki/tougou"
       ],
       "mergeCandidate": null
     },
@@ -310,7 +321,8 @@
       "hubPrimary": "/shinsei#step-6",
       "role": "core",
       "hubSecondary": [
-        "/byoki/utsu-soukyoku"
+        "/byoki/utsu-soukyoku",
+        "/joukyou/kazoku-ga-tetsudau"
       ],
       "mergeCandidate": null
     },
@@ -335,7 +347,8 @@
       "hubPrimary": "/joukyou/hatarakinagara",
       "role": "promote",
       "hubSecondary": [
-        "/gokai"
+        "/gokai",
+        "/jukyuugo/hataraku"
       ],
       "mergeCandidate": null
     },
@@ -383,11 +396,22 @@
       "mergeCandidate": null
     },
     {
+      "slug": "fushikyu-85ken",
+      "hubPrimary": "/nayami/fushikyu",
+      "role": "promote",
+      "hubSecondary": [
+        "/erabu/fushikyu-no-ato",
+        "/nayami/shindansho-komatta"
+      ],
+      "mergeCandidate": null
+    },
+    {
       "slug": "koushin-kakuninhodo",
       "hubPrimary": "/nayami/koushin",
       "role": "promote",
       "hubSecondary": [
-        "/shinsei#step-8"
+        "/shinsei#step-8",
+        "/jukyuugo/hataraku"
       ],
       "mergeCandidate": null
     },
@@ -396,7 +420,8 @@
       "hubPrimary": "/nayami/koushin",
       "role": "core",
       "hubSecondary": [
-        "/okane/ikura"
+        "/okane/ikura",
+        "/jukyuugo/nukedasu"
       ],
       "mergeCandidate": null
     },
@@ -405,15 +430,99 @@
       "hubPrimary": "/nayami/shikyuu-teishi",
       "role": "promote",
       "hubSecondary": [
-        "/nayami/koushin"
+        "/nayami/koushin",
+        "/jukyuugo/nukedasu"
+      ],
+      "mergeCandidate": null
+    },
+    {
+      "slug": "shindansho-shurojokyo",
+      "hubPrimary": "/joukyou/hatarakinagara",
+      "role": "core",
+      "hubSecondary": [
+        "/jukyuugo/hataraku",
+        "/nayami/shindansho-komatta"
+      ],
+      "mergeCandidate": null
+    },
+    {
+      "slug": "koushin-hatarakinagara",
+      "hubPrimary": "/nayami/koushin",
+      "role": "core",
+      "hubSecondary": [
+        "/jukyuugo/hataraku",
+        "/joukyou/hatarakinagara"
+      ],
+      "mergeCandidate": null
+    },
+    {
+      "slug": "kousei-3kyu-hataraku",
+      "hubPrimary": "/jukyuugo/hataraku",
+      "role": "core",
+      "hubSecondary": [
+        "/okane/ikura",
+        "/joukyou/65sai-ijou"
+      ],
+      "mergeCandidate": null
+    },
+    {
+      "slug": "zaitaku-freelance-nenkin",
+      "hubPrimary": "/jukyuugo/hataraku",
+      "role": "leaf",
+      "hubSecondary": [
+        "/joukyou/hatachi-mae",
+        "/jukyuugo/okane"
+      ],
+      "mergeCandidate": null
+    },
+    {
+      "slug": "kougin-nenkin-tedori",
+      "hubPrimary": "/jukyuugo/sagyousho",
+      "role": "core",
+      "hubSecondary": [
+        "/okane/ikura",
+        "/joukyou/seikatsu-hogo"
+      ],
+      "mergeCandidate": null
+    },
+    {
+      "slug": "sagyousho-hajimeru-tsutaeru",
+      "hubPrimary": "/jukyuugo/sagyousho",
+      "role": "core",
+      "hubSecondary": [
+        "/nayami/shindansho-komatta"
+      ],
+      "mergeCandidate": null
+    },
+    {
+      "slug": "muryou-soudan-psw",
+      "hubPrimary": "/erabu/jibun-ka-irai",
+      "role": "promote",
+      "hubSecondary": [
+        "/hajimete",
+        "/shinsei#step-3"
+      ],
+      "mergeCandidate": null
+    },
+    {
+      "slug": "sagyousho-kayoenai",
+      "hubPrimary": "/jukyuugo/sagyousho",
+      "role": "leaf",
+      "hubSecondary": [
+        "/nayami/koushin",
+        "/jukyuugo/a-gata-heisa"
       ],
       "mergeCandidate": null
     }
   ],
   "hubPaths": [
     "/",
+    "/shougainenkin",
     "/hajimete",
     "/shinsei",
+    "/suuji",
+    "/yougo",
+    "/gokai",
     "/shinsei#step-1",
     "/shinsei#step-2",
     "/shinsei#step-3",
@@ -425,10 +534,33 @@
     "/byoki/utsu-soukyoku",
     "/byoki/tekiou-fuan",
     "/byoki/hattatsu",
+    "/byoki/tougou",
+    "/byoki/chiteki",
+    "/byoki/tenkan",
+    "/byoki/jinzou-touseki",
+    "/byoki/gan",
+    "/byoki/shinzou",
+    "/byoki/tounyou",
+    "/byoki/shitai",
+    "/byoki/ninchishou",
+    "/byoki/koujinou",
+    "/byoki/izon",
+    "/byoki/kanzou",
+    "/byoki/kokyuuki",
+    "/byoki/ketsueki",
+    "/byoki/shikaku",
+    "/byoki/choukaku",
+    "/byoki/gengo",
+    "/byoki/nanbyou",
     "/joukyou/hatarakinagara",
     "/joukyou/hatachi-mae",
-    "/joukyou/shoubyou-teatekin-kara",
     "/joukyou/hitorigurashi",
+    "/joukyou/shoubyou-teatekin-kara",
+    "/joukyou/65sai-ijou",
+    "/joukyou/shufu-mushoku",
+    "/joukyou/gakusei",
+    "/joukyou/kazoku-ga-tetsudau",
+    "/joukyou/seikatsu-hogo",
     "/nayami/fushikyu",
     "/nayami/shindansho-komatta",
     "/nayami/shoshinbi-karute",
@@ -436,7 +568,18 @@
     "/nayami/shikyuu-teishi",
     "/nayami/sokyuu",
     "/okane/ikura",
-    "/erabu/jibun-ka-irai"
+    "/okane/zeikin",
+    "/okane/chousei",
+    "/erabu/jibun-ka-irai",
+    "/erabu/irai-subeki-case",
+    "/erabu/hiyou-souba",
+    "/erabu/erabikata",
+    "/erabu/fushikyu-no-ato",
+    "/jukyuugo/hataraku",
+    "/jukyuugo/sagyousho",
+    "/jukyuugo/nukedasu",
+    "/jukyuugo/okane",
+    "/jukyuugo/a-gata-heisa"
   ],
   "unitPackRules": {
     "firstVisit": [

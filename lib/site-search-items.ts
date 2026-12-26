@@ -35,6 +35,14 @@ export const SITE_SEARCH_ITEMS: SearchItem[] = [
     category: "困りごと別",
     keywords: "不服申立て 審査請求 再審査請求 却下 認められない",
   },
+  /* 初診日のコラム2本は、このページにまとめた(2026-12-26)。コラムの一覧に出ないので、ここで探せるようにする */
+  {
+    href: "/nayami/shoshinbi-karute",
+    title: "初診日がわからない、カルテがもうないとき",
+    description: "いまの病院に聞くことから始めて、初診日を調べて証明するまでの進め方をまとめています。",
+    category: "困りごと別",
+    keywords: "初診日 わからない 思い出せない カルテ 破棄 廃院 証明できない 診察券 お薬手帳 受診状況等証明書",
+  },
   {
     href: "/jitsurei",
     title: "結論が変わった実例",
