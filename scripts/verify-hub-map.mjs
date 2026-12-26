@@ -55,7 +55,7 @@ const reservedLinks = hrefs.filter(({ href }) => reservedPaths.has(href.split("#
 const incoming = new Map();
 for (const { from, href } of hrefs) {
   const path = href.split("#")[0].split("?")[0];
-  if (path.startsWith("/_next/") || path === "/icon.png") continue;
+  if (path.startsWith("/_next/") || /^\/(?:icon\d?\.png|apple-icon\.png|favicon\.ico)$/.test(path)) continue;
   const sources = incoming.get(path) ?? new Set();
   sources.add(from);
   incoming.set(path, sources);
