@@ -65,7 +65,7 @@ const TOP = { iphone: "App Store で、アプリを入れる（無料）", andro
 const parts = {
   async "3つの形: 並び・はみ出し・押せる高さ・最初の画面"() {
     const WANT = {
-      iphone: ["iPhone の方は、アプリが書きやすいです", "申立書は、1回では書き終わりません。アプリなら、書いた所までが自動で残ります。下書きを、少しずつ進められます。", "途中でやめても、続きから書ける", "質問に答えていくと、様式に入っていく", "App Store で、アプリを入れる（無料）", "このままブラウザで書く", "見本で試す（保存されません）", "申立書を、自分で書きたい"],
+      iphone: ["iPhone の方は、アプリが書きやすいです", "申立書は、1回では書き終わりません。アプリなら、書いた所までが自動で残ります。下書きを、少しずつ進められます。", "途中でやめても、続きから書ける", "質問に答えていくと、様式に入っていく", "App Store で、アプリを入れる（無料）", "このままブラウザで書く", "ブラウザの下書きは、しばらく開かないと消えることがあります。", "見本で試す（保存されません）", "申立書を、自分で書きたい"],
       android: ["ブラウザだけで入力できます。エクセルやソフトは要りません。", "はじめる", "見本で試す（保存されません）", "スマホだと書きにくい場合があります。", "申立書は、1回では書き終わりません。パソコンがあれば、同じ画面をパソコンで開くと書きやすいです。", "このページのリンクをコピーする", "アプリは iPhone 用です。Android 版は今開発中です。", "申立書を、自分で書きたい"],
       hoka: ["申立書を、自分で書きたい", "病歴・就労状況等申立書は、発病から今までを期間に分けて書く書類です。期間の区切り方から、各期間の書き方まで、順番に進めます。", "スマホでもパソコンでも、ブラウザだけで入力できます。エクセルやソフトは要りません。", "はじめる", "見本で試す"],
     };
@@ -114,7 +114,7 @@ const parts = {
     const html = await Promise.all(Object.values(UA).map(async (ua) => (await fetch(origin + PATH, { headers: ua ? { "user-agent": ua } : {} })).text()));
     ok("どの端末にも、同じ HTML を返す", html.every((h) => h === html[0]));
     const body = html[0].replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]*>/g, "");
-    for (const text of ["書きやすいです", "スマホだと書きにくい", "リンクをコピー", "Android 版"]) ok(`HTML の本文に「${text}」が無い`, !body.includes(text));
+    for (const text of ["書きやすいです", "スマホだと書きにくい", "リンクをコピー", "Android 版", "消えることがあります"]) ok(`HTML の本文に「${text}」が無い`, !body.includes(text));
   },
 
   async "iPhone: 2つのボタンと、数え方"() {
@@ -149,6 +149,7 @@ const parts = {
     const none = async (where) => same(`${where}: アプリへのリンク`, await appLinks(page), []);
     await none("はじめの画面");
     const text = (await lines(page)).join("");
+    ok("iPhone の「消えることがあります」が出ない", !text.includes("消えることがあります"));
     ok("「スマホでは、アプリで書けます」「アプリで最後まで」が出ない", !/アプリで書けます|アプリで最後まで/.test(text));
     /* 下の「次にすること」に、中身の消えた空の行が残らない */
     same("空の行が残らない", await page.evaluate(() => [...document.querySelectorAll(".mt .kz-stack > *, .mt section")].filter((e) => { const r = e.getBoundingClientRect(); return r.height > 0 && !e.innerText.trim(); }).length), 0);

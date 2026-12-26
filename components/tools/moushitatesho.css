@@ -39,7 +39,7 @@
 .mt[data-kata] .mt-iri-4 { order: 4; }
 .mt[data-kata] .mt-promise { order: 5; }
 .mt[data-kata="iphone"] .mt-start[data-draft] .mt-iri-2 { order: 0; }
-.mt-iri-1:empty, .mt-iri-3:empty { display: none; }
+.mt-iri-1:empty, .mt-iri-3:empty, .mt-iri-note:empty { display: none; }
 .mt[data-kata] .mt-page-h1 { margin-bottom: var(--space-2); }
 .mt[data-kata] .mt-mihon span { display: none; }
 .mt[data-kata] .mt-mihon { margin-top: 4px; }
@@ -55,6 +55,7 @@
 .mt-iri li::before { content: "・"; position: absolute; left: 0; }
 .kz .mt-iri .kz-button { width: 100%; margin-top: var(--space-2); padding-inline: var(--space-2); font-size: 16px; word-break: keep-all; }
 .kz .mt-iri .kz-button-outline { min-height: 48px; font-size: var(--text-sm); }
+.mt-iri-note .mt-small { text-wrap: balance; }
 .mt-iri-lead { margin-bottom: var(--space-2); }
 .mt-iri-android { margin-top: var(--space-2); }
 .mt-iri .mt-iri-copied { color: var(--primary); font-weight: 700; text-align: center; }

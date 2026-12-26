@@ -34,6 +34,13 @@ export function IphoneFrame() {
   );
 }
 
+/* iPhone・iPad: 「このままブラウザで書く」の下の小さい字(2026-12-26)。
+   根拠: Safari は、7日間さわらなかったサイトの、スクリプトで書いた保存データ(下書きを入れている localStorage もふくむ)を消す。
+   https://webkit.org/tracking-prevention/ の「7-Day Cap on All Script-Writeable Storage」。Android には出さない */
+export function BrowserNote() {
+  return <p className="mt-small">ブラウザの下書きは、しばらく開かないと消えることがあります。</p>;
+}
+
 /* Android: h1 のすぐ下の文 */
 export function AndroidLead() {
   return <p className="mt-iri-lead">ブラウザだけで入力できます。エクセルやソフトは要りません。</p>;

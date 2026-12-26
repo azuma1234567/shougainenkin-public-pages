@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MoushitateshoTool from "@/components/tools/MoushitateshoTool";
-import { AndroidFrame, AndroidLead, APP_CT, IphoneFrame } from "@/components/tools/MoushitateshoIriguchi";
+import { AndroidFrame, AndroidLead, APP_CT, BrowserNote, IphoneFrame } from "@/components/tools/MoushitateshoIriguchi";
 import { fillSlot, MARK_START } from "@/lib/moushitatesho-early";
 import OtherTools from "@/components/tools/OtherTools";
 import Motion from "@/components/kz/Motion";
@@ -91,6 +91,7 @@ export default async function Page() {
   const { renderToStaticMarkup } = await import("react-dom/server");
   const early = {
     app: fillSlot("iphone", renderToStaticMarkup(<IphoneFrame />)),
+    note: fillSlot("iphone", renderToStaticMarkup(<BrowserNote />)),
     lead: fillSlot("android", renderToStaticMarkup(<AndroidLead />)),
     pc: fillSlot("android", renderToStaticMarkup(<AndroidFrame />)),
   };

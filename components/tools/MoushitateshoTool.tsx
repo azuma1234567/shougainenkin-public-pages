@@ -17,7 +17,7 @@ import { TEL_HINT, splitTel } from "@/lib/moushitatesho-tel";
 import { Fold, rise, RowLink, Tick } from "@/components/kz/Parts";
 import Kakunin from "@/components/Kakunin";
 import CopyPageLink from "@/components/tools/CopyPageLink";
-import { AndroidFrame, AndroidLead, IphoneFrame, IRIGUCHI } from "@/components/tools/MoushitateshoIriguchi";
+import { AndroidFrame, AndroidLead, BrowserNote, IphoneFrame, IRIGUCHI } from "@/components/tools/MoushitateshoIriguchi";
 import { kataOf, type Kata } from "@/lib/iriguchi";
 import { nameButton } from "@/lib/moushitatesho-early";
 import { trackMoushitate, trackStep, yesNo, type StepNumber } from "@/lib/moushitatesho-track";
@@ -61,7 +61,7 @@ function Slot({ className, script }: { className: string; script: string }) {
 
 /* top・intro・about・paper は、はじめから HTML に入っている文(app/dougu/moushitatesho/page.tsx)。書きはじめたら隠す。
    early は、端末ごとの入口を、画面を描く前に入れるスクリプト */
-export default function MoushitateshoTool({ top, intro, about, paper, early }: { top: ReactNode; intro: ReactNode; about: ReactNode; paper: ReactNode; early: { app: string; lead: string; pc: string } }) {
+export default function MoushitateshoTool({ top, intro, about, paper, early }: { top: ReactNode; intro: ReactNode; about: ReactNode; paper: ReactNode; early: { app: string; note: string; lead: string; pc: string } }) {
   /* 開いた端末の形(lib/iriguchi.ts)。null は、まだ見分けていない(はじめの HTML)。
      見分けたら、スクリプトが入れたものを、同じ形の部品に置きかえる。サイトの中のリンクで来たとき(スクリプトが動かないとき)も、描く前にここで決まる */
   const [kata, setKata] = useState<Kata | null>(null);
@@ -186,7 +186,7 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
     lead: early0 ? <Slot className="mt-iri-1" script={early.lead} /> : kata === "android" ? <div className="mt-iri-1" data-yougo-skip><AndroidLead /></div> : null,
     start: (
       <div className="mt-iri-2" data-yougo-skip>
-        <Start kata={kata} hydrated={hydrated} hasDraft={hasDraft} deleted={deleted} state={state} onContinue={resume} onNew={() => { if (kata === "iphone" && !hasDraft) trackMoushitate("tool_browser_start", {}); begin(); }} />
+        <Start kata={kata} note={early.note} hydrated={hydrated} hasDraft={hasDraft} deleted={deleted} state={state} onContinue={resume} onNew={() => { if (kata === "iphone" && !hasDraft) trackMoushitate("tool_browser_start", {}); begin(); }} />
         <p className="mt-mihon">
           <button type="button" className="mt-link" onClick={openMihon} suppressHydrationWarning>{narrow ? IRIGUCHI.mihon : "見本で試す"}</button>
           {!narrow && <span>架空の内容が入った状態で、画面を試せます。保存されません。</span>}
@@ -313,7 +313,7 @@ function Interrupt({ keep, onLeave }: { keep: boolean; onLeave: () => void }) {
 }
 
 /* ---- はじめの画面の、はじめる・続きから ---- */
-function Start({ kata, hydrated, hasDraft, deleted, state, onContinue, onNew }: { kata: Kata | null; hydrated: boolean; hasDraft: boolean; deleted: boolean; state: MoushitateshoState; onContinue: () => void; onNew: () => void }) {
+function Start({ kata, note, hydrated, hasDraft, deleted, state, onContinue, onNew }: { kata: Kata | null; note: string; hydrated: boolean; hasDraft: boolean; deleted: boolean; state: MoushitateshoState; onContinue: () => void; onNew: () => void }) {
   const [asking, setAsking] = useState(false);
   if (!hydrated || !hasDraft) {
     return (
@@ -321,6 +321,7 @@ function Start({ kata, hydrated, hasDraft, deleted, state, onContinue, onNew }: 
         {deleted && <p className="mt-note-box" role="status">この端末の下書きを消しました。</p>}
         <div className={hydrated ? undefined : "is-wait"}><button type="button" className={`kz-button mt-wide ${rise(1, true).className}${kata === "iphone" ? " kz-button-outline" : ""}`} style={rise(1, true).style} onClick={onNew} suppressHydrationWarning>{kata === "iphone" ? IRIGUCHI.browser : "はじめる"}</button>
           {kata === null && <script dangerouslySetInnerHTML={{ __html: nameButton("iphone", IRIGUCHI.browser, true) }} />}
+          {kata === null ? <Slot className="mt-iri-note" script={note} /> : kata === "iphone" && <div className="mt-iri-note"><BrowserNote /></div>}
         </div>
       </>
     );
