@@ -62,12 +62,12 @@ export const VIDEO_CARDS = {
     label: "作った人の話",
     text: "心療内科に行くのが重かった運営者が、足を運ぶきっかけになった話です。",
   },
-  /* 障害年金の入口(/shougainenkin) */
+  /* 障害年金の申請を検討している人向けのLP(/shougainenkin)。文は見本のまま。text のうしろに VIDEO_NOTE をつないで、見本の1段落になる */
   nenkin: {
     ...VIDEOS.FY1ZFfIi1Ww,
     title: "実際に受給しとんでもないことが発覚しました。",
     label: "申請を考えるときに・運営者の話",
-    text: "障害年金を受給したときに分かったことを、運営者が話しています。",
+    text: "受給して4年目に分かったこと。",
   },
   /* 受給が始まってから(/jukyuugo) */
   jukyuugo: {

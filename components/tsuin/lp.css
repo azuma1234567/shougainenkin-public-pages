@@ -14,6 +14,8 @@
 .is-lp a.ts-button { min-height: 56px; margin-top: 4px; }
 .is-lp a.ts-button:hover { background: var(--primary); }
 .is-lp :is(a.ts-button, a.ts-sos-button):hover { filter: brightness(0.92); }
+/* ページの中の行き先。出る動きで14px下にずれている間に位置が決まるので、その分もふくめて、見出しの上に余白を残す */
+.is-lp .lp-rv[id], .is-lp h3[id] { scroll-margin-top: 30px; }
 .is-lp a.lp-jump { align-self: flex-start; padding: var(--space-1) 0; font-size: 14px; font-weight: 700; }
 
 /* 3人に1人 */

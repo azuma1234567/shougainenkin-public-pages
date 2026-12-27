@@ -1,12 +1,73 @@
-/* 障害年金の入口(/shougainenkin)。数字は design/site-2026-12/Nenkin.html の style のとおり */
-.nk-stages { margin-top: 16px; }
+/* 障害年金の申請を検討している人向けのLP(/shougainenkin。2026-12-27)。数字は、運営者の見本の style のとおり。
+   土台は /tsuin のLPと同じ tsuin.css(.ts-)と lp.css(.lp-)。ここは足りない分だけ。濃い緑の面は、ボタンだけ。 */
 
-.nk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.is-lp .sn-top h1 { font-size: 27px; line-height: 1.55; }
+.sn-card { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
+.sn-small { font-size: var(--text-note); line-height: 1.6; color: var(--ink-muted); }
+.sn-links { display: flex; flex-direction: column; align-items: flex-start; font-size: 16px; }
+.sn-links a { padding: 10px 0; font-weight: 700; }
 
-.nk-topics { margin-top: 16px; }
-.kz a.kz-topic { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); text-decoration: none; }
-.kz-topic span { font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
-.nk-listing { margin-top: 20px; }
+/* およそ3人に2人 */
+.sn-two { display: flex; flex-direction: column; gap: 4px; }
+.sn-two-n { font-size: 28px; line-height: 1.4; color: var(--primary); }
+.sn-dots { display: flex; gap: 8px; padding: 8px 0 2px; }
+.sn-dots > span { box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; background: var(--primary); }
+.sn-dots > span:last-child { border: 2px solid var(--line-strong); background: none; }
 
-.nk-bridge { padding-top: 32px; padding-bottom: 48px; }
-.nk-bridge .p-page-date { margin: 12px 0 0; }
+/* 障害年金で暮らすと、どうなるか */
+.sn-kurashi { border-bottom: 1px solid var(--line); font-size: var(--text-sm); line-height: 1.8; }
+.sn-kurashi > div { display: flex; flex-direction: column; gap: 6px; padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.sn-kurashi > div > a { align-self: flex-start; padding: 6px 0 0; font-weight: 700; }
+.sn-chosa { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.sn-chosa > div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sn-chosa > div p { font-size: var(--text-note); line-height: 1.5; }
+.sn-chosa > div p.ts-sf { font-size: 24px; line-height: 1.4; color: var(--primary); }
+.sn-shitte { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.sn-shitte .ts-label { line-height: 1.5; }
+.sn-shitte .lp-s { font-weight: 400; }
+
+/* 受給する前に、受給を終えた時の自分を思いえがく。いちばん伝えたい所。ここだけ、うすい緑の広い面 */
+.sn-egaku { display: flex; flex-direction: column; gap: 20px; margin: 0 -8px; padding: 40px 20px; border-radius: 12px; background: var(--paper-deep); }
+.is-lp .sn-egaku h2 { font-size: 26px; line-height: 1.55; }
+.sn-san, .sn-san > li { display: flex; flex-direction: column; gap: 10px; }
+.sn-san > li > svg { align-self: center; }
+.sn-san > li > div { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border-radius: var(--radius); background: var(--paper-card); }
+.sn-san p.ts-sf { font-size: 19px; line-height: 1.65; }
+.sn-soete { display: flex; flex-direction: column; gap: 10px; font-size: var(--text-sm); line-height: 1.8; }
+.sn-soete a { align-self: flex-start; padding: 4px 0 0; font-weight: 700; }
+.sn-shime { margin-top: 8px; font-size: 18px; line-height: 1.8; }
+
+.lp-ippo li span a { font-weight: 700; }
+
+/* もう準備を始めている方へ */
+.sn-junbi { display: flex; flex-direction: column; gap: 24px; }
+.sn-8 { display: flex; flex-direction: column; gap: 8px; }
+.sn-10 { display: flex; flex-direction: column; gap: 10px; }
+.is-lp .sn-junbi h3 { font-family: inherit; font-weight: 700; }
+.sn-list { padding: 4px var(--space-3); }
+.sn-list > li + li { border-top: 1px solid var(--line); }
+.sn-list a { box-sizing: border-box; display: grid; align-items: center; color: var(--ink); font-size: 16px; line-height: 1.5; text-decoration: none; }
+.sn-dankai a { grid-template-columns: 24px minmax(0, 1fr) 20px; column-gap: 10px; min-height: 52px; }
+.sn-dankai .lp-n { font-size: 18px; line-height: 1; }
+.sn-topics a { grid-template-columns: minmax(0, 1fr) 20px; column-gap: 8px; min-height: 60px; padding: 8px 0; }
+.sn-topics a > span { display: flex; flex-direction: column; }
+.sn-topics small { font-size: var(--text-note); line-height: 1.5; color: var(--ink-muted); }
+.sn-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sn-tools a { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font-size: var(--text-sm); font-weight: 700; line-height: 1.5; text-align: center; word-break: auto-phrase; text-decoration: none; }
+.sn-tools a:hover { filter: brightness(0.92); }
+.ts-foot .p-page-date { margin: 0; }
+
+/* ---- 動き(ほかは lp.css) ---- */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sn-tools a { transition: transform 0.15s ease, filter 0.15s ease; }
+  .sn-tools a:active { transform: scale(0.98); }
+  .sn-dots > span:not(:last-child) { animation: lp-pop 0.5s ease-out 0.3s both; }
+  .sn-dots > span:nth-child(2) { animation-delay: 0.45s; }
+  @supports (animation-timeline: view()) {
+    /* 長いブロックでも、140px 送れば出おわる。速く送っても、うすいままの所を残さないため */
+    .ts-main .lp-rv { animation-range: entry 0% entry min(30%, 140px); }
+    /* 丸は下のほうにあるので、開いた時ではなく、画面に入った時に、順に出す */
+    .sn-dots > span:not(:last-child) { animation: lp-pop linear both; animation-timeline: view(); animation-range: cover 3% cover 13%; }
+    .sn-dots > span:nth-child(2) { animation-range: cover 9% cover 19%; }
+  }
+}
