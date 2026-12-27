@@ -7,11 +7,11 @@ import "./tsuin.css";
 /* 通院ガイドのページで使う部品(設計は docs/design/tsuin/)。文は各ページに書く。ここでは足さない。 */
 
 /* 用語の自動リンクは止める(data-yougo-skip)。設計の文を1字も変えないため */
-export function TsPage({ jsonLd, children, close = false, lp = false }: { jsonLd: object; children: ReactNode; close?: boolean; lp?: boolean }) {
+export function TsPage({ jsonLd, children, close = false, lp = false, className }: { jsonLd: object; children: ReactNode; close?: boolean; lp?: boolean; className?: string }) {
   return (
     <div className="kz kz-narrow ts" data-yougo-skip="">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <div className={`ts-main${close ? " is-close" : ""}${lp ? " is-lp" : ""}`}>{children}</div>
+      <div className={`ts-main${close ? " is-close" : ""}${lp ? " is-lp" : ""}${className ? ` ${className}` : ""}`}>{children}</div>
     </div>
   );
 }

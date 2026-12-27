@@ -34,13 +34,6 @@ export const VIDEO_CARDS = {
   /* トップ(/)と、セルフチェックの入口(/check) */
   top: CHECK_VIDEO,
   check: CHECK_VIDEO,
-  /* 相談・受診(/soudan) */
-  soudan: {
-    ...VIDEOS["QgR1x-ZYFOA"],
-    title: "人の目が気になって足を運ぶのが重かった精神科病院",
-    label: "受診を迷うときに・運営者の話",
-    text: "放っておくと、どうなっていくのか。運営者が、受診するまでのことを話しています。",
-  },
   /* はじめて病院に行く人向けのLP(/tsuin)。文は見本のまま。text のうしろに VIDEO_NOTE をつないで、見本の1段落になる */
   tsuin: {
     ...VIDEOS["QgR1x-ZYFOA"],

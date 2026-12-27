@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { NENKIN_PATH, NENKIN_TOOLS_HREF, TSUIN_NAME } from "@/lib/entrance";
 
 /* サイトの頭は2種類(2026-12-18 サイト刷新。design/site-2026-12/ の下書きと Flow.html)。
-   - 「こころチェック」の頭: トップ、/check とその下、相談・受診(/soudan)、通院ガイド(/tsuin とその下、/dougu/shoubyou)、/kizuki、運営者情報・お問い合わせ・規約など
+   - 「こころチェック」の頭: トップ、/check とその下、相談する(/soudan)、通院ガイド(/tsuin とその下、/dougu/shoubyou)、/kizuki、運営者情報・お問い合わせ・規約など
    - 「障害年金申請サポート」の頭: 障害年金のページ全部(コラム・ツール・病気別など)と /app
    どちらにも「SOS、辛くて今すぐ相談する」を置き、連絡先の一覧(/soudan#sos)へつなぐ。
    スマホの幅では、どのページも2段(1段目: サイト名と SOS、2段目: メニュー)。ハンバーガーメニューにはしない。
@@ -29,7 +29,7 @@ export function headerKind(pathname: string): HeaderKind {
   return KOKORO_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`)) ? "kokoro" : "nenkin";
 }
 
-/* 連絡先の一覧(相談・受診のページの #sos)。今すぐ話せる場所と、18歳までの方の窓口 */
+/* 連絡先の一覧(相談のページの #sos)。今すぐ話せる場所と、18歳までの方の窓口 */
 export const SOS_HREF = "/soudan#sos";
 
 const HEADERS = {
@@ -38,7 +38,7 @@ const HEADERS = {
     home: "/",
     items: [
       { href: "/check", label: "セルフチェック", match: ["/check"] },
-      { href: "/soudan", label: "相談・受診", match: ["/soudan"] },
+      { href: "/soudan", label: "相談する", match: ["/soudan"] },
       { href: "/tsuin", label: TSUIN_NAME, match: ["/tsuin", "/dougu/shoubyou"] },
       { href: "/kizuki", label: "アプリ", match: ["/kizuki"] },
     ],

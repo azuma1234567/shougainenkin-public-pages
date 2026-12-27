@@ -7,7 +7,7 @@
 export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/": "2026-12-24",
   "/shougainenkin": "2026-12-27",
-  "/soudan": "2026-12-25",
+  "/soudan": "2026-12-27",
   "/hajimete": "2026-12-26",
   "/shinsei": "2026-12-26",
   "/jitsurei": "2026-12-26",
