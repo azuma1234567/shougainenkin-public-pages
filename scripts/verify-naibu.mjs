@@ -28,7 +28,7 @@ const tmp = mkdtempSync(path.join(tmpdir(), "naibu-kensa-"));
 /* ── 返事そのもの ── */
 for (const [p, h1, cookie] of [["/naibu", OFF, null], ["/naibu/on", ON, "naibu=1; Max-Age=34560000; Path=/; Secure; SameSite=Lax"], ["/naibu/off", OFF, "naibu=; Max-Age=0; Path=/; Secure; SameSite=Lax"]]) {
   const res = await fetch(origin + p); const html = await res.text();
-  same(`${p} の返事`, [res.status, res.headers.get("x-robots-tag"), res.headers.get("set-cookie"), /<h1>(.*?)<\/h1>/.exec(html)?.[1], /noindex/.test(html), /no-store/.test(res.headers.get("cache-control"))], [200, "noindex, nofollow", cookie, h1, true, true]);
+  same(`${p} の返事`, [res.status, res.headers.get("x-robots-tag"), res.headers.get("set-cookie"), /<h1>(.*?)<\/h1>/.exec(html)?.[1].replace(/<[^>]+>/g, ""), /noindex/.test(html), /no-store/.test(res.headers.get("cache-control"))], [200, "noindex, nofollow", cookie, h1, true, true]);
   ok(`${p} にスクリプトも外の読みこみも無い`, !/<script|<link|<img|src=|@import|url\(/i.test(html));
   const early = await fetch(origin + p, { headers: { "Sec-Purpose": "prefetch;prerender" } });
   same(`${p} は先読みでは働かない`, [early.status, early.headers.get("set-cookie")], [503, null]);

@@ -31,13 +31,14 @@ const page = ({ state, button, to }: (typeof TEXT)["on"]) => `<!DOCTYPE html>
 body{margin:0;background:#F4F8F3;color:#22332B;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7}
 main{max-width:480px;margin:0 auto;padding:48px 20px}
 h1{margin:0 0 24px;font-size:20px;line-height:1.6}
+h1 span{display:inline-block}
 button{width:100%;min-height:56px;border:1px solid #2F6B4F;border-radius:8px;background:#2F6B4F;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 button:focus-visible{outline:3px solid #2F6B4F;outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-<h1>${state}</h1>
+<h1>${state.replace(/、(.*)$/, "、<span>$1</span>")}</h1>
 <form action="${to}"><button>${button}</button></form>
 </main>
 </body>
