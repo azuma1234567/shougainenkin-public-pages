@@ -15,7 +15,7 @@ import { MEASURES, MEASURE_GUIDE, STRESS_CAUSE_RANGE, STRESS_ITEMS, STRESS_METER
 import SosContacts from "@/components/SosContacts";
 import { APP_CTA, FOLD, HUB, NEXT_CHECK, PAGES, RESULT } from "@/data/check/texts";
 import { VIDEO_CARDS } from "@/data/videos";
-import { bandOf, causeHigh, meterPercent, nextCheck, shownItems, stressOver, stressTotals, strongReactions, type CheckKind } from "@/lib/check";
+import { bandOf, canShareResult, causeHigh, meterPercent, nextCheck, shownItems, stressOver, stressTotals, strongReactions, type CheckKind } from "@/lib/check";
 import type { CheckLink } from "@/lib/check-track";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
 
@@ -51,7 +51,8 @@ export default function CheckResult({ kind, work, answers, onAgain }: { kind: Ch
 function ScoredResult({ kind, work, answers, onAgain }: { kind: ScoredKind; work: boolean; answers: (number | undefined)[]; onAgain: () => void }) {
   const view = kind === "stress" ? stressView(work, answers) : measureView(kind, answers);
   /* 結果のあとの「次はこれ」(lib/check.ts の nextCheck)。"stop" のときは、次のチェックを案内せず、相談先と SOS だけ */
-  const next = nextCheck(kind, { over: view.over !== null, total: view.total, q9: kind === "utsu" ? answers[UTSU_OPTIONAL_INDEX] : undefined });
+  const q9 = kind === "utsu" ? answers[UTSU_OPTIONAL_INDEX] : undefined;
+  const next = nextCheck(kind, { over: view.over !== null, total: view.total, q9 });
   const nextBox =
     next === "stop" ? (
       <div className="ck-noprint ck-stop"><SosContacts /></div>
@@ -64,6 +65,7 @@ function ScoredResult({ kind, work, answers, onAgain }: { kind: ScoredKind; work
     <div className={`ck-actions ck-noprint ${rise(3, true).className}`} style={rise(3, true).style}>
       <CheckShare
         kind={kind}
+        band={canShareResult(kind, { total: view.total, q9 }) ? view.band.name : null}
         before={
           <button type="button" className="kz-button kz-button-outline" onClick={() => window.print()}>
             {RESULT.print}

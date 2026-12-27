@@ -129,6 +129,7 @@ export default function RseResult({ answers, onAgain }: { answers: (number | und
           <div className={`ck-actions ck-noprint ${rise(2, true).className}`} style={rise(2, true).style}>
             <CheckShare
               kind={KIND}
+              band={levelName}
               before={
                 <button type="button" className="kz-button kz-button-outline" onClick={() => window.print()}>
                   {RESULT.print}

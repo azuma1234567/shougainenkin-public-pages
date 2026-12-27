@@ -1,6 +1,6 @@
 /* セルフチェックの計算。ここは計算だけ(画面の部品は読みこまない)。
    アプリ(kokoro-care の src/lib/stress.ts と、くわしく測るの計算)と同じ決まり。 */
-import { RSE_REVERSED, UTSU_OPTIONAL_INDEX, type Band, type MeasureKind } from "@/data/check/questions";
+import { MEASURES, RSE_REVERSED, UTSU_OPTIONAL_INDEX, type Band, type MeasureKind } from "@/data/check/questions";
 
 export type CheckKind = "stress" | "utsu" | "fuan" | "jikokouteikan";
 /* 順番の図(/check のいちばん上)の並び。1 ストレス → 2 うつ・不安 → 3 自分への見方 */
@@ -126,4 +126,15 @@ export function nextCheck(kind: CheckKind, result: { over: boolean; total: numbe
   if (kind === "utsu") return result.total >= UTSU_STOP_TOTAL || (result.q9 ?? 0) > 0 ? "stop" : "jikokouteikan";
   if (kind === "fuan") return "jikokouteikan";
   return null;
+}
+
+/* ---- シェアの文に、結果の区分を入れてよいか ----
+   次のときは、選ぶ所を出さない。相談先の案内が主役の画面で、結果つきのシェアをすすめないため(2026-12-27)。
+   - うつ・不安で、区分がいちばん重い
+   - うつの9問めに、0以外で答えた(答えずに進んだときは undefined) */
+export function canShareResult(kind: CheckKind, result: { total: number; q9?: number }): boolean {
+  if (kind !== "utsu" && kind !== "fuan") return true;
+  const { bands } = MEASURES[kind];
+  if (bandOf(bands, result.total) === bands[bands.length - 1]) return false;
+  return kind !== "utsu" || (result.q9 ?? 0) === 0;
 }

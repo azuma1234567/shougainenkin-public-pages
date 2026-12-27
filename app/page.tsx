@@ -76,7 +76,7 @@ export default function HomePage() {
           <div className={`top-start ${rise(1, true).className}`} style={rise(1, true).style}>
             <Link className="kz-button" href="/check">セルフチェックをはじめる</Link>
           </div>
-          <p className="top-terms">無料・アカウント登録不要・約3分</p>
+          <p className="top-terms">無料・アカウント登録不要・2〜4分</p>
         </div>
       </section>
 
