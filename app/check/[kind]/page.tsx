@@ -101,6 +101,7 @@ export default async function Page({ params }: Props) {
     <section>
       <div className="kz-box ck-top">
         <p className="ck-meta">{TOOL.meta.replace("{時間}", page.time)}</p>
+        <p className="ck-safe">{TOOL.safe}</p>
         <h1 {...rise(0, true)}><Breakable text={page.h1} at={H1_BREAK[kind]} /></h1>
         <p className="kz-muted ck-lead">{page.lead}</p>
         <CheckBadges kind={kind} />

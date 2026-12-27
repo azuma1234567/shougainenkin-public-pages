@@ -1,4 +1,4 @@
-/* 広告のあるページ(/soudan・/jukyuugo/hataraku・/tsuin/fukushoku)で使う形。色と大きさは app/design-tokens.css。
+/* 広告のあるページ(/soudan・/tsuin・/jukyuugo/hataraku・/tsuin/fukushoku)で使う形。色と大きさは app/design-tokens.css。
    濃い緑はボタンだけ。 */
 /* 広告だという2つの文(.ad-top・.ad-frame-note)は、本文と同じ大きさ・同じ色にする。小さく・薄くしない(2026-12-25 運営者の決まり) */
 .ad-top { margin: 0; font-size: inherit; line-height: 1.7; color: var(--ink); }
@@ -31,3 +31,24 @@
 .ad-frame > .ad-frame-title { margin: 0; font-family: var(--font-body); font-size: 18px; font-weight: 700; line-height: 1.6; }
 .ad-frame .ad-card { padding: var(--space-2) 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
 .ad-frame > .ad-go { padding-top: var(--space-2); border-top: 1px solid var(--line); }
+
+/* ---- LPの中の広告(/soudan・/tsuin。2026-12-27)。数字は、運営者の見本の style のとおり ----
+   いちばん上の1文は小さく右寄せ、広告のボタンは白地に緑の線。囲みの線は付けない。
+   上の決まり(2つの文を本文と同じ大きさにする)は、/jukyuugo/hataraku と /tsuin/fukushoku で守る */
+.ad-lp .ad-lp-top { margin-top: -22px; }
+.ad-lp .ad-top { margin-bottom: 6px; font-size: 11px; line-height: 1.5; color: var(--ink-muted); text-align: right; }
+.ad-lp .ad-frame { gap: 0; margin-top: 8px; }
+.ad-lp .ad-frame-note { font-size: var(--text-note); line-height: 1.6; color: var(--ink-muted); }
+.ad-lp .ad-frame > .ad-frame-title { margin: 4px 0 12px; font-family: var(--font-display); font-size: 18px; line-height: 1.5; }
+.ad-lp .ad-card { gap: 8px; padding: var(--space-3) 0; }
+.ad-lp .ad-card > p { line-height: 1.8; }
+.ad-lp .ad-card > p + p { color: var(--ink-muted); }
+.ad-lp .ad-a8 > a { min-height: 48px; padding: 6px var(--space-2); border: 1px solid var(--primary); background: var(--paper-card); color: var(--primary); font-size: var(--text-sm); }
+.ad-lp .ad-a8 > a:hover { background: var(--paper-card); color: var(--primary); filter: brightness(0.92); }
+.ad-lp .ad-frame.ad-online { gap: 8px; margin-top: 16px; }
+.ad-lp .ad-online .ad-card { padding: 0; border: 0; }
+.ad-lp .ad-online .ad-card > h3 { font-family: var(--font-display); font-size: 18px; line-height: 1.5; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ad-lp .ad-a8 > a { transition: transform 0.15s ease, filter 0.15s ease; }
+  .ad-lp .ad-a8 > a:active { transform: scale(0.98); }
+}

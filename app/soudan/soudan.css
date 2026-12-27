@@ -1,25 +1,23 @@
 /* チェックのあと、相談に進めずにいる人向けのLP(/soudan。2026-12-27)。数字は、運営者の見本の style のとおり。
-   土台は /tsuin のLPと同じ tsuin.css(.ts-)と lp.css(.lp-)、広告は components/ads/ads.css。ここは足りない分だけ。
+   土台は /tsuin のLPと同じ tsuin.css(.ts-)と lp.css(.lp-)、広告は components/ads/ads.css(.ad-lp)。ここは足りない分だけ。
    濃い緑の面は、ボタンだけ。広告のボタンは、白地に緑の線。 */
 
 /* ページの中へ飛んだ時に、見出しの上が切れないようにする */
 .sd :is(section, div, h3)[id] { scroll-margin-top: 30px; }
 
-.sd .sd-top { margin-top: -22px; }
 .sd h1 { font-size: 27px; line-height: 1.55; }
 .sd h3 { font-size: 18px; line-height: 1.5; }
 .ts .sd-tsurai { color: var(--danger-strong); }
 .ts .sd-tsurai:hover { color: var(--danger); }
-.sd .ad-top { margin-bottom: 6px; font-size: 11px; line-height: 1.5; color: var(--ink-muted); text-align: right; }
 
 .sd-dots { display: flex; flex-direction: column; gap: 2px; font-size: var(--text-sm); line-height: 1.8; }
 .sd ul.sd-dots { padding-left: 1.2em; list-style: disc; }
 .sd-tel { align-self: flex-start; font-size: 22px; line-height: 1.4; text-decoration: none; }
 .sd-tel.is-24 { font-size: 24px; }
 
-/* 白地に緑の線のボタン(公的な窓口と、広告) */
-.ts .sd-line, .sd .ad-a8 > a { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px var(--space-2); border: 1px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); color: var(--primary); font-size: var(--text-sm); font-weight: 700; line-height: 1.5; text-align: center; text-decoration: none; }
-:is(.ts .sd-line, .sd .ad-a8 > a):hover { background: var(--paper-card); color: var(--primary); filter: brightness(0.92); }
+/* 白地に緑の線のボタン(公的な窓口)。広告のボタン(ads.css の .ad-lp)も同じ形 */
+.ts .sd-line { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px var(--space-2); border: 1px solid var(--primary); border-radius: var(--radius); background: var(--paper-card); color: var(--primary); font-size: var(--text-sm); font-weight: 700; line-height: 1.5; text-align: center; text-decoration: none; }
+.ts .sd-line:hover { background: var(--paper-card); color: var(--primary); filter: brightness(0.92); }
 
 /* 矢印の付いた行 */
 .ts .sd-row { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; column-gap: 8px; color: var(--ink); text-decoration: none; }
@@ -59,23 +57,12 @@
 .sd .sd-h3 { margin-top: 12px; }
 .sd #jushin-faq { margin-top: 4px; }
 
-/* 広告の2か所。囲みの線は付けない */
-.sd .ad-frame { gap: 0; margin-top: 8px; }
-.sd .ad-frame-note { font-size: var(--text-note); line-height: 1.6; color: var(--ink-muted); }
-.sd .ad-frame > .ad-frame-title { margin: 4px 0 12px; font-family: var(--font-display); font-size: 18px; line-height: 1.5; }
-.sd .ad-card { gap: 8px; padding: var(--space-3) 0; }
-.sd .ad-card > p { line-height: 1.8; }
-.sd .ad-card > p + p { color: var(--ink-muted); }
-.sd #jushin-online { gap: 8px; margin-top: 16px; }
-.sd #jushin-online .ad-card { padding: 0; border: 0; }
-.sd #jushin-online h3 { font-family: var(--font-display); font-size: 18px; line-height: 1.5; }
-
 .sd .p-page-date { margin: 0; }
 
 /* ---- 動き(ほかは lp.css) ---- */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .sd-line, .sd .ad-a8 > a { transition: transform 0.15s ease, filter 0.15s ease; }
-  :is(.sd-line, .sd .ad-a8 > a):active { transform: scale(0.98); }
+  .sd-line { transition: transform 0.15s ease, filter 0.15s ease; }
+  .sd-line:active { transform: scale(0.98); }
   @supports (animation-timeline: view()) {
     /* 長いブロックでも、140px 送れば出おわる。速く送っても、うすいままの所を残さないため */
     .sd .lp-rv { animation-range: entry 0% entry min(30%, 140px); }

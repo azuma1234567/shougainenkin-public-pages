@@ -218,6 +218,7 @@ function OverBand({ title, text }: { title: string; text: string }) {
       <div>
         <p className="ck-over-title">{title}</p>
         <p className="ck-over-text">{text}</p>
+        <p className="ck-over-text ck-over-care">{RESULT.overCare}</p>
       </div>
     </div>
   );
@@ -264,6 +265,7 @@ function NextStep({ appLink }: { appLink: CheckLink }) {
           );
         })}
       </div>
+      <p className="ck-doubt"><Link href="/soudan">{RESULT.doubtLink}</Link></p>
       <p className="ck-young"><Link href="/soudan#sos-young">{RESULT.youngLink}</Link></p>
     </div>
   );

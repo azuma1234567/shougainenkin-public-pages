@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AdOnlineShinryou, AdTop } from "@/components/ads/A8";
 import YouTubeLite from "@/components/YouTubeLite";
 import { Down, Fold, NOTE, TsPage, type LinkTo } from "@/components/tsuin/Parts";
 import "@/components/tsuin/lp.css";
@@ -8,7 +9,8 @@ import { TSUIN_PAGES, TSUIN_PATH, tsuinJsonLd, tsuinMetadata, type TsuinFaq } fr
 import { videoJsonLd } from "@/lib/video-jsonld";
 
 /* はじめて心療内科・精神科に行く人向けのLP(2026-12-27)。文と順番は、運営者の見本のまま(1字も変えない)。
-   /tsuin/mayou(行くべきか、迷っているとき)は、ここにまとめて転送した。広告の枠は置かない。
+   /tsuin/mayou(行くべきか、迷っているとき)は、ここにまとめて転送した。
+   広告は1か所だけ(「今日できる、小さい一歩」の箱のすぐ下。箱の外。2026-12-27)。最初の画面と「がまんを続けると」の近くには置かない。
    動きは CSS だけ(components/tsuin/lp.css)。JavaScript が動かなくても、全部読める。 */
 /* 連絡先の一覧(相談・受診のページの #sos)。頭の「SOS」と同じ行き先 */
 const SOS_HREF = "/soudan#sos";
@@ -95,8 +97,9 @@ const Steps = ({ list }: { list: Step[] }) => (
 
 export default function Page() {
   return (
-    <TsPage jsonLd={tsuinJsonLd({ path: TSUIN_PATH, faqs: FAQ, video: videoJsonLd({ ...VIDEO, text: VIDEO.text + VIDEO_NOTE }) })} lp>
-      <section className="lp-top">
+    <TsPage jsonLd={tsuinJsonLd({ path: TSUIN_PATH, faqs: FAQ, video: videoJsonLd({ ...VIDEO, text: VIDEO.text + VIDEO_NOTE }) })} lp className="ad-lp">
+      <section className="lp-top ad-lp-top">
+        <AdTop />
         <p className="ts-label lp-e1">はじめて心療内科・精神科を検討中の方へ</p>
         <h1 className="lp-e2">「病院に行くほどなのか」と迷っている、あなたへ</h1>
         <p className="lp-e3">眠れない日がつづく。朝、体が動かない。それでも「これくらいで行っていいのか」と、予約の手前で止まってしまう。</p>
@@ -155,6 +158,10 @@ export default function Page() {
         <ul>{IPPO.map((step) => <li key={step.title}><b>{step.title}</b><span>{step.text}</span></li>)}</ul>
         <Link className="ts-button" href="/soudan">相談先と、受診の準備を見る</Link>
       </section>
+
+      <div className="lp-rv">
+        <AdOnlineShinryou doko={<Link href={SOS_HREF}>今すぐ相談できる窓口</Link>} />
+      </div>
 
       <section id="kayotteiru" className="lp-rv lp-12" aria-labelledby="kayou">
         <h2 id="kayou">もう通っている方へ</h2>

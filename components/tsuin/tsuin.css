@@ -68,7 +68,8 @@
 .ts-fold { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); }
 .ts-fold > summary { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-1); min-height: 64px; padding: var(--space-2) var(--space-3); cursor: pointer; list-style: none; }
 .ts-fold > summary::-webkit-details-marker { display: none; }
-.ts-fold > summary > span:first-child { font-weight: 700; line-height: 1.55; }
+.ts-fold > summary > :is(span, h3):first-child { font-weight: 700; line-height: 1.55; }
+.ts-fold > summary > h3 { font-family: inherit; font-size: inherit; letter-spacing: inherit; }
 .ts-fold[open] > summary > svg { transform: rotate(180deg); }
 .ts-fold-body { display: flex; flex-direction: column; gap: var(--space-1); padding: 0 var(--space-3) var(--space-3); font-size: var(--text-sm); line-height: 1.8; }
 .ts-fold-body a { align-self: flex-start; padding: var(--space-1) 0 0; font-weight: 700; }

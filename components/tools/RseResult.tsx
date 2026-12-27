@@ -108,6 +108,7 @@ export default function RseResult({ answers, onAgain }: { answers: (number | und
                 <Link className="ck-rse-alert-main" href={PAGES.utsu.path}>{RSE_RESULT.low.measureButton}</Link>
                 <Link className="ck-rse-alert-sub" href="/soudan">{RSE_RESULT.low.consult}</Link>
               </div>
+              <p className="ck-doubt ck-noprint"><Link href="/soudan">{RESULT.doubtLink}</Link></p>
             </div>
           ) : null}
         </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { AdCard, AdFrame, AdTop } from "@/components/ads/A8";
+import { AdCard, AdFrame, AdOnlineShinryou, AdTop } from "@/components/ads/A8";
 import { PageDate } from "@/components/platform/Platform";
 import SosContacts from "@/components/SosContacts";
 import { Fold, NOTE, Right, TsPage } from "@/components/tsuin/Parts";
@@ -77,8 +77,8 @@ const Dots = ({ list }: { list: string[] }) => <ul className="sd-dots">{list.map
 
 export default function Page() {
   return (
-    <TsPage jsonLd={jsonLd} lp className="sd">
-      <section className="lp-top sd-top">
+    <TsPage jsonLd={jsonLd} lp className="sd ad-lp">
+      <section className="lp-top ad-lp-top">
         <AdTop />
         <p className="ts-label lp-e1">チェックの結果が気になった方</p>
         <h1 className="lp-e2">「相談しても、何も変わらない」と思っているあなた</h1>
@@ -187,9 +187,7 @@ export default function Page() {
         <div id="jushin-faq" className="ts-folds">
           {JUSHIN.map((item) => <Fold key={item.q} q={item.q} a={item.a} />)}
         </div>
-        <AdFrame id="jushin-online">
-          <AdCard id="anycure" name="通う時間がない、外に出るのがつらいときは" lines={["オンライン診療という方法もあります。エニキュアは、精神科・心療内科のオンライン診療です。健康保険が使えて、朝8時から夜24時まで土日も診察しています。予約から薬の受け取りまで、自宅で済みます。", "受けられるのは、国内に住む18歳以上の方です。はじめての診察では、睡眠薬や抗不安薬の一部は出してもらえません。つらさがとても強いときは、対面の病院か、上の「今すぐ話せる場所」を使ってください。"]} />
-        </AdFrame>
+        <AdOnlineShinryou id="jushin-online" doko="上の「今すぐ話せる場所」" />
       </section>
 
       <section className="lp-rv lp-12" aria-labelledby="hokani">

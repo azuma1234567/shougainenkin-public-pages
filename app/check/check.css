@@ -5,6 +5,7 @@
 /* ---- 質問の上 ---- */
 .ck-top { padding-top: 32px; padding-bottom: 20px; }
 .ck-meta { margin-bottom: 6px; font-size: 14px; color: var(--ink-muted); }
+.ck-safe { margin: -4px 0 10px; font-size: 14px; font-weight: 700; line-height: 1.7; }
 .ck-top h1 { font-size: 28px; line-height: 1.5; }
 .ck-lead { margin-top: 10px; }
 .ck-top .kz-trust { margin-top: 16px; }
@@ -137,6 +138,7 @@
 .ck-over svg { margin-top: 3px; }
 .ck-over-title { font-size: 19px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
 .ck-over-text { font-size: 14px; font-weight: 700; line-height: 1.7; }
+.ck-over-care { margin-top: 8px; }
 .ck-under { border: 1px solid var(--primary); background: var(--paper-card); }
 .ck-under svg { margin-top: 2px; }
 .ck-under-title { font-size: 18px; font-weight: 700; line-height: 1.5; }
@@ -157,8 +159,10 @@
 .kz a.ck-next-card:first-child { border-color: var(--danger-strong); background: var(--danger-strong); color: #fff; }
 .kz a.ck-next-card:first-child:hover { background: var(--danger); }
 .ck-next-card:first-child small, .ck-next-card:first-child svg { color: #fff; }
+.ck-doubt { margin-top: 10px; font-size: 14px; }
+.ck-doubt + .ck-young { margin-top: -6px; }
 .ck-young { margin-top: 2px; margin-bottom: -10px; font-size: 14px; }
-.kz .ck-young a { display: inline-block; padding: 10px 0; color: var(--danger); text-decoration-color: currentColor; }
+.kz :is(.ck-young, .ck-doubt) a { display: inline-block; padding: 10px 0; color: var(--danger); text-decoration-color: currentColor; }
 
 /* ---- 結果: そのまま見せられるもの ---- */
 .ck-show { padding-top: 32px; padding-bottom: 32px; }
@@ -278,6 +282,7 @@
 .kz .ck-rse-alert h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 20px; line-height: 30px; color: var(--danger); }
 .ck-rse-alert h2 svg { flex-shrink: 0; }
 .ck-rse-alert p { margin-top: 6px; font-size: 15px; line-height: 25px; }
+.ck-rse-alert p.ck-doubt { margin-top: 10px; font-size: 14px; }
 .ck-rse-alert-buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .kz a.ck-rse-alert-main, .kz a.ck-rse-alert-sub { display: flex; align-items: center; justify-content: center; padding: 8px 16px; font-weight: 700; text-align: center; text-decoration: none; }
 .kz a.ck-rse-alert-main { min-height: 56px; border-radius: 28px; background: var(--danger-strong); color: #fff; font-size: 16px; }

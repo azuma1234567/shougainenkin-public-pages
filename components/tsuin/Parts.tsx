@@ -52,12 +52,13 @@ export function Items({ list, wide = false }: { list: Item[]; wide?: boolean }) 
   );
 }
 
-/* 押すと開く行。中の文は、閉じていても HTML に入っている */
-export function Fold({ q, a, link, open = false, chip, children }: { q: string; a?: string[]; link?: LinkTo; open?: boolean; chip?: { kind: "yes" | "some" | "no"; label: string }; children?: ReactNode }) {
+/* 押すと開く行。中の文は、閉じていても HTML に入っている。
+   heading: 題を見出し(h3)にする。bodyId: ほかの所から飛んでくる名前。中の文に付けると、JavaScript なしでも、飛んできたときにブラウザが開く */
+export function Fold({ q, a, link, open = false, chip, heading = false, bodyId, bodyClass, children }: { q: string; a?: string[]; link?: LinkTo; open?: boolean; chip?: { kind: "yes" | "some" | "no"; label: string }; heading?: boolean; bodyId?: string; bodyClass?: string; children?: ReactNode }) {
   return (
     <details className="ts-fold" open={open || undefined}>
-      <summary><span>{q}</span>{chip ? <span className={`ts-chip is-${chip.kind}`}>{chip.label}</span> : <Down />}</summary>
-      <div className="ts-fold-body">
+      <summary>{heading ? <h3>{q}</h3> : <span>{q}</span>}{chip ? <span className={`ts-chip is-${chip.kind}`}>{chip.label}</span> : <Down />}</summary>
+      <div id={bodyId} className={`ts-fold-body${bodyClass ? ` ${bodyClass}` : ""}`}>
         {a?.map((p) => <p key={p}>{p}</p>)}
         {children}
         {link ? <A to={link} /> : null}

@@ -6,6 +6,9 @@ import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import { CHECK_UPDATED, HUB, MAP, PAGES, TRUST } from "@/data/check/texts";
 import CheckBadges from "@/components/tools/CheckBadges";
+import TrustOpen from "@/components/tools/TrustOpen";
+import { Fold } from "@/components/tsuin/Parts";
+import "@/components/tsuin/lp.css";
 import { CHECK_KINDS } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
 import { checkMetadata } from "@/lib/check-seo";
@@ -110,24 +113,21 @@ export default function Page() {
         <div className="kz-box">
           <h2 className={`kz-h2 ${rise().className}`}>{TRUST.title}</h2>
           <p className="kz-muted ckh-trust-lead">{TRUST.lead}</p>
-          <div className="ckh-sheets">
-            {TRUST.sheets.map((sheet, i) => {
-              const motion = rise(i + 1);
-              return (
-                <div key={sheet.name} id={`trust-${sheet.kind}`} className={`kz-card ckh-sheet ${motion.className}`} style={motion.style}>
-                  <div className="ckh-sheet-name">
-                    <h3>{sheet.name}</h3>
-                    {sheet.appOnly ? <span className="kz-tag">{TRUST.appTag}</span> : null}
-                  </div>
+          <TrustOpen />
+          <div className="is-lp">
+            <div className="ts-folds">
+              {TRUST.sheets.map((sheet) => (
+                <Fold key={sheet.name} heading q={sheet.name} bodyId={`trust-${sheet.kind}`} bodyClass="ckh-sheet">
+                  {sheet.appOnly ? <span className="kz-tag">{TRUST.appTag}</span> : null}
                   <p className="ckh-sheet-about">{sheet.about}</p>
                   <ul>
                     {sheet.points.map((point) => <li key={point}><Shield /><span>{point}</span></li>)}
                   </ul>
                   {sheet.extra ? <p className="ckh-sheet-small">{sheet.extra}</p> : null}
                   <p className="ckh-sheet-small">{sheet.source}</p>
-                </div>
-              );
-            })}
+                </Fold>
+              ))}
+            </div>
           </div>
           <p className="kz-note ckh-trust-note">{TRUST.note}</p>
           {TRUST.notes.map((note) => <p key={note} className="kz-note ckh-trust-more">{note}</p>)}
