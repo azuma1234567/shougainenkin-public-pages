@@ -19,7 +19,7 @@ import { bandOf, causeHigh, meterPercent, nextCheck, shownItems, stressOver, str
 import type { CheckLink } from "@/lib/check-track";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
 
-const NEXT_HREF: Record<string, string> = { soudan: "/soudan#soudan", jushin: "/soudan#jushin", app: KIZUKI_PATH };
+const NEXT_HREF: Record<string, string> = { soudan: "/soudan#soudan", jushin: "/tsuin", app: KIZUKI_PATH };
 const TRUST_HREF = "/check#trust";
 
 type ScoredKind = Exclude<CheckKind, "jikokouteikan">;
