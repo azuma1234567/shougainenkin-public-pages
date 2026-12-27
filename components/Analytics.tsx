@@ -7,6 +7,7 @@ import { isProductionHostname } from "@/lib/analytics-host";
 import { appStoreClick, appStorePlace, type AppStoreClick } from "@/lib/app-store-click";
 import { setAnalyticsSender } from "@/lib/analytics-send";
 import { recordSent } from "@/lib/kakunin";
+import { hasNaibu } from "@/lib/naibu";
 import { recordPathname } from "@/lib/nav-from";
 
 /* アクセス解析はオプトアウト方式(docs/analytics-optout-2026-09-08-instructions.md)。
@@ -249,6 +250,9 @@ export default function Analytics() {
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      /* 運営者の端末(目印の cookie がある。lib/naibu.ts)だけ。config に入れると、このあとの全部のイベントに付く。
+         目印が無い人には、キーごと足さない(送り方は今までと同じ) */
+      ...(hasNaibu(document.cookie) ? { traffic_type: "internal" } : {}),
     });
 
     analyticsConfiguredRef.current = true;
