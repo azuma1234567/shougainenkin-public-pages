@@ -14,7 +14,7 @@ import { GOKAI } from "@/data/gokai";
 import { TOOLS } from "@/data/dougu";
 import { MORITA_ARTICLES, moritaPath } from "@/lib/morita";
 import { HUB as CHECK_HUB, PAGES as CHECK_PAGES } from "@/data/check/texts";
-import { DRAFT as SOUDAN } from "@/data/soudan/texts";
+import { SOUDAN } from "@/data/soudan/texts";
 import { NENKIN_PATH } from "@/lib/entrance";
 import { NENKIN_APP } from "@/lib/nenkin-app";
 import { isTsuinPath, SHOUBYOU, TSUIN_NAME, TSUIN_PAGES } from "@/lib/tsuin";
