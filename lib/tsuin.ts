@@ -14,8 +14,10 @@ export { TSUIN_NAME };
 /* 記事3枚(通院歴・診察時間・病名)の構造化データに入れる日付。公開した日 */
 export const TSUIN_PUBLISHED = "2026-12-24";
 
-/* 既存のページ(/soudan・/check・/shougainenkin)から通院ガイドへつなぐ行。題はメニューの名前、説明は前の入口の冒頭の文のまま */
+/* 既存のページ(/soudan・/check)から通院ガイドへつなぐ行。題はメニューの名前、説明は前の入口の冒頭の文のまま */
 export const TSUIN_ROW = { href: TSUIN_PATH, title: TSUIN_NAME, note: "心療内科・精神科に行こうか考えはじめた時から、長く通う時まで。" };
+/* 障害年金の入口(/shougainenkin)から、LPの「もう通っている方へ」の節へつなぐ行。文は、その節の見出しと説明のまま(2026-12-27 運営者の指示) */
+export const KAYOU_ROW = { href: `${TSUIN_PATH}#kayotteiru`, title: "もう通っている方へ", note: "通いはじめてから出てくる悩みを、時期ごとにまとめています。" };
 /* 「よくある誤解」の会社に知られるカードから、通院ガイドの同じ話題へつなぐ行 */
 export const SHIRARERU_ROW = { href: "/tsuin/shirareru", title: "通院は、会社に知られる？", note: "伝わる場面と、伝わらない場面" };
 
