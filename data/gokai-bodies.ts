@@ -2933,7 +2933,7 @@ export const GOKAI_BODIES: Record<string, GokaiBody> = {
           },
           {
             "type": "p",
-            "text": "不支給の割合は、新規裁定全体で13.0%です。精神の障害では12.1%、内部疾患では20.6%。"
+            "text": "不支給の割合は、新規裁定全体で10.6%です。精神障害・知的障害では9.3%、内部障害では19.9%でした（障害基礎年金と障害厚生年金の件数を合わせて、当サイトで計算）。"
           }
         ]
       },
@@ -3022,8 +3022,7 @@ export const GOKAI_BODIES: Record<string, GokaiBody> = {
           {
             "type": "ul",
             "items": [
-              "[日本年金機構「障害年金業務統計(令和7年度決定分)」](https://www.nenkin.go.jp/info/kokaitokei/tokei/shogai/index.html)(精神 67.7%、等級分布、再認定の継続)・確認日 2026-12-27",
-              "厚生労働省「令和6年度の障害年金の認定状況についての調査」(不支給割合)・確認日 2026-09-02",
+              "[日本年金機構「障害年金業務統計(令和7年度決定分)」](https://www.nenkin.go.jp/info/kokaitokei/tokei/shogai/index.html)(精神 67.7%、等級分布、再認定の継続、不支給割合)・確認日 2026-12-27",
               "厚生労働省「国民年金・厚生年金保険 障害認定基準」第8節 精神の障害・確認日 2026-09-03"
             ]
           }
