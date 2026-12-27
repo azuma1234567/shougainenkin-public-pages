@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Motion from "@/components/kz/Motion";
-import { Breakable, EndBox, rise, RowLink, Shield } from "@/components/kz/Parts";
+import { Breakable, EndBox, RowLink, Shield } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import { CHECK_UPDATED, HUB, MAP, PAGES, TRUST } from "@/data/check/texts";
@@ -9,6 +8,7 @@ import CheckBadges from "@/components/tools/CheckBadges";
 import TrustOpen from "@/components/tools/TrustOpen";
 import { Fold } from "@/components/tsuin/Parts";
 import "@/components/tsuin/lp.css";
+import "@/components/motion/motion.css";
 import { CHECK_KINDS } from "@/lib/check";
 import { SITE_URL } from "@/lib/constants";
 import { checkMetadata } from "@/lib/check-seo";
@@ -56,62 +56,58 @@ const jsonLd = {
    下書きにパンくずの表示は無いので、構造化データだけに入れている。 */
 export default function Page() {
   return (
-    <div className="kz kz-narrow" data-yougo-skip="">
+    <div className="kz kz-narrow mv" data-yougo-skip="">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Motion />
 
       <section>
         <div className="kz-box kz-entry">
-          <h1 {...rise(0, true)}><Breakable text={HUB.h1} at="こころの" /></h1>
-          <p>{HUB.lead}</p>
-          <p className="ckh-trustline">{HUB.trustLine}</p>
-          <p className="ckh-terms">{HUB.terms}</p>
+          <h1 className="lp-e1"><Breakable text={HUB.h1} at="こころの" /></h1>
+          <p className="lp-e2">{HUB.lead}</p>
+          <p className="ckh-trustline lp-e3">{HUB.trustLine}</p>
+          <p className="ckh-terms lp-e3">{HUB.terms}</p>
           {/* 順番の図(アプリの design/1.0.4/Map.html と同じ形)。カードを押すと、そのチェックが始まる */}
-          <h2 className={`kz-h2-plain ckh-map-title ${rise(1, true).className}`} style={rise(1, true).style}>{MAP.title}</h2>
+          <h2 className="kz-h2-plain ckh-map-title lp-e4">{MAP.title}</h2>
           <ol className="ckh-map">
-            {MAP.steps.map((step, n) => {
-              const motion = rise(n + 2, true);
-              return (
-                <li key={step.title} className={motion.className} style={motion.style}>
-                  {step.when ? <p className="ckh-map-when"><span aria-hidden="true">↓</span>{step.when}</p> : null}
-                  <div className="ckh-map-step">
-                    <span className="ckh-map-n" aria-hidden="true">{n + 1}</span>
-                    <h3>{step.title}</h3>
-                    <span className="ckh-map-time">{step.time}</span>
-                  </div>
-                  <div className="ckh-map-sheets">
-                    {step.kinds.map((kind) => (
-                      /* カード全体が押せる(名前のリンクを、カードいっぱいに広げている)。札だけは、信頼性の段へ飛ぶ別のリンク */
-                      <div key={kind} className={`ckh-map-sheet ckh-map-${kind}`}>
-                        {n === 0 ? <span className="ckh-map-start">{MAP.start}</span> : null}
-                        <Link href={PAGES[kind].path} className="ckh-map-go"><b>{MAP.sheets[kind].name}</b></Link>
-                        <small>{MAP.sheets[kind].sub}</small>
-                        <CheckBadges kind={kind} />
-                        {/* 緑のボタン(入口を順番の図にする前の、カードのボタンと同じ見た目) */}
-                        <span className="ckh-go" aria-hidden="true">{HUB.cardButton}</span>
-                      </div>
-                    ))}
-                  </div>
-                </li>
-              );
-            })}
+            {MAP.steps.map((step, n) => (
+              <li key={step.title} className={n === 0 ? "lp-e5" : "lp-rv"}>
+                {step.when ? <p className="ckh-map-when"><span aria-hidden="true">↓</span>{step.when}</p> : null}
+                <div className="ckh-map-step">
+                  <span className="ckh-map-n" aria-hidden="true">{n + 1}</span>
+                  <h3>{step.title}</h3>
+                  <span className="ckh-map-time">{step.time}</span>
+                </div>
+                <div className="ckh-map-sheets">
+                  {step.kinds.map((kind) => (
+                    /* カード全体が押せる(名前のリンクを、カードいっぱいに広げている)。札だけは、信頼性の段へ飛ぶ別のリンク */
+                    <div key={kind} className={`ckh-map-sheet ckh-map-${kind}`}>
+                      {n === 0 ? <span className="ckh-map-start">{MAP.start}</span> : null}
+                      <Link href={PAGES[kind].path} className="ckh-map-go"><b>{MAP.sheets[kind].name}</b></Link>
+                      <small>{MAP.sheets[kind].sub}</small>
+                      <CheckBadges kind={kind} />
+                      {/* 緑のボタン(入口を順番の図にする前の、カードのボタンと同じ見た目) */}
+                      <span className="ckh-go" aria-hidden="true">{HUB.cardButton}</span>
+                    </div>
+                  ))}
+                </div>
+              </li>
+            ))}
           </ol>
-          <p className="ckh-map-note">{MAP.note}</p>
-          <p className="kz-note ckh-note">{HUB.note}</p>
+          <p className="ckh-map-note lp-rv">{MAP.note}</p>
+          <p className="kz-note ckh-note lp-rv">{HUB.note}</p>
         </div>
       </section>
 
       <section id="story" className="kz-band">
-        <div className="kz-box">
-          <h2 className={`kz-h2 ${rise().className}`}>{HUB.storyTitle}</h2>
+        <div className="kz-box lp-rv">
+          <h2 className="kz-h2">{HUB.storyTitle}</h2>
           <p className="kz-muted ckh-story">{HUB.storyText}</p>
           <VideoCard video={VIDEO_CARDS.check} i={1} />
         </div>
       </section>
 
       <section id="trust">
-        <div className="kz-box">
-          <h2 className={`kz-h2 ${rise().className}`}>{TRUST.title}</h2>
+        <div className="kz-box lp-rv">
+          <h2 className="kz-h2">{TRUST.title}</h2>
           <p className="kz-muted ckh-trust-lead">{TRUST.lead}</p>
           <TrustOpen />
           <div className="is-lp">
@@ -135,7 +131,7 @@ export default function Page() {
       </section>
 
       <section id="next">
-        <div className="kz-box ckh-next">
+        <div className="kz-box ckh-next lp-rv">
           <EndBox title={HUB.nextTitle} text={HUB.nextText} href="/soudan#soudan" go={HUB.nextButton} />
           <div style={{ marginTop: 12 }}><RowLink {...TSUIN_ROW} /></div>
           <PageDate updated={CHECK_UPDATED} />

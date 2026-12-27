@@ -11,7 +11,7 @@ import { videoJsonLd } from "@/lib/video-jsonld";
 /* はじめて心療内科・精神科に行く人向けのLP(2026-12-27)。文と順番は、運営者の見本のまま(1字も変えない)。
    /tsuin/mayou(行くべきか、迷っているとき)は、ここにまとめて転送した。
    広告は1か所だけ(「今日できる、小さい一歩」の箱のすぐ下。箱の外。2026-12-27)。最初の画面と「がまんを続けると」の近くには置かない。
-   動きは CSS だけ(components/tsuin/lp.css)。JavaScript が動かなくても、全部読める。 */
+   動きは CSS だけ(components/motion/motion.css と components/tsuin/lp.css)。JavaScript が動かなくても、全部読める。 */
 /* 連絡先の一覧(相談・受診のページの #sos)。頭の「SOS」と同じ行き先 */
 const SOS_HREF = "/soudan#sos";
 const VIDEO = VIDEO_CARDS.tsuin;
@@ -180,7 +180,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="lp-rv ts-sos">
+      <section className="ts-sos">
         <p>今どうしようもないほど辛いとき</p>
         <Link className="ts-sos-button" href={SOS_HREF}>今すぐ相談できる窓口</Link>
       </section>

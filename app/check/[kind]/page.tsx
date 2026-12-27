@@ -2,7 +2,7 @@ import CheckBadges from "@/components/tools/CheckBadges";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breakable, rise, Shield } from "@/components/kz/Parts";
+import { Breakable, Shield } from "@/components/kz/Parts";
 import { PageDate } from "@/components/platform/Platform";
 import CheckTool from "@/components/tools/CheckTool";
 import { MEASURES, STRESS_METER } from "@/data/check/questions";
@@ -13,6 +13,7 @@ import { checkMetadata } from "@/lib/check-seo";
 import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import "@/components/kz/kz.css";
 import "../check.css";
+import "@/components/motion/motion.css";
 
 type Props = { params: Promise<{ kind: string }> };
 
@@ -99,14 +100,14 @@ export default async function Page({ params }: Props) {
 
   const intro = (
     <section>
-      <div className="kz-box ck-top">
-        <p className="ck-meta">{TOOL.meta.replace("{時間}", page.time)}</p>
-        <p className="ck-safe">{TOOL.safe}</p>
-        <h1 {...rise(0, true)}><Breakable text={page.h1} at={H1_BREAK[kind]} /></h1>
-        <p className="kz-muted ck-lead">{page.lead}</p>
+      <div className="kz-box ck-top mv">
+        <p className="ck-meta lp-e1">{TOOL.meta.replace("{時間}", page.time)}</p>
+        <p className="ck-safe lp-e1">{TOOL.safe}</p>
+        <h1 className="lp-e2"><Breakable text={page.h1} at={H1_BREAK[kind]} /></h1>
+        <p className="kz-muted ck-lead lp-e3">{page.lead}</p>
         <CheckBadges kind={kind} />
-        {ORIGIN[kind] ? <p className="ck-origin">{ORIGIN[kind]}</p> : null}
-        <div className={`kz-trust ${rise(1, true).className}`} style={rise(1, true).style}>
+        {ORIGIN[kind] ? <p className="ck-origin lp-e4">{ORIGIN[kind]}</p> : null}
+        <div className="kz-trust lp-e5">
           <Shield />
           <span>
             <b>{page.trust.name}</b>：{page.trust.text}<Link href="/check#trust">{TOOL.trustMore} →</Link>
@@ -119,7 +120,7 @@ export default async function Page({ params }: Props) {
   /* 説明は、質問の下に折りたたんで置く(開かなくても、文はページの中にある)。 */
   const after = (
     <section>
-      <div className="kz-box ck-foot">
+      <div className="kz-box ck-foot mv lp-rv">
         <section className="ck-folds" aria-label={page.aboutTitle}>
           <details>
             <summary>{FOLD.read}</summary>

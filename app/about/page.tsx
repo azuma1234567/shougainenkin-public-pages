@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import Motion from "@/components/kz/Motion";
-import { Chevron, rise, RowLink, Tick } from "@/components/kz/Parts";
+import { Chevron, RowLink, Tick } from "@/components/kz/Parts";
 import { YouTubeRow } from "@/components/YouTubeLite";
 import { ABOUT_VIDEOS, VIDEO_NOTE } from "@/data/videos";
 import { adSourceList, HAS_ACTIVE_ADS } from "@/lib/ads";
@@ -12,6 +11,7 @@ import { YAKUSOKU } from "@/data/tanomu";
 import { authorPersonJsonLd, breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
 import { videoJsonLd } from "@/lib/video-jsonld";
 import "./about.css";
+import "@/components/motion/motion.css";
 
 /* 運営者情報。2026-12-18 サイト刷新 段階4: design/site-2026-12/About.html のとおり(下書きの言葉は変えない)。
    「くわしく」の3つの中の文は、刷新の前のこのページの文のまま。約束の中身も変えていない。
@@ -59,53 +59,53 @@ const Fold = ({ id, title, note, children }: { id?: string; title: string; note:
 
 export default function AboutPage() {
   return (
-    <div className="kz kz-narrow ab-page">
+    <div className="kz kz-narrow ab-page mv">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       <section className="kz-box kz-entry">
-        <h1 {...rise(0, true)}>運営者情報</h1>
-        <p className="ab-date">最終更新日：{UPDATED}</p>
-        <h2 className={`kz-h2-plain kz-choose ${rise(1, true).className}`} style={rise(1).style}>このサイトでできること</h2>
-        <div className="kz-stack">
-          <RowLink href="/" title="こころチェック" note="ストレス・うつ・不安のセルフチェックと、相談・受診の案内" i={2} now />
-          <RowLink href={NENKIN_PATH} title="障害年金申請サポート" note="障害年金を自分で申請するための、手順とツール" i={3} now />
+        <h1 className="lp-e1">運営者情報</h1>
+        <p className="ab-date lp-e2">最終更新日：{UPDATED}</p>
+        <h2 className="kz-h2-plain kz-choose lp-e3">このサイトでできること</h2>
+        <div className="kz-stack lp-e4">
+          <RowLink href="/" title="こころチェック" note="ストレス・うつ・不安のセルフチェックと、相談・受診の案内" />
+          <RowLink href={NENKIN_PATH} title="障害年金申請サポート" note="障害年金を自分で申請するための、手順とツール" />
         </div>
       </section>
 
       <section className="kz-band">
-        <div className="kz-box">
-          <h2 className={`kz-h2 ${rise().className}`}>なぜ作っているか</h2>
+        <div className="kz-box lp-rv">
+          <h2 className="kz-h2">なぜ作っているか</h2>
           <p className="ab-why">運営者は、自分の不調を「性格のせい」だと思いこみ、気づくのが遅れました。同じ回り道をする人を、ひとりでも減らしたい。早く気づいて、早く相談し、回復してほしい。</p>
           <p>障害年金は、病気や障害で生活が難しくなったときに支えとなる制度です。知っていたかどうか情報は大切です。必要としている人が、必要な情報にたどり着けるように作っています。</p>
           <h3 className="kz-h2-plain kz-choose">動画で、経験を話しています</h3>
           {/* 運営者の動画(data/videos.ts)。押した人にだけ、YouTube のプレーヤーを読みこむ */}
           <div className="kz-stack">
-            {ABOUT_VIDEOS.map((video, i) => (
-              <div key={video.id} {...rise(i + 2)}><YouTubeRow {...video} /></div>
+            {ABOUT_VIDEOS.map((video) => (
+              <div key={video.id}><YouTubeRow {...video} /></div>
             ))}
           </div>
           <p className="kz-note ab-videos-note">{VIDEO_NOTE}</p>
         </div>
       </section>
 
-      <section className="kz-box">
-        <h2 className={`kz-h2 ${rise().className}`}>運営者</h2>
-        <div className={`kz-card ab-card ${rise(1).className}`} style={rise(1).style}>
+      <section className="kz-box lp-rv">
+        <h2 className="kz-h2">運営者</h2>
+        <div className="kz-card ab-card">
           <p className="ab-name">あずま たいすけ</p>
           <p>サイトの企画・編集・開発・運営を行ってます。1人でも多くの人が健康でいれますように</p>
         </div>
-        <h2 className={`kz-h2 ab-promise ${rise(2).className}`} style={rise(2).style}>約束</h2>
+        <h2 className="kz-h2 ab-promise">約束</h2>
         <ul className="kz-checks ab-checks">
           {PROMISES.map((text) => <li key={text}><Tick /><span>{text}</span></li>)}
         </ul>
       </section>
 
       <section className="kz-band">
-        <div className="kz-box ab-more">
-          <h2 className={`kz-h2 ${rise().className}`}>くわしく</h2>
+        <div className="kz-box ab-more lp-rv">
+          <h2 className="kz-h2">くわしく</h2>
           <div className="ab-folds">
             <Fold id="ad-promises" title="運営のしかたと、広告についての約束" note="約束の全文">
               {/* 収益源の列挙だけを lib/ads.ts のフラグで出し分ける。続く約束6項目は、未導入のうちから掲げておくことに意味があるので常時表示する。 */}
@@ -158,14 +158,13 @@ export default function AboutPage() {
               </p>
             </Fold>
           </div>
-          <div className={`kz-card ab-contact ${rise(1).className}`} style={rise(1).style}>
+          <div className="kz-card ab-contact">
             <h2 className="kz-h2-plain">お問い合わせ</h2>
             <p>記事の誤りのご指摘、掲載のご相談、アプリの使い方のご質問は、メールでお送りください。<br />返信に数日いただくことがあります。</p>
             <a className="kz-go" href={`mailto:${CONTACT_EMAIL}`}>メールを送る →</a>
           </div>
         </div>
       </section>
-      <Motion />
     </div>
   );
 }

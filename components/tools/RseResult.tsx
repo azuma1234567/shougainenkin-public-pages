@@ -71,7 +71,7 @@ export default function RseResult({ answers, onAgain }: { answers: (number | und
   const card = rise(1, true);
 
   return (
-    <div className="ck-result ck-rse">
+    <div className="ck-result ck-rse mv">
       <section>
         <div className="kz-box ck-result-top">
           <p className="ck-kicker">{RESULT.kicker[KIND]}</p>

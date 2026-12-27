@@ -65,24 +65,10 @@
 .lp-links a { padding: 10px 0; }
 
 /* ---- 動き ----
-   見えている形が、いつもの形。動きは「動きを減らす」設定でない画面にだけ、上から足す。JavaScript は使わない。
-   ブロックがスクロールで出る動き(.lp-rv)は、対応しているブラウザだけ。ほかのブラウザでは、はじめから見えている。 */
+   いちばん上・ブロック・折りたたみ・ボタンの動きは components/motion/motion.css(共通)。ここは、このLPだけの飾り。 */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .lp-e1, .lp-e2, .lp-e3, .lp-e4, .lp-e5 { animation: lp-enter 0.6s ease-out both; }
-  .lp-e2 { animation-delay: 0.12s; }
-  .lp-e3 { animation-delay: 0.24s; }
-  .lp-e4 { animation-delay: 0.36s; }
-  .lp-e5 { animation-delay: 0.5s; }
   .lp-dots > span:first-child { animation: lp-pop 0.5s ease-out 0.3s both; }
   .lp-video .yt-lite-play { animation: lp-ring 1.8s ease-out infinite; }
-  .is-lp details[open] > :is(.ts-fold-body, .lp-links) { animation: ts-rise 0.28s ease-out; }
-  .is-lp details > summary > svg { transition: transform 0.2s ease; }
-  .is-lp :is(a.ts-button, a.ts-sos-button) { transition: transform 0.15s ease, filter 0.15s ease; }
-  .is-lp :is(a.ts-button, a.ts-sos-button):active { transform: scale(0.98); }
-  @supports (animation-timeline: view()) {
-    .lp-rv { animation: lp-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
-  }
 }
-@keyframes lp-enter { from { opacity: 0; transform: translateY(14px); } }
 @keyframes lp-pop { from { opacity: 0; transform: scale(0.4); } 60% { transform: scale(1.15); } }
 @keyframes lp-ring { from { box-shadow: 0 0 0 0 rgba(47, 107, 79, 0.35); } to { box-shadow: 0 0 0 18px rgba(47, 107, 79, 0); } }

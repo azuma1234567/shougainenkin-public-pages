@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Motion from "@/components/kz/Motion";
-import { Breakable, EndBox, RowLink, rise, Shield, StepCard, Tick } from "@/components/kz/Parts";
+import { Breakable, EndBox, RowLink, Shield, StepCard, Tick } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
-import { OG, PAGES } from "@/data/check/texts";
+import "@/components/motion/motion.css";
+import { HUB, OG, PAGES } from "@/data/check/texts";
 import { VIDEO_CARDS } from "@/data/videos";
 import { CHECK_KINDS } from "@/lib/check";
 import { checkMetadata } from "@/lib/check-seo";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
-import { NENKIN_PATH } from "@/lib/entrance";
+import { NENKIN_PATH, TSUIN_NAME } from "@/lib/entrance";
 import { KIZUKI_PATH } from "@/lib/kizuki/app";
 import { ABOUT_PUBLISHER_ID, organizationJsonLd } from "@/lib/seo";
 
@@ -41,7 +41,7 @@ const SIGNS = [
 const STEPS = [
   { href: "/check", feel: "「最近、なんとなく調子が悪い」", title: "いまの状態を測る", text: "質問に答えると、いまのこころの状態が数字で分かります。", go: "チェックするツールをえらぶ" },
   { href: "/soudan#soudan", feel: "「病院に行くほどなのか、分からない」", title: "まず、無料で相談する", text: "電話・SNS・窓口。無料で相談できる場所をまとめています。", go: "相談先を見る" },
-  { href: "/tsuin", feel: "「病院に行くのは、気が重い」", title: "受診の準備をする", text: "行く前に引っかかることと、はじめての日の流れ。行く前の不安をへらします。", go: "準備を見る" },
+  { href: "/tsuin", feel: "「病院に行くのは、気が重い」", title: TSUIN_NAME, text: "行く前に引っかかることと、はじめての日の流れ。行く前の不安をへらします。", go: "読んでみる" },
 ];
 
 export default function HomePage() {
@@ -64,25 +64,24 @@ export default function HomePage() {
   };
 
   return (
-    <div className="kz kz-narrow" data-yougo-skip="">
+    <div className="kz kz-narrow mv" data-yougo-skip="">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Motion />
 
       <section>
         <div className="kz-box top-hero">
-          <p className="top-wish">あなたが健康でありますように...</p>
-          <h1 {...rise(0, true)}><Breakable text="セルフチェックであなたの精神状態を" at="セルフチェックで" /></h1>
-          <p className="top-lead">早く気づいて、早く相談する。それが、回復へのいちばんの近道です。</p>
-          <div className={`top-start ${rise(1, true).className}`} style={rise(1, true).style}>
-            <Link className="kz-button" href="/check">セルフチェックをはじめる</Link>
+          <p className="top-wish lp-e1">あなたが健康でありますように...</p>
+          <h1 className="lp-e2"><Breakable text="セルフチェックであなたの精神状態を" at="セルフチェックで" /></h1>
+          <p className="top-lead lp-e3">早く気づいて、早く相談する。それが、回復へのいちばんの近道です。</p>
+          <div className="top-start lp-e4">
+            <Link className="kz-button" href={PAGES.stress.path}>セルフチェックをはじめる</Link>
           </div>
-          <p className="top-terms">無料・アカウント登録不要・2〜4分</p>
+          <p className="top-terms lp-e5">{HUB.terms}</p>
         </div>
       </section>
 
       <section className="kz-band">
-        <div className="kz-box">
-          <h2 className={`kz-h2 ${rise().className}`}>こんなこと、続いていませんか</h2>
+        <div className="kz-box lp-rv">
+          <h2 className="kz-h2">こんなこと、続いていませんか</h2>
           <ul className="kz-checks top-signs">
             {SIGNS.map((sign) => <li key={sign}><Tick /><span>{sign}</span></li>)}
           </ul>
@@ -91,23 +90,23 @@ export default function HomePage() {
       </section>
 
       <section>
-        <div className="kz-box">
-          <h2 className={`kz-h2 ${rise().className}`}>ずっと勘違いしてました。</h2>
+        <div className="kz-box lp-rv">
+          <h2 className="kz-h2">ずっと勘違いしてました。</h2>
           <p className="kz-muted top-story">このサイトの運営者は、自分の性格が変わったのだと思っていました。でも、原因は別の所にありました。</p>
           <VideoCard video={VIDEO_CARDS.top} i={1} />
         </div>
       </section>
 
       <section className="kz-band">
-        <div className="kz-box">
-          <h2 className={`kz-h2 ${rise().className}`}>3つのチェックから、えらぶ</h2>
+        <div className="kz-box lp-rv">
+          <h2 className="kz-h2">4つのチェックから、えらぶ</h2>
           <p className="kz-muted top-sub">迷ったら、ストレスチェックから始めてください。</p>
           <div className="kz-stack">
-            {CHECK_KINDS.slice(0, 3).map((kind, i) => (
+            {CHECK_KINDS.map((kind, i) => (
               <RowLink key={kind} href={PAGES[kind].path} mark={<span className={`kz-dot kz-dot-${kind}`} aria-hidden="true" />} title={PAGES[kind].cardName} note={PAGES[kind].time} i={i + 1} />
             ))}
           </div>
-          <div className={`kz-trust top-trust ${rise(4).className}`} style={rise(4).style}>
+          <div className="kz-trust top-trust">
             <Shield />
             <span><b>医療や行政の現場で使われている質問票です。</b><br />厚生労働省、米国精神医学会、英国NHSなど。<Link href="/check#trust">質問票の信頼性を見る →</Link></span>
           </div>
@@ -116,8 +115,8 @@ export default function HomePage() {
       </section>
 
       <section>
-        <div className="kz-box">
-          <h2 className={`kz-h2 ${rise().className}`}>測ったあとできること</h2>
+        <div className="kz-box lp-rv">
+          <h2 className="kz-h2">測ったあとできること</h2>
           <p className="kz-muted top-sub">いま、どれに近いですか</p>
           <div className="kz-stack">
             {STEPS.map((step, i) => <StepCard key={step.href} n={i + 1} i={i + 1} {...step} />)}
@@ -126,7 +125,7 @@ export default function HomePage() {
       </section>
 
       <section>
-        <div className="kz-box top-end">
+        <div className="kz-box top-end lp-rv">
           <EndBox title="記録を続けたい方へ" text="無料のiPhoneアプリ「こころのストレスチェック・メンタル日記」なら、結果が残り、2週間後に測り直して変化を見られます。" href={KIZUKI_PATH} go="アプリを見る" />
           <EndBox plain title="治療を続けても、働けない状態が長く続いているとき" text="生活を支える「障害年金」という制度があります。申請の手順は、別のページにまとめています。" href={NENKIN_PATH} go="障害年金申請サポートへ" i={2} />
         </div>

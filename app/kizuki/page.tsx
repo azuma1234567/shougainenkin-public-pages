@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AppStoreBadge from "@/components/AppStoreBadge";
 import StoreBar from "@/components/kizuki/StoreBar";
-import Motion from "@/components/kz/Motion";
-import { Breakable, rise, Shield } from "@/components/kz/Parts";
+import { Breakable, Shield } from "@/components/kz/Parts";
 import VideoCard from "@/components/kz/VideoCard";
 import { PageDate } from "@/components/platform/Platform";
 import { CHECK_PUBLISHED } from "@/data/check/texts";
@@ -15,6 +14,7 @@ import { KIZUKI_APP, KIZUKI_PATH } from "@/lib/kizuki/app";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { SITEMAP_STATIC_DATES } from "@/lib/sitemap-static-dates";
 import "./kizuki.css";
+import "@/components/motion/motion.css";
 
 /* 運営者のもうひとつのアプリの紹介ページ。2026-12-18 サイト刷新 段階4: design/site-2026-12/App.html のとおり
    (下書きの言葉は変えない。アプリの画面の絵は public/img/kizuki/。もとは design/site-2026-12/img/)。
@@ -79,7 +79,7 @@ const STORE_BOTTOM = "kp-store-bottom";
 
 /* アプリの画面の絵。いちばん上の1枚だけ先に読みこむ。ほかは近づいてから読みこむ */
 const Phone = ({ image, alt, first = false }: { image: string; alt: string; first?: boolean }) => (
-  <div className={`kp-phone ${rise(2, first).className}`} style={rise(2).style}>
+  <div className={`kp-phone${first ? " lp-e5" : ""}`}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={`/img/kizuki/${image}.webp`} alt={alt} width={390} height={750} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} />
   </div>
@@ -96,43 +96,43 @@ export default function KizukiPage() {
   };
 
   return (
-    <div className="kz kz-narrow kp-page" data-yougo-skip>
+    <div className="kz kz-narrow kp-page mv" data-yougo-skip>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(breadcrumbJsonLd([TOP_ROOT, { name: KIZUKI_APP.name, path: KIZUKI_PATH }])) }} />
 
       <section className="kz-box kp-hero">
         {/* 1.0.4 が App Store に出たら、この行を消す */}
-        <p className="kp-version">このページは、バージョン1.0.4 の内容です。1.0.4 は、いま App Store の審査中です。</p>
-        <p className="kp-pill">{APP_FREE}・広告なし</p>
-        <h1 {...rise(0, true)}>なんとなく、つらい日が<wbr />続いている人へ。</h1>
-        <p className="kp-lead">だれに、どう話せばいいかわからない。そんなときのためのアプリです。</p>
-        <div id={STORE_TOP} className={`kp-store ${rise(1, true).className}`} style={rise(1).style}><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
-        <p className="kp-name">{KIZUKI_APP.name}</p>
+        <p className="kp-version lp-e1">このページは、バージョン1.0.4 の内容です。1.0.4 は、いま App Store の審査中です。</p>
+        <p className="kp-pill lp-e1">{APP_FREE}・広告なし</p>
+        <h1 className="lp-e2">なんとなく、つらい日が<wbr />続いている人へ。</h1>
+        <p className="kp-lead lp-e3">だれに、どう話せばいいかわからない。そんなときのためのアプリです。</p>
+        <div id={STORE_TOP} className="kp-store lp-e4"><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
+        <p className="kp-name lp-e5">{KIZUKI_APP.name}</p>
         <Phone image="app_home" alt="アプリの「今日」の画面。4つの質問票が、順番に並んでいる" first />
         {CHECK_PUBLISHED ? <p className="kp-web"><Link href="/check" data-check-link={"kizuki_top" satisfies CheckLink}>{CHECK_GUIDE.top} →</Link></p> : null}
       </section>
 
       {STEPS.map((step, i) => (
         <section key={step.label} className={i % 2 === 0 ? "kz-band" : undefined}>
-          <div className="kz-box">
+          <div className="kz-box lp-rv">
             <p className="kp-step-label"><span>{i + 1}</span>{step.label}</p>
-            <h2 className={`kz-h2 ${rise().className}`}>{step.title}</h2>
+            <h2 className="kz-h2">{step.title}</h2>
             <p className="kp-step-text">{step.text}</p>
             <Phone image={step.image} alt={step.alt} />
           </div>
         </section>
       ))}
 
-      <section className="kz-box">
-        <h2 className={`kz-h2 ${rise().className}`}>ほかにも、できること</h2>
+      <section className="kz-box lp-rv">
+        <h2 className="kz-h2">ほかにも、できること</h2>
         <ul className="kp-list">
           {features.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}
         </ul>
       </section>
 
       <section className="kz-band">
-        <div className="kz-box kp-story">
-          <h2 className={`kz-h2 ${rise().className}`}>作った人から</h2>
+        <div className="kz-box kp-story lp-rv">
+          <h2 className="kz-h2">作った人から</h2>
           <p>わたしは、こころの不調を「性格のせいだ」と思いこんだまま、6年を過ごしました。</p>
           <p>もっと早く、自分の変化に気づけていたら。もっと早く、だれかに相談できていたら。</p>
           <p>このアプリは、「あのとき、これが欲しかった」と思うものを、形にしたものです。同じことで後悔する人がひとりでも減りますように。救われますように</p>
@@ -142,11 +142,11 @@ export default function KizukiPage() {
         </div>
       </section>
 
-      <section className="kz-box">
-        <h2 className={`kz-h2 ${rise().className}`}>大切にしていること</h2>
+      <section className="kz-box lp-rv">
+        <h2 className="kz-h2">大切にしていること</h2>
         <div className="kz-stack kp-promises">
-          {promises.map(([title, copy], i) => (
-            <div key={title} className={`kz-card kp-promise ${rise(i + 1).className}`} style={rise(i + 1).style}>
+          {promises.map(([title, copy]) => (
+            <div key={title} className="kz-card kp-promise">
               <Shield /><div><h3><Breakable text={title} at="記録が、自動で外に送られることは" /></h3><p>{copy}</p></div>
             </div>
           ))}
@@ -154,9 +154,9 @@ export default function KizukiPage() {
       </section>
 
       <section className="kz-band">
-        <div className="kz-box kp-last">
-          <h2 className={rise().className}>まずは、2〜4分のストレスチェックから。</h2>
-          <div id={STORE_BOTTOM} className={`kp-store ${rise(1).className}`} style={rise(1).style}><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
+        <div className="kz-box kp-last lp-rv">
+          <h2>まずは、2〜4分のストレスチェックから。</h2>
+          <div id={STORE_BOTTOM} className="kp-store"><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
           {CHECK_PUBLISHED ? <p className="kp-web"><Link href="/check" data-check-link={"kizuki_bottom" satisfies CheckLink}>{CHECK_GUIDE.bottom}</Link></p> : null}
           <h3>ご利用の前に</h3>
           <ul className="kp-notes">
@@ -175,7 +175,6 @@ export default function KizukiPage() {
       </section>
 
       <StoreBar topId={STORE_TOP} bottomId={STORE_BOTTOM} href={KIZUKI_APP.storeUrl} lead={APP_FREE} appName={KIZUKI_APP.name} />
-      <Motion />
     </div>
   );
 }

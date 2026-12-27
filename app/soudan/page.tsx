@@ -85,7 +85,7 @@ export default function Page() {
         <p className="lp-e3">目安より悪かった。でも話したところで仕事も家のことも変わらない。そう思ってそのままにしている人はとても多いです。</p>
         <p className="lp-e4">このページで、実際に相談すると何が起きるのか、そして、会社や学校を通さずに無料で話せる場所をまとめました。</p>
         <a className="ts-button lp-e5" href="#soudan">無料で話せる場所を見る</a>
-        <a className="lp-jump lp-e5 sd-tsurai" href="#sos">今どうしようもないほど辛いときは、こちら</a>
+        <a className="lp-jump sd-tsurai" href="#sos">今どうしようもないほど辛いときは、こちら</a>
       </section>
 
       <section className="lp-rv lp-12" aria-labelledby="hikkakaru">
@@ -100,17 +100,18 @@ export default function Page() {
         </div>
       </section>
 
-      <SosContacts className="lp-rv sd-sos">
+      <SosContacts className="sd-sos">
         <Ext className="sd-row" href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/sns/index.html">
           <span><b>文字でやりとりする</b><small>電話も、会って話すのも苦手なとき。SNSやチャットの相談（無料）</small></span><Right />
         </Ext>
       </SosContacts>
 
-      <section className="lp-rv lp-12" aria-labelledby="genin">
-        <h2 id="genin">原因が、はっきりしている方へ</h2>
-        <p>つらさの原因が分かっているなら、そのことを専門に聞いてくれる窓口があります。どれも無料です。</p>
+      {/* 電話番号のある行は、遅れて出さない(components/motion/motion.css)。だから、動きは節ではなく行に付ける */}
+      <section className="lp-12" aria-labelledby="genin">
+        <h2 id="genin" className="lp-rv">原因が、はっきりしている方へ</h2>
+        <p className="lp-rv">つらさの原因が分かっているなら、そのことを専門に聞いてくれる窓口があります。どれも無料です。</p>
         <ul className="sd-genin">
-          <li>
+          <li className="lp-rv">
             <p className="ts-label">職場のこと（パワハラ、いじめ、嫌がらせ）</p>
             <b>総合労働相談コーナー</b>
             <p>各地の労働局や労働基準監督署にある国の窓口です。予約はいりません。電話でも、会っても相談できます。会社とのあいだに入ってもらう制度も、ここで案内してもらえます。開いているのは平日の昼間です。</p>
@@ -131,12 +132,12 @@ export default function Page() {
             <p>24時間いつでもかけられます。子ども本人も、保護者も相談できます。</p>
           </li>
         </ul>
-        <p className="lp-s">眠れない、涙が出るといった不調が先に出て、原因にはあとから気づく人も少なくありません。どれに当たるのか分からなくても大丈夫です。下の窓口でそのまま話せます。</p>
+        <p className="lp-s lp-rv">眠れない、涙が出るといった不調が先に出て、原因にはあとから気づく人も少なくありません。どれに当たるのか分からなくても大丈夫です。下の窓口でそのまま話せます。</p>
       </section>
 
-      <section id="soudan" className="lp-rv lp-12" aria-labelledby="soudan-title">
-        <h2 id="soudan-title">無料で話せる場所</h2>
-        <p>病院に行くほどなのか自分では分からない。そういうときに、まず聞いてもらえる場所です。立場に近いものを選んでください。</p>
+      <section id="soudan" className="lp-12" aria-labelledby="soudan-title">
+        <h2 id="soudan-title" className="lp-rv">無料で話せる場所</h2>
+        <p className="lp-rv">病院に行くほどなのか自分では分からない。そういうときに、まず聞いてもらえる場所です。立場に近いものを選んでください。</p>
         <div id="soudan-hataraku" className="ts-card sd-place">
           <p className="ts-label">働いている方</p>
           <h3>働く人の「こころの耳」相談</h3>
@@ -146,14 +147,14 @@ export default function Page() {
           <p className="lp-muted">パワハラに当たるかどうかの判断や、病気の診断はしてもらえません。気持ちや体調のことを聞いてもらう場所です。</p>
           <Ext className="sd-line" href="https://kokoro.mhlw.go.jp/soudan/">こころの耳の相談窓口を開く</Ext>
         </div>
-        <div id="soudan-gakkou" className="ts-card sd-place">
+        <div id="soudan-gakkou" className="lp-rv ts-card sd-place">
           <p className="ts-label">学生の方</p>
           <h3>学校の学生相談室</h3>
           <Dots list={["無料です", "相談員と1対1で話します", "「精神科に行くほどなのか分からない」という相談で大丈夫です"]} />
           <p>多くの学生相談室では、相談の内容も来たこと自体も外には伝わりません。ただし命に関わる場合は例外です。</p>
           <p className="lp-muted">中学・高校の方は、保健室の先生やスクールカウンセラーに話せます。</p>
         </div>
-        <div id="soudan-center" className="ts-card sd-place">
+        <div id="soudan-center" className="lp-rv ts-card sd-place">
           <p className="ts-label">どなたでも（働いていない方、休んでいる方も）</p>
           <h3>地域の精神保健福祉センター</h3>
           <Dots list={["都道府県と政令指定都市にある、公的な相談の場所です", "相談は無料です", "「病院に行ったほうがいいのか分からない」という相談もできます"]} />

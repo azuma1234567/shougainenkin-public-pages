@@ -48,7 +48,7 @@ const MORE = [
 
 export default function Page() {
   return (
-    <TsPage jsonLd={jsonLd} close>
+    <TsPage jsonLd={jsonLd} close still>
       <div className="ts-head">
         <AdTop />
         <Link className="ts-back" href="/jukyuugo">← 受給が始まってから</Link>

@@ -59,12 +59,8 @@
 
 .sd .p-page-date { margin: 0; }
 
-/* ---- 動き(ほかは lp.css) ---- */
+/* ---- 動き(ほかは components/motion/motion.css) ---- */
 @media screen and (prefers-reduced-motion: no-preference) {
   .sd-line { transition: transform 0.15s ease, filter 0.15s ease; }
   .sd-line:active { transform: scale(0.98); }
-  @supports (animation-timeline: view()) {
-    /* 長いブロックでも、140px 送れば出おわる。速く送っても、うすいままの所を残さないため */
-    .sd .lp-rv { animation-range: entry 0% entry min(30%, 140px); }
-  }
 }

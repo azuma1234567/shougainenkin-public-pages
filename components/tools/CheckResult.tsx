@@ -94,7 +94,7 @@ function ScoredResult({ kind, work, answers, onAgain }: { kind: ScoredKind; work
   const appLink = `check_result_${kind}` satisfies CheckLink;
 
   return (
-    <div className="ck-result">
+    <div className="ck-result mv">
       <section>
         <div className="kz-box ck-result-top">
           <p className="ck-kicker">{RESULT.kicker[kind]}</p>

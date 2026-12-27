@@ -1,0 +1,42 @@
+/* こころチェック側のページで共通の動き(2026-12-27)。JavaScript は使わない。
+   見えている形が、いつもの形。動きは「動きを減らす」設定でない画面にだけ、上から足す。印刷では動かない。
+   - .lp-e1〜.lp-e5 : いちばん上の画面。小見出し、見出し、文、ボタンが、上から順に少しずつ遅れて出る
+   - .lp-rv         : ブロック。スクロールで画面に入ると出る。対応していないブラウザでは、はじめから見えている
+   - .mv            : ページのいちばん外側に付ける。中のボタンと折りたたみが動く
+   - .mv-ts         : /tsuin の下のページと /dougu/shoubyou(components/tsuin/Parts.tsx の TsPage が付ける)。並びから、上の2つを自動で当てる
+   付けない所: 電話番号、今すぐ話せる場所(components/SosContacts.tsx)、そこへ飛ぶ赤い案内、頭の SOS、
+   チェックの質問の画面、規約とプライバシー、障害年金の側。遅れて出ると困る所に、.lp-rv や .lp-e* を付けない。 */
+
+@media (hover: hover) {
+  .mv :is(a.ts-button-line, .ts-choice):hover { filter: brightness(0.92); }
+  .mv .ckh-map-sheet:hover .ckh-go { background: var(--primary-deep); }
+  .mv a.ck-rse-alert-sub:hover { filter: brightness(0.96); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .lp-e1, .lp-e2, .lp-e3, .lp-e4, .lp-e5,
+  .mv-ts > .ts-head > :not(.ad-top), .mv-ts > .ts-head + .ts-first { animation: lp-enter 0.6s ease-out both; }
+  .lp-e2, .mv-ts > .ts-head > :nth-child(2) { animation-delay: 0.12s; }
+  .lp-e3, .mv-ts > .ts-head > :nth-child(3) { animation-delay: 0.24s; }
+  .lp-e4, .mv-ts > .ts-head > :nth-child(n + 4) { animation-delay: 0.36s; }
+  .lp-e5, .mv-ts > .ts-head + .ts-first { animation-delay: 0.5s; }
+
+  /* 折りたたみ: 矢印が回り、答えが下から出る */
+  :is(.is-lp, .mv) details[open] > :not(summary) { animation: lp-open 0.28s ease-out; }
+  :is(.is-lp, .mv) details > summary > svg, .mv .ts-seido-button > svg { transition: transform 0.2s ease; }
+
+  /* ボタン: 乗せると少し暗く、押すと少し沈む */
+  :is(.is-lp, .mv) :is(.ts-button, .ts-sos-button, .ts-button-line, .ts-choice, .kz-button, .ckh-go, .ck-rse-alert-main, .ck-rse-alert-sub, .app-store-badge-link) { transition: transform 0.15s ease, filter 0.15s ease; }
+  :is(.is-lp, .mv) :is(.ts-button, .ts-sos-button, .ts-button-line, .ts-choice, .kz-button, .ck-rse-alert-main, .ck-rse-alert-sub, .app-store-badge-link):active,
+  .mv .ckh-map-sheet:active .ckh-go { transform: scale(0.98); }
+
+  @supports (animation-timeline: view()) {
+    /* 長いブロックでも、140px 送れば出おわる。速く送っても、うすいままの所を残さないため。
+       view(0px): /kizuki の下の帯が出たとき(scroll-padding が変わる)に、動きがもどらないようにする */
+    .lp-rv,
+    .mv-ts > :not(.ts-head, .ts-head + .ts-first, .ts-foot, .ts-article, .ts-panel),
+    .mv-ts > .ts-article > * { animation: lp-enter linear both; animation-timeline: view(0px); animation-range: entry 0% entry min(30%, 140px); }
+  }
+}
+@keyframes lp-enter { from { opacity: 0; transform: translateY(14px); } }
+@keyframes lp-open { from { opacity: 0; transform: translateY(6px); } }

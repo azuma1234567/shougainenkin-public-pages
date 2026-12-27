@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import CopyMail from "@/components/doc/CopyMail";
 import "@/components/doc/doc.css";
-import { Fold, rise, RowLink, Tick } from "@/components/kz/Parts";
+import { Fold, RowLink, Tick } from "@/components/kz/Parts";
 import PrintOpen from "@/components/kz/PrintOpen";
+import "@/components/motion/motion.css";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { TOOLS } from "@/data/dougu";
 import { BEFORE_RELEASE_NOTE } from "@/lib/nenkin-app";
@@ -70,7 +71,7 @@ const SECTIONS = { kinou: "サイトの機能について", ugokanai: "機能が
 
 export default function SupportPage() {
   return (
-    <div className="kz kz-narrow kz-doc sp-page">
+    <div className="kz kz-narrow kz-doc sp-page mv">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
@@ -78,15 +79,15 @@ export default function SupportPage() {
 
       <section className="kz-box doc-top">
         <Breadcrumb items={[{ href: "/", label: "トップ" }, { label: "お問い合わせ・サポート" }]} jsonLd={false} separator=" ＞ " />
-        <h1 {...rise(0, true)}>お問い合わせ・サポート</h1>
-        <PageDate updated={UPDATED} />
-        <nav className="kz-stack sp-toc" aria-label="目次" data-yougo-skip="">
-          {Object.entries(SECTIONS).map(([id, title]) => <RowLink key={id} href={`#${id}`} title={title} now />)}
+        <h1 className="lp-e1">お問い合わせ・サポート</h1>
+        <div className="lp-e2"><PageDate updated={UPDATED} /></div>
+        <nav className="kz-stack sp-toc lp-e3" aria-label="目次" data-yougo-skip="">
+          {Object.entries(SECTIONS).map(([id, title]) => <RowLink key={id} href={`#${id}`} title={title} />)}
         </nav>
       </section>
 
       <section className="kz-band">
-        <div className="kz-box">
+        <div className="kz-box lp-rv">
           <h2 className="kz-h2" id="kinou">{SECTIONS.kinou}</h2>
           <p>
             7つの機能は、どれも入力した内容をサーバーへ送りません。計算は端末のブラウザの中だけで行います。何が端末に残るかは、機能ごとに違います。
@@ -99,7 +100,7 @@ export default function SupportPage() {
         </div>
       </section>
 
-      <section className="kz-box">
+      <section className="kz-box lp-rv">
         <h2 className="kz-h2" id="ugokanai">{SECTIONS.ugokanai}</h2>
         <p>
           次を添えて <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> へお知らせください。入力した内容(病名・日付・金額など)は書かないでください。不具合の再現に必要ありません。
@@ -154,7 +155,7 @@ export default function SupportPage() {
       </section>
 
       <section className="kz-band">
-        <div className="kz-box sp-contact">
+        <div className="kz-box sp-contact lp-rv">
           <div className="kz-card">
             <h2 id="contact">{SECTIONS.contact}</h2>
             <p>
