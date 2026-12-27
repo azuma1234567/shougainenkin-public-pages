@@ -18,10 +18,10 @@ const ORDER_EXCEPTIONS = {
   "tenin-shitabakari": ["新しい主治医に、何を渡すか", "同じ状況の人が、どうなったか"],
 };
 
-// 原稿は保持。ユーザー承認済みの **太字** のみインライン記法として許可する。
+// 原稿は保持。ユーザー承認済みの **太字** と、出典の [資料の名前](https://…) だけをインライン記法として許可する。
 function text(value) {
   assert.ok(value.length > 0, "空のテキスト");
-  const plain = value.replace(/\*\*[^*\n]+\*\*/g, "");
+  const plain = value.replace(/\*\*[^*\n]+\*\*/g, "").replace(/\[[^\[\]\n]+\]\(https:\/\/[^\s()]+\)/g, "");
   assert.doesNotMatch(plain, /[*`<>]|!\[|\[[^\]]*\]\(|^\s*(?:#{1,6} |\d+[.)] |[-+>] )|~~|\|/, `未対応の記法: ${value}`);
   return value;
 }

@@ -10,11 +10,13 @@ import { stripCheckedDate } from "@/lib/checked-date";
 const noChecked = (block: GokaiBlock): GokaiBlock =>
   block.type === "ul" ? { ...block, items: block.items.map(stripCheckedDate) } : block.type === "p" ? { ...block, text: stripCheckedDate(block.text) } : block;
 
-// 原稿の文字列は保持し、承認された **太字** だけを要素へ変換する。
+// 原稿の文字列は保持し、承認された **太字** と、出典の [資料の名前](https://…) だけを要素へ変換する。
 function Inline({ text }: { text: string }) {
-  return <>{text.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part
-  )}</>;
+  return <>{text.split(/(\*\*[^*\n]+\*\*|\[[^[\]\n]+\]\(https:\/\/[^\s()]+\))/g).map((part, i) => {
+    if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    const link = part.match(/^\[(.+)\]\((https:.+)\)$/);
+    return link ? <a key={i} href={link[2]} rel="noopener">{link[1]}</a> : part;
+  })}</>;
 }
 
 function Block({ block, arrow }: { block: GokaiBlock; arrow: boolean }) {

@@ -45,7 +45,7 @@ type Step = { title: string; text: string };
 const RIYUU: Step[] = [
   { title: "焦って働いてまた倒れる、を止められる", text: "お金の不安から無理に働いて、また体調を崩す。その繰り返しがいちばん回復を遅らせます。決まったお金があれば、立て直す時間をつくれます。国もこの制度を、病気やけがで稼ぐ力を失った時の支えだと説明しています。" },
   { title: "支えてくれる家族の負担も、軽くなる", text: "精神の障害で受けている人の半分近くは、親と暮らしています。少しでも生活費を入れられるようになって、後ろめたさが軽くなったという人がいます。" },
-  { title: "受けはじめても、やり直しがきく", text: "働きながら受けている人もいます。良くなれば終えることができ、また悪くなった時は再開を求められます。一方で、迷っている月の分はあとから戻りません。受け取れるのは、申請した月の翌月分からです。" },
+  { title: "受けはじめても、やり直しがきく", text: "働きながら受けている人もいます。良くなれば終えることができ、また悪くなった時は再開を求められます。一方で、迷っている月の分はあとから戻りません。さかのぼって請求できる場合をのぞいて、受け取れるのは申請した月の翌月分からです。" },
 ];
 
 const TAISHOU: Step[] = [
@@ -63,7 +63,7 @@ const EGAKU: { label: string; lines: string[]; text: string }[] = [
 
 const IPPO: (Step & { link?: LinkTo })[] = [
   { title: "受給を終えた時の自分を、紙に一行だけ書く", text: "きれいな文でなくてかまいません。" },
-  { title: "最初に病院へ行ったのはいつか、思い出す", text: "お薬手帳や診察券が手がかりになります。", link: { href: "/columns/shoshinbi-wakaranai", label: "思い出し方を見る" } },
+  { title: "最初に病院へ行ったのはいつか、思い出す", text: "お薬手帳や診察券が手がかりになります。", link: { href: "/nayami/shoshinbi-karute", label: "思い出し方を見る" } },
   { title: "年金事務所に、相談の予約をする", text: "無料です。書類がそろう前で大丈夫です。", link: { href: TOOLS.madoguchi.path, label: "近くの窓口をさがす" } },
 ];
 
@@ -266,7 +266,7 @@ export default function Page() {
       </section>
 
       <footer className="ts-foot">
-        <p>出典：<a href="https://www.nenkin.go.jp/info/kokaitokei/tokei/shogai/kako.html" rel="noopener">日本年金機構「障害年金業務統計（令和7年度決定分）」</a>、<a href="https://www.mhlw.go.jp/content/12500000/001002367.pdf" rel="noopener">厚生労働省「年金制度の仕組みと考え方 第12 障害年金」</a>、<a href="https://www.mhlw.go.jp/content/12512000/001502249.pdf" rel="noopener">厚生労働省「令和6年度の障害年金の認定状況についての調査報告書」</a>、<a href="https://mhlw-grants.niph.go.jp/system/files/report_pdf/202101019A-sonota06.pdf" rel="noopener">厚生労働省「障害年金受給者実態調査」（2019年）をもとにした研究報告</a></p>
+        <p>出典：<a href="https://www.nenkin.go.jp/info/kokaitokei/tokei/shogai/index.html" rel="noopener">日本年金機構「障害年金業務統計（令和7年度決定分）」</a>、<a href="https://www.mhlw.go.jp/content/12500000/001002367.pdf" rel="noopener">厚生労働省「年金制度の仕組みと考え方 第12 障害年金」</a>、<a href="https://www.mhlw.go.jp/content/12512000/001502249.pdf" rel="noopener">厚生労働省「令和6年度の障害年金の認定状況についての調査報告書」</a>、<a href="https://mhlw-grants.niph.go.jp/system/files/report_pdf/202101019A-sonota06.pdf" rel="noopener">厚生労働省「障害年金受給者実態調査」（2019年）をもとにした研究報告</a></p>
         <PageDate updated={SITEMAP_STATIC_DATES[NENKIN_PATH]} />
       </footer>
     </TsPage>

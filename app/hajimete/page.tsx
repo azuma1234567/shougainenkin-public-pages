@@ -16,7 +16,7 @@ const DESCRIPTION =
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/hajimete" });
 
 // 2026-09-02: 原稿 docs/hub-hajimete-v2-2026-09-02.md を反映。
-// 数字は令和6年度の公的統計と令和8年度の年金額(data/amounts.ts)。
+// 数字は令和7年度の公的統計と令和8年度の年金額(data/amounts.ts)。
 
 const checks = [
   {
@@ -75,7 +75,7 @@ const terms = [
 const anxieties = [
   {
     title: "「申請するのは甘えでは…」",
-    copy: "障害年金は、保険料を納めてきた人のための制度上の正当な権利です。新しく決まった障害年金の70.3%が精神の障害によるもので、制度の中でもっとも標準的なケースです。この迷い自体が、症状の一部であることもあります。",
+    copy: "障害年金は、保険料を納めてきた人のための制度上の正当な権利です。令和7年度に新しく決まった障害年金の67.7%が精神の障害によるもので、制度の中でもっとも標準的なケースです。この迷い自体が、症状の一部であることもあります。",
   },
   {
     title: "「周りに知られたくない…」",
@@ -126,7 +126,7 @@ export default function HajimetePage() {
           <p>病気やけがのせいで、生活や仕事がむずかしくなったときに、<strong>国から定期的に受け取れるお金</strong>です。</p>
           <ul className="kz-checks hj-what">
             <li><Tick /><span>「年金」という名前ですが、<strong>高齢者だけのものではありません</strong>。20代でも30代でも受け取れます。</span></li>
-            <li><Tick /><span>うつ病や発達障害など、<strong>心の病気も対象</strong>です。新しく受け取り始める人の<strong>70.3%が精神の障害</strong>です。</span></li>
+            <li><Tick /><span>うつ病や発達障害など、<strong>心の病気も対象</strong>です。新しく受け取り始める人の<strong>67.7%が精神の障害</strong>です（令和7年度）。</span></li>
             <li><Tick /><span>これまで保険料を納めてきた人（または20歳前に障害を負った人）のための、<strong>制度上の正当な権利</strong>です。</span></li>
           </ul>
           <p className="ls-tip hj-gap"><strong>どのくらいの人が受け取っているか。</strong>令和7年度、新しく決まったのは <strong>144,107件</strong>。同じ年に更新（再認定）の対象になったのは <strong>208,177件</strong>。数十万人が受け取っている、めずらしくない制度です。</p>
@@ -233,7 +233,7 @@ export default function HajimetePage() {
             <li><RowLink href="/jitsurei" title={`結論が分かれた実例（${SAIKETSU_COUNTS.all}件）を見る`} i={2} /></li>
           </ul>
           <EndBox {...CHECK_BOX} />
-          <p className="p-source">出典: 日本年金機構「障害年金ガイド」／日本年金機構「障害年金業務統計(令和6年度決定分)」／厚生労働省「精神の障害に係る等級判定ガイドライン」／国民年金法・厚生年金保険法</p>
+          <p className="p-source">出典: 日本年金機構「障害年金ガイド」／日本年金機構「障害年金業務統計(令和7年度決定分)」／厚生労働省「精神の障害に係る等級判定ガイドライン」／国民年金法・厚生年金保険法</p>
         </div>
       </section>
     </ListPage>
