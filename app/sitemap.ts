@@ -71,9 +71,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/dougu/moushitatesho",
     "/dougu/kougin",
     "/dougu/koushin",
-    // 通院ガイド(入口と11枚。傷病手当金の目安は /dougu の下)
+    // 通院ガイド(入口のLPと10枚。傷病手当金の目安は /dougu の下)
     "/tsuin",
-    "/tsuin/mayou",
     "/tsuin/tsuinreki",
     "/tsuin/shinsatsu-jikan",
     "/tsuin/byoumei",

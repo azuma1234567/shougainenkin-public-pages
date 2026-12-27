@@ -5,3 +5,7 @@ export const TENSOU_COLUMNS: Record<string, string> = {
   "shoshinbi-wakaranai": "/nayami/shoshinbi-karute",
   "shoshinbi-karute-nashi": "/nayami/shoshinbi-karute",
 };
+/* 別のページにまとめて、転送しているコラム以外のページ(住所 → 行き先)。prelaunch-check の C-5 が、1回の301で行き先へ移ることを見る。 */
+export const TENSOU_PAGES: Record<string, string> = {
+  "/tsuin/mayou": "/tsuin",
+};

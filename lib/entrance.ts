@@ -4,6 +4,8 @@
    障害年金のページの頭のサイト名とパンくずは、トップではなく、障害年金の入口へつなぐ。 */
 export const NENKIN_PATH = "/shougainenkin";
 export const NENKIN_TOOLS_HREF = `${NENKIN_PATH}#tools`;
+/* /tsuin の、メニュー・パンくず・ほかのページからの行に出す名前(2026-12-27 に「通院ガイド」から変えた) */
+export const TSUIN_NAME = "初めて病院へ検討中の方へ";
 
 export const TOP_CRUMB = { href: "/", label: "トップ" };
 export const NENKIN_CRUMB = { href: NENKIN_PATH, label: "障害年金" };

@@ -48,7 +48,7 @@ const { SITE_URL } = await import("../lib/constants.ts");
 const { HUBS } = await import("../lib/hubs.ts");
 const { AMOUNTS_2026, REFERENCE_AMOUNTS, STATISTICS } = await import("../data/amounts.ts");
 const amountSources = { reference: REFERENCE_AMOUNTS, statistics: STATISTICS };
-const { TENSOU_COLUMNS } = await import("../lib/tensou.ts");
+const { TENSOU_COLUMNS, TENSOU_PAGES } = await import("../lib/tensou.ts");
 const { SITEMAP_EXCLUDED } = await import("../lib/sitemap-excluded.ts");
 
 const results = [];
@@ -452,7 +452,7 @@ const reservedPaths = HUBS.filter((hub) => !hub.published).map((hub) => hub.path
   for (const p of key) keyStatus.push(`${p} (${pages.get(p)?.status ?? (await fetchText(p)).status})`);
   record("C-4", "主要10ページの URL検査(インデックス登録リクエスト)", keyStatus.every((s) => s.includes("(200)")) ? null : false, `10ページとも200: ${keyStatus.every((s) => s.includes("(200)")) ? "○" : "×"}(送信自体は手動)`, keyStatus);
   const oldStatic = [...(gitShow("app/sitemap.ts") ?? "").matchAll(/^    "([^"]+)",$/gm)].map((m) => m[1]);
-  const oldUrls = [...new Set([...oldStatic, ...baselineSlugs.map((s) => `/columns/${s}`)])];
+  const oldUrls = [...new Set([...oldStatic, ...baselineSlugs.map((s) => `/columns/${s}`), ...Object.keys(TENSOU_PAGES)])];
   const changed = [];
   const redirected = [];
   const moved = [];
@@ -460,6 +460,7 @@ const reservedPaths = HUBS.filter((hub) => !hub.published).map((hub) => hub.path
     const response = pages.get(p) ?? await fetchText(p);
     if (p === "/dougu" && response.status === 301 && response.location === "/shinsei") redirected.push(`${p} → ${response.location} (${response.status})`);
     else if (response.status === 301 && TENSOU_COLUMNS[p.replace("/columns/", "")] && normalizePath(response.location) === TENSOU_COLUMNS[p.replace("/columns/", "")]) moved.push(`${p} → ${response.location} (301)`);
+    else if (response.status === 301 && Object.hasOwn(TENSOU_PAGES, p) && normalizePath(response.location) === TENSOU_PAGES[p]) moved.push(`${p} → ${response.location} (301)`);
     else if (response.status !== 200) changed.push(`${p} (${response.status}${response.location ? ` → ${response.location}` : ""})`);
   }
   if (!oldUrls.includes("/dougu")) {
@@ -467,7 +468,7 @@ const reservedPaths = HUBS.filter((hub) => !hub.published).map((hub) => hub.path
     if (response.status === 301 && response.location === "/shinsei") redirected.push(`/dougu → ${response.location} (${response.status})`);
     else changed.push(`/dougu (${response.status}${response.location ? ` → ${response.location}` : ""})`);
   }
-  record("C-5", "旧URLの維持または301リダイレクト", changed.length === 0 && redirected.length === 1, `公開前URL ${oldUrls.length} 件のうち /dougu → /shinsei 301: ${redirected.length === 1 ? "○" : "×"}、別のページへまとめたコラムの301 ${moved.length}、その他200以外 ${changed.length}`, [...redirected, ...moved, ...changed], "main ブランチの sitemap 静的ページ + 記事URL");
+  record("C-5", "旧URLの維持または301リダイレクト", changed.length === 0 && redirected.length === 1, `公開前URL ${oldUrls.length} 件のうち /dougu → /shinsei 301: ${redirected.length === 1 ? "○" : "×"}、別のページへまとめたページの301 ${moved.length}、その他200以外 ${changed.length}`, [...redirected, ...moved, ...changed], "main ブランチの sitemap 静的ページ + 記事URL");
 }
 
 // ---------- C-6. sitemap の lastModified が古くなっていないか(監査 §4-1) ----------

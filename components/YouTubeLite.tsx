@@ -10,8 +10,9 @@ import "./youtube-lite.css";
 
 /* note: 動画の下の注意書きを出すか
    card: 白い枠のカードにする(2026-12-18 の下書きの形)。題名の上に label、下に text を出す
+   bare: 下の題名と注意書きを出さない(ページの側で、見出しと文を書くとき。/tsuin)
    first: 開いてすぐ見える所の動画。絵を先に読みこむ */
-export default function YouTubeLite({ id, title, thumb, note = true, card, first = false }: { id: string; title: string; thumb: string; note?: boolean; card?: { label: string; text: string }; first?: boolean }) {
+export default function YouTubeLite({ id, title, thumb, note = true, card, bare = false, first = false }: { id: string; title: string; thumb: string; note?: boolean; card?: { label: string; text: string }; bare?: boolean; first?: boolean }) {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className={`yt-lite${card ? " yt-card" : ""}`}>
@@ -24,7 +25,7 @@ export default function YouTubeLite({ id, title, thumb, note = true, card, first
           </PlayLink>
         )}
       </div>
-      <figcaption>
+      {bare ? null : <figcaption>
         {card ? (
           <>
             <span className="yt-card-label">{card.label}</span>
@@ -33,7 +34,7 @@ export default function YouTubeLite({ id, title, thumb, note = true, card, first
           </>
         ) : title}
         {note ? <small className="yt-note">{VIDEO_NOTE}</small> : null}
-      </figcaption>
+      </figcaption>}
     </figure>
   );
 }

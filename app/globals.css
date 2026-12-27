@@ -440,12 +440,10 @@ strong {
 
 /* 障害年金の頭は4つあるので、せまいスマホ(360)でも1段に収まるように間をつめる */
 .site-header-nenkin .site-nav { column-gap: clamp(12px, 5.9vw, 24px); }
-/* こころチェックの頭も4つ(通院ガイドを足した)。スマホの幅では字を14にして間をつめ、1段に収める */
-@media (max-width: 480px) {
-  .site-header-kokoro .site-nav { column-gap: clamp(6px, 3.4vw, 24px); font-size: 14px; }
-}
-@media (max-width: 350px) {
-  .site-header-kokoro .site-nav { column-gap: 6px; font-size: 13px; }
+/* こころチェックの頭は、/tsuin の名前(初めて病院へ検討中の方へ)が長い(2026-12-27)。1行に入りきらない幅では、
+   2つずつの2行にする(幅を決めておき、「アプリ」だけが2行目に落ちないようにする) */
+@media (max-width: 540px) {
+  .site-header-kokoro .site-nav { max-width: 336px; gap: 0 18px; font-size: 14px; }
 }
 
 .site-nav a {
@@ -499,15 +497,27 @@ strong {
 }
 
 @media (min-width: 861px) {
-  .site-header:not(.is-narrow) .site-header-inner {
+  .site-header-nenkin:not(.is-narrow) .site-header-inner {
     max-width: 1088px;
     padding: 14px 24px;
     grid-template-columns: 1fr auto auto;
     gap: 8px 24px;
   }
-  .site-header:not(.is-narrow) .site-title { padding: 0; font-size: 19px; }
-  .site-header:not(.is-narrow) .site-nav { grid-column: auto; grid-row: auto; }
-  .site-header:not(.is-narrow) .site-sos { min-width: 220px; min-height: 44px; padding: 6px 16px; justify-content: center; }
+  .site-header-nenkin:not(.is-narrow) .site-title { padding: 0; font-size: 19px; }
+  .site-header-nenkin:not(.is-narrow) .site-nav { grid-column: auto; grid-row: auto; }
+  .site-header-nenkin:not(.is-narrow) .site-sos { min-width: 220px; min-height: 44px; padding: 6px 16px; justify-content: center; }
+}
+/* こころチェックの頭はメニューが長いので、サイト名・メニュー・SOS が1段に並ぶのは、入りきる幅から。それまでは2段(メニューは1行) */
+@media (min-width: 1020px) {
+  .site-header-kokoro:not(.is-narrow) .site-header-inner {
+    max-width: 1088px;
+    padding: 14px 24px;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px 24px;
+  }
+  .site-header-kokoro:not(.is-narrow) .site-title { padding: 0; font-size: 19px; }
+  .site-header-kokoro:not(.is-narrow) .site-nav { grid-column: auto; grid-row: auto; }
+  .site-header-kokoro:not(.is-narrow) .site-sos { min-width: 220px; min-height: 44px; padding: 6px 16px; justify-content: center; }
 }
 
 .site-footer {

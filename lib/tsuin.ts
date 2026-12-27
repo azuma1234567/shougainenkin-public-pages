@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { TSUIN_NAME } from "@/lib/entrance";
 import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, authorPersonJsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 /* 通院ガイド(/tsuin とその下、/dougu/shoubyou)。設計は docs/design/tsuin/ の12枚(2026-12-24)。
+   入口(/tsuin)は、はじめて心療内科・精神科に行く人向けのLP(2026-12-27。/tsuin/mayou はここにまとめて転送)。
+   - 「通院ガイド」は、コードの中だけの呼び名。画面とパンくずに出す名前は、TSUIN_NAME(lib/entrance.ts)
    - 題名(title・og:title・twitter:title)は、うしろにサイトの名前を付けない
    - 確認日・更新日・公開日は画面に出さない(構造化データにだけ入れる)
-   - パンくずは構造化データだけ(ホーム > 通院ガイド > 各ページ)。画面には「← 通院ガイド」を出す */
+   - パンくずは構造化データだけ(ホーム > TSUIN_NAME > 各ページ)。画面には「← 一覧にもどる」を出す */
 export const TSUIN_PATH = "/tsuin";
-export const TSUIN_NAME = "通院ガイド";
+export { TSUIN_NAME };
 /* 記事3枚(通院歴・診察時間・病名)の構造化データに入れる日付。公開した日 */
 export const TSUIN_PUBLISHED = "2026-12-24";
 
-/* 既存のページ(/soudan・/check・/shougainenkin)から通院ガイドへつなぐ行。文は入口の見出しと冒頭の文のまま */
+/* 既存のページ(/soudan・/check・/shougainenkin)から通院ガイドへつなぐ行。題はメニューの名前、説明は前の入口の冒頭の文のまま */
 export const TSUIN_ROW = { href: TSUIN_PATH, title: TSUIN_NAME, note: "心療内科・精神科に行こうか考えはじめた時から、長く通う時まで。" };
-/* 「よくある誤解」の会社に知られるカードから、通院ガイドの同じ話題へつなぐ行。文は入口の一覧のまま */
+/* 「よくある誤解」の会社に知られるカードから、通院ガイドの同じ話題へつなぐ行 */
 export const SHIRARERU_ROW = { href: "/tsuin/shirareru", title: "通院は、会社に知られる？", note: "伝わる場面と、伝わらない場面" };
 
 /* 「ほかの無料のツール」と llms.txt で使う、傷病手当金ツールの名前と紹介文(運営者の指定。2026-12-24) */
@@ -23,16 +26,12 @@ export const SHOUBYOU = {
   blurb: "いつまで、いくら受け取れるか。支給がはじまった日と月給を入れると、目安が出ます。",
 };
 
-/* 題名と説明文(各ページの metadata と llms.txt で使う)。並びは、入口の5つの段階の順。
-   1 と 8〜12 は設計の <title> と説明文のまま。2〜7 の題名は docs/design/tsuin/README.md の表、説明文は運営者の指定(2026-12-24) */
+/* 題名と説明文(各ページの metadata と llms.txt で使う)。並びは、悩みの時期の順。
+   /tsuin はLPの見本の <title> と説明文のまま(2026-12-27)。9〜12 は設計の <title> と説明文のまま。2〜7 の題名は docs/design/tsuin/README.md の表、説明文は運営者の指定(2026-12-24) */
 export const TSUIN_PAGES: Record<string, { title: string; description: string }> = {
   "/tsuin": {
-    title: "通院ガイド｜心療内科・精神科に通う人の、よくある悩み",
-    description: "心療内科・精神科に行くべきか迷う時から、通いはじめ、休職とお金、長く通う時まで。段階ごとに、よくある悩みと答えをまとめました。",
-  },
-  "/tsuin/mayou": {
-    title: "心療内科・精神科に行くべきか迷ったら｜行く基準、違い、予約が取れないとき",
-    description: "心療内科・精神科に行く基準は「2週間」。甘えだったらという不安、心療内科と精神科の違い、予約が取れないとき、病院の選び方に、短く答えます。",
+    title: "はじめての心療内科・精神科｜行くべきか迷ったら。行く基準、予約、当日の流れ",
+    description: "心療内科・精神科に、はじめて行く人へ。「甘えかもしれない」「予約の電話が怖い」「親に言えない」。行く前に引っかかることと、がまんを続けるとどうなるか、当日の流れをまとめました。",
   },
   "/tsuin/tsuinreki": {
     title: "精神科・心療内科の通院歴はバレる？保険に入れない？住宅ローン・就職への影響",
@@ -101,12 +100,14 @@ const bare = <T extends { "@context": string }>({ "@context": _c, ...rest }: T) 
 export type TsuinFaq = { q: string; a: string[] };
 
 /* 1ページに1つの構造化データ。パンくずは全ページ、FAQ は質問の形のページだけ、Article は記事3枚だけ */
-export function tsuinJsonLd({ path, name, faqs, article }: {
+export function tsuinJsonLd({ path, name, faqs, article, video = [] }: {
   path: string;
   /* パンくずのいちばん下の名前(ページの見出し)。入口では渡さない */
   name?: string;
   faqs?: TsuinFaq[];
   article?: { headline: string; description: string };
+  /* 動画の情報(lib/video-jsonld.ts が作ったもの) */
+  video?: Record<string, unknown>[];
 }) {
   const url = `${SITE_URL}${path}`;
   return {
@@ -128,6 +129,7 @@ export function tsuinJsonLd({ path, name, faqs, article }: {
       bare(breadcrumbJsonLd(name ? [HOME, GUIDE, { name, path }] : [HOME, GUIDE])),
       /* 質問と答えは、画面の文のまま(答えは段落をそのままつなぐ) */
       ...(faqs && faqs.length > 0 ? [bare(faqJsonLd(faqs.map((f) => ({ question: f.q, answer: f.a.join("") }))))] : []),
+      ...video,
       ...(article ? [authorPersonJsonLd] : []),
     ],
   };

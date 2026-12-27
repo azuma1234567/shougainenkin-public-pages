@@ -1,22 +1,22 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { TSUIN_NAME, TSUIN_PATH } from "@/lib/tsuin";
+import { TSUIN_PATH } from "@/lib/tsuin";
 import "@/components/kz/kz.css";
 import "./tsuin.css";
 
 /* 通院ガイドのページで使う部品(設計は docs/design/tsuin/)。文は各ページに書く。ここでは足さない。 */
 
 /* 用語の自動リンクは止める(data-yougo-skip)。設計の文を1字も変えないため */
-export function TsPage({ jsonLd, children, close = false, entry = false }: { jsonLd: object; children: ReactNode; close?: boolean; entry?: boolean }) {
+export function TsPage({ jsonLd, children, close = false, lp = false }: { jsonLd: object; children: ReactNode; close?: boolean; lp?: boolean }) {
   return (
     <div className="kz kz-narrow ts" data-yougo-skip="">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <div className={`ts-main${close ? " is-close" : ""}${entry ? " is-entry" : ""}`}>{children}</div>
+      <div className={`ts-main${close ? " is-close" : ""}${lp ? " is-lp" : ""}`}>{children}</div>
     </div>
   );
 }
 
-export const Back = () => <Link className="ts-back" href={TSUIN_PATH}>← {TSUIN_NAME}</Link>;
+export const Back = () => <Link className="ts-back" href={TSUIN_PATH}>← 一覧にもどる</Link>;
 
 export const Right = () => (
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--ink-muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 5l5 5-5 5" /></svg>

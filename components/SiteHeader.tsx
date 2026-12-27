@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NENKIN_PATH, NENKIN_TOOLS_HREF } from "@/lib/entrance";
+import { NENKIN_PATH, NENKIN_TOOLS_HREF, TSUIN_NAME } from "@/lib/entrance";
 
 /* サイトの頭は2種類(2026-12-18 サイト刷新。design/site-2026-12/ の下書きと Flow.html)。
    - 「こころチェック」の頭: トップ、/check とその下、相談・受診(/soudan)、通院ガイド(/tsuin とその下、/dougu/shoubyou)、/kizuki、運営者情報・お問い合わせ・規約など
@@ -21,7 +21,7 @@ const KOKORO_PATHS = ["/check", "/soudan", "/tsuin", "/dougu/shoubyou", "/kizuki
 const NARROW_PATHS = ["/", "/soudan", "/check", "/check/stress", "/check/utsu", "/check/fuan", "/about", "/kizuki", NENKIN_PATH];
 /* 記事のページ(コラム・病気別などのハブ・よくある誤解・森田療法)も同じ。components/article/ArticleParts.tsx の型 */
 const ARTICLE_PATH = /^\/(?:(?:columns|byoki|nayami|joukyou|okane|erabu|jukyuugo|gokai)\/[^/]+|morita(?:\/.*)?)$/;
-/* 通院ガイドの12枚も、1列・最大幅 720 */
+/* 通院ガイドの11枚と傷病手当金ツールも、1列・最大幅 720 */
 const TSUIN_PAGE = /^\/(?:tsuin(?:\/[^/]+)?|dougu\/shoubyou)$/;
 
 export function headerKind(pathname: string): HeaderKind {
@@ -39,7 +39,7 @@ const HEADERS = {
     items: [
       { href: "/check", label: "セルフチェック", match: ["/check"] },
       { href: "/soudan", label: "相談・受診", match: ["/soudan"] },
-      { href: "/tsuin", label: "通院ガイド", match: ["/tsuin", "/dougu/shoubyou"] },
+      { href: "/tsuin", label: TSUIN_NAME, match: ["/tsuin", "/dougu/shoubyou"] },
       { href: "/kizuki", label: "アプリ", match: ["/kizuki"] },
     ],
   },

@@ -57,6 +57,12 @@ const nextConfig: NextConfig = {
         destination: "/nayami/shoshinbi-karute",
         statusCode: 301,
       },
+      // 「行くべきか、迷っているとき」を、入口のLP(/tsuin)にまとめた(2026-12-27)。同じ表が lib/tensou.ts にある(検査が見る)。
+      {
+        source: "/tsuin/mayou",
+        destination: "/tsuin",
+        statusCode: 301,
+      },
       // 道具ページの名称を /dougu に統一。旧候補URLは301で引き継ぐ。
       {
         source: "/tsukuru",
