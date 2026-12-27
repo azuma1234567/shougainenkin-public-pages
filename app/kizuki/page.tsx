@@ -155,7 +155,7 @@ export default function KizukiPage() {
 
       <section className="kz-band">
         <div className="kz-box kp-last">
-          <h2 className={rise().className}>まずは、約3分のストレスチェックから。</h2>
+          <h2 className={rise().className}>まずは、2〜4分のストレスチェックから。</h2>
           <div id={STORE_BOTTOM} className={`kp-store ${rise(1).className}`} style={rise(1).style}><AppStoreBadge href={KIZUKI_APP.storeUrl} appName={KIZUKI_APP.name} /></div>
           {CHECK_PUBLISHED ? <p className="kp-web"><Link href="/check" data-check-link={"kizuki_bottom" satisfies CheckLink}>{CHECK_GUIDE.bottom}</Link></p> : null}
           <h3>ご利用の前に</h3>

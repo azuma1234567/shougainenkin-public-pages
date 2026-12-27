@@ -45,6 +45,8 @@
     "verify:tasuke": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-tasuke.mjs",
     "test:tanomu": "node --import ./scripts/lib/ts-alias.mjs --test tests/tanomu.test.mjs",
     "verify:tanomu": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-tanomu.mjs",
+    "test:check-share": "node --import ./scripts/lib/ts-alias.mjs --test tests/check-share.test.mjs",
+    "verify:check-share": "node scripts/verify-check-share.mjs",
     "check:tanomu-links": "node --import ./scripts/lib/ts-alias.mjs scripts/check-tanomu-links.mjs",
     "check:saiketsu-urls": "node scripts/check-saiketsu-urls.mjs",
     "import:morita": "node --import ./scripts/lib/ts-alias.mjs scripts/import-morita.mjs",
