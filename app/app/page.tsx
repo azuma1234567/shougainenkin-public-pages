@@ -170,7 +170,7 @@ export default function AppPage() {
               <Link href="/dougu/moushitatesho">申立書のツールを開く →</Link>
             </div>
             <div className="kz-card">
-              <h2>運営者のもうひとつのアプリ</h2>
+              <h2>もうひとつのアプリ</h2>
               <p>こころのストレスチェック・メンタル日記。公開されていて、研究で使われてきた、4つの質問票で、こころの状態を測れます。</p>
               <Link href={KIZUKI_PATH}>アプリを見る →</Link>
             </div>

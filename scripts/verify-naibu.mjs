@@ -107,14 +107,14 @@ const parts = [
     await page.goto(`${SITE}/app`, { waitUntil: "load" });
     await page.waitForFunction(() => (window.dataLayer ?? []).some((e) => e?.[1] === "page_view"), null, { timeout: 20000 });
     const popup = context.waitForEvent("page"); await page.locator("a.app-store-badge-link").first().click(); await (await popup).close();
-    await page.locator('.site-footer a[href="/about"]').click(); await page.waitForURL(/\/about$/); await sleep(1500);
+    await page.locator('.site-footer a[href="/support"]').click(); await page.waitForURL(/\/support$/); await sleep(1500);
     await page.goto(`${SITE}/dougu/moushitatesho`, { waitUntil: "load" }); await sleep(7000);
     const more = town.state.hits.slice(from);
     console.log("目印あり・ほか:", seen(more).join(" "));
     ok("目印あり: App Store・リンクで移った先・道具も internal", allInternal(more), seen(more).join(" "));
     for (const en of ["app_store_click", "page_view"]) ok(`目印あり: ${en}(2つ目の道すじ)`, names(more).has(en));
     ok("目印あり: 道具のイベントもある", [...names(more)].some((n) => /^(tool|moushitate)_/.test(n)), [...names(more)].join(" "));
-    ok("目印あり: リンクで移った /about の page_view", more.some((h) => h.en === "page_view" && /\/about$/.test(h.dl ?? "")));
+    ok("目印あり: リンクで移った /support の page_view", more.some((h) => h.en === "page_view" && /\/support$/.test(h.dl ?? "")));
     /* 閉じて、開き直す */
     await context.close(); ({ context, page } = await start());
     same("開き直しても、目印が残る", (await mark(context)).map((x) => x.value), ["1"]);

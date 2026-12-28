@@ -109,8 +109,8 @@ export function GET() {
   const isHub = (path: string) => !isTool(path) && Boolean(HUB_CONTENT[path]);
   const isGokaiCard = (path: string) => path.startsWith("/gokai/");
   const isColumn = (path: string) => path.startsWith("/columns/");
-  /* こころチェックの入口側(トップ・セルフチェック・相談・受診・アプリの紹介) */
-  const isKokoro = (path: string) => path === "/" || path === "/soudan" || path === KIZUKI_PATH || path === "/check" || path.startsWith("/check/");
+  /* こころチェックの入口側(トップ・セルフチェック・相談・受診・アプリの紹介・運営者情報) */
+  const isKokoro = (path: string) => path === "/" || path === "/soudan" || path === "/about" || path === KIZUKI_PATH || path === "/check" || path.startsWith("/check/");
   const isTsuin = (path: string) => isTsuinPath(path);
   const isMain = (path: string) => !isKokoro(path) && !isTsuin(path) && !isTool(path) && !isHub(path) && !isGokaiCard(path) && !isColumn(path);
 
@@ -133,7 +133,7 @@ ${pick(isKokoro).join("\n")}
 
 ${pick(isTsuin).join("\n")}
 
-## 障害年金申請サポートの主要ページと、運営者情報
+## 障害年金申請サポートの主要ページ
 
 ${pick(isMain).join("\n")}
 

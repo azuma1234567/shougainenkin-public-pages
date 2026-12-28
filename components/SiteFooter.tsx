@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Analytics from "@/components/Analytics";
-import FooterAbout from "@/components/FooterAbout";
+import FooterAbout, { FooterFirstLink } from "@/components/FooterAbout";
 import { HAS_ACTIVE_ADS } from "@/lib/ads";
 import { SITE_NAME } from "@/lib/constants";
 
@@ -11,7 +11,7 @@ export default function SiteFooter() {
       <div className="site-footer-inner">
         <FooterAbout />
         <nav className="footer-links" aria-label="フッターメニュー">
-          <Link href="/about">運営者情報</Link>
+          <FooterFirstLink />
           <Link href="/support">お問い合わせ</Link>
           <Link href="/terms">規約とプライバシー</Link>
         </nav>
