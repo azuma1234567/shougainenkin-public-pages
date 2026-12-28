@@ -128,12 +128,14 @@ export function tashitaKotoba(bun: string, w: Waku, byoumei = ""): Tashita[] {
   /* 2. 人と病院 */
   const people = kumiIn(said), dare = kumiIn((kotaeAt(w, "tasuke").dare ?? []).join("・")), topics = kotaeAt(w, "tasuke").erabi.map((x) => TASUKE[x]).filter(Boolean);
   const notes = [...Object.values(w.kotae ?? {}).flatMap((k) => [k.hitokoto, k.motto ?? ""]), w.tashi ?? ""].flatMap(bunni);
+  /* 助けの問いへの書き足し。選んだ助けが1つだけなら、その助けの名前が無くても(「母が週に3回、作ってくれた」)、その助けの話と見る。ほかの助けの話なら見ない */
+  const tasukeNotes = topics.length === 1 ? [kotaeAt(w, "tasuke").hitokoto, kotaeAt(w, "tasuke").motto ?? ""].flatMap(bunni).filter((n) => !Object.values(TASUKE).some((t) => t.test(n))) : [];
   let start = 0;
   /* 2人以上出てくる文は、読点で区切って、だれの話かを分けて見る */
   for (const part of bunni(bun).flatMap((s) => (kumiIn(s).size > 1 ? s.match(/[^、]+、?/g) ?? [s] : [s]))) {
     const about = topics.filter((t) => t.test(part));
     for (const { kumi, word, at } of hitoIn(part)) {
-      const backed = (t: RegExp) => iwareta(kumi, dare) || notes.some((n) => t.test(n) && iwareta(kumi, kumiIn(n)));
+      const backed = (t: RegExp) => iwareta(kumi, dare) || notes.some((n) => t.test(n) && iwareta(kumi, kumiIn(n))) || tasukeNotes.some((n) => iwareta(kumi, kumiIn(n)));
       if (!iwareta(kumi, people) || about.some((t) => !backed(t))) add(word, start + at, "人");
     }
     start += part.length;
