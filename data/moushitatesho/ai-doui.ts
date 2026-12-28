@@ -20,8 +20,8 @@ export const DOUI_VERSION = VERSION[AI_MAIN];
 export const AI_LIMITS = { tsuki: 20, moto10fun: 10, motoHi: 40, zentaiHi: 30 } as const;
 
 export const OKURISAKI: Record<AiMain, string> = {
-  claude: "当サイトの中継サーバーを通して、米国の Anthropic 社の AI（Claude）へ送ります。うまく使えないときや、1日に使える回数をこえたときは、米国の OpenAI 社の AI へ送ります。このときは、同じ答えが両方へ送られることがあります。",
-  openai: "当サイトの中継サーバーを通して、米国の OpenAI 社の AI へ送ります。",
+  claude: "当サイトの中継サーバー（米国）を通して、米国の Anthropic 社の AI（Claude）へ送ります。うまく使えないときや、1日に使える回数をこえたときは、米国の OpenAI 社の AI へ送ります。このときは、同じ答えが両方へ送られることがあります。",
+  openai: "当サイトの中継サーバー（米国）を通して、米国の OpenAI 社の AI へ送ります。",
 };
 
 export const douiOf = (main: AiMain) => ({
