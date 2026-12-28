@@ -409,3 +409,7 @@ html.mt-lp-lock, html.mt-lp-lock body { overflow: hidden; }
 /* 色だけにしない。下線も引く */
 .mt-tashita mark { padding: 1px 2px; background: #ffe9a8; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .mt-doui-gaikoku { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.7; }
+/* 同意・待つ・うまくいかないときの画面。上の切りかえと、ボタンどうしを離す */
+.mt :is(.mt-doui, .mt-ai-matsu, .mt-ai-komatta) { margin-top: 16px; }
+.mt :is(.mt-doui, .mt-ai-matsu, .mt-ai-komatta) > .kz-button { margin-top: 12px; }
+.mt .mt-doui > .mt-doui-waku { margin-top: 14px; }

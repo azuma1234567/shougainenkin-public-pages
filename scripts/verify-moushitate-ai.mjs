@@ -28,10 +28,10 @@ const waku = (id, more) => ({ id, from: "2019-04", to: "2021-03", jushin: true, 
 const draft = (more = {}, first = {}) => ({
   ...emptyState(),
   byoumei: "うつ病", hatsubyou: "2018-04-10", shoshin: "2019-02-05",
-  waku: [waku("a", { kotae: { tsuuin: { erabi: ["月に1回くらい"], hitokoto: "" }, tasuke: { erabi: ["食事のしたく"], hitokoto: "母が週に3回来た" } }, ...first }), waku("b", { from: "2021-04", to: "", kikan: "べつの病院", text: "ほかの期間の文です。" })],
+  waku: [waku("a", { kotae: { tsuuin: { erabi: ["月に1回くらい"], hitokoto: "" }, tasuke: { erabi: ["食事のしたく"], hitokoto: "母が週に3回来て、作りおきをしてくれた" } }, ...first }), waku("b", { from: "2021-04", to: "", kikan: "べつの病院", text: "ほかの期間の文です。" })],
   seikyuusha: { name: "見本 花子", address: "東京都見本区1-2-3", tel: "090-0000-1111" }, ...more,
 });
-const BUN = "通院は月に1回くらいでした。食事のしたくをしてもらい、母が週に3回来ました。";
+const BUN = "通院は月に1回くらいでした。食事のしたくは、母が週に3回来て、作りおきをしてくれました。";
 
 /* kaeru: にせの中継サーバーの返事。turnstile: "ok" | "ng" | "yobenai" */
 async function open({ d = draft(), width = 390, kaeru = () => ({ status: 200, body: { bun: BUN, kiken: false, nokori: 19 } }), turnstile = "ok", douiZumi = false, measured = false, path = PATH, slow = 0 } = {}) {
@@ -61,7 +61,7 @@ async function open({ d = draft(), width = 390, kaeru = () => ({ status: 200, bo
   page.on("pageerror", (e) => errors.push({ text: e.message, url: page.url(), kind: "pageerror", path }));
   page.on("console", (m) => { if (m.type() === "error" && !/ERR_FAILED|status of (4|5)\d\d/.test(m.text())) errors.push({ text: m.text(), url: m.location().url, kind: "console", path }); });
   await page.goto((measured ? site.origin : origin) + path, { waitUntil: "load" });
-  if (d) { await page.getByRole("button", { name: "続きから", exact: true }).click(); await next(page, 2); }
+  if (d) { await page.getByRole("button", { name: "続きから", exact: true }).click(); await next(page, 2); await btn(page, AI.tsunagu).waitFor(); }
   return { page, context, soto, okutta };
 }
 const next = async (page, n = 1) => { for (let i = 0; i < n; i += 1) { await page.locator(".mt-next").click(); await page.waitForTimeout(80); } };
@@ -100,6 +100,7 @@ const parts = {
     const { page, context, okutta } = await open({ douiZumi: true, kaeru: (n) => ({ status: 200, body: { bun: n === 1 ? `${BUN}毎日泣いていました。` : BUN, kiken: false, nokori: 20 - n } }) });
     await aiOsu(page); await h3(page, KAKUNIN).waitFor();
     ok("2回目からは、同意をたずねない", !(await h3(page, DOUI.title).count()));
+    await page.locator(".mt-tashita mark").first().waitFor();
     ok("足された言葉に色が付く", (await page.locator(".mt-tashita mark").allInnerTexts()).join("").includes("泣"), await page.locator(".mt-tashita").innerText());
     ok("残りの回数", (await page.locator(".mt-kakunin").innerText()).includes("今月あと19回"));
     await axe(page, "確かめる"); await look(page, "確かめる"); await shot(page, "kakunin");
@@ -169,7 +170,7 @@ const parts = {
     await page.goto(`${origin}/privacy`); const t = await page.locator("main").innerText();
     same("条の番号が、1から順", await page.locator("main h2").evaluateAll((e) => e.map((x) => +x.textContent.match(/^(\d+)\./)?.[1]).filter(Boolean)), Array.from({ length: 15 }, (_, i) => i + 1));
     for (const id of ["moushitate-ai", "moushitate-gaikoku"]) ok(`/privacy#${id} がある`, await page.locator(`#${id}`).count()); ok("送り先の文が、同意の画面と同じ", t.includes(DOUI.items.find(([k]) => k === "送り先")[1])); ok("問い合わせは第15条", /15\. .*(連絡|問い合わせ|お問い合わせ)/.test(t)); ok("はみ出さない", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); if (shots) await page.screenshot({ path: `${shots}/privacy.png`, fullPage: true });
-    await page.goto(`${origin}/terms`); same("規約の条の番号が、1から順", await page.locator("main h2").evaluateAll((e) => e.map((x) => +x.textContent.match(/^(\d+)\./)?.[1]).filter(Boolean)), Array.from({ length: 10 }, (_, i) => i + 1)); if (shots) await page.screenshot({ path: `${shots}/terms.png`, fullPage: true });
+    await page.goto(`${origin}/terms`); same("規約の条の番号が、1から順", await page.locator("main h2").evaluateAll((e) => e.map((x) => +x.textContent.match(/^(\d+)\./)?.[1]).filter(Boolean)), Array.from({ length: 11 }, (_, i) => i + 1)); if (shots) await page.screenshot({ path: `${shots}/terms.png`, fullPage: true });
     await context.close();
   },
 };

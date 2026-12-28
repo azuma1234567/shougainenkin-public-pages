@@ -57,7 +57,7 @@ export function AiOkuru({ byoumei, w, mihon, onDekita, onNashi, onModoru }: { by
   );
   if (ba === "okuru") return (
     <section className="mt-card mt-ai-matsu" aria-busy="true">
-      <h3 ref={top} tabIndex={-1} role="status">{AI.matsu}</h3>
+      <h3 ref={top} tabIndex={-1}>{AI.matsu}</h3>
       <div className="mt-ai-bar" aria-hidden="true"><i /></div>
       <div ref={place} />
       <button type="button" className="kz-button kz-button-outline mt-wide" onClick={() => { stop.current?.abort(); setBa("yameta"); }}>{AI.yameru}</button>
@@ -65,8 +65,8 @@ export function AiOkuru({ byoumei, w, mihon, onDekita, onNashi, onModoru }: { by
   );
   const naosu = ba === "bangou" || ba === "nagai";
   return (
-    <section className="mt-card">
-      <h3 ref={top} tabIndex={-1} role="alert">{ba === "yameta" ? AI.yameta : AI_KOMATTA[ba]}</h3>
+    <section className="mt-card mt-ai-komatta">
+      <h3 ref={top} tabIndex={-1}>{ba === "yameta" ? AI.yameta : AI_KOMATTA[ba]}</h3>
       {ba !== "yameta" && !naosu && <p>{AI.nokotteiru}</p>}
       {naosu && <button type="button" className="kz-button mt-wide" onClick={onModoru}>答えを直す</button>}
       {!naosu && !JOUGEN.includes(ba) && ba !== "tomatteiru" && <button type="button" className="kz-button mt-wide" onClick={() => setBa(douiZumi() ? "okuru" : "doui")}>もう一度ためす</button>}
