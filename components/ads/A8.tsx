@@ -15,6 +15,9 @@ const CODES = {
 <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BC3YR+FWR29U+3UNE+BWVTE" alt="">`,
   miratore: `<a href="https://px.a8.net/svt/ejp?a8mat=4BC3YR+FYJD36+47GS+BZ0Z6" rel="nofollow">パーソルチャレンジ・ミラトレ</a>
 <img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BC3YR+FYJD36+47GS+BZ0Z6" alt="">`,
+  /* 素材ID 002(2026-12-28 に運営者から受け取った) */
+  mindbuddy: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIYCY+A9Q8ZM+5WGM+5YRHE" rel="nofollow">【マインドバディ】</a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIYCY+A9Q8ZM+5WGM+5YRHE" alt="">`,
   /* ここから下は、レントラックス */
   anycure: `<img src="https://www.rentracks.jp/adx/p.gifx?idx=0.76763.396116.10922.15609&dna=176990" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.76763.396116.10922.15609&dna=176990" rel="nofollow noopener" target="_blank">エニキュア</a>`,
   kimochi: `<img src="https://www.rentracks.jp/adx/p.gifx?idx=0.76763.396116.9387.13332&dna=155393" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.76763.396116.9387.13332&dna=155393" rel="nofollow noopener" target="_blank">Kimochi（キモチ）</a>`,
