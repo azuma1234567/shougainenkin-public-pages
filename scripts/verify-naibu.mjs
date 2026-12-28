@@ -160,6 +160,7 @@ if (process.platform === "darwin" && !process.argv.includes("--no-webkit")) part
     same("WebKit 付けた", [r.out[1], r.out[2], c && [c.value, c.secure, c.httpOnly, c.sameSite.toLowerCase(), c.path, Math.round(c.days)]], [ON, true, ["1", true, false, "lax", "/", 400]]);
     check("目印あり: 全部に internal", r.hits, allInternal); same("WebKit 目印あり: config", JSON.parse(r.out[9]), [{ ...CONFIG, traffic_type: "internal" }]);
     r = await run([...READ, MARK, ["open", `${SITE}/naibu/off`], H1, MARK, ["wait", 2]]);
+    console.log("WebKit 開き直し:", seen(r.hits).join(" ") || "(届いた記録なし)", JSON.stringify(r.out));
     check("開き直しても internal", r.hits, allInternal);
     same("WebKit 開き直しても残り、off で消える", [r.out[5], r.out[7], r.out[8]], [true, OFF, false]);
     r = await run([...READ, MARK]);

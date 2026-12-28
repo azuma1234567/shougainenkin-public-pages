@@ -2,9 +2,10 @@
    使い方: PORT=3000 npm run start を上げてから node scripts/verify-jukyuugo.mjs */
 import { readFileSync, readdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { genkou } from "./lib/genkou.mjs";
 
 const BASE = process.env.BASE ?? "http://localhost:3000";
-const SRC = "/Users/azumataisuke/Projects/shougainenkin/docs/jukyuugo-2026-09-06";
+const SRC = genkou("jukyuugo-2026-09-06");
 const URLS = ["/jukyuugo", "/jukyuugo/hataraku", "/jukyuugo/sagyousho", "/jukyuugo/nukedasu", "/jukyuugo/okane", "/jukyuugo/a-gata-heisa", "/gokai/hataraitara-make"];
 const results = [];
 const ok = (n, pass, detail) => results.push({ n, pass, detail });
@@ -154,3 +155,4 @@ ok(9, nine.every((t) => t.endsWith("0px")), nine.join("\n  "));
 await browser.close();
 for (const r of results) console.log(`${r.pass ? "○" : "×"} ${r.n}: ${r.detail}`);
 console.log(results.every((r) => r.pass) ? "\nすべて○" : `\n× ${results.filter((r) => !r.pass).map((r) => r.n).join(", ")}`);
+process.exitCode = results.every((r) => r.pass) ? 0 : 1;

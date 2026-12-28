@@ -18,6 +18,7 @@ const cases = JSON.parse(readFileSync(resolve(root, "data/saiketsu-cases-2026-08
   .filter((item) => item.verified && !item.excluded);
 const failures = [];
 const counts = {};
+let checked = 0; // 実際に見たハブと兄弟リンクの数。scripts/kensa.mjs が、減っていないかを見る
 
 for (const [slug, query, expectedLink] of hubs) {
   const item = JSON.parse(readFileSync(resolve(root, `data/hubs/byoki-${slug}.json`), "utf8"));
@@ -27,6 +28,7 @@ for (const [slug, query, expectedLink] of hubs) {
   if (slug === "tenkan" && /実例をすべて見る|\/jitsurei\?傷病=/.test(item.source)) {
     failures.push("/byoki/tenkan: 実例リンクが存在");
   }
+  checked += 1;
   const count = query ? cases.filter((entry) => entry.shobyo.includes(query)).length : 0;
   counts[query ?? "てんかん"] = count;
   const noExamples = slug === "tenkan";
@@ -57,6 +59,7 @@ for (const [from, to] of expectedSiblings) {
 const publishedDiseases = new Set(HUBS.filter((hub) => hub.kind === "byoki" && hub.published).map((hub) => hub.path));
 for (const [from, list] of siblings) {
   for (const path of [from, ...list]) if (!publishedDiseases.has(path)) failures.push(`兄弟リンクに、公開していない病名ハブあり: ${from} -> ${path}`);
+  checked += 1 + list.length;
   if (list.includes(from)) failures.push(`兄弟リンクが自分をさしている: ${from}`);
 }
 
@@ -64,4 +67,4 @@ if (failures.length) {
   console.error(JSON.stringify({ counts, failures }, null, 2));
   process.exit(1);
 }
-console.log(JSON.stringify({ counts, siblingLinks: expectedSiblings.length, failures: [] }, null, 2));
+console.log(JSON.stringify({ checked, counts, siblingLinks: expectedSiblings.length, failures: [] }, null, 2));

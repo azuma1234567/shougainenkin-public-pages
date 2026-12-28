@@ -6,10 +6,11 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { genkou } from "./lib/genkou.mjs";
 await import("./lib/ts-alias.mjs");
 const { MORITA_ARTICLES, MORITA_PUBLISHED_PATHS } = await import("../lib/morita.ts");
 
-const directory = new URL("../docs/morita-2026-10-06/articles/", import.meta.url);
+const directory = pathToFileURL(`${genkou("morita-2026-10-06/articles")}/`);
 const plain = value => value.replace(/\*\*(.*?)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
 /* 本文中の /morita/... リンクを検査し、未公開 path を置き換える。

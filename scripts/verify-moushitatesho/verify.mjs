@@ -22,6 +22,7 @@ const SOURCES = [
   "components/tools/MoushitateshoIriguchi.tsx", "components/tools/CopyPageLink.tsx", "lib/moushitatesho-track.ts", "lib/iriguchi.ts", "lib/copy-text.ts",
   "lib/wareki.ts", "data/moushitatesho/types.ts", "data/moushitatesho/layout.ts",
   "app/dougu/moushitatesho/page.tsx", "app/dougu/moushitatesho/insatsu/page.tsx",
+  "components/tools/MoushitateshoGamen.tsx", "components/tools/MoushitateshoLiveCtx.ts", "components/tools/MoushitateshoTasukeCtx.ts", "data/moushitatesho/pdf-forms.ts",
 ];
 const src = (f) => readFileSync(f, "utf8");
 const stripComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:])\/\/[^\n]*/g, "$1 ");
@@ -82,7 +83,7 @@ check(1, "外部へ何も送らない", () => {
   const outside = network.filter((n) => !n.sameOriginStatic && !n.ads);
   if (outside.length) fail(`同じサーバーの静的ファイル・広告以外への通信 ${outside.length}件: ${outside.slice(0, 3).map((n) => n.method + " " + n.url).join(" / ")}`);
   const posts = network.filter((n) => n.method !== "GET" || n.body);
-  if (posts.length) fail(`本文つき・GET以外の通信 ${posts.length}件`);
+  if (posts.length) fail(`本文つき・GET以外の通信 ${posts.length}件: ${posts.map((n) => `${n.method} ${n.url} 中身: ${n.body.slice(0, 1500)}`).join(" / ")}`);
   /* 入力した文字が URL や本文に乗っていないか */
   const secrets = ["うつ病", "年金 太郎", "さくら病院", "1234-5678", "西新宿"];
   for (const n of network) {
@@ -124,8 +125,8 @@ check(1, "外部へ何も送らない", () => {
 
   /* 3. 入力の気づきが消えていない */
   const notices = ["5年をこえています。3〜5年ごとに分けて書く決まりです。", "発病より前から始まっています", "開始の月は空欄のままでも進めます"];
-  /* 2026-12-28: 期間の知らせは、病院の画面の決まり(lib/moushitatesho-byouin.ts)へ移した。5年の文は、年金機構の記入の決まりに合わせた */
-  const toolSrc = src("components/tools/MoushitateshoTool.tsx") + src("lib/moushitatesho-byouin.ts");
+  /* 2026-12-28: 期間の知らせは、病院の画面の決まり(lib/moushitatesho-byouin.ts)へ移した。5年の文は、年金機構の記入の決まりに合わせた。書く画面は MoushitateshoGamen.tsx に分けた */
+  const toolSrc = src("components/tools/MoushitateshoTool.tsx") + src("components/tools/MoushitateshoGamen.tsx") + src("lib/moushitatesho-byouin.ts");
   check(3, "入力の気づき(期間の3つ+収まらない知らせ)が消えていない", () => {
     for (const n of notices) if (!toolSrc.includes(n)) fail(`「${n}」が無い`);
     if (!toolSrc.includes("Capacity")) fail("収まらない欄の知らせが無い");
@@ -317,7 +318,7 @@ const pdfPages = (text, perMm = 10) => [...text.matchAll(/\/MediaBox \[0 0 ([\d.
     const ctx = await browser.newContext(iphone);
     const page = await ctx.newPage();
     const sent = [];
-    page.on("request", (r) => { if (r.method() !== "GET" || r.postData()) sent.push(`${r.method()} ${r.url()}`); });
+    page.on("request", (r) => { if (r.method() !== "GET" || r.postData()) sent.push(`${r.method()} ${r.url()} 中身: ${(r.postData() ?? "").slice(0, 1500)}`); });
     await page.addInitScript((v) => {
       window.name = `moushitatesho:${JSON.stringify(v)}`;
       const make = URL.createObjectURL.bind(URL);

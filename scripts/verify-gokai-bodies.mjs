@@ -24,6 +24,7 @@ export function blockText(block) {
     default: return block.text;
   }
 }
+const MD_LINK = /\[([^\]\n]+)\]\(([^()\s]+)\)/g;
 const forbidden = /toip_hokkaido|youtube|note\.com|x\.com\/|twitter/i;
 
 export async function verifyBodies() {
@@ -127,7 +128,10 @@ export function verifyBodyHtml(html, slug) {
       return blockText(block);
     }).join("").replace(/・確認日 \d{4}-\d{2}-\d{2}/g, "");
     const actual = rendered.textContent.slice(rendered.querySelector("h2").textContent.length);
-    assert.equal(actual.replace(/\s/g, ""), stripBold(expected).replace(/\s/g, ""), `${slug}/${section.heading}: 表示本文の全字一致（空白・記法除く）`);
+    /* 2026-12-27 から、原稿の [文字](行き先) は画面でリンクになる。文字は1字ずつ、行き先は住所まで、原稿と同じこと */
+    const links = [...expected.matchAll(MD_LINK)];
+    for (const [, label, href] of links) assert.ok(rendered.querySelectorAll("a").some(a => a.textContent.trim() === stripBold(label) && a.getAttribute("href").replace(/&amp;/g, "&") === href), `${slug}/${section.heading}: 原稿のリンク「${label}」→ ${href} が画面に無い`);
+    assert.equal(actual.replace(/\s/g, ""), stripBold(expected.replace(MD_LINK, "$1")).replace(/\s/g, ""), `${slug}/${section.heading}: 表示本文の全字一致（空白・記法除く）`);
     for (const block of section.blocks.filter(block => block.type === "case")) {
       const item = SAIKETSU_CASES.find(item => item.id === block.caseId);
       assert.ok(rendered.querySelectorAll("a").some(a => a.getAttribute("href") === item.url && a.getAttribute("target") === "_blank" && a.getAttribute("rel") === "noopener noreferrer"));

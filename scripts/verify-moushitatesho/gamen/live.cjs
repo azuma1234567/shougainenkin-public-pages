@@ -155,5 +155,5 @@ const SAMPLE = { version: 3, byoumei: "うつ病", hatsubyou: "2017-10", shoshin
     say("エラー", r.stop ? "あり(下に全文)" : "なし");
     for (const [k, label] of [["ng", "不合格"], ["ask", "迷うもの(止めて聞く)"], ["ad", "広告の枠の Report Only(不合格にしない。全文を記録)"]]) for (const e of r[k]) say(`ブラウザの欄・${label}`, e);
     if (r.stop) process.exitCode = 1; }
-  console.log(out.join("\n")); await b.close();
+  console.log(out.join("\n")); console.log(`くらべた回数 ${out.length}`); await b.close();
 })().catch((e) => { console.error("NG", e); process.exit(1); });

@@ -1,5 +1,6 @@
 // 実際に印刷して A4 何枚か測る(§8-10)。375px の横スクロール(§8-12)と通信(§8-11)も見る。
 //   npm run build && node scripts/verify-madoguchi/print.mjs
+import { goukaku } from "../lib/goukaku.mjs";
 import { chromium } from "playwright";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -98,7 +99,7 @@ const network = [];
 mp.on("request", (r) => {
   const u = r.url();
   if (/\/_next\/static\//.test(u) || u === url) return;
-  network.push({ method: r.method(), url: u, prefetch: /[?&]_rsc=/.test(u) || /\/icon\.png|favicon/.test(u), ads: /googlesyndication\.com|doubleclick\.net|adtrafficquality\.google|google\.com\/recaptcha/.test(u), hasBody: !!r.postData() });
+  network.push({ method: r.method(), url: u, prefetch: /[?&]_rsc=/.test(u) || /\/icon\d*\.png|favicon/.test(u), ads: /googlesyndication\.com|doubleclick\.net|adtrafficquality\.google|google\.com\/recaptcha/.test(u), hasBody: !!r.postData() });
 });
 await mp.goto(url);
 await mp.locator("#md-search").waitFor();
@@ -118,3 +119,12 @@ writeFileSync(out, `${JSON.stringify({ generatedAt: new Date().toISOString(), ca
 for (const c of cases) console.log(`${c.name}: ${c.pages}ページ / ${c.contentMm}mm / 窓口${c.office} 予約${c.yoyaku} 持ち物${c.mochimono} 聞くこと${c.ask} / 地名${c.pickedOnPrint} 選択欄${c.selectsOnPrint} / 割れた項目 ${c.splitItems.length}`);
 console.log(`375px: ${mobile.scrollWidth}/${mobile.clientWidth} はみ出し ${mobile.overflowing}`);
 console.log(`通信: 先読み・広告以外 ${network.filter((n) => !n.prefetch && !n.ads).length} / 先読み・アイコン ${network.filter((n) => n.prefetch).length} / 広告(全ページ共通) ${network.filter((n) => n.ads).length}`);
+goukaku([
+  ...cases.flatMap((c) => [
+    [`${c.name}: 紙に出て、項目がページの境目で割れない`, c.pages >= 1 && c.itemCount > 0 && c.splitItems.length === 0],
+    [`${c.name}: 窓口・予約・持ち物・聞くことがある`, c.office && c.yoyaku && c.mochimono && c.ask],
+    [`${c.name}: 選んだ地名だけが出て、選択欄は出ない`, c.pickedOnPrint && c.selectsOnPrint === 0],
+  ]),
+  ["375px: 横にはみ出さない", mobile.scrollWidth <= mobile.clientWidth],
+  ["先読み・アイコン・広告のほかに、通信が無い", network.filter((n) => !n.prefetch && !n.ads).length === 0],
+]);

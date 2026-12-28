@@ -243,14 +243,17 @@ check(11, "回答内容を含む送信が0件・375pxで横スクロールなし
       // Next.js の Link は次の画面を GET で先読みするが、入力は乗らない。
       // 「回答内容を含む送信」と「先読み・アイコン以外の通信」を分けて数える(§8-11)。
       const net = m.network ?? [];
-      const answerBearing = net.filter((n) => n.method !== "GET" || n.hasBody || /shorui|seido|kazoku|byouin|kata=/.test(n.url));
-      const others = net.filter((n) => !n.prefetch);
+      /* 2026-12-28: 全ページ共通の広告は、ページの住所(shorui)を GET で送る。答えではないので、住所だけは認める。
+         広告でも、POST・本文つき・答えの名前や答えの言葉が乗っていれば、不合格(窓口・申立書の検査と同じ決まり) */
+      const kotae = /seido|kazoku|byouin|kata=|いいえ|20歳より前|内部|カルテ|18歳まで/;
+      const answerBearing = net.filter((n) => n.method !== "GET" || n.hasBody || kotae.test(decodeURIComponent(n.url)) || (!n.ads && /shorui/.test(n.url)));
+      const others = net.filter((n) => !n.prefetch && !n.ads);
       const prefetch = net.filter((n) => n.prefetch);
       assert.deepEqual(answerBearing.map((n) => `${n.method} ${n.url}`), [], "回答内容を含む送信がある");
-      assert.deepEqual(others.map((n) => `${n.method} ${n.url}`), [], "先読み・アイコン以外の通信がある");
+      assert.deepEqual(others.map((n) => `${n.method} ${n.url}`), [], "先読み・アイコン・広告以外の通信がある");
       assert.match(src(TOOL), /prefetch=\{false\}/, "このページのリンクを prefetch={false} にしていない");
       const list = prefetch.map((n) => n.url.replace(/^https?:\/\/[^/]+/, "").replace(/\?.*$/, "")).join(" ");
-      return `回答内容を含む送信 0件 / 先読み・アイコン以外の通信 0件 / 先読みとアイコン ${prefetch.length}件(${list}。共通ヘッダー・パンくず・フッター由来で回答は乗らない) / 375px scrollWidth ${m.mobile.scrollWidth}=clientWidth・はみ出し0`;
+      return `回答内容を含む送信 0件 / 先読み・アイコン・広告以外の通信 0件 / 広告 ${net.filter((n) => n.ads).length}件 / 先読みとアイコン ${prefetch.length}件(${list}。共通ヘッダー・パンくず・フッター由来で回答は乗らない) / 375px scrollWidth ${m.mobile.scrollWidth}=clientWidth・はみ出し0`;
     }
   }
   return "送信コード0(実測は print.mjs 未実行)";

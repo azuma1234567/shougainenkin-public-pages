@@ -2,6 +2,7 @@
 // (docs/mitate-sasshin-2026-09-06-instructions.md §5-11)。
 //   npm run build && node scripts/verify-mitate/print.mjs
 // 結果は scripts/verify-mitate/fixtures/print.json。verify.mjs の #13 がこれを読む。
+import { goukaku } from "../lib/goukaku.mjs";
 import { chromium } from "playwright";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -92,3 +93,10 @@ writeFileSync(out, `${JSON.stringify(result, null, 1)}\n`);
 for (const c of cases) {
   console.log(`${c.name}: ${c.pages}ページ / 内容 ${c.contentMm}mm / 答え ${c.answerRows}行 / 押した項目 ${c.hitsPrinted}件 / 等級の文字 ${c.gradeInPdf} / 画面の結果 ${c.screenResultVisible}`);
 }
+goukaku(cases.flatMap((c) => [
+  [`${c.name}: A4 1ページに収まる`, c.pages === 1 && c.contentMm > 0 && c.contentMm <= A4_CONTENT_MM],
+  [`${c.name}: 主治医に見せる1枚だけが出て、画面の結果は出ない`, c.sheetVisible === 1 && c.screenResultVisible === 0],
+  [`${c.name}: 判定の7項目が、全部出る`, c.answerRows === ABILITY.length],
+  [`${c.name}: 等級の目安は、「入れる」を選んだときだけ`, c.gradeInPdf === c.name.endsWith("-grade")],
+  [`${c.name}: 見出しと出典がある`, c.hasPrintHead && c.hasSource],
+]));

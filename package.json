@@ -49,6 +49,7 @@
     "verify:tanomu": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-tanomu.mjs",
     "test:check-share": "node --import ./scripts/lib/ts-alias.mjs --test tests/check-share.test.mjs",
     "verify:check-share": "node scripts/verify-check-share.mjs",
+    "kensa": "node scripts/kensa.mjs",
     "verify:motion": "node scripts/verify-motion.mjs",
     "verify:naibu": "node scripts/verify-naibu.mjs",
     "check:tanomu-links": "node --import ./scripts/lib/ts-alias.mjs scripts/check-tanomu-links.mjs",
