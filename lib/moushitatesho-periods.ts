@@ -5,7 +5,7 @@ import { DAILY_ITEMS, newWaku, type BackSide, type MoushitateshoState, type Waku
 import { backSidesFor } from "@/lib/moushitatesho-sheets";
 
 /* はじめの画面の手順と、進み具合の名前 */
-export const STAGES = ["まず、3つだけ教えてください", "期間に分ける", "期間ごとに書く", "働き方と、日常生活", "印刷する"] as const;
+export const STAGES = ["まず、3つだけ教えてください", "かかった病院を入れる", "期間ごとに書く", "働き方と、日常生活", "印刷する"] as const;
 
 export const monthNo = (v: string) => (/^\d{4}-\d{2}/.test(v) ? Number(v.slice(0, 4)) * 12 + Number(v.slice(5, 7)) - 1 : NaN);
 export const monthOf = (n: number) => `${String(Math.floor(n / 12)).padStart(4, "0")}-${String((n % 12) + 1).padStart(2, "0")}`;
