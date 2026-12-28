@@ -3,7 +3,7 @@
    上に病院のカード、下に、病院から作った期間の一覧。
    - カードの順番は、画面にいる間は変えない(月を打っている途中で、カードが動かないように)。期間の並びのほうが、いつも古い順。
    - あとから出る問い・知らせは、いま打っている欄より下に出す(画面を飛ばさない)。 */
-import { useDeferredValue, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { MoushitateshoState, Waku } from "@/data/moushitatesho/types";
 import { splitPeriod } from "@/lib/moushitatesho-periods";
 import {
@@ -41,6 +41,22 @@ function Months({ i, last, w, labels, onChange }: { i: number; last: number; w: 
       </div>
     </div>
   );
+}
+
+/* 中身を、いま押したものが画面に出たあとに描く。**描き直すのは、この中だけ。**
+   useDeferredValue は、押した所の色が変わる前に割りこむことがあるので使わない(2026-12-28 に測って確かめた)。
+   画面が隠れていて rAF が来ないときも、300ms で追いつく */
+function Atode({ now, children }: { now: boolean; children: ReactNode }) {
+  const [shown, setShown] = useState(children);
+  useEffect(() => {
+    /* 待たせない間も、控えは新しくしておく(待たせる形に戻ったとき、古い中身が一瞬出ないように) */
+    if (now) { setShown(children); return; }
+    let after = 0;
+    const put = () => { clearTimeout(hoken); setShown(children); };
+    const frame = requestAnimationFrame(() => { after = window.setTimeout(put); }), hoken = window.setTimeout(put, 300);
+    return () => { cancelAnimationFrame(frame); clearTimeout(after); clearTimeout(hoken); };
+  }, [now, children]);
+  return now ? children : shown;
 }
 
 export default function Byouin({ state, patch }: { state: MoushitateshoState; patch: (p: Partial<MoushitateshoState>) => void }) {
@@ -120,7 +136,7 @@ export default function Byouin({ state, patch }: { state: MoushitateshoState; pa
   const showList = waku.length > 1 || known(waku[0]?.from ?? "") || !!waku[0]?.text.trim();
   let n = 0;
 
-  /* 下の一覧は、押したボタンの色が変わったあとに描き直す(2026-12-28。遅いスマホで、押したあとの待ちを短くするため)。中身は、いつも最後の答えに追いつく */
+  /* 下の一覧は、押したボタンの色が変わったあとに描き直す(2026-12-28。遅いスマホで、押したあとの待ちを短くするため。下の Atode)。中身は、いつも最後の答えに追いつく */
   const list = showList ? (
     <section className="mt-ichiran" aria-labelledby="mt-ichiran-h">
       <h3 id="mt-ichiran-h">{BYOUIN.ichiran}</h3>
@@ -160,7 +176,6 @@ export default function Byouin({ state, patch }: { state: MoushitateshoState; pa
       <p className="mt-calm">6つ目からは続紙に載ります。</p>
     </section>
   ) : null;
-  const later = useDeferredValue(list), listNow = open.length ? list : later; // 一覧の中で月を直している間は、待たせない(打っている欄が前の値に戻ってしまうため)
 
   return (
     <>
@@ -198,7 +213,8 @@ export default function Byouin({ state, patch }: { state: MoushitateshoState; pa
       {tail.length > 0 && <div className="mt-card mt-aki-tail">{tail.map((a) => ask(a, "tail"))}</div>}
       {put("tail")}
 
-      {listNow}
+      {/* 一覧の中で月を直している間は、待たせない(打っている欄が前の値に戻ってしまうため) */}
+      <Atode now={open.length > 0}>{list}</Atode>
     </>
   );
 }
