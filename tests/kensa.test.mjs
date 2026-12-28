@@ -35,6 +35,7 @@ test("一覧に無い検査のファイルを見つける。いまのファイ�
 
 test("合格で終わっても、× の行があれば不合格にする", () => {
   assert.equal(batsu("○ 1: よい\n× 3: 文が無い\n  × 4: 数字\n"), 2);
+  assert.equal(batsu("| C-6 | × | 日付が古い | 2 |\n| C-7 | ○ | よい | 0 |\n"), 1, "表の中の × も数える");
   assert.equal(batsu("○ 5: × を付けた所は 0\nPASS: よい\n"), 0, "文の途中の × は数えない");
   assert.equal(hantei({ code: 0, kazu: 100, mae: 100, ng: 2 })[0], "ng");
 });
