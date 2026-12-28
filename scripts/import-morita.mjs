@@ -11,6 +11,9 @@ await import("./lib/ts-alias.mjs");
 const { MORITA_ARTICLES, MORITA_PUBLISHED_PATHS } = await import("../lib/morita.ts");
 
 const directory = pathToFileURL(`${genkou("morita-2026-10-06/articles")}/`);
+/* 原稿のあとに、サイトの文のほうを正しいと決めた所(2026-12-28 運営者)。原稿のファイルは運営者の写しなので触らず、ここで置きかえてからくらべる。
+   原稿が先に直されて、もとの文が無くなったら止まる。そのときは、ここの行を消す。 */
+const KIMETA = [["kouka", "効いたかどうかを後で判定する物差しになります。", "効いたかどうかを後で判定する基準になります。"]];
 const plain = value => value.replace(/\*\*(.*?)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
 /* 本文中の /morita/... リンクを検査し、未公開 path を置き換える。
@@ -71,7 +74,11 @@ export function parseMorita() {
   const articles = {};
   const totals = { replaced: {}, linked: {} };
   for (const file of readdirSync(directory).filter(file => file.endsWith(".md")).sort()) {
-    const input = readFileSync(new URL(file, directory), "utf8").replace(/\r\n/g, "\n");
+    let input = readFileSync(new URL(file, directory), "utf8").replace(/\r\n/g, "\n");
+    for (const [slug, from, to] of KIMETA) if (file === `${slug}.md`) {
+      assert.equal(input.split(from).length, 2, `${slug}: KIMETA のもとの文が、原稿に1つだけではない`);
+      input = input.replace(from, to);
+    }
     const match = input.match(/^---\nslug: ([^\n]+)\ndateModified: ([^\n]+)\nlead:\n((?:  - [^\n]+\n)+)---\n([\s\S]+)$/);
     assert.ok(match, `${file}: frontmatter`);
     const [, slug, dateModified, leadLines, raw] = match;
