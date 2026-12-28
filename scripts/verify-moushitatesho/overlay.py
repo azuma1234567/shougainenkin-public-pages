@@ -28,6 +28,7 @@ def main():
         dst = f.replace(".png", "-overlay.png")
         blend.save(dst)
         print(f"  {os.path.basename(dst)}  {ours.width}x{ours.height}")
+    print(f"くらべた回数 {len(made)}")          # 絵を作った枚数。0枚なら kensa.mjs が不合格にする(合っているかは layout の検査が見る)
 
 
 if __name__ == "__main__":

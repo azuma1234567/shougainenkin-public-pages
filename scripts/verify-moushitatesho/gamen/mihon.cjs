@@ -101,5 +101,5 @@ const RAW = JSON.stringify({ ...SAMPLE, byoumei: "じぶんの下書き", update
     say("エラー", r.stop ? "あり(下に全文)" : "なし");
     for (const [k, label] of [["ng", "不合格"], ["ask", "迷うもの(止めて聞く)"], ["ad", "広告の枠の Report Only(不合格にしない。全文を記録)"]]) for (const e of r[k]) say(`ブラウザの欄・${label}`, e);
     if (r.stop) process.exitCode = 1; }
-  console.log(out.join("\n")); await b.close();
+  console.log(out.join("\n")); console.log(`くらべた回数 ${out.length}`); await b.close();
 })().catch((e) => { console.log("NG", e.message.slice(0, 600)); process.exit(1); });

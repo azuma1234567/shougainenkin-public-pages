@@ -1,6 +1,7 @@
 // 結果を実際に印刷して A4 何枚か測る(§8-8)。あわせて 375px の横スクロールと
 // ネットワーク送信(§8-11)、チェックが空欄で印刷されること、最終確認の文が印刷面に出ることを見る。
 //   npm run build && node scripts/verify-shorui/print.mjs
+import { goukaku } from "../lib/goukaku.mjs";
 import { chromium } from "playwright";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -116,8 +117,8 @@ const network = [];
 mp.on("request", (r) => {
   const u = r.url();
   if (/\/_next\/static\//.test(u) || u === url) return;
-  const prefetch = /[?&]_rsc=/.test(u) || /\/icon\.png/.test(u) || /favicon/.test(u);
-  network.push({ method: r.method(), url: u, prefetch, hasBody: !!r.postData() });
+  const prefetch = /[?&]_rsc=/.test(u) || /\/icon\d*\.png/.test(u) || /favicon/.test(u);
+  network.push({ method: r.method(), url: u, prefetch, ads: /googlesyndication\.com|doubleclick\.net|adtrafficquality\.google|google\.com\/recaptcha/.test(u), hasBody: !!r.postData() });
 });
 await mp.goto(url);
 await mp.locator(".sr-doc").first().waitFor();
@@ -138,3 +139,14 @@ console.log(`375px: scrollWidth ${mobile.scrollWidth} / clientWidth ${mobile.cli
 const sending = network.filter((n) => !n.prefetch || n.method !== "GET" || n.hasBody);
 console.log(`入力を載せうる送信: ${sending.length}件 / 画面遷移のプリフェッチ・アイコン: ${network.length - sending.length}件`);
 for (const n of network) console.log(`   ${n.prefetch ? "prefetch" : "SEND"} ${n.method} ${n.url}`);
+goukaku([
+  ...cases.flatMap((c) => [
+    [`${c.name}: 紙に出て、項目がページの境目で割れない`, c.pages >= 1 && c.itemCount > 0 && c.splitItems.length === 0],
+    [`${c.name}: 箱が枠線で描かれ、入力欄そのものは出ない`, c.boxesDrawn > 0 && !c.boxUsesBackground && c.rawInputsVisible === 0],
+    [`${c.name}: 紙の印は、画面で付けた印と同じ数`, c.boxesTicked === c.checkedOnScreen],
+    [`${c.name}: 持ち物・聞くこと・最後の確認・見出しがある`, c.mochimonoOnPrint && c.askOnPrint && c.finalCheckOnPrint && c.printHead],
+  ]),
+  ["全部チェックしてから刷る場合が、ちゃんと試されている", cases.some((c) => c.checkedOnScreen > 0)],
+  ["375px: 横にはみ出さない", mobile.scrollWidth <= mobile.clientWidth],
+  ["先読み・アイコン・広告のほかに、通信が無い", sending.filter((n) => !n.ads).length === 0],
+]);

@@ -15,7 +15,9 @@ const sources = read("sources.json");
 const origin = process.argv[2];
 
 const failures = [];
+let checked = 0; // 実際にくらべた数。scripts/kensa.mjs が、減っていないかを見る
 const expect = (label, actual, expected) => {
+  checked += 1;
   if (actual !== expected) failures.push({ label, expected, actual });
 };
 
@@ -183,6 +185,7 @@ if (origin) {
 
 console.log(JSON.stringify({
   anchors: failures.length === 0 ? "ok" : "failed",
+  checked,
   years,
   mentalAverage,
   correction: sources.sources.gyoumuToukeiR06.correction,
