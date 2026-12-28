@@ -37,7 +37,7 @@ export function kazoeru(text, item = {}) {
 }
 
 /** 出力の中の「×」で始まる行の数。× を出したのに、終わりの番号が 0(合格)のままの検査があった(verify-jukyuugo) */
-export const batsu = (text) => text.split("\n").filter((l) => /^\s*(?:×|✗|✖|NG[\s:]|FAIL[\s:])/.test(l)).length;
+export const batsu = (text) => text.split("\n").filter((l) => /^\s*(?:×|✗|✖|NG[\s:]|FAIL[\s:])|\|\s*×\s*\|/.test(l)).length;
 
 /** 1本ぶんの判定。mae は控えの数(無ければ undefined) */
 export function hantei({ code, kazu, mae, ng = 0 }) {
