@@ -8,6 +8,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { TextSlot } from "@/data/moushitatesho/layout";
 import type { Kotae, Waku } from "@/data/moushitatesho/types";
 import { askDare, askMotto, bunOf, erabu, hasKotae, IKUTSUDEMO, KUWASHIKU, kotaeAt, TASHI, TOBASU, tobasu, toiOf, type Toi } from "@/data/moushitatesho/shitsumon";
+import { useAtokara } from "@/components/tools/MoushitateshoParts";
 import AutoText from "@/components/tools/AutoText";
 import Capacity from "@/components/tools/MoushitateshoCapacity";
 import { Omoidasu } from "@/components/tools/MoushitateshoTasuke";
@@ -89,7 +90,7 @@ export default function Shitsumon({ w, index, setWaku, slot, fontPt, crop, onIre
   w: Waku; index: number; setWaku: (id: string, p: Partial<Waku>) => void; slot: TextSlot; fontPt: number; crop: ReactNode; onIreta: () => void; onJibun: () => void; onKokomade?: () => void;
 }) {
   const [view, setView] = useState<View>(() => (w.kouho ? "tashikameru" : w.text.trim() ? "haitta" : "kotaeru"));
-  const [empty, setEmpty] = useState(false), [said, setSaid] = useState("");
+  const all = useAtokara(), [empty, setEmpty] = useState(false), [said, setSaid] = useState("");
   const top = useRef<HTMLHeadingElement>(null), moved = useRef(false);
   const set = (p: Partial<Waku>) => setWaku(w.id, p);
   /* 場面が変わったら、その見出しから見せる(読み上げも、そこから) */
@@ -155,7 +156,8 @@ export default function Shitsumon({ w, index, setWaku, slot, fontPt, crop, onIre
       <Omoidasu from={w.from} />
       <h3 ref={top} tabIndex={-1} className="p-visually-hidden">質問</h3>
       <div className="mt-cards" data-lp={`p:${index}:body`}>
-        {toiOf(w.jushin).map((t, i) => <ToiCard key={t.id} t={t} i={i + 1} k={kotaeAt(w, t.id)} onChange={(k) => { setEmpty(false); set({ kotae: { ...w.kotae, [t.id]: k } }); }} />)}
+        {toiOf(w.jushin).slice(0, all ? undefined : 2).map((t, i) => <ToiCard key={t.id} t={t} i={i + 1} k={kotaeAt(w, t.id)} onChange={(k) => { setEmpty(false); set({ kotae: { ...w.kotae, [t.id]: k } }); }} />)}
+        {all && <>
         <div className="mt-card">
           <label className="mt-field"><span className="mt-label">{TASHI.q}<small>{TASHI.note}</small></span>
             <AutoText value={w.tashi ?? ""} max={TASHI.max} onChange={(tashi) => { setEmpty(false); set({ tashi }); }} />
@@ -170,6 +172,7 @@ export default function Shitsumon({ w, index, setWaku, slot, fontPt, crop, onIre
           <p className="mt-calm">{KAKU.made}</p>
           {onKokomade && <p className="mt-center"><button type="button" className="mt-link" onClick={onKokomade}>{KAKU.kokomade}</button></p>}
         </div>
+        </>}
       </div>
     </>
   );

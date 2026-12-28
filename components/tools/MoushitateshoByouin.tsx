@@ -3,7 +3,7 @@
    上に病院のカード、下に、病院から作った期間の一覧。
    - カードの順番は、画面にいる間は変えない(月を打っている途中で、カードが動かないように)。期間の並びのほうが、いつも古い順。
    - あとから出る問い・知らせは、いま打っている欄より下に出す(画面を飛ばさない)。 */
-import { useState } from "react";
+import { useDeferredValue, useState } from "react";
 import type { MoushitateshoState, Waku } from "@/data/moushitatesho/types";
 import { splitPeriod } from "@/lib/moushitatesho-periods";
 import {
@@ -120,6 +120,48 @@ export default function Byouin({ state, patch }: { state: MoushitateshoState; pa
   const showList = waku.length > 1 || known(waku[0]?.from ?? "") || !!waku[0]?.text.trim();
   let n = 0;
 
+  /* 下の一覧は、押したボタンの色が変わったあとに描き直す(2026-12-28。遅いスマホで、押したあとの待ちを短くするため)。中身は、いつも最後の答えに追いつく */
+  const list = showList ? (
+    <section className="mt-ichiran" aria-labelledby="mt-ichiran-h">
+      <h3 id="mt-ichiran-h">{BYOUIN.ichiran}</h3>
+      <p className="mt-calm">{BYOUIN.ichiranNote}</p>
+      <Fold className="mt-example" title="例を見る" note="2015年4月〜2017年3月　A病院に通院。会社勤め、など">
+        <ul>
+          <li>2015年4月〜2017年3月　A病院に通院。会社勤め</li>
+          <li>2017年4月〜2019年12月　通院を中断。退職して実家</li>
+          <li>2020年1月〜現在　B病院に通院。就労支援に通う</li>
+        </ul>
+      </Fold>
+      <ol className="mt-periods">
+        {waku.map((w, i) => {
+          const single = (byKey.get(w.moto ?? w.id)?.items.length ?? 0) === 1, editing = open.includes(w.id), long = nagasa(w);
+          return (
+            <li key={w.id}>
+              <span className="mt-line" aria-hidden="true"><b>{i + 1}</b></span>
+              <div className="mt-period" role="group" aria-label={`期間 ${i + 1}`}>
+                <p className="mt-kikan">{rangeName(w)}{long && <small>（{long}）</small>}</p>
+                <p className="mt-basho">{bashoName(w)}</p>
+                {w.text.trim() && <p className="mt-kaita">書いた文：{w.text.replace(/\s+/g, " ")}</p>}
+                {shiraseOf(waku, i, state.hatsubyou).map((x) => <p key={x.text} className={x.strong ? "mt-warn" : "mt-calm"} role={x.strong ? "status" : undefined}>{x.text}</p>)}
+                {editing && !single && <Months i={i} last={i} w={w} labels={["いつから", "いつまで", "現在"]} onChange={({ from, to, now }) => set(editMonth(waku, w.id, { from, to, now }))} />}
+                {cannot?.id === w.id && <p className="mt-calm" role="status">{cannot.text}</p>}
+                <p className="mt-links">
+                  <button type="button" className="mt-link" onClick={() => split(w, i)}>この期間を2つに分ける</button>
+                  {/* 分けていない病院の月は、上のカードで直す */}
+                  {!single && <button type="button" className="mt-link" aria-expanded={editing} onClick={() => setOpen((o) => (o.includes(w.id) ? o.filter((x) => x !== w.id) : [...o, w.id]))}>月を直す</button>}
+                  {!single && waku.length > 1 && <button type="button" className="mt-link is-muted" aria-label={`期間 ${i + 1}を削除`} onClick={() => removeRow(w, i)}>削除</button>}
+                </p>
+                {undo && back(undo.text, `row-${w.id}`)}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-calm">6つ目からは続紙に載ります。</p>
+    </section>
+  ) : null;
+  const later = useDeferredValue(list), listNow = open.length ? list : later; // 一覧の中で月を直している間は、待たせない(打っている欄が前の値に戻ってしまうため)
+
   return (
     <>
       <Title>かかった病院を、<wbr />古い順に<wbr />入れてください</Title>
@@ -156,45 +198,7 @@ export default function Byouin({ state, patch }: { state: MoushitateshoState; pa
       {tail.length > 0 && <div className="mt-card mt-aki-tail">{tail.map((a) => ask(a, "tail"))}</div>}
       {put("tail")}
 
-      {showList && (
-        <section className="mt-ichiran" aria-labelledby="mt-ichiran-h">
-          <h3 id="mt-ichiran-h">{BYOUIN.ichiran}</h3>
-          <p className="mt-calm">{BYOUIN.ichiranNote}</p>
-          <Fold className="mt-example" title="例を見る" note="2015年4月〜2017年3月　A病院に通院。会社勤め、など">
-            <ul>
-              <li>2015年4月〜2017年3月　A病院に通院。会社勤め</li>
-              <li>2017年4月〜2019年12月　通院を中断。退職して実家</li>
-              <li>2020年1月〜現在　B病院に通院。就労支援に通う</li>
-            </ul>
-          </Fold>
-          <ol className="mt-periods">
-            {waku.map((w, i) => {
-              const single = (byKey.get(w.moto ?? w.id)?.items.length ?? 0) === 1, editing = open.includes(w.id), long = nagasa(w);
-              return (
-                <li key={w.id}>
-                  <span className="mt-line" aria-hidden="true"><b>{i + 1}</b></span>
-                  <div className="mt-period" role="group" aria-label={`期間 ${i + 1}`}>
-                    <p className="mt-kikan">{rangeName(w)}{long && <small>（{long}）</small>}</p>
-                    <p className="mt-basho">{bashoName(w)}</p>
-                    {w.text.trim() && <p className="mt-kaita">書いた文：{w.text.replace(/\s+/g, " ")}</p>}
-                    {shiraseOf(waku, i, state.hatsubyou).map((x) => <p key={x.text} className={x.strong ? "mt-warn" : "mt-calm"} role={x.strong ? "status" : undefined}>{x.text}</p>)}
-                    {editing && !single && <Months i={i} last={i} w={w} labels={["いつから", "いつまで", "現在"]} onChange={({ from, to, now }) => set(editMonth(waku, w.id, { from, to, now }))} />}
-                    {cannot?.id === w.id && <p className="mt-calm" role="status">{cannot.text}</p>}
-                    <p className="mt-links">
-                      <button type="button" className="mt-link" onClick={() => split(w, i)}>この期間を2つに分ける</button>
-                      {/* 分けていない病院の月は、上のカードで直す */}
-                      {!single && <button type="button" className="mt-link" aria-expanded={editing} onClick={() => setOpen((o) => (o.includes(w.id) ? o.filter((x) => x !== w.id) : [...o, w.id]))}>月を直す</button>}
-                      {!single && waku.length > 1 && <button type="button" className="mt-link is-muted" aria-label={`期間 ${i + 1}を削除`} onClick={() => removeRow(w, i)}>削除</button>}
-                    </p>
-                    {undo && back(undo.text, `row-${w.id}`)}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          <p className="mt-calm">6つ目からは続紙に載ります。</p>
-        </section>
-      )}
+      {listNow}
     </>
   );
 }

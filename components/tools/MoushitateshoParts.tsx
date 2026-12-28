@@ -1,6 +1,6 @@
 "use client";
 /* 申立書の道具の、小さな部品(題・カード・入力欄・答えのボタン)。MoushitateshoTool.tsx から分けた(2026-12-28)。形は前のまま */
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { rise } from "@/components/kz/Parts";
 
 export function Title({ children }: { children: ReactNode }) {
@@ -44,4 +44,18 @@ export function Question({ title, note, choices, small, selected, choose, i, one
       {children}
     </fieldset>
   );
+}
+
+/* 押してすぐに見える分を先に描き、下に続く分は、画面が出てから足す(2026-12-28。遅いスマホで、押したあとの待ちを短くするため)。
+   足すのは下だけなので、見えている所は動かない。false のあいだは、まだ足していない */
+export function useAtokara() {
+  const [all, setAll] = useState(false);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const frame = requestAnimationFrame(() => { timer = setTimeout(() => setAll(true), 0); });
+    /* 裏のタブでは requestAnimationFrame が動かない。そのときも、必ず足す */
+    const spare = setTimeout(() => setAll(true), 300);
+    return () => { cancelAnimationFrame(frame); clearTimeout(timer); clearTimeout(spare); };
+  }, []);
+  return all;
 }

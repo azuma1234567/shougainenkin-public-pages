@@ -4,7 +4,8 @@
    - 番号も文も、本人がボタンを押したときだけ入る。問いの答えから、勝手に選ばない・入れない。
    - 問いの答え・回数・見比べのしるしは、下書きに残さない(この画面にいる間だけ)。
    - 計測に渡すのは、どこを開いたか・押したか、だけ。見本を試している間は数えない。 */
-import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { TasukeCtx } from "@/components/tools/MoushitateshoTasukeCtx";
+import { useContext, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import type { TextSlot } from "@/data/moushitatesho/layout";
 import {
   ataru, ataruBun, BUN, haryoBun, hanasuBun, ireru, jimade, kaisuuBun, kaisuuOld, kaisuuUe, kazu, KIKAN, kitakuBun, kotaeOf, KOUMOKU, MIKURABE, NAGARE, NO_KOTAE, nokori,
@@ -16,8 +17,6 @@ import { Tick } from "@/components/kz/Parts";
 import { trackMoushitate, yesNo } from "@/lib/moushitatesho-track";
 
 /* memo は、この助けが前に入れた文(欄の名前ごと)。本人が直していない間だけ、入れかえの目印にする */
-type Ctx = { mihon: boolean; memo: Record<string, string> };
-export const TasukeCtx = createContext<Ctx>({ mihon: false, memo: {} });
 const useCount = () => {
   const { mihon } = useContext(TasukeCtx);
   return { open: (basho: Basho) => { if (!mihon) trackMoushitate("moushitate_tasuke_open", { basho }); }, bun: (basho: Basho, ireta: boolean) => { if (!mihon) trackMoushitate("moushitate_bun", { basho, ireta: yesNo(ireta) }); }, bangou: (basho: Basho) => { if (!mihon) trackMoushitate("moushitate_bango", { basho }); } };
