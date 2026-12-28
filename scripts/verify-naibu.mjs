@@ -137,7 +137,8 @@ const parts = [
 ];
 
 /* ── WebKit ── */
-if (process.platform === "darwin" && !process.argv.includes("--no-webkit")) parts.push((async () => {
+/* 2026-12-28: Chrome の分が終わってから流す。重ねると、画面を持たない WebKit が後回しにされ、記録を1つも送らない回が出る(WebKit だけなら8回とも届いた) */
+const webkit = async () => {
   const bin = path.join(tmp, "naibu-kensa-webkit"), id = randomUUID();
   execFileSync("swiftc", ["-O", "-swift-version", "5", "-o", bin, new URL("./verify-naibu/webkit.swift", import.meta.url).pathname], { stdio: ["ignore", "ignore", "inherit"] });
   const town = await machi(origin);
@@ -166,9 +167,10 @@ if (process.platform === "darwin" && !process.argv.includes("--no-webkit")) part
     r = await run([...READ, MARK]);
     check("消したあとは付かない", r.hits, noneInternal); same("WebKit 消したあと", r.out[5], false);
   } catch (e) { ok("WebKit が最後まで動く", false, `${e.message} ${e.stderr ?? ""}`); } finally { const gone = await run([["remove"]]).catch((e) => ({ out: [e.message] })); same("WebKit のしまい場所を片付けた", gone.out, [true]); town.close(); }
-})());
+};
 
 await Promise.all(parts);
+if (process.platform === "darwin" && !process.argv.includes("--no-webkit")) await webkit();
 rmSync(tmp, { recursive: true, force: true });
 console.log(bad.length ? `× 不合格 ${bad.length} / ${good + bad.length}` : `○ 合格 ${good}/${good}`);
 process.exit(bad.length ? 1 : 0);
