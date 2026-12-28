@@ -50,6 +50,7 @@ export const KENSA = [
   s("moushitatesho-overlay", "verify-moushitatesho/overlay.mjs", { heavy: true, alone: true }),
   s("gamen-live", "verify-moushitatesho/gamen/live.cjs", { heavy: true, args: ["{origin}", "{tmp}/live"] }),
   s("gamen-mihon", "verify-moushitatesho/gamen/mihon.cjs", { heavy: true, args: ["{origin}", "{tmp}/mihon"] }),
+  s("moushitate-ai", "verify-moushitate-ai.mjs", { heavy: true, args: ["{origin}"] }), /* NEXT_PUBLIC_TURNSTILE_SITE_KEY を付けて組み立てたものに流す */
   s("prelaunch", "prelaunch-check.mjs", { heavy: true, alone: true, args: ["{origin}", "kensa-tmp.md"] }),
 ];
 

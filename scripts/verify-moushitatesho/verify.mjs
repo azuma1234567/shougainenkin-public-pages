@@ -23,7 +23,11 @@ const SOURCES = [
   "lib/wareki.ts", "data/moushitatesho/types.ts", "data/moushitatesho/layout.ts",
   "app/dougu/moushitatesho/page.tsx", "app/dougu/moushitatesho/insatsu/page.tsx",
   "components/tools/MoushitateshoGamen.tsx", "components/tools/MoushitateshoLiveCtx.ts", "components/tools/MoushitateshoTasukeCtx.ts", "data/moushitatesho/pdf-forms.ts",
+  "components/tools/MoushitateshoAi.tsx", "lib/moushitatesho-tashita.ts", "data/moushitatesho/ai-doui.ts",
 ];
+/* 段階3(2026-12-28): 送ってよいのは、このファイルの fetch 1か所だけ。同意して押したときだけ動く(中身と順番は verify-moushitate-ai が見る)。
+   ここの検査では AI を使わないので、通信の0件は、今までどおり厳しいまま */
+const AI_FILE = "lib/moushitatesho-ai.ts";
 const src = (f) => readFileSync(f, "utf8");
 const stripComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:])\/\/[^\n]*/g, "$1 ");
 
@@ -80,6 +84,9 @@ check(1, "外部へ何も送らない", () => {
     const code = stripComments(src(f));
     for (const b of BAD) if (code.includes(b)) fail(`${f} に ${b}`);
   }
+  const ai = stripComments(src(AI_FILE));
+  for (const b of BAD.filter((b) => b !== "fetch(")) if (ai.includes(b)) fail(`${AI_FILE} に ${b}`);
+  if (ai.split("fetch(").length !== 2 || !ai.includes("fetch(AI_URL,")) fail(`${AI_FILE} の fetch が、AI の受け口への1か所だけでない`);
   const outside = network.filter((n) => !n.sameOriginStatic && !n.ads);
   if (outside.length) fail(`同じサーバーの静的ファイル・広告以外への通信 ${outside.length}件: ${outside.slice(0, 3).map((n) => n.method + " " + n.url).join(" / ")}`);
   const posts = network.filter((n) => n.method !== "GET" || n.body);
