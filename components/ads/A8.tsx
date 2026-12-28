@@ -4,8 +4,8 @@ import "./ads.css";
 /* 広告のリンク。A8.net(掲載サイト「こころチェック」。2026-12-24 に取得)と、レントラックス(2026-12-25 に運営者から受け取った6件)。
    コードは受け取ったまま出す。リンクの中の文・rel・計測用の画像(1×1)は、書きかえない・消さない。
    変えてよいのは「自由テキスト」の素材(dodaチャレンジ)のリンクの文だけ。ボタンの形は CSS で付ける。
-   広告を置くのは、/soudan・/tsuin・/jukyuugo/hataraku・/tsuin/fukushoku の4ページだけ。
-   /soudan と /tsuin は、LPの見た目(ads.css の .ad-lp。TsPage の className に付ける)。 */
+   広告を置くのは、/soudan・/soudan/app(アプリからの着地点)・/tsuin・/jukyuugo/hataraku・/tsuin/fukushoku の5ページだけ。
+   /soudan と /soudan/app と /tsuin は、LPの見た目(ads.css の .ad-lp。TsPage の className に付ける)。 */
 const CODES = {
   atgp: `<a href="https://px.a8.net/svt/ejp?a8mat=4BC3YR+FXCHVM+3UNE+15OK2A" rel="nofollow">【atGPジョブトレ】</a>
 <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BC3YR+FXCHVM+3UNE+15OK2A" alt="">`,

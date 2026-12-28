@@ -1,0 +1,16 @@
+/* アプリからの着地点(/soudan/app)。土台は /soudan と同じ tsuin.css・lp.css・ads.css(.ad-lp)。ここは足りない分だけ。
+   飛んできたときに出る動きで位置がずれないよう、このページには動きを付けない。 */
+.sa h1 { font-size: 27px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.ts .sa-free { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 700; }
+
+/* 「ここから下は広告です。」の上の、細い線 */
+.sa .ad-frame { margin-top: 0; padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.sa .ad-frame h2 { margin: var(--space-4) 0 var(--space-2); }
+
+/* アプリの「くわしく見る」から飛んでくる所。サービスの名前の上に、少し間をあける */
+.sa .ad-frame > div[id] { scroll-margin-top: 16px; }
+/* 最後のエニキュアは、下に続きが無いと画面の途中から始まり、前の会社のボタンが上に見える。スマホでは下に余白を足す(320px は、足とその上の余白) */
+@media (max-width: 600px) { .sa #anycure { min-height: calc(100lvh - 320px); } }
+.sa .ad-card > h3 { font-family: var(--font-display); font-size: 18px; line-height: 1.5; }
+.sa .ad-card > p + p { color: var(--ink); }
+.sa .ad-go > p { text-align: center; color: var(--ink-muted); }

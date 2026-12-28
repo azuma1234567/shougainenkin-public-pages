@@ -161,14 +161,17 @@ function getCheckLinkClick(target: EventTarget | null): { link: string } | null 
   return link && CHECK_LINK_VALUE.test(link) ? { link } : null;
 }
 
-/* 広告のボタン(components/ads/A8.tsx の data-ad-name)のクリック。送るのは、広告の名前と、押したページの住所だけ。 */
+/* 広告のボタン(components/ads/A8.tsx の data-ad-name)のクリック。送るのは、広告の名前と、押したページの住所だけ。
+   アプリから来た人(アドレスに ?from=app。/soudan/app)のときだけ、from: "app" も送る。 */
 const AD_NAME = /^[a-z_]{1,40}$/;
 
-function getAdClick(target: EventTarget | null): { ad_name: string; page_path: string } | null {
+function getAdClick(target: EventTarget | null): { ad_name: string; page_path: string; from?: "app" } | null {
   if (!(target instanceof Element)) return null;
 
   const name = target.closest("a[href]")?.closest<HTMLElement>("[data-ad-name]")?.dataset.adName;
-  return name && AD_NAME.test(name) ? { ad_name: name, page_path: window.location.pathname } : null;
+  if (!name || !AD_NAME.test(name)) return null;
+  const fromApp = new URLSearchParams(window.location.search).get("from") === "app";
+  return { ad_name: name, page_path: window.location.pathname, ...(fromApp ? { from: "app" as const } : {}) };
 }
 
 /* スクロール深度(docs/site-audit-2026-10-13.md §7-1)。記事本文(main の article、無ければ main)の高さを基準に、

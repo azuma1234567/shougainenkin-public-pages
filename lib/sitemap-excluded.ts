@@ -23,6 +23,10 @@ export const SITEMAP_EXCLUDED: SitemapExclusion[] = [
     reason: "デザインシステムの部品の見本(docs/design-system.md)。運営者が見た目を確かめる用で、読者向けの内容ではないので noindex",
   },
   {
+    path: "/soudan/app",
+    reason: "アプリ「こころのストレスチェック・メンタル日記」の広告のボタンが開く着地点。広告だけの短いページで、サイトの中からはリンクしないので noindex(app/soudan/app/page.tsx)",
+  },
+  {
     path: "/kizuki/support",
     reason: "アプリ「こころのストレスチェック・メンタル日記」のサポート。アプリから開くページで、X-Robots-Tag で noindex(lib/kizuki/page.ts)。紹介ページ /kizuki からリンクしている",
   },
