@@ -1,12 +1,12 @@
 /* ハブ49本の構造化データ(docs/seo-aio-2026-09-16-instructions.md §1)。
    1ページに <script type="application/ld+json"> を1つだけ出し、@graph に
-   Article ＋ BreadcrumbList ＋(FAQ があれば)FAQPage ＋ 著者の Person を入れる。
-   Person は lib/seo.ts の定義(/about と同じ @id)を共有し、名前・URL をここで書かない。
+   Article ＋ BreadcrumbList ＋(FAQ があれば)FAQPage を入れる。
+   author はサイトの名前(lib/seo.ts の siteAuthorJsonLd)。運営者の Person は入れない(2026-12-28)。
    「道具」は JSON-LD に書かない。 */
 import { SITE_URL } from "@/lib/constants";
 import { extractHubFaqs, getHubContent, type HubContent } from "@/lib/hub-content";
 import type { HubDefinition } from "@/lib/hubs";
-import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, authorPersonJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { ABOUT_PUBLISHER_ID, breadcrumbJsonLd, faqJsonLd, siteAuthorJsonLd } from "@/lib/seo";
 import { NENKIN_ROOT } from "@/lib/entrance";
 
 /* meta description。lib/hub-pages.tsx の hubMetadata と同じ文(Article.description にも使う)。
@@ -55,14 +55,13 @@ export function hubJsonLd(hub: HubDefinition, content: HubContent) {
         datePublished: content.dateModified,
         dateModified: content.dateModified,
         inLanguage: "ja",
-        author: { "@id": ABOUT_PERSON_ID },
+        author: siteAuthorJsonLd,
         publisher: { "@id": ABOUT_PUBLISHER_ID },
         mainEntityOfPage: url,
       },
       breadcrumb,
       /* FAQ が無いハブでは出さない(§1-3)。 */
       ...(faqs.length > 0 ? [faq] : []),
-      authorPersonJsonLd,
     ],
   };
 }

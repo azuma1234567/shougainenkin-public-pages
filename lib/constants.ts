@@ -23,9 +23,9 @@ function resolveAppStoreUrl(): string {
 
 export const APP_STORE_URL = resolveAppStoreUrl();
 
-/* 運営の X。構造化データの Organization.sameAs で、サイトと同じ運営であることを示す
-   (docs/seo-2026-09-08-instructions.md §2)。画面には出さない。 */
-export const X_PROFILE_URL = "https://x.com/shougainenkinn";
+/* 運営者の X(こころチェック用)。/about の構造化データの Person.sameAs だけに入れる。
+   Organization(障害年金申請サポート)には入れない(2026-12-28)。画面には出さない。 */
+export const X_PROFILE_URL = "https://x.com/kokorocheck_jp";
 
 // 記事ごとの流入計測用キャンペーンリンクを生成する
 // ct = キャンペーン名(記事slugを渡す)
@@ -54,10 +54,10 @@ export const SITE_LEGAL_UPDATED = "2026年12月18日";
 export const ADS_UPDATED = "2026年12月25日";
 
 // 公開サイト自身の利用規約(/terms)の最終更新日。
-// 2026-12-25 に /terms の第3条(収益源にアフィリエイト広告、下から出るカード)を直した。/privacy の日付は下の PRIVACY_UPDATED。
-export const SITE_POLICY_UPDATED = "2026年12月25日";
-// /privacy だけの改定日(2026-12-25 に第7条の ASP と、第5条・第8条の下から出るカードを直した。2026-12-26 に第5条へ、申立書をつくる道具で数えていることを足した。2026-12-27 に第5条へ、チェックの「シェアする」で結果を入れるほうを選んだかを足した)
-export const PRIVACY_UPDATED = "2026年12月27日";
+// 2026-12-25 に /terms の第3条(収益源にアフィリエイト広告、下から出るカード)を直した。2026-12-28 に第1条の運営者の書き方を直した。/privacy の日付は下の PRIVACY_UPDATED。
+export const SITE_POLICY_UPDATED = "2026年12月28日";
+// /privacy だけの改定日(2026-12-25 に第7条の ASP と、第5条・第8条の下から出るカードを直した。2026-12-26 に第5条へ、申立書をつくる道具で数えていることを足した。2026-12-27 に第5条へ、チェックの「シェアする」で結果を入れるほうを選んだかを足した。2026-12-28 に第1条の運営者の書き方を直し、第14条へ、住所などの問い合わせ方を足した)
+export const PRIVACY_UPDATED = "2026年12月28日";
 
 export const CONTACT_EMAIL = "shougainenkinsupport@gmail.com";
 

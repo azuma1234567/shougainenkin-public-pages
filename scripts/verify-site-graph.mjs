@@ -40,8 +40,13 @@ const HEADER = {
   "/": [["/check", "セルフチェック"], ["/soudan", "相談する"], ["/tsuin", "初めて病院へ検討中の方へ"], ["/kizuki", "アプリ"]],
   "/columns": [["/shinsei", "申請の流れ"], ["/shougainenkin#tools", "無料のツール"], ["/columns", "コラム"], ["/app", "アプリ"]],
 };
-/* 足は下書きの3つのリンクだけ */
-const FOOTER = ["/about", "/support", "/terms"];
+/* 足は2種類(components/FooterAbout.tsx)。どちらの足かは、リンクのまとまりの data-footer で見分ける(画面の文字では見分けない)。
+   障害年金の足には、見出し・説明・運営者の名前・運営者情報(/about)へのリンクを出さない(2026-12-28) */
+const FOOTER = {
+  kokoro: { about: ["当サイトについて", "あずまたいすけが運営しています。医療機関や社労士事務所ではありません。"], links: [["/about", "運営者情報"], ["/support", "お問い合わせ"], ["/terms", "規約とプライバシー"]] },
+  nenkin: { about: [], links: [["/ads", "広告掲載について"], ["/support", "お問い合わせ"], ["/terms", "規約とプライバシー"]] },
+};
+const FOOTER_BOTTOM = /^© 2026 障害年金申請サポート　当サイトは広告収入で運営しています。\s*広告・PRであるものにはその旨を表示します。$/;
 const OLD_LABELS = ["探す", "読む", "道具", "悩みから", "病気から", "状況から"];
 const APP_BANNER_URLS = ["/shougainenkin", "/app", "/dougu/moushitatesho"];
 /* 被リンクを数えるとき、入口として除く一覧ページ(検査2)。 */
@@ -147,8 +152,20 @@ const isContent = (url) => /^\/(byoki|joukyou|nayami|okane|erabu)\/|^\/gokai\/|^
     items = items.concat(got);
   }
   const root = pages.get("/").root;
-  const footer = root.querySelectorAll(".footer-links a").map((a) => a.getAttribute("href"));
-  check(JSON.stringify(footer) === JSON.stringify(FOOTER), `フッター: ${JSON.stringify(footer)}`);
+  for (const [url, page] of pages) {
+    const foot = page.root.querySelector("footer.site-footer");
+    if (!foot) { check(/^\/kizuki\//.test(url), `フッター(${url}): 無い`); continue; }
+    /* 頭(こころチェック／障害年金)と足は、同じ分け方 */
+    const kind = Object.keys(FOOTER).find((name) => page.root.querySelector(`header.site-header-${name}`));
+    const nav = foot.querySelectorAll("nav.footer-links");
+    const got = { about: foot.querySelectorAll(".footer-about p").map((el) => el.textContent), links: foot.querySelectorAll("a").map((a) => [a.getAttribute("href"), a.textContent]) };
+    check(nav.length === 1 && nav[0].getAttribute("data-footer") === kind && JSON.stringify(got) === JSON.stringify(FOOTER[kind]), `フッター(${url}): ${kind} ${JSON.stringify(got)}`);
+    check(Boolean(nav[0]?.getAttribute("aria-label")), `フッター(${url}): リンクのまとまりに、読み上げの名前が無い`);
+    const bottom = foot.querySelector(".footer-bottom")?.textContent.trim() ?? "";
+    check(FOOTER_BOTTOM.test(bottom), `フッター(${url}): © の行 ${bottom}`);
+    /* 決めた文のほかに、何も出ていないこと */
+    check(foot.textContent.replace(/\s/g, "") === [...got.about, ...got.links.map(([, label]) => label), bottom].join("").replace(/\s/g, ""), `フッター(${url}): 決めた文のほかに文がある`);
+  }
   const sections = [];
   /* 古い区分名が、ヘッダー・フッターの区分名に残っていないこと。
      トップの区分見出し(.p-find-title)は 09-05 午後の刷新(f38114e)の部品で、

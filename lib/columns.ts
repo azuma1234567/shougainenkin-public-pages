@@ -7,7 +7,7 @@ import {
   type ClusterId,
 } from "@/lib/clusters";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
-import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID, authorPersonJsonLd, faqJsonLd } from "@/lib/seo";
+import { ABOUT_PUBLISHER_ID, faqJsonLd, siteAuthorJsonLd } from "@/lib/seo";
 import { COLUMN_HUB_ASSIGNMENTS, HUBS, type HubRole } from "@/lib/hubs";
 import { NENKIN_ROOT } from "@/lib/entrance";
 
@@ -1121,7 +1121,7 @@ export function columnJsonLd(
         datePublished: column.datePublished,
         dateModified: column.dateModified,
         inLanguage: "ja-JP",
-        author: { "@id": ABOUT_PERSON_ID },
+        author: siteAuthorJsonLd,
         publisher: {
           "@type": "Organization",
           "@id": ABOUT_PUBLISHER_ID,
@@ -1150,7 +1150,6 @@ export function columnJsonLd(
       /* FAQ が無い記事では出さない。 */
       ...(faqs.length > 0 ? [(({ "@context": _c, ...rest }) => rest)(faqJsonLd(faqs))] : []),
       ...(options.extra ?? []),
-      authorPersonJsonLd,
     ],
   };
 }

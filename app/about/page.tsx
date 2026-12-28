@@ -8,7 +8,7 @@ import { adSourceList, HAS_ACTIVE_ADS } from "@/lib/ads";
 import { APP_STORE_URL, CONTACT_EMAIL } from "@/lib/constants";
 import { NENKIN_PATH } from "@/lib/entrance";
 import { YAKUSOKU } from "@/data/tanomu";
-import { authorPersonJsonLd, breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
+import { aboutPersonJsonLd, breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
 import { videoJsonLd } from "@/lib/video-jsonld";
 import "./about.css";
 import "@/components/motion/motion.css";
@@ -23,11 +23,14 @@ const UPDATED = "2026年12月25日";
 const DESCRIPTION =
   "「こころチェック」と「障害年金申請サポート」の運営者情報です。サイトでできること、作っている理由、運営者、約束、広告についての約束、情報の位置づけ、お問い合わせ先をご案内します。";
 
-export const metadata: Metadata = pageMetadata({
-  title: "運営者情報",
-  description: DESCRIPTION,
-  path: "/about",
-});
+/* 題の後ろは「こころチェック」。og と twitter の題も同じにする(lib/check-seo.ts・lib/tsuin.ts と同じ直し方) */
+const TITLE = "運営者情報｜こころチェック";
+const base = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/about", absoluteTitle: true });
+export const metadata: Metadata = {
+  ...base,
+  openGraph: { ...base.openGraph, title: TITLE },
+  twitter: { ...base.twitter, title: TITLE },
+};
 
 /* 構造化データは1ページ1つの script にまとめる(docs/seo-aio-2026-09-16-instructions.md の方針)。
    BreadcrumbList・Person・Organization を1つの @graph に入れる。
@@ -39,7 +42,7 @@ const { "@context": _breadcrumbContext, ...breadcrumb } = breadcrumbJsonLd([
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [breadcrumb, authorPersonJsonLd, organizationJsonLd, ...ABOUT_VIDEOS.flatMap(videoJsonLd)],
+  "@graph": [breadcrumb, aboutPersonJsonLd, organizationJsonLd, ...ABOUT_VIDEOS.flatMap(videoJsonLd)],
 };
 
 const PROMISES = [

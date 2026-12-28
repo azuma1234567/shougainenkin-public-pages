@@ -121,10 +121,14 @@ export const organizationJsonLd = {
   url: SITE_URL,
   email: CONTACT_EMAIL,
   founder: { "@id": ABOUT_PERSON_ID },
-  sameAs: [X_PROFILE_URL, APP_STORE_URL],
+  sameAs: [APP_STORE_URL],
 };
 
-/* 著者の Person の実体。/about・コラム・ハブの @graph に同じものを入れ、
+/* 障害年金側の記事(コラム・ハブ・よくある誤解)の author。運営者の名前は出さず、サイトの名前にする(2026-12-28)。
+   こころチェック側(/tsuin・/check)と森田療法は、下の Person のまま。 */
+export const siteAuthorJsonLd = { "@type": "Organization", name: SITE_NAME };
+
+/* 著者の Person の実体。/about と、通院の記事(/tsuin の3枚)の @graph に入れ、
    Article.author は { "@id": ABOUT_PERSON_ID } で参照する(名前・URL を二重定義しない。
    docs/seo-aio-2026-09-16-instructions.md §1)。 */
 export const authorPersonJsonLd = {
@@ -133,3 +137,6 @@ export const authorPersonJsonLd = {
   name: AUTHOR_NAME,
   url: `${SITE_URL}/about`,
 };
+
+/* /about に出す Person。X の住所(sameAs)は、ここだけに入れる */
+export const aboutPersonJsonLd = { ...authorPersonJsonLd, sameAs: [X_PROFILE_URL] };

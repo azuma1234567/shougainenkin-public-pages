@@ -579,6 +579,11 @@ body:has(.kz-narrow) .footer-about-text { margin-top: 6px; }
   color: var(--primary);
 }
 
+/* 障害年金の足は、リンクから始まる(説明を出さない)。押せる高さ(44px)のぶん、文字の上に11pxのあきができるので、その分をつめる */
+.site-footer-inner > .footer-links:first-child {
+  margin-top: -11px;
+}
+
 .site-footer .footer-links a:hover {
   color: var(--primary-deep);
 }

@@ -1,21 +1,24 @@
 // node --import ./scripts/lib/ts-alias.mjs scripts/verify-aio.mjs
 import assert from "node:assert/strict";
 import { COLUMNS, columnJsonLd, extractColumnFaqs } from "../lib/columns.ts";
-import { ABOUT_PERSON_ID, ABOUT_PUBLISHER_ID } from "../lib/seo.ts";
-import { SITE_URL } from "../lib/constants.ts";
+import { ABOUT_PUBLISHER_ID } from "../lib/seo.ts";
+import { SITE_NAME, SITE_URL } from "../lib/constants.ts";
 import { HUBS } from "../lib/hubs.ts";
 import { extractHubFaqs, getHubContent } from "../lib/hub-content.ts";
 import { hubJsonLd } from "../lib/hub-jsonld.ts";
 import { TENSOU_COLUMNS } from "../lib/tensou.ts";
 
 const references = [{ label: "資料名", href: "https://www.nenkin.go.jp/" }];
+/* 障害年金側の記事の author は、サイトの名前。運営者の Person は、どこにも入れない(2026-12-28) */
+const AUTHOR = { "@type": "Organization", name: SITE_NAME };
+const noPerson = (graph, where) => assert.ok(!/"Person"|about#person|\/about"/.test(JSON.stringify(graph)), `${where}: 運営者の Person が残っている`);
 const ids = new Set();
 for (const column of COLUMNS) {
   const article = columnJsonLd(column, references)["@graph"][0];
   assert.equal(article.headline, column.title);
   assert.equal(article.url, `${SITE_URL}/columns/${column.slug}`);
   assert.equal(article.mainEntityOfPage, article.url);
-  assert.equal(article.author["@id"], ABOUT_PERSON_ID);
+  assert.deepEqual(article.author, AUTHOR);
   assert.equal(article.publisher["@id"], ABOUT_PUBLISHER_ID);
   assert.equal(article.dateModified, column.dateModified);
   assert.deepEqual(article.citation, [{
@@ -29,7 +32,7 @@ for (const column of COLUMNS) {
 console.log(`PASS: ${COLUMNS.length}記事の識別子・著者・発行元・引用・既存メタデータ`);
 
 /* docs/seo-aio-2026-09-16-instructions.md §4-2: コラムの FAQPage の Question 数が本文の FAQ 見出し数と一致し、
-   content/columns/<slug>.ts の faqs 書き出しとも同じ内容であること。@graph の Person は1つで @id が著者と同じ。 */
+   content/columns/<slug>.ts の faqs 書き出しとも同じ内容であること。@graph に Person は無い。 */
 {
   const { readdirSync } = await import("node:fs");
   let count = 0;
@@ -49,8 +52,7 @@ console.log(`PASS: ${COLUMNS.length}記事の識別子・著者・発行元・�
     assert.equal(faq[0].mainEntity.length, headings, `${slug}: Question 数 ${faq[0].mainEntity.length} ≠ 本文の見出し ${headings}`);
     assert.deepEqual(extractColumnFaqs(source), mod.faqs, `${slug}: 本文から取り出した FAQ と faqs 書き出しが違う`);
     for (const q of faq[0].mainEntity) assert.ok(!/\*\*|\]\(/.test(q.name + q.acceptedAnswer.text), `${slug}: 太字記号やリンクが残っている`);
-    const persons = graph.filter((n) => n["@type"] === "Person");
-    assert.equal(persons.length, 1); assert.equal(persons[0]["@id"], ABOUT_PERSON_ID);
+    noPerson(graph, slug);
     assert.equal(graph.filter((n) => n["@type"] === "Article").length, 1);
     assert.equal(graph.filter((n) => n["@type"] === "BreadcrumbList").length, 1);
     count += 1;
@@ -59,7 +61,7 @@ console.log(`PASS: ${COLUMNS.length}記事の識別子・著者・発行元・�
   console.log(`PASS: ${count}記事の FAQPage の Question 数が本文と一致`);
 }
 
-/* ハブ: Article ＋ BreadcrumbList ＋(FAQ があれば)FAQPage ＋ Person。Question 数は本文の `**Q.` の数。 */
+/* ハブ: Article ＋ BreadcrumbList ＋(FAQ があれば)FAQPage。Question 数は本文の `**Q.` の数。 */
 {
   let count = 0, withFaq = 0;
   for (const hub of HUBS.filter((h) => h.published && h.kind !== "existing")) {
@@ -69,13 +71,13 @@ console.log(`PASS: ${COLUMNS.length}記事の識別子・著者・発行元・�
     const article = graph.find((n) => n["@type"] === "Article");
     assert.ok(article, hub.path);
     assert.equal(article.headline, content.title);
-    assert.equal(article.author["@id"], ABOUT_PERSON_ID);
+    assert.deepEqual(article.author, AUTHOR);
     assert.equal(article.publisher["@id"], ABOUT_PUBLISHER_ID);
     assert.equal(article.dateModified, content.dateModified);
     assert.equal(article.mainEntityOfPage, `${SITE_URL}${hub.path}`);
     assert.ok(!JSON.stringify(graph).includes("道具"), `${hub.path}: JSON-LD に「道具」`);
     assert.equal(graph.filter((n) => n["@type"] === "BreadcrumbList").length, 1);
-    assert.equal(graph.filter((n) => n["@type"] === "Person").length, 1);
+    noPerson(graph, hub.path);
     const headings = (content.source.match(/^\*\*Q[.．]/gm) ?? []).length;
     const faq = graph.filter((n) => n["@type"] === "FAQPage");
     assert.equal(faq.length, headings > 0 ? 1 : 0, `${hub.path}: FAQPage の有無`);
@@ -103,7 +105,7 @@ if (process.argv[2]) {
     const article = nodes.find((node) => node["@type"] === "Article");
     assert.ok(article, column.slug);
     assert.equal(article["@id"], `${SITE_URL}/columns/${column.slug}#article`);
-    assert.equal(article.author["@id"], ABOUT_PERSON_ID);
+    assert.deepEqual(article.author, AUTHOR);
     assert.equal(article.publisher["@id"], ABOUT_PUBLISHER_ID);
     assert.equal(html.querySelector("h1").textContent, column.title);
     assert.equal(html.querySelector('link[rel="canonical"]').getAttribute("href"), article.url);
