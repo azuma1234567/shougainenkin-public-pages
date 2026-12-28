@@ -14,7 +14,7 @@ export const APP_LEGAL_ENACTED = LEGAL_VERSION;
 
 /** 改定日。アプリrepo の TERMS.revised・PRIVACY.revised と同じ日にそろえる。 */
 const TERMS_REVISED = '2026年12月21日';
-const PRIVACY_REVISED = '2026年12月22日';
+const PRIVACY_REVISED = '2026年12月28日';
 
 /** 「制定日: … ／ 改定日: …」 */
 export const APP_TERMS_DATES = `制定日: ${APP_LEGAL_ENACTED} ／ 改定日: ${TERMS_REVISED}`;
@@ -36,7 +36,7 @@ export const APP_PRIVACY_SECTIONS: AppLegalSection[] = [
   },
   {
     title: '3. AI機能を使うときだけ、文章が外部に送られます',
-    body: '「AIに、文章につないでもらう」を押したときだけ、対象の文章が運営者の中継サーバーを経由してAIサービスへ送信されます。送信先は、米国の Anthropic, PBC が提供する Claude API です。Claude API がうまく使えないときは、米国の OpenAI OpCo, LLC が提供する OpenAI API へ送信します。このときは、同じ文章が両方へ送られることがあります。それ以外で入力内容が外部に送られるのは、第10条のPDFを作るときだけです。\n送信経路は、本アプリ → 運営者の中継サーバー → Claude API(うまく使えないときは OpenAI API)です。送信された文章は、あなたの答えを、意味をできる限り変えずに申立書の文章へつなぐことと、第4条の安全のための確認のためだけに使われます。運営者がAIの学習に提供することはありません。',
+    body: '「AIに、文章につないでもらう」を押したときだけ、対象の文章が運営者の中継サーバーを経由してAIサービスへ送信されます。送信先は、米国の Anthropic, PBC が提供する Claude API です。Claude API がうまく使えないときや、1日に使える回数をこえたときは、米国の OpenAI OpCo, LLC が提供する OpenAI API へ送信します。このときは、同じ文章が両方へ送られることがあります。それ以外で入力内容が外部に送られるのは、第10条のPDFを作るときだけです。\n送信経路は、本アプリ → 運営者の中継サーバー → Claude API(うまく使えないときは OpenAI API)です。送信された文章は、あなたの答えを、意味をできる限り変えずに申立書の文章へつなぐことと、第4条の安全のための確認のためだけに使われます。運営者がAIの学習に提供することはありません。',
   },
   {
     title: '4. 安全のための確認',
