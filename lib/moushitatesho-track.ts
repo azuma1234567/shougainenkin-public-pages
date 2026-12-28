@@ -4,6 +4,7 @@
    計測を止めている人・本番の住所でないときは、送られない(components/Analytics.tsx)。 */
 import { sendAnalyticsEvent } from "@/lib/analytics-send";
 import type { Basho } from "@/data/moushitatesho/tasuke";
+import type { Kakikata } from "@/data/moushitatesho/types";
 import type { Kata } from "@/lib/iriguchi";
 import { recordSent } from "@/lib/kakunin";
 
@@ -29,7 +30,9 @@ export type MoushitateEvents = {
   moushitate_insatsu: { shurui: "page" | "pdf" };
   /* 書くときの助け(2026-12-26)。どの所を開いたか・押したか、だけ。入力した中身・選んだ番号・回数は、送らない。見本では送らない */
   moushitate_tasuke_open: { basho: Basho };
-  /* 「この文を入れる」(true)・「入れない」(false)。期間は「答えを文にして入れる」 */
+  /* 期間ごとに書く(3 / 5)で、どちらの書き方の画面を使ったか。1回ずつ */
+  moushitate_kakikata: { erabi: Kakikata };
+  /* 「この文を入れる」(true)・「入れない」(false)。期間は「合っている（用紙に入れる）」 */
   moushitate_bun: { basho: Basho; ireta: YesNo };
   /* 「この番号にする」。どの番号かは送らない */
   moushitate_bango: { basho: Basho };
@@ -52,4 +55,10 @@ export function trackStep(step: StepNumber, mihon: boolean) {
   if (seen.has(key)) return;
   seen.add(key);
   trackMoushitate("moushitate_step", { step, mihon: yesNo(mihon) });
+}
+/* 書き方も、開いてから1回ずつ(期間ごとには数えない。期間の数が分かってしまうため)。見本では呼ばない */
+export function trackKakikata(erabi: Kakikata) {
+  if (seen.has(erabi)) return;
+  seen.add(erabi);
+  trackMoushitate("moushitate_kakikata", { erabi });
 }

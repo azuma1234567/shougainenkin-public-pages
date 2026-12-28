@@ -7,7 +7,28 @@
 import { hasNoNinteibi, NINTEI_MONTHS, sameDayAfter } from "@/lib/onaji-hi";
 
 /* work は「この期間、働いていましたか」。紙には出さず、仕事の欄を出すかの分岐だけに使う(最後の期間は back.genzai.work にも写す)。 */
-export type Waku = { id: string; from: string; to: string; jushin: boolean; kikan: string; text: string; work: boolean | null };
+export type Waku = { id: string; from: string; to: string; jushin: boolean; kikan: string; text: string; work: boolean | null } & WakuTashi;
+
+/* 質問形式の画面(2026-12-28)で足した置き場所。**どれも、無くてよい。**version は 3 のまま。
+   無い下書き(前の画面で書いたもの)も、そのまま開く。用紙に印字されるのは、今までどおり from・to・jushin・kikan・text だけ。 */
+export type Kotae = { erabi: string[]; hitokoto: string; dare?: string[]; motto?: string; tobasu?: boolean };
+export type WakuTashi = {
+  /* 終わりの月が分からない(空のまま)。to が空でこれも無ければ「現在」 */
+  toFumei?: boolean;
+  /* 「この期間を2つに分ける」で分けた、もとの期間の id。同じ病院の1枚のカードにまとめるため */
+  moto?: string;
+  /* 病院の月から自動で入れた、受診していない期間。mae は病院に行く前、aida は病院と病院のあいだ。月は、となりの病院に合わせて動く */
+  jidou?: "mae" | "aida";
+  /* 質問への答え(問いの id ごと。data/moushitatesho/shitsumon.ts)と、「書き足したいこと」 */
+  kotae?: Record<string, Kotae>; tashi?: string;
+  /* できた文で、まだ「合っている」を押していないもの。**用紙には出ない。**
+     bun は今の文(本人が直せる)、dekita は作ったときの文、mae は本人が直していた、1つ前の文 */
+  kouho?: { bun: string; dekita: string; mae?: string };
+  /* 入れかえる前に、用紙に入っていた文(1つだけ) */
+  maeno?: string;
+  kakikata?: Kakikata;
+};
+export type Kakikata = "shitsumon" | "jibun";
 
 export type BackSide = {
   work: boolean | null; reasons: number[]; reasonsOther: string;
@@ -40,6 +61,9 @@ export type MoushitateshoState = {
   seikyuuType: "honrai" | "jigojuushou" | "sokyuu" | null;
   fontPt: 10.5 | 9;
   updatedAt: string;
+  /* ここから下は、無くてよい(2026-12-28)。
+     mae: 病院に行く前に調子の悪い時期があったか / kakikata: 最後に選んだ書き方 / shiori: 「今日はここまで」を押した画面 */
+  mae?: boolean; kakikata?: Kakikata; shiori?: { step: number; period: number };
 };
 
 export const DAILY_ITEMS = ["着替え", "洗面", "トイレ", "入浴", "食事", "散歩", "炊事", "洗濯", "掃除", "買物"] as const;
@@ -64,7 +88,8 @@ export const today = () => new Date().toISOString().slice(0, 10);
 
 export const emptyState = (): MoushitateshoState => ({
   version: 3, byoumei: "", hatsubyou: "", shoshin: "", ninteibi: "",
-  waku: [newWaku()], back: { nintei: emptyBack(), genzai: emptyBack() },
+  /* 終わりの月は、まだ分からない。「現在」のしるしは、本人が付ける */
+  waku: [{ ...newWaku(), toFumei: true }], back: { nintei: emptyBack(), genzai: emptyBack() },
   techou: null, techouList: [], seikyuusha: { name: "", address: "", tel: "" },
   moushitateDate: today(), daihitsu: null, seikyuuType: null, fontPt: 10.5,
   updatedAt: new Date().toISOString(),

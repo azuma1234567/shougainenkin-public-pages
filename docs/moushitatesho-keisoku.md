@@ -27,10 +27,11 @@
 | `tool_link_copy` | Android の形で「このページのリンクをコピーする」を押した | なし |
 | `moushitate_start` | 書きはじめた（はじめる・続きから・見本） | `mihon`: true / false、`tsuzuki`: true（続きから）/ false |
 | `moushitate_step` | その手順の画面が、はじめて出た。同じ手順は1回だけ | `step`: 1〜5、`mihon`: true / false |
-| `moushitate_save` | 「中断する」で残した、または下書きをファイルに書き出した | `shurui`: chudan / file、`step`: 1〜5 |
+| `moushitate_save` | 「中断する」「今日はここまで」で残した、または下書きをファイルに書き出した | `shurui`: chudan / file、`step`: 1〜5 |
 | `moushitate_insatsu` | 印刷のページを開いた、または PDF ができた（iPhone・iPad だけ） | `shurui`: page / pdf |
 | `moushitate_tasuke_open` | 書くときの助け（折りたたみ）を開いた。閉じたときは数えない。見本では送らない | `basho`: 下の表 |
-| `moushitate_bun` | 「この文を入れる」「入れない」「答えを文にして入れる」を押した。見本では送らない | `basho`、`ireta`: true / false |
+| `moushitate_kakikata` | 期間ごとに書く（3 / 5）で、その書き方の画面を使った。それぞれ1回だけ（期間ごとには数えない。期間の数が分かってしまうため）。見本では送らない | `erabi`: shitsumon（質問に答えて書く）/ jibun（自分で書く） |
+| `moushitate_bun` | 「この文を入れる」「入れない」、期間では「合っている（用紙に入れる）」を押した。見本では送らない | `basho`、`ireta`: true / false |
 | `moushitate_bango` | 「この番号にする」を押した。どの番号かは送らない。見本では送らない | `basho` |
 | `moushitate_mikurabe` | 診断書と見比べる画面で進んだ。見本では送らない | `shurui`: insatsu（印刷へ進む）/ ato（まだ診断書がない） |
 | `app_store_click` | App Store へのリンクを押した（前からある）。`place` を足した | `place`: 下の表 |
@@ -60,7 +61,7 @@ kigae（着替え）/ senmen（洗面）/ toire（トイレ）/ nyuyoku（入浴
 
 ### GA4 で登録する値（カスタム ディメンション、範囲はイベント）
 
-`place`、`kata`、`mihon`、`tsuzuki`、`step`、`shurui`、`basho`、`ireta`
+`place`、`kata`、`mihon`、`tsuzuki`、`step`、`shurui`、`basho`、`ireta`、`erabi`
 
 `shurui` は「社労士に頼む」カードのイベントでも使う名前。もう登録してあれば、そのままでよい（イベントの名前で見分ける）。
 

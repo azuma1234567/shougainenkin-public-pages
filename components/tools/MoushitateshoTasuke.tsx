@@ -7,8 +7,8 @@
 import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import type { TextSlot } from "@/data/moushitatesho/layout";
 import {
-  ataru, ataruBun, BUN, haryoBun, hanasuBun, ireru, jimade, kaisuuBun, kaisuuOld, kaisuuUe, kazu, KIKAN, kimochiDake, kitakuBun, kotaeOf, KOUMOKU, MIKURABE, NAGARE, NO_KOTAE, nokori,
-  okiruBun, Q3, seikaku, SHIGOTO, SITE, tsunagu, yokoBun, YOKO_OLD, type Basho, type Ireru, type Side,
+  ataru, ataruBun, BUN, haryoBun, hanasuBun, ireru, jimade, kaisuuBun, kaisuuOld, kaisuuUe, kazu, KIKAN, kitakuBun, kotaeOf, KOUMOKU, MIKURABE, NAGARE, NO_KOTAE, nokori,
+  okiruBun, Q3, seikaku, SHIGOTO, SITE, yokoBun, YOKO_OLD, type Basho, type Ireru, type Side,
 } from "@/data/moushitatesho/tasuke";
 import AutoText from "@/components/tools/AutoText";
 import { useRoom } from "@/components/tools/MoushitateshoCapacity";
@@ -185,35 +185,7 @@ export function FubenTasuke({ side, text, onText, slot, fontPt }: { side: Side; 
   );
 }
 
-/* ---- 期間ごとに書く ---- */
-export function KikanTasuke({ id, jushin, care, work, onText }: { id: string; jushin: boolean; care: string; work: string; onText: (care: string, work: string) => void }) {
-  const [v, setV] = useState({ kankaku: "", shoujou: "", komatta: "", dekinai: "", shigoto: "" }), { memo } = useContext(TasukeCtx), count = useCount(), [done, setDone] = useState("");
-  const set = (p: Partial<typeof v>) => setV({ ...v, ...p });
-  const more = kimochiDake(v.komatta) || !!v.dekinai;
-  const { box, mark } = useStay(care, work);
-  const one = tsunagu([jushin ? v.kankaku : "", v.shoujou, v.komatta, more ? v.dekinai : ""]), two = tsunagu([v.shigoto]), all = one + two;
-  /* 行かなかった期間では、通う間隔を聞かない。問いの数も合わせる */
-  return (
-    <Hiraku title={SITE.openKikan[jushin ? 0 : 1]} basho="kikan">
-      {jushin && <Toi q={KIKAN.kankaku} value={v.kankaku} onChange={(kankaku) => set({ kankaku })} />}
-      <Toi q={KIKAN.shoujou} value={v.shoujou} onChange={(shoujou) => set({ shoujou })} />
-      <Toi q={KIKAN.komatta} value={v.komatta} onChange={(komatta) => set({ komatta })} />
-      {more && <div className="mt-tasuke-more" aria-live="polite"><Toi q={KIKAN.dekinai} value={v.dekinai} onChange={(dekinai) => set({ dekinai })} /></div>}
-      <Toi q={KIKAN.shigoto} value={v.shigoto} onChange={(shigoto) => set({ shigoto })} />
-      <div ref={box}><button type="button" className="kz-button mt-wide" disabled={!all}
-        onClick={() => {
-          count.bun("kikan", true);
-          const nextCare = ireru(care, [{ bun: one, old: memo[`${id}:care`] }]), nextWork = ireru(work, [{ bun: two, old: memo[`${id}:work`] }]);
-          mark(nextCare !== care || nextWork !== work);
-          onText(nextCare, nextWork);
-          if (one) memo[`${id}:care`] = one;
-          if (two) memo[`${id}:work`] = two;
-          setDone(all);
-        }}>{KIKAN.ireru}</button></div>
-      {done && done === all && <p className="mt-tasuke-said" role="status"><Tick />{SITE.ireta}</p>}
-    </Hiraku>
-  );
-}
+/* ---- 期間ごとに書く。「書けないときは、4つの問いに答える」は、質問形式(MoushitateshoShitsumon.tsx)に置きかえた(2026-12-28) ---- */
 export function Omoidasu({ from }: { from: string }) {
   return <div className="mt-tasuke-waku"><p><b>{KIKAN.omoidasu}</b></p><p>{KIKAN.tegakari}<br />{seikaku(from)}</p></div>;
 }

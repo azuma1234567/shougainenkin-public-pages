@@ -128,7 +128,6 @@ html:has(.mt-bar) { scroll-padding-block: 104px 136px; }
 .mt :is(input, textarea)::placeholder { color: var(--ink-muted); opacity: 1; }
 .mt textarea { min-height: 150px; resize: vertical; field-sizing: content; }
 .mt textarea.is-short { min-height: 104px; }
-.mt textarea.mt-hitokoto { min-height: 56px; max-height: 158px; resize: none; }
 .mt-now { color: var(--ink-muted); background: var(--paper); }
 .mt-card > :is(.mt-field, .mt-nums, .mt-reasons, .mt-techou) + .mt-field, .mt-card > :is(.mt-warn, .mt-calm) + .mt-field { margin-top: 16px; }
 .mt-card > .mt-capacity-probe + :is(.mt-field, .mt-nums) { margin-top: 16px; }
@@ -184,6 +183,63 @@ html:has(.mt-bar) { scroll-padding-block: 104px 136px; }
 .mt-meter.is-over i { background: var(--danger-strong); }
 .mt-hint { margin-top: 12px; border-bottom: 0; }
 .mt-hint .kz-fold-body { padding-bottom: 0; font-size: 14px; color: var(--ink-muted); }
+
+/* ---- かかった病院を入れる(2026-12-28)。components/tools/MoushitateshoByouin.tsx ---- */
+.mt-byouin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: -8px 0 6px; font-size: 16px; }
+.mt-byouin > .mt-field + .mt-from-to { margin-top: 16px; }
+.mt-tasu { display: grid; gap: 8px; margin-top: 12px; }
+.kz .mt-tasu .kz-button { font-size: 15px; }
+@media (min-width: 600px) { .mt-tasu { grid-template-columns: 1fr 1fr; } }
+/* すき間の問い */
+.mt-aki { margin-top: 12px; padding: 14px; border-radius: var(--radius); background: var(--paper-deep); }
+.mt-aki-tail { margin-top: 12px; }
+.kz .mt-ireta { display: flex; align-items: flex-start; gap: 8px; }
+.mt-ireta svg { flex: none; margin-top: 3px; }
+.mt-aki-tail > .mt-aki { margin: 0; padding: 0; background: none; }
+.mt-aki-q { font-size: 15px; font-weight: 700; line-height: 1.6; }
+.mt-aki-q b { display: block; font-size: 14px; color: var(--primary); }
+.mt button.mt-choice { font-family: inherit; }
+/* 病院から作った期間 */
+.mt-ichiran { margin-top: 32px; }
+.kz :is(.mt-ichiran, .mt-kakunin, .mt-bun) h3 { font-family: var(--font-body); font-size: 17px; font-weight: 700; line-height: 1.6; }
+.mt-ichiran > .mt-calm { margin-top: 4px; }
+.mt-kikan { font-weight: 700; line-height: 1.6; }
+.mt-kikan small { display: inline-block; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.mt-basho { font-size: 14px; line-height: 1.7; color: var(--ink-muted); overflow-wrap: anywhere; }
+.mt-kaita { margin-top: 4px; overflow: hidden; font-size: 13px; line-height: 1.7; color: var(--ink-muted); text-overflow: ellipsis; white-space: nowrap; }
+.mt-period > .mt-from-to { margin-top: 12px; }
+
+/* ---- 質問に答えて書く(2026-12-28)。components/tools/MoushitateshoShitsumon.tsx ---- */
+.mt-basho-now { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; font-size: 15px; color: var(--ink-muted); }
+.kz .mt-basho-now .mt-link { font-size: 13px; }
+.mt-kakikata { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 8px 0 0; padding: 4px; border-radius: var(--radius); background: var(--paper-deep); }
+.mt-kakikata button { min-height: 48px; padding: 6px 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); font-family: inherit; font-size: 15px; line-height: 1.4; }
+.mt-kakikata button[aria-pressed="true"] { background: var(--paper-card); color: var(--primary); font-weight: 700; box-shadow: inset 0 0 0 2px var(--primary); }
+.mt-toi > .mt-field, .mt .mt-toi > .mt-choices + *, .mt-dare + .mt-field { margin-top: 14px; }
+.mt-toi > .mt-field:first-of-type { clear: both; }
+.mt .mt-toi textarea, .mt-toi + .mt-card textarea { min-height: 56px; }
+.mt-toi > .mt-calm { margin-top: 6px; }
+.mt-toi > .mt-choices.is-one { margin-top: 12px; }
+.mt-toi > .mt-tasuke-more { margin-top: 12px; }
+.mt-toi .mt-tobasu { grid-column: 1 / -1; }
+.mt-toi .mt-tobasu > .mt-choice { min-height: 48px; }
+.mt-field > textarea + .mt-tasuke-room { margin-top: 4px; }
+.mt-toi .mt-tobasu:not(.is-on) > .mt-choice { border-style: dashed; color: var(--ink-muted); }
+.mt-dare { padding: 14px; border-radius: var(--radius); background: var(--paper-deep); }
+.mt-dare .mt-tasuke-ask small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+@media (max-width: 350px) { .mt-toi .mt-choices { grid-template-columns: 1fr; } }
+/* 文にする・できた文を確かめる */
+.mt-kakunin { margin-top: 16px; }
+.mt-kakunin h3 { scroll-margin-top: 96px; outline: none; }
+.mt .mt-kakunin > textarea { display: block; width: 100%; min-height: 150px; margin: 10px 0 0; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-card); color: var(--ink); font-size: 16px; line-height: 1.7; }
+.mt :is(.mt-kakunin, .mt-bun) > .kz-button { margin-top: 12px; }
+.mt-yomu li { position: relative; padding-left: 1em; }
+.mt-yomu li::before { content: "・"; position: absolute; left: 0; }
+.mt-yomu ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.mt .mt-kakunin .kz-button:disabled { border-color: var(--line-strong); background: var(--paper-deep); color: var(--ink-muted); cursor: default; }
+.kz .mt-haitta { display: flex; align-items: flex-start; gap: 8px; }
+.mt-haitta svg { flex: none; margin-top: 5px; }
+.mt-haitta-bun { margin-top: 10px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ---- 働き方と、日常生活・請求者 ---- */
 .mt :is(fieldset.mt-nums, fieldset.mt-reasons, fieldset.mt-daihitsu, .mt-techou fieldset) { min-width: 0; margin: 0; padding: 0; border: 0; }

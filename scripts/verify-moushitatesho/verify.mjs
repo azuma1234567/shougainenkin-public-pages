@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const SOURCES = [
   "components/tools/MoushitateshoTool.tsx", "components/tools/MoushitateshoPrint.tsx",
-  "components/tools/MoushitateshoSheet.tsx", "components/tools/MoushitateshoCapacity.tsx", "components/tools/MoushitateshoTasuke.tsx", "components/tools/AutoText.tsx", "data/moushitatesho/tasuke.ts",
+  "components/tools/MoushitateshoSheet.tsx", "components/tools/MoushitateshoCapacity.tsx", "components/tools/MoushitateshoTasuke.tsx", "components/tools/MoushitateshoParts.tsx", "components/tools/MoushitateshoByouin.tsx", "components/tools/MoushitateshoShitsumon.tsx", "lib/moushitatesho-byouin.ts", "data/moushitatesho/shitsumon.ts", "components/tools/AutoText.tsx", "data/moushitatesho/tasuke.ts",
   "components/tools/MoushitateshoLive.tsx", "lib/moushitatesho-live.ts", "data/moushitatesho/mihon.ts",
   "lib/moushitatesho-pdf.ts", "lib/moushitatesho-storage.ts", "lib/moushitatesho-sheets.ts", "lib/moushitatesho-tel.ts", "lib/moushitatesho-periods.ts", "lib/moushitatesho-early.ts",
   "components/tools/MoushitateshoIriguchi.tsx", "components/tools/CopyPageLink.tsx", "lib/moushitatesho-track.ts", "lib/iriguchi.ts", "lib/copy-text.ts",
@@ -123,8 +123,9 @@ check(1, "外部へ何も送らない", () => {
     note: wide ? "横スクロールが出ている" : "scrollWidth = clientWidth" });
 
   /* 3. 入力の気づきが消えていない */
-  const notices = ["5年をこえています。1つの期間は3〜5年が目安です。", "発病より前から始まっています", "開始の月は空欄のままでも進めます"];
-  const toolSrc = src("components/tools/MoushitateshoTool.tsx");
+  const notices = ["5年をこえています。3〜5年ごとに分けて書く決まりです。", "発病より前から始まっています", "開始の月は空欄のままでも進めます"];
+  /* 2026-12-28: 期間の知らせは、病院の画面の決まり(lib/moushitatesho-byouin.ts)へ移した。5年の文は、年金機構の記入の決まりに合わせた */
+  const toolSrc = src("components/tools/MoushitateshoTool.tsx") + src("lib/moushitatesho-byouin.ts");
   check(3, "入力の気づき(期間の3つ+収まらない知らせ)が消えていない", () => {
     for (const n of notices) if (!toolSrc.includes(n)) fail(`「${n}」が無い`);
     if (!toolSrc.includes("Capacity")) fail("収まらない欄の知らせが無い");

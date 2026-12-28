@@ -11,7 +11,7 @@ const RAW = JSON.stringify({ ...SAMPLE, byoumei: "じぶんの下書き", update
     if (seed) await p.addInitScript(([k, v]) => { if (!sessionStorage.getItem("s")) { localStorage.setItem(k, v); sessionStorage.setItem("s", "1"); } }, [KEY, RAW]);
     await p.goto(url, { waitUntil: "networkidle" }); return p; };
   const store = (p) => p.evaluate(() => ({ keys: Object.keys(localStorage).sort(), all: JSON.stringify(Object.entries(localStorage).sort()), name: window.name }));
-  const next = async (p, n = 1) => { for (let i = 0; i < n; i++) { await p.locator(".mt-bar .mt-next").click(); await p.waitForTimeout(450); } };
+  const next = async (p, n = 1) => { for (let i = 0; i < n; i++) { /* 印刷の前の「診断書と見比べる」(2026-12-26)には、下の帯の「次へ」が無い */ const go = p.getByRole("button", { name: "印刷へ進む", exact: true }); await ((await go.count()) ? go : p.locator(".mt-bar .mt-next")).click(); await p.waitForTimeout(450); } };
   const info = (p) => p.evaluate(() => ({ title: document.querySelector(".mt-title")?.textContent, kicker: document.querySelector(".mt-kicker")?.textContent ?? "", warn: [...document.querySelectorAll(".mt-step .mt-warn")].map((e) => e.textContent.slice(0, 30)), insatsu: document.querySelectorAll('a[href$="/dougu/moushitatesho/insatsu"]').length, status: document.querySelector(".mt-progress [role=status]")?.textContent, bar: document.querySelector(".mt-bar p")?.textContent ?? document.querySelector(".mt-quiet")?.textContent, over: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
 
   /* 1. 下書きがある人 */

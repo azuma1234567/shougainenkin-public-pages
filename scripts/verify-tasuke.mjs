@@ -172,24 +172,16 @@ const parts = {
     await context.close();
   },
 
-  async "期間: 問い・気持ちの言葉・うしろに足す・仕事の欄"() {
+  /* 「書けないときは、4つの問いに答える」は、2026-12-28 に質問形式の画面へ置きかえた。問い・文にする・用紙に入るまでは scripts/verify-shitsumon.mjs が見る */
+  async "期間: 自分で書く画面・思い出せないとき"() {
     const mine = base(); mine.waku[0].text = "前に書いた文。";
     const { page, context } = await open({ draft: mine, at: 3 });
-    const text = page.getByLabel(/^この期間のようす/);
+    same("書いた文が、そのまま出る", await page.getByLabel(/^この期間のようす/).inputValue(), "前に書いた文。");
     ok("思い出せないときの枠は、いつも出ている。年は期間の始まり", (await page.locator(".mt-tasuke-waku").textContent()).includes("「2021年の春ごろ」"));
-    await page.getByRole("button", { name: T.SITE.openKikan[0] }).click();
-    const box = page.locator(".mt-tasuke-body");
-    await box.getByLabel(T.KIKAN.kankaku).fill("2週間に1回"); await box.getByLabel(T.KIKAN.komatta).fill("食事が作れなかった");
-    same("できなかったことが書いてあれば、聞かない", await box.getByLabel(T.KIKAN.dekinai).count(), 0);
-    await box.getByLabel(T.KIKAN.komatta).fill("とにかく、つらかった"); same("気持ちの言葉だけなら、聞く", await box.getByLabel(T.KIKAN.dekinai).count(), 1);
-    await box.getByLabel(T.KIKAN.dekinai).fill("朝、起きられなかった"); await box.getByLabel(T.KIKAN.shigoto).fill("休職していた");
-    await shot(page, "kikan");
-    same("押すまで変わらない", await text.inputValue(), "前に書いた文。");
-    const put = box.getByRole("button", { name: T.KIKAN.ireru }); await put.scrollIntoViewIfNeeded(); const y = await put.evaluate((e) => e.getBoundingClientRect().top);
-    await put.click(); await put.click(); ok("押したボタンの位置が動かない", Math.abs(await put.evaluate((e) => e.getBoundingClientRect().top) - y) < 2);
-    same("うしろに足す。2回押しても1つ", await text.inputValue(), "前に書いた文。2週間に1回。とにかく、つらかった。朝、起きられなかった。");
-    same("仕事の答えは、仕事の内容の欄に入る", (await draftOf(page)).waku[0].text, "前に書いた文。2週間に1回。とにかく、つらかった。朝、起きられなかった。\n\n【仕事のこと】\n休職していた。");
-    await axe(page, "期間を開いた画面"); await context.close();
+    same("前の「4つの問い」は、もう出ない", await page.getByRole("button", { name: T.SITE.openKikan[0] }).count(), 0);
+    await page.getByRole("button", { name: "質問に答えて書く", exact: true }).first().click(); await page.locator(".mt-kakunin .kz-button").click();
+    ok("質問の画面にも、同じ枠がある", (await page.locator(".mt-tasuke-waku").first().textContent()).includes("「2021年の春ごろ」"));
+    await context.close();
   },
 
   async "見比べ・全部1番目・1だけ書く"() {

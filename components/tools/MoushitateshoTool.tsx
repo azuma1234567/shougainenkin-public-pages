@@ -1,18 +1,18 @@
 "use client";
 /* /dougu/moushitatesho。画面は design/site-2026-12/ の MoushiStart・MoushiPeriods・MoushiWrite・MoushiPrint.html(2026-12-19 段階E-1)。
    手順は5つ(lib/moushitatesho-periods.ts の STAGES)。step は画面の番号で、4つめの手順だけ4画面ある。
-     0 はじめ / 1 はじめの3つ / 2 期間に分ける / 3 期間ごとに書く / 4 いまの生活 / 5 1年6か月の頃も書くか / 6 その頃の生活 / 7 請求者 / 8 印刷
-   - 保存の形(data/moushitatesho/types.ts の v3)は変えない。「この期間のひとこと」は、期間の文(waku.text)そのもの。
+     0 はじめ / 1 はじめの3つ / 2 かかった病院(期間に分ける) / 3 期間ごとに書く / 4 いまの生活 / 5 1年6か月の頃も書くか / 6 その頃の生活 / 7 請求者 / 8 印刷
+   - 保存の形(data/moushitatesho/types.ts)は v3 のまま。質問の答えなどは、無くてもよい項目として足してある。前の画面で書いた下書きも、そのまま開く。
    - 入力した中身はこの端末の中だけ。どこにも送らない。計測(lib/moushitatesho-track.ts)に渡すのは、手順の番号と、押したボタンの種類だけ。alert と confirm は使わない。
    - 5年の注意・文字数の目安・印刷の前の確認は、知らせるだけ。どれも先に進むのを止めない。 */
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type SyntheticEvent } from "react";
-import { DAILY_ITEMS, DAILY_LEVELS_GENZAI, DAILY_LEVELS_NINTEI, REASON_OTHER_INDEX, TECHOU_KINDS, WORK_REASONS_GENZAI, WORK_REASONS_NINTEI, emptyBack, emptyState, emptyTechou, newWaku, ninteibiFrom, today, type BackSide, type MoushitateshoState, type Techou, type Waku } from "@/data/moushitatesho/types";
+import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type SyntheticEvent } from "react";
+import { DAILY_ITEMS, DAILY_LEVELS_GENZAI, DAILY_LEVELS_NINTEI, REASON_OTHER_INDEX, TECHOU_KINDS, WORK_REASONS_GENZAI, WORK_REASONS_NINTEI, emptyBack, emptyState, emptyTechou, ninteibiFrom, today, type BackSide, type Kakikata, type MoushitateshoState, type Techou, type Waku } from "@/data/moushitatesho/types";
 import { CONT_FRONT, MAIN_BACK, MAIN_FRONT, MAIN_FRONT_ROWS } from "@/data/moushitatesho/layout";
 import { mihonState } from "@/data/moushitatesho/mihon";
 import { clearMoushitatesho, forgetTab, forgetTabOnLeave, hasStoredMoushitatesho, heldInTab, holdInTab, loadMoushitatesho, normalize, saveMoushitatesho } from "@/lib/moushitatesho-storage";
-import { isOver5Years, printChecks, splitPeriod, STAGES, thisMonth } from "@/lib/moushitatesho-periods";
+import { printChecks, STAGES } from "@/lib/moushitatesho-periods";
 import { hasNoNinteibi, within1Year } from "@/lib/onaji-hi";
 import { SHIGOTO, SITE, zenbuIchi } from "@/data/moushitatesho/tasuke";
 import { backSidesFor } from "@/lib/moushitatesho-sheets";
@@ -23,11 +23,16 @@ import CopyPageLink from "@/components/tools/CopyPageLink";
 import { AndroidFrame, AndroidLead, BrowserNote, IphoneFrame, IRIGUCHI } from "@/components/tools/MoushitateshoIriguchi";
 import { kataOf, type Kata } from "@/lib/iriguchi";
 import { nameButton, SOROTTA } from "@/lib/moushitatesho-early";
-import { trackMoushitate, trackStep, yesNo, type StepNumber } from "@/lib/moushitatesho-track";
+import { trackKakikata, trackMoushitate, trackStep, yesNo, type StepNumber } from "@/lib/moushitatesho-track";
 import Motion from "@/components/kz/Motion";
 import Capacity from "@/components/tools/MoushitateshoCapacity";
 import AutoText from "@/components/tools/AutoText";
-import { ChoushiTasuke, FubenTasuke, Fudan, KikanTasuke, Mikurabe, NichijouTasuke, Omoidasu, RiyuuTasuke, TasukeCtx, Zenbu } from "@/components/tools/MoushitateshoTasuke";
+import Byouin from "@/components/tools/MoushitateshoByouin";
+import Shitsumon, { KAKU } from "@/components/tools/MoushitateshoShitsumon";
+import { Card, Check, Choices, Field, Question, Title } from "@/components/tools/MoushitateshoParts";
+import { bashoName, monthName, owariName } from "@/lib/moushitatesho-byouin";
+import { hasKotae } from "@/data/moushitatesho/shitsumon";
+import { ChoushiTasuke, FubenTasuke, Fudan, Mikurabe, NichijouTasuke, Omoidasu, RiyuuTasuke, TasukeCtx, Zenbu } from "@/components/tools/MoushitateshoTasuke";
 import { cropOf, defaultTarget, forgetPaperHidden, loadPaperHidden, paperOf, resolveTarget, savePaperHidden, sheetLabel, type LiveTarget } from "@/lib/moushitatesho-live";
 import "./moushitatesho.css";
 
@@ -47,7 +52,6 @@ const LiveCtx = createContext<{ wide: boolean; state: MoushitateshoState; open: 
 /* 切り出しがある画面(期間ごとに書く・いまの生活・その頃の生活)。ほかの画面には、題の上に「用紙ぜんたいを見る」を置く */
 const HAS_CROP = [3, 4, 6];
 
-const month = (v: string) => (v ? `${v.slice(0, 4)}年${Number(v.slice(5, 7))}月` : "時期未入力");
 const updated = (v: string) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? "日付不明" : `${d.getMonth() + 1}月${d.getDate()}日`; };
 const periodCount = (n: number) => (n < 10 ? `期間 ${n}つ` : `期間 ${n}`);
 
@@ -144,7 +148,8 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
     mainRef.current?.focus({ preventScroll: true });
   });
 
-  const resume = () => { countStart({ tsuzuki: true }); setStarted(true); setDeleted(false); go(1, 0); };
+  /* 「今日はここまで」で閉じた人は、その期間から続ける */
+  const resume = () => { const s = state.shiori; countStart({ tsuzuki: true }); setStarted(true); setDeleted(false); if (s) patch({ shiori: undefined }); go(s ? s.step : 1, s ? s.period : 0); };
   const begin = () => { countStart({}); clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setDeleted(false); setStarted(true); go(1, 0); };
   const erase = () => { clearMoushitatesho(); forgetTab(); setState(emptyState()); setHasDraft(false); setStarted(false); setDeleted(true); go(0, 0); };
   /* 「消して、残さない」。それまでの下書きを消し、本当に消えたときだけ、これからも保存しないに切り替える */
@@ -183,6 +188,14 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
   const panel = spotTarget ?? defaultTarget(step, at, state);
 
   /* 途中の保存。「中断する」は、書いたばかりの分も残してから、申請の流れへ行く。数えるのは、残せたときだけ */
+  /* 「今日はここまで」。残せたことを確かめてから、はじめの画面(「前回の続きがあります」)へ戻る。残せなかったら、画面はそのまま */
+  const kokomade = () => {
+    const kept = { ...state, shiori: { step, period: at }, moushitateDate: state.moushitateDate || today(), updatedAt: new Date().toISOString() }, ok = saveMoushitatesho(kept);
+    setSaveOk(ok);
+    if (!ok) return;
+    if (stage) trackMoushitate("moushitate_save", { shurui: "chudan", step: stage });
+    setState(kept); setStarted(false); setHasDraft(true); go(0, 0);
+  };
   const interrupt = () => { if (!noSave && save() && stage) trackMoushitate("moushitate_save", { shurui: "chudan", step: stage }); };
 
   /* はじめの画面の並び。端末ごとの入口は h1 のすぐ下、導入の文はその下へ動く。前からの下書きがある iPhone の人には、「続きから」を枠より先に見せる。
@@ -252,8 +265,8 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
             )}
             {mihon && step === 1 && <p className="mt-note-box mt-mihon-note">これは架空の見本です。申立書は、ご自身のことを書く書類です。見本の文は写さないでください。</p>}
             {step === 1 ? <When state={state} patch={patch} />
-              : step === 2 ? <Periods state={state} patch={patch} />
-              : step === 3 ? <Period state={state} index={at} setWaku={setWaku} patch={patch} />
+              : step === 2 ? <Byouin state={state} patch={patch} />
+              : step === 3 ? <Period state={state} index={at} setWaku={setWaku} patch={patch} toByouin={() => go(2)} onKokomade={keep ? kokomade : undefined} />
               : step === 4 ? <Life title={<>いまの生活のことを<wbr />教えてください</>} value={state.back.genzai} formal={DAILY_LEVELS_GENZAI} change={(v) => patch({ back: { ...state.back, genzai: v } })} state={state} patch={patch} notebook />
               : step === 5 ? <Retro state={state} patch={patch} />
               : step === 6 ? <Life title={<>初診日から1年6か月<wbr />たった頃<wbr />({recognition(state.shoshin)}ごろ)の<wbr />生活のこと</>} value={state.back.nintei} formal={DAILY_LEVELS_NINTEI} change={(v) => patch({ back: { ...state.back, nintei: v } })} state={state} patch={patch} />
@@ -397,82 +410,42 @@ function When({ state, patch }: { state: MoushitateshoState; patch: Patch }) {
   );
 }
 
-/* ---- 2. 期間に分ける ---- */
-/* 1つの期間の文(waku.text)は、治療とようす + 【仕事のこと】の2つでできている。紙には、つなげた形で出る */
-const SEP = "\n\n【仕事のこと】\n";
-const splitText = (v: string) => (v.includes(SEP) ? v.split(SEP, 2) : [v, ""]);
-const joinText = (care: string, work: string) => (work ? `${care}${SEP}${work}` : care);
+/* ---- 2. かかった病院を入れて、期間に分ける(components/tools/MoushitateshoByouin.tsx) ---- */
+/* ---- 3. 期間ごとに書く ---- */
+/* 「質問に答えて書く」と「自分で書く」を、上で切りかえる(2026-12-28)。
+   はじめに出すのは、選んだほう → 答えずに書いた文があれば「自分で書く」(前の画面で書いた下書き) → 前の期間で選んだほう → 質問 */
+const kakikataOf = (w: Waku, state: MoushitateshoState): Kakikata => w.kakikata ?? (w.text.trim() && !hasKotae(w) && !w.kouho ? "jibun" : state.kakikata ?? "shitsumon");
 
-function Periods({ state, patch }: { state: MoushitateshoState; patch: Patch }) {
-  const { waku } = state;
-  /* 「2つに分ける」「削除」のあとに、1回だけ元に戻せる。ほかの所を直したら消す(直した分まで戻さないため) */
-  const [undo, setUndo] = useState<{ before: Waku[]; at: number; text: string } | null>(null);
-  const [cannot, setCannot] = useState<{ id: string; text: string } | null>(null);
-  const set = (next: Waku[]) => { setUndo(null); setCannot(null); patch({ waku: next }); };
-  const edit = (id: string, p: Partial<Waku>) => set(waku.map((w) => (w.id === id ? { ...w, ...p } : w)));
-  const split = (w: Waku, i: number) => {
-    const two = splitPeriod(w);
-    if (!two) { setUndo(null); setCannot({ id: w.id, text: w.from ? "1か月だけの期間は、分けられません。" : "「いつから」を入れると、分けられます。" }); return; }
-    set([...waku.slice(0, i), ...two, ...waku.slice(i + 1)]);
-    setUndo({ before: waku, at: i, text: "2つに分けました。月は、あとから直せます。" });
-  };
-  const remove = (i: number) => { set(waku.filter((_, k) => k !== i)); setUndo({ before: waku, at: Math.max(0, i - 1), text: "期間を1つ削除しました。" }); };
+function Period({ state, index, setWaku, patch, toByouin, onKokomade }: { state: MoushitateshoState; index: number; setWaku: SetWaku; patch: Patch; toByouin: () => void; onKokomade?: () => void }) {
+  /* はじめの形は、この期間を開いたときに1回だけ決める(書いた文を全部消したときに、画面が入れかわらないように) */
+  const w = state.waku[index], { mihon } = useContext(TasukeCtx), [first] = useState(() => (w ? kakikataOf(w, state) : "shitsumon")), kakikata = w?.kakikata ?? first;
+  useEffect(() => { if (!mihon) trackKakikata(kakikata); }, [kakikata, mihon]);
+  if (!w) return null;
+  const row = index < MAIN_FRONT_ROWS ? MAIN_FRONT.rows[index] : CONT_FRONT.rows[0];
+  const choose = (v: Kakikata) => patch({ kakikata: v, waku: state.waku.map((x) => (x.id === w.id ? { ...x, kakikata: v } : x)) });
   return (
     <>
-      <Title>発病から今までを、いくつかの期間に分けます</Title>
-      <p className="mt-lead">区切りは「病院が変わった」「通わなくなった」「働き方が変わった」「暮らしが変わった」ところです。最初は大まかで大丈夫。</p>
-      <Fold className="mt-example" title="例を見る" note="2015年4月〜2017年3月　A病院に通院。会社勤め、など">
-        <ul>
-          <li>2015年4月〜2017年3月　A病院に通院。会社勤め</li>
-          <li>2017年4月〜2019年12月　通院を中断。退職して実家</li>
-          <li>2020年1月〜現在　B病院に通院。就労支援に通う</li>
-        </ul>
-        <p>1つの期間は3〜5年が目安。長くなったら分けてください。あとから足したり分けたりできます。</p>
-      </Fold>
-      <ol className="mt-periods">
-        {waku.map((w, i) => {
-          const [care, work] = splitText(w.text), motion = rise(i + 1, true);
-          return (
-            <li key={w.id}>
-              <span className="mt-line" aria-hidden="true"><b>{i + 1}</b></span>
-              <div className={`mt-period ${motion.className}`} style={motion.style} role="group" aria-label={`期間 ${i + 1}`}>
-                <div className="mt-from-to">
-                  <Field lp={`p:${i}:from`} label="いつから"><input type="month" value={w.from} onChange={(e) => edit(w.id, { from: e.target.value })} /></Field>
-                  <div data-lp={`p:${i}:to`}>
-                    {w.to
-                      ? <Field label="いつまで"><input type="month" value={w.to} onChange={(e) => edit(w.id, { to: e.target.value })} /></Field>
-                      : <p className="mt-field"><span className="mt-label">いつまで</span><span className="mt-now">現在</span></p>}
-                    <Check checked={!w.to} onChange={(on) => edit(w.id, { to: on ? "" : thisMonth() })}>現在</Check>
-                  </div>
-                </div>
-                <Field lp={`p:${i}:body`} label="この期間のひとこと" note="あとで書き足せます"><AutoText className="mt-hitokoto" value={care} onChange={(v) => edit(w.id, { text: joinText(v, work) })} /></Field>
-                {isOver5Years(w) && <p className="mt-warn" role="status">5年をこえています。1つの期間は3〜5年が目安です。</p>}
-                {!!state.hatsubyou && !!w.from && w.from < monthPart(state.hatsubyou) && <p className="mt-calm">発病より前から始まっています。だいたいの月で構いません</p>}
-                {!w.from && <p className="mt-calm">開始の月は空欄のままでも進めます</p>}
-                {cannot?.id === w.id && <p className="mt-calm" role="status">{cannot.text}</p>}
-                <p className="mt-links">
-                  <button type="button" className="mt-link" onClick={() => split(w, i)}>この期間を2つに分ける</button>
-                  {waku.length > 1 && <button type="button" className="mt-link is-muted" onClick={() => remove(i)}>削除</button>}
-                </p>
-                {undo?.at === i && <p className="mt-note-box" role="status">{undo.text}<button type="button" className="mt-link" onClick={() => set(undo.before)}>元に戻す</button></p>}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-      <div className="mt-pair">
-        <button type="button" className="kz-button kz-button-outline" onClick={() => set([...waku, newWaku()])}>期間を追加する</button>
-        <button type="button" className="kz-button kz-button-outline" onClick={() => set([...waku].sort((a, b) => a.from.localeCompare(b.from)))}>日付順に並べる</button>
+      <p className="mt-kicker">期間 {index + 1} / {state.waku.length}</p>
+      <Title>{monthName(w.from)}〜<wbr />{owariName(w)}のこと</Title>
+      <p className="mt-basho-now">{bashoName(w)}<button type="button" className="mt-link" onClick={toByouin}>病院や月を直す</button></p>
+      <div className="mt-kakikata" role="group" aria-label="書き方">
+        {(["shitsumon", "jibun"] as const).map((v) => <button type="button" key={v} aria-pressed={kakikata === v} onClick={() => choose(v)}>{KAKU[v]}</button>)}
       </div>
-      <p className="mt-calm">6つ目からは続紙に載ります。</p>
+      {kakikata === "shitsumon"
+        ? <Shitsumon w={w} index={index} setWaku={setWaku} slot={row.body} fontPt={state.fontPt} crop={<Crop lp={`p:${index}:body`} />} onJibun={() => choose("jibun")} onKokomade={onKokomade}
+            onIreta={() => { if (!mihon) trackMoushitate("moushitate_bun", { basho: "kikan", ireta: "true" }); }} />
+        : <Jibun state={state} index={index} w={w} setWaku={setWaku} patch={patch} />}
     </>
   );
 }
 
-/* ---- 3. 期間ごとに書く ---- */
-function Period({ state, index, setWaku, patch }: { state: MoushitateshoState; index: number; setWaku: SetWaku; patch: Patch }) {
-  const w = state.waku[index];
-  if (!w) return null;
+/* 1つの期間の文(waku.text)は、治療とようす + 【仕事のこと】の2つでできていることがある。紙には、つなげた形で出る */
+const SEP = "\n\n【仕事のこと】\n";
+const splitText = (v: string) => (v.includes(SEP) ? v.split(SEP, 2) : [v, ""]);
+const joinText = (care: string, work: string) => (work ? `${care}${SEP}${work}` : care);
+
+/* 「自分で書く」。2026-12-19 からの画面のまま */
+function Jibun({ state, index, w, setWaku, patch }: { state: MoushitateshoState; index: number; w: Waku; setWaku: SetWaku; patch: Patch }) {
   const [care, work] = splitText(w.text), last = index === state.waku.length - 1;
   const row = index < MAIN_FRONT_ROWS ? MAIN_FRONT.rows[index] : CONT_FRONT.rows[0];
   const setWork = (on: boolean) => {
@@ -481,35 +454,30 @@ function Period({ state, index, setWaku, patch }: { state: MoushitateshoState; i
     patch(last ? { waku: next, back: { ...state.back, genzai: { ...state.back.genzai, work: on } } } : { waku: next });
   };
   return (
-    <>
-      <p className="mt-kicker">期間 {index + 1} / {state.waku.length}</p>
-      <Title>{month(w.from)}〜<wbr />{w.to ? month(w.to) : "現在"}のこと</Title>
-      <div className="mt-cards">
-        <Question lp={`p:${index}:jushin`} i={1} title="この期間、病院に行きましたか" choices={["行った", "行かなかった"]} selected={w.jushin ? 0 : 1} choose={(i) => setWaku(w.id, { jushin: i === 0, ...(i ? { kikan: "" } : {}) })}>
-          {w.jushin && (
-            <>
-              <Field lp={`p:${index}:hospital`} label="病院の名前" note="分かる範囲で"><input placeholder="例：A病院" value={w.kikan} onChange={(e) => setWaku(w.id, { kikan: e.target.value })} /></Field>
-              <Capacity slot={row.hospital} text={w.kikan} fontPt={state.fontPt} />
-            </>
-          )}
-        </Question>
-        <Question i={2} title="この期間、働いていましたか" choices={["働いていた", "働いていなかった"]} selected={pick(w.work)} choose={(i) => setWork(i === 0)}>
-          {(w.work === true || !!work) && (
-            <Field lp={`p:${index}:body`} label="仕事の内容と、つらかったこと・配慮してもらったこと"><AutoText value={work} onChange={(v) => setWaku(w.id, { text: joinText(care, v) })} /></Field>
-          )}
-        </Question>
-        <Card i={3}>
-          <Field lp={`p:${index}:body`} label="この期間のようす" note={w.jushin ? "どんな治療・どんな様子だったか" : "なぜ行かなかったか、その間どう過ごしていたか"}>
-            <AutoText placeholder="いつ・どこで・何が・どれくらい、の順に短く書きます。" value={care} onChange={(v) => setWaku(w.id, { text: joinText(v, work) })} />
-          </Field>
-          <Crop lp={`p:${index}:body`} />
-          <Capacity meter slot={row.body} text={w.text} fontPt={state.fontPt} hint="期間を分けて続紙へ送るか、文字を小さめ(9pt)にすると収まります。" />
-          {!!work && <p className="mt-calm">「仕事の内容」の文も、同じ欄に入ります。</p>}
-          <KikanTasuke key={w.id} id={w.id} jushin={w.jushin} care={care} work={work} onText={(c, v) => setWaku(w.id, { text: joinText(c, v) })} />
-          <Omoidasu from={w.from} />
-        </Card>
-      </div>
-    </>
+    <div className="mt-cards">
+      <Question lp={`p:${index}:jushin`} i={1} title="この期間、病院に行きましたか" choices={["行った", "行かなかった"]} selected={w.jushin ? 0 : 1} choose={(i) => setWaku(w.id, { jushin: i === 0, ...(i ? { kikan: "" } : {}) })}>
+        {w.jushin && (
+          <>
+            <Field lp={`p:${index}:hospital`} label="病院の名前" note="分かる範囲で"><input placeholder="例：A病院" value={w.kikan} onChange={(e) => setWaku(w.id, { kikan: e.target.value })} /></Field>
+            <Capacity slot={row.hospital} text={w.kikan} fontPt={state.fontPt} />
+          </>
+        )}
+      </Question>
+      <Question i={2} title="この期間、働いていましたか" choices={["働いていた", "働いていなかった"]} selected={pick(w.work)} choose={(i) => setWork(i === 0)}>
+        {(w.work === true || !!work) && (
+          <Field lp={`p:${index}:body`} label="仕事の内容と、つらかったこと・配慮してもらったこと"><AutoText value={work} onChange={(v) => setWaku(w.id, { text: joinText(care, v) })} /></Field>
+        )}
+      </Question>
+      <Card i={3}>
+        <Field lp={`p:${index}:body`} label="この期間のようす" note={w.jushin ? "どんな治療・どんな様子だったか" : "なぜ行かなかったか、その間どう過ごしていたか"}>
+          <AutoText placeholder="いつ・どこで・何が・どれくらい、の順に短く書きます。" value={care} onChange={(v) => setWaku(w.id, { text: joinText(v, work) })} />
+        </Field>
+        <Crop lp={`p:${index}:body`} />
+        <Capacity meter slot={row.body} text={w.text} fontPt={state.fontPt} hint="期間を分けて続紙へ送るか、文字を小さめ(9pt)にすると収まります。" />
+        {!!work && <p className="mt-calm">「仕事の内容」の文も、同じ欄に入ります。</p>}
+        <Omoidasu from={w.from} />
+      </Card>
+    </div>
   );
 }
 
@@ -802,49 +770,6 @@ const allOne = (s: MoushitateshoState) => { const on = backSidesFor(s.seikyuuTyp
 
 /* ---- 小さな部品 ---- */
 const pick = (v: boolean | null) => (v === true ? 0 : v === false ? 1 : -1);
-
-function Title({ children }: { children: ReactNode }) {
-  return <h2 className={`mt-title ${rise(0, true).className}`}>{children}</h2>;
-}
-
-function Card({ children, i, className = "", lp }: { children: ReactNode; i: number; className?: string; lp?: string }) {
-  const motion = rise(i, true);
-  return <div className={`mt-card ${className} ${motion.className}`} style={motion.style} data-lp={lp}>{children}</div>;
-}
-
-function Field({ label, note, children, lp }: { label: string; note?: string; children: ReactNode; lp?: string }) {
-  return <label className="mt-field" data-lp={lp}><span className="mt-label">{label}{note && <small>{note}</small>}</span>{children}</label>;
-}
-
-function Check({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
-  return <label className="mt-check"><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} /><span>{children}</span></label>;
-}
-
-/* 答えのボタン(高さ56・選ぶと緑)。one は1列 */
-function Choices({ options, small, selected, choose, one = false, name, lp }: { options: readonly string[]; small?: readonly string[]; selected: number; choose: (i: number) => void; one?: boolean; name?: string; lp?: string }) {
-  const auto = useId();
-  return (
-    <div className={one ? "mt-choices is-one" : "mt-choices"} data-lp={lp}>
-      {options.map((x, i) => (
-        <label key={x} className={selected === i ? "is-on" : undefined}>
-          <input type="radio" name={name ?? auto} checked={selected === i} onChange={() => choose(i)} />
-          <span className="mt-choice">{x}{small && <small>{small[i]}</small>}</span>
-        </label>
-      ))}
-    </div>
-  );
-}
-
-function Question({ title, note, choices, small, selected, choose, i, one, name, lp, children }: { title: string; note?: string; choices: readonly string[]; small?: readonly string[]; selected: number; choose: (i: number) => void; i: number; one?: boolean; name?: string; lp?: string; children?: ReactNode }) {
-  const motion = rise(i, true);
-  return (
-    <fieldset className={`mt-card mt-q ${motion.className}`} style={motion.style}>
-      <legend>{title}{note && <small>{note}</small>}</legend>
-      <Choices options={choices} small={small} selected={selected} choose={choose} one={one} name={name} lp={lp} />
-      {children}
-    </fieldset>
-  );
-}
 
 function recognition(v: string) {
   if (!v) return "時期未入力";
