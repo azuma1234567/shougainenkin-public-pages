@@ -21,7 +21,7 @@ export const SITEMAP_STATIC_DATES: Record<string, string> = {
   "/app": "2026-12-23",
   "/app/privacy": "2026-12-22",
   "/app/terms": "2026-12-22",
-  "/kizuki": "2026-12-27",
+  "/kizuki": "2026-12-28",
   "/check": "2026-12-27",
   "/check/stress": "2026-12-27",
   "/check/utsu": "2026-12-27",

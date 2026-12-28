@@ -101,8 +101,6 @@ export default function KizukiPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(breadcrumbJsonLd([TOP_ROOT, { name: KIZUKI_APP.name, path: KIZUKI_PATH }])) }} />
 
       <section className="kz-box kp-hero">
-        {/* 1.0.4 が App Store に出たら、この行を消す */}
-        <p className="kp-version lp-e1">このページは、バージョン1.0.4 の内容です。1.0.4 は、いま App Store の審査中です。</p>
         <p className="kp-pill lp-e1">{APP_FREE}・広告なし</p>
         <h1 className="lp-e2">なんとなく、つらい日が<wbr />続いている人へ。</h1>
         <p className="kp-lead lp-e3">だれに、どう話せばいいかわからない。そんなときのためのアプリです。</p>
