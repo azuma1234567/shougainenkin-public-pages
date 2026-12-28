@@ -141,6 +141,9 @@ export function tashitaKotoba(bun: string, w: Waku, byoumei = ""): Tashita[] {
   for (const m of bun.matchAll(/[一-龠々ァ-ヴーA-Za-zＡ-Ｚａ-ｚ0-9０-９]{1,14}?(?:病院|クリニック|医院|診療所|センター)|(?:心療内|精神|神経内|整形外|内|外|脳神経外|婦人|総合診療)科/g))
     if (!/^(?:医療|同じ|別の)?(?:病院|医院)$/.test(m[0]) && !kesu(all).includes(kesu(nfkc(m[0])))) add(m[0], m.index, "病院");
 
+  /* ひらがなの病院の名前。文や読点のすぐあとから始まるものだけ(「かかっていた病院」「その病院」は、名前ではない) */
+  for (const m of bun.matchAll(/(?<=^|[、。「\n])[ぁ-ん]{2,8}(?<![のたるいなでにがはをと])(?:病院|クリニック|医院|診療所)/g)) if (!kesu(all).includes(kesu(m[0]))) add(m[0], m.index, "病院");
+
   /* 3. 言い方の表 */
   for (const [shurui, re, ok] of KUMI) {
     const known = ok ?? null;

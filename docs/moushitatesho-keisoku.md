@@ -59,9 +59,19 @@ kigae（着替え）/ senmen（洗面）/ toire（トイレ）/ nyuyoku（入浴
 
 `/kizuki` のアプリ（`kokoro_app_store_click`）にも、同じ決まりで `place` が付く。
 
+### AI で文につなぐ（段階3で足した。公開は返事のあと）
+
+| イベント | いつ | 値 |
+|---|---|---|
+| `moushitate_ai_doui` | 同意の画面で、ボタンを押した | `erabi`：`doui`（同意した）／ `tsukawanai`（AIを使わずに、文にした） |
+| `moushitate_ai_tsunagu` | AI に送った | `kekka`：`seikou` ／ `shippai` ／ `jougen`（回数の上限）。送る前に止めた分、本人がやめた分は数えない |
+| `moushitate_ai_kakunin` | AI の文を確かめる画面で、ボタンを押した | `erabi`：`atteiru` ／ `mouichido` ／ `naosu` |
+
+答え、できた文、病院や病気の名前は送らない。「見本で試す」のあいだは数えない。
+
 ### GA4 で登録する値（カスタム ディメンション、範囲はイベント）
 
-`place`、`kata`、`mihon`、`tsuzuki`、`step`、`shurui`、`basho`、`ireta`、`erabi`
+`place`、`kata`、`mihon`、`tsuzuki`、`step`、`shurui`、`basho`、`ireta`、`erabi`、`kekka`
 
 `shurui` は「社労士に頼む」カードのイベントでも使う名前。もう登録してあれば、そのままでよい（イベントの名前で見分ける）。
 

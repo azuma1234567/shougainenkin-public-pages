@@ -170,7 +170,7 @@ const parts = {
     await page.goto(`${origin}/privacy`); const t = await page.locator("main").innerText();
     same("条の番号が、1から順", await page.locator("main h2").evaluateAll((e) => e.map((x) => +x.textContent.match(/^(\d+)\./)?.[1]).filter(Boolean)), Array.from({ length: 15 }, (_, i) => i + 1));
     for (const id of ["moushitate-ai", "moushitate-gaikoku"]) ok(`/privacy#${id} がある`, await page.locator(`#${id}`).count()); ok("送り先の文が、同意の画面と同じ", t.includes(DOUI.items.find(([k]) => k === "送り先")[1])); ok("問い合わせは第15条", /15\. .*(連絡|問い合わせ|お問い合わせ)/.test(t)); ok("はみ出さない", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); if (shots) await page.screenshot({ path: `${shots}/privacy.png`, fullPage: true });
-    await page.goto(`${origin}/terms`); same("規約の条の番号が、1から順", await page.locator("main h2").evaluateAll((e) => e.map((x) => +x.textContent.match(/^(\d+)\./)?.[1]).filter(Boolean)), Array.from({ length: 11 }, (_, i) => i + 1)); if (shots) await page.screenshot({ path: `${shots}/terms.png`, fullPage: true });
+    await page.goto(`${origin}/terms`); same("規約の条の番号が、1から順", await page.locator("main h2").evaluateAll((e) => e.map((x) => +x.textContent.match(/^(\d+)\./)?.[1]).filter(Boolean)), Array.from({ length: 12 }, (_, i) => i + 1)); if (shots) await page.screenshot({ path: `${shots}/terms.png`, fullPage: true });
     await context.close();
   },
 };
