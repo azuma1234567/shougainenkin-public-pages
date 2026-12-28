@@ -44,6 +44,7 @@
     "verify:iriguchi": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-iriguchi.mjs",
     "verify:tasuke": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-tasuke.mjs",
     "verify:shitsumon": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-shitsumon.mjs",
+    "verify:moushitate-ai": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-moushitate-ai.mjs",
     "test:tanomu": "node --import ./scripts/lib/ts-alias.mjs --test tests/tanomu.test.mjs",
     "verify:tanomu": "node --import ./scripts/lib/ts-alias.mjs scripts/verify-tanomu.mjs",
     "test:check-share": "node --import ./scripts/lib/ts-alias.mjs --test tests/check-share.test.mjs",

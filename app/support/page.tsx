@@ -90,7 +90,7 @@ export default function SupportPage() {
         <div className="kz-box lp-rv">
           <h2 className="kz-h2" id="kinou">{SECTIONS.kinou}</h2>
           <p>
-            7つの機能は、どれも入力した内容をサーバーへ送りません。計算は端末のブラウザの中だけで行います。何が端末に残るかは、機能ごとに違います。
+            入力した内容を外部に送ることがあるのは、「申立書をつくる」だけです。AIを使うときだけ、同意していただいてから、その期間の答えを送ります。ほかの6つは、入力した内容を送りません。計算は端末のブラウザの中だけで行います。何が端末に残るかは、機能ごとに違います。
           </p>
           <StorageCards rows={TOOL_STORAGE.slice(0, SHOWN)} />
           <Fold title={`のこりの${TOOL_STORAGE.length - SHOWN}つの機能を見る`}><StorageCards rows={TOOL_STORAGE.slice(SHOWN)} /></Fold>

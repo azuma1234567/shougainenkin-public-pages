@@ -131,7 +131,7 @@ function Period({ state, index, setWaku, patch, toByouin, onKokomade }: { state:
         {(["shitsumon", "jibun"] as const).map((v) => <button type="button" key={v} aria-pressed={kakikata === v} onClick={() => choose(v)}>{KAKU[v]}</button>)}
       </div>
       {kakikata === "shitsumon"
-        ? <Shitsumon w={w} index={index} setWaku={setWaku} slot={row.body} fontPt={state.fontPt} crop={<Crop lp={`p:${index}:body`} />} onJibun={() => choose("jibun")} onKokomade={onKokomade}
+        ? <Shitsumon w={w} byoumei={state.byoumei} mihon={mihon} index={index} setWaku={setWaku} slot={row.body} fontPt={state.fontPt} crop={<Crop lp={`p:${index}:body`} />} onJibun={() => choose("jibun")} onKokomade={onKokomade}
             onIreta={() => { if (!mihon) trackMoushitate("moushitate_bun", { basho: "kikan", ireta: "true" }); }} />
         : <Jibun state={state} index={index} w={w} setWaku={setWaku} patch={patch} />}
     </>

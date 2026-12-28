@@ -2,9 +2,11 @@
 /* 3 / 5「質問に答えて書く」(2026-12-28)。問いと文の型は data/moushitatesho/shitsumon.ts(アプリと同じ問い)。
    流れ: 答える → 「AIを使わずに、文にする」 → できた文を確かめる(直せる) → 「合っている」で、用紙の文(waku.text)に入る。
    - **「合っている」を押すまで、用紙の文は変わらない。**できた文は waku.kouho に置く。
-   - 答えも、できた文も、下書きに残る。どこにも送らない。
+   - 答えも、できた文も、下書きに残る。外へ送るのは、「AIに、文章につないでもらう」を押して、同意したときだけ(MoushitateshoAi.tsx)。
    - 前から用紙に入っていた文は、入れかえたあとも waku.maeno に1つ残し、戻せる。 */
+import dynamic from "next/dynamic";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { AI, AI_ON } from "@/data/moushitatesho/ai-doui";
 import type { TextSlot } from "@/data/moushitatesho/layout";
 import type { Kotae, Waku } from "@/data/moushitatesho/types";
 import { askDare, askMotto, bunOf, erabu, hasKotae, IKUTSUDEMO, KUWASHIKU, kotaeAt, TASHI, TOBASU, tobasu, toiOf, type Toi } from "@/data/moushitatesho/shitsumon";
@@ -13,6 +15,8 @@ import AutoText from "@/components/tools/AutoText";
 import Capacity from "@/components/tools/MoushitateshoCapacity";
 import { Omoidasu } from "@/components/tools/MoushitateshoTasuke";
 import { rise, Tick } from "@/components/kz/Parts";
+import { douiZumi, nokoriKaisuu, torikesu } from "@/lib/moushitatesho-ai";
+import { trackMoushitate } from "@/lib/moushitatesho-track";
 
 export const KAKU = {
   shitsumon: "質問に答えて書く",
@@ -74,7 +78,7 @@ function ToiCard({ t, k, i, onChange }: { t: Toi; k: Kotae; i: number; onChange:
         </div>
       )}
       {note}
-      <p id={hint} className={k.tobasu ? "p-visually-hidden" : "mt-calm"}>{t.hint}</p>
+      <p id={hint} className={k.tobasu ? "p-visually-hidden" : "mt-calm"}>{t.hint}{AI_ON && AI.kakanaide}</p>
       {!k.tobasu && askMotto(t, k) && (
         <div className="mt-tasuke-more" aria-live="polite">
           <label className="mt-field"><span className="mt-label">{t.motto!.q}</span><AutoText value={k.motto ?? ""} max={t.max} onChange={(motto) => onChange({ ...k, motto })} /></label>
@@ -85,9 +89,13 @@ function ToiCard({ t, k, i, onChange }: { t: Toi; k: Kotae; i: number; onChange:
   );
 }
 
-type View = "kotaeru" | "tashikameru" | "haitta";
-export default function Shitsumon({ w, index, setWaku, slot, fontPt, crop, onIreta, onJibun, onKokomade }: {
-  w: Waku; index: number; setWaku: (id: string, p: Partial<Waku>) => void; slot: TextSlot; fontPt: number; crop: ReactNode; onIreta: () => void; onJibun: () => void; onKokomade?: () => void;
+/* AI の画面は、押したときに読みこむ */
+const AiOkuru = dynamic(() => import("@/components/tools/MoushitateshoAi").then((m) => m.AiOkuru), { ssr: false, loading: () => <p className="mt-calm" role="status">読みこんでいます</p> });
+const AiShirase = dynamic(() => import("@/components/tools/MoushitateshoAi").then((m) => m.AiShirase), { ssr: false });
+
+type View = "kotaeru" | "ai" | "tashikameru" | "haitta";
+export default function Shitsumon({ w, byoumei, mihon, index, setWaku, slot, fontPt, crop, onIreta, onJibun, onKokomade }: {
+  w: Waku; byoumei: string; mihon: boolean; index: number; setWaku: (id: string, p: Partial<Waku>) => void; slot: TextSlot; fontPt: number; crop: ReactNode; onIreta: () => void; onJibun: () => void; onKokomade?: () => void;
 }) {
   const [view, setView] = useState<View>(() => (w.kouho ? "tashikameru" : w.text.trim() ? "haitta" : "kotaeru"));
   const all = useAtokara(), [empty, setEmpty] = useState(false), [said, setSaid] = useState("");
@@ -102,35 +110,42 @@ export default function Shitsumon({ w, index, setWaku, slot, fontPt, crop, onIre
     top.current?.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior });
   }, [view]);
 
-  /* 文にする。本人が直していた文があれば、消さずに1つ残す */
-  const make = () => {
-    const bun = bunOf(w), old = w.kouho;
-    if (!hasKotae(w) || !bun) { setEmpty(true); return; }
-    const mine = old && old.bun.trim() && old.bun !== old.dekita && old.bun !== bun ? old.bun : old?.mae;
-    set({ kouho: { bun, dekita: bun, ...(mine ? { mae: mine } : {}) } });
+  const [doui, setDoui] = useState(false), [torikeshita, setTorikeshita] = useState(false);
+  useEffect(() => { setDoui(AI_ON && !mihon && douiZumi()); }, [view, mihon]);
+  /* できた文を、確かめる画面へ。まだ用紙には入れない。本人が直していた文があれば、消さずに1つ残す */
+  const kakunin = (bun: string, more: Pick<NonNullable<Waku["kouho"]>, "ai" | "tsurai"> = {}) => {
+    const old = w.kouho, mine = old && old.bun.trim() && old.bun !== old.dekita && old.bun !== bun ? old.bun : old?.mae;
+    set({ kouho: { bun, dekita: bun, ...(mine ? { mae: mine } : {}), ...more } });
     show("tashikameru");
   };
+  const make = () => { const bun = bunOf(w); if (hasKotae(w) && bun) kakunin(bun); else setEmpty(true); };
+  const makeAi = () => { if (hasKotae(w)) show("ai"); else setEmpty(true); };
+  const count = (erabi: "atteiru" | "mouichido" | "naosu") => { if (w.kouho?.ai && !mihon) trackMoushitate("moushitate_ai_kakunin", { erabi }); };
   const accept = () => {
     const bun = w.kouho?.bun ?? "", old = w.text;
     if (!bun.trim()) return;
+    count("atteiru");
     set({ text: bun, kouho: undefined, ...(old.trim() && old !== bun ? { maeno: old } : {}) });
     onIreta();
     show("haitta", "用紙に入れました。");
   };
 
+  if (view === "ai") return <AiOkuru byoumei={byoumei} w={w} mihon={mihon} onNashi={make} onModoru={() => show("kotaeru")} onDekita={({ bun, kiken }) => kakunin(bun, { ai: true, ...(kiken ? { tsurai: true } : {}) })} />;
   if (view === "tashikameru" && w.kouho) {
-    const { bun, mae } = w.kouho;
+    const { bun, mae, ai, tsurai } = w.kouho, nokori = ai && !mihon ? nokoriKaisuu() : null;
     return (
       <div className="mt-card mt-kakunin" data-lp={`p:${index}:body`}>
         <h3 ref={top} tabIndex={-1}>{KAKU.kakunin}</h3>
         <AutoText label={KAKU.kakunin} value={bun} onChange={(v) => set({ kouho: { ...w.kouho!, bun: v } })} />
         <Capacity meter slot={slot} text={bun} fontPt={fontPt} hint={KAKU.mijikaku} />
-        {mae && <p className="mt-note-box">前に直した文が、残っています。<button type="button" className="mt-link" onClick={() => set({ kouho: { bun: mae, dekita: w.kouho!.dekita, mae: bun } })}>{KAKU.modosu}</button></p>}
+        {ai && <AiShirase bun={bun} w={w} byoumei={byoumei} kiken={!!tsurai} mihon={mihon} />}
+        {mae && <p className="mt-note-box">前に直した文が、残っています。<button type="button" className="mt-link" onClick={() => set({ kouho: { ...w.kouho!, bun: mae, mae: bun } })}>{KAKU.modosu}</button></p>}
         <div className="mt-tasuke-waku mt-yomu"><p><b>{KAKU.yomu}</b></p><ul>{KAKU.mittsu.map((t) => <li key={t}>{t}</li>)}</ul></div>
         {!!w.text.trim() && w.text !== bun && <p className="mt-calm">{KAKU.irekae}</p>}
         <button type="button" className="kz-button mt-wide" disabled={!bun.trim()} onClick={accept}>{KAKU.atteiru}</button>
-        <button type="button" className="kz-button kz-button-outline mt-wide" onClick={() => show("kotaeru")}>{KAKU.naosu}</button>
-        <p className="mt-calm">{KAKU.made}</p>
+        {ai && AI_ON && <button type="button" className="kz-button kz-button-outline mt-wide" onClick={() => { count("mouichido"); makeAi(); }}>{AI.mouichido}</button>}
+        <button type="button" className="kz-button kz-button-outline mt-wide" onClick={() => { count("naosu"); show("kotaeru"); }}>{KAKU.naosu}</button>
+        <p className="mt-calm">{KAKU.made}{nokori !== null && AI.ato(nokori)}</p>
       </div>
     );
   }
@@ -163,13 +178,17 @@ export default function Shitsumon({ w, index, setWaku, slot, fontPt, crop, onIre
             <AutoText value={w.tashi ?? ""} max={TASHI.max} onChange={(tashi) => { setEmpty(false); set({ tashi }); }} />
             <span className="mt-tasuke-room">{`あと${ato(w.tashi ?? "", TASHI.max)}字`}</span>
           </label>
+          {AI_ON && <p className="mt-calm">{AI.jiyuu}</p>}
         </div>
-        {/* 段階3で、この上に「AIに、文章につないでもらう」を置く。押して、同意するまで、何も送らない */}
         <div className="mt-card mt-bun">
           <h3>{KAKU.bun}</h3>
-          <button type="button" className="kz-button mt-wide" onClick={make}>{KAKU.nashi}</button>
+          {AI_ON && <button type="button" className="kz-button mt-wide" onClick={makeAi}>{AI.tsunagu}</button>}
+          <button type="button" className={AI_ON ? "kz-button kz-button-outline mt-wide" : "kz-button mt-wide"} onClick={make}>{KAKU.nashi}</button>
           {empty && <p className="mt-warn" role="status">{KAKU.mada}</p>}
+          {AI_ON && AI.chiisai.map((t) => <p className="mt-calm" key={t}>{t}</p>)}
           <p className="mt-calm">{KAKU.made}</p>
+          {doui && <p className="mt-calm">{AI.douiChuu}<button type="button" className="mt-link" onClick={() => { torikesu(); setDoui(false); setTorikeshita(true); }}>{AI.torikeshi}</button></p>}
+          {torikeshita && !doui && <p className="mt-calm" role="status">{AI.torikeshita}</p>}
           {onKokomade && <p className="mt-center"><button type="button" className="mt-link" onClick={onKokomade}>{KAKU.kokomade}</button></p>}
         </div>
         </>}

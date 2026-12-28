@@ -25,7 +25,7 @@ export default function Page() {
       <Figure caption="原本はA3。A4なら2枚に分けて刷る"><Svg html={A3_A4} /></Figure>
       <Items list={[{
         title: "紙に書かずに、入力して刷りたい方へ。",
-        text: "申立書の道具を使うと、スマホやパソコンで入力して、様式のまま印刷できます。エクセルは要りません。無料で、入力した内容は送信されません。",
+        text: "申立書の道具を使うと、スマホやパソコンで入力して、様式のまま印刷できます。エクセルは要りません。無料で、会員登録もいりません。",
         link: { href: "/dougu/moushitatesho", label: "申立書をスマホ・パソコンで入力して印刷する", place: "a4_top" },
       }]} />
       <Toc items={[

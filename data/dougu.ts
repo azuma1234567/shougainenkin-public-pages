@@ -85,7 +85,7 @@ export const TOOLS: Record<ToolId, Tool> = {
     basisShort: "公式様式に重ねて印刷",
     time: "30分から",
     title: "申立書の下書きをつくる",
-    blurb: "期間ごとに入力し、公式様式に重ねて印刷できます。入力内容はこの端末の中だけに保存します。",
+    blurb: "期間ごとに入力し、公式様式に重ねて印刷できます。入力内容はこの端末の中に保存します。AIを使うときだけ、答えを外部に送ります。",
     cta: "申立書をつくる",
   },
   /* 受給後の道具2本(docs/dougu-2hon-2026-09-06-instructions.md §A-4・§B-4 の文言そのまま)。 */
@@ -154,13 +154,13 @@ export const PLACEMENTS: {
     "moushitatesho-a4-insatsu": [{
       tool: "moushitatesho",
       title: "この様式を、ブラウザで書いてそのまま印刷できます",
-      blurb: "入力内容はサーバーへ送らず、この端末のブラウザの中だけに保存します。",
+      blurb: "入力内容は、この端末のブラウザの中に保存します。AIを使うときだけ、答えを外部に送ります。",
       cta: "申立書をつくる",
     }],
     "moushitatesho-kikan-kugiri": [{
       tool: "moushitatesho",
       title: "この様式を、ブラウザで書いてそのまま印刷できます",
-      blurb: "入力内容はサーバーへ送らず、この端末のブラウザの中だけに保存します。",
+      blurb: "入力内容は、この端末のブラウザの中に保存します。AIを使うときだけ、答えを外部に送ります。",
       cta: "申立書をつくる",
       href: "/dougu/moushitatesho#kikan",
     }],

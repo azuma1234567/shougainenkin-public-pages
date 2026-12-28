@@ -224,7 +224,7 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
     intro: <div className="mt-iri-4">{intro}</div>,
     promise: (
       <ul className="kz-checks mt-promise">
-        {["30分から。何日かに分けて大丈夫", "書いたものはこの端末に残ります", "外部サーバーに送りません。"].map((t) => <li key={t}><Tick /><span>{t}</span></li>)}
+        {["30分から。何日かに分けて大丈夫", "書いたものはこの端末に残ります", "AIを使うときだけ、その期間の答えを外部に送ります。それ以外は、書いた内容を送りません。"].map((t) => <li key={t}><Tick /><span>{t}</span></li>)}
       </ul>
     ),
   };
@@ -275,7 +275,7 @@ export default function MoushitateshoTool({ top, intro, about, paper, early }: {
                 onExport={() => trackMoushitate("moushitate_save", { shurui: "file", step: 5 })} onImport={setState} onErase={erase} />
               : <Yomikomi failed={gamen.failed} again={gamen.load} />}
             {/* 前の版で、書いている間もずっと見えていた約束の文。残らないときは「残ります」と書かない */}
-            <p className="mt-calm">{keep ? "入力内容はこの端末の中にだけ残ります。送信しません。" : "外部サーバーに送りません。"}</p>
+            <p className="mt-calm">{keep ? "入力内容はこの端末の中に残ります。AIを使うときだけ、その期間の答えを外部に送ります。それ以外は、書いた内容を送りません。" : "AIを使うときだけ、その期間の答えを外部に送ります。それ以外は、書いた内容を送りません。"}</p>
             {step === 8 && <p className="mt-quiet"><button type="button" className="mt-link is-muted" onClick={back}>戻る</button>{mihon ? <button type="button" className="mt-link is-muted" onClick={closeMihon}>見本を閉じる</button> : <Interrupt keep={keep} onLeave={interrupt} />}</p>}
           </section>
           {beside && (

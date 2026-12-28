@@ -22,8 +22,9 @@ export type WakuTashi = {
   /* 質問への答え(問いの id ごと。data/moushitatesho/shitsumon.ts)と、「書き足したいこと」 */
   kotae?: Record<string, Kotae>; tashi?: string;
   /* できた文で、まだ「合っている」を押していないもの。**用紙には出ない。**
-     bun は今の文(本人が直せる)、dekita は作ったときの文、mae は本人が直していた、1つ前の文 */
-  kouho?: { bun: string; dekita: string; mae?: string };
+     bun は今の文(本人が直せる)、dekita は作ったときの文、mae は本人が直していた、1つ前の文。
+     ai は AI がつないだ文。tsurai は、つらい気持ちが書かれていると AI が見たもの(相談窓口を出す) */
+  kouho?: { bun: string; dekita: string; mae?: string; ai?: true; tsurai?: true };
   /* 入れかえる前に、用紙に入っていた文(1つだけ) */
   maeno?: string;
   kakikata?: Kakikata;

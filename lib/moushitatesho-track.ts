@@ -32,6 +32,10 @@ export type MoushitateEvents = {
   moushitate_tasuke_open: { basho: Basho };
   /* 期間ごとに書く(3 / 5)で、どちらの書き方の画面を使ったか。1回ずつ */
   moushitate_kakikata: { erabi: Kakikata };
+  /* AI(2026-12-28)。同意の画面で押したボタン・送った結果・できた文の画面で押したボタン。答えも、できた文も、送らない。見本では数えない */
+  moushitate_ai_doui: { erabi: "doui" | "tsukawanai" };
+  moushitate_ai_tsunagu: { kekka: "seikou" | "shippai" | "jougen" };
+  moushitate_ai_kakunin: { erabi: "atteiru" | "mouichido" | "naosu" };
   /* 「この文を入れる」(true)・「入れない」(false)。期間は「合っている（用紙に入れる）」 */
   moushitate_bun: { basho: Basho; ireta: YesNo };
   /* 「この番号にする」。どの番号かは送らない */

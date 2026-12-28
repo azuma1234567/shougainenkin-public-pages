@@ -11,7 +11,7 @@ export default function SiteFooter() {
         <FooterAbout />
         {/* 景表法のステマ規制対応。広告で運営していることを全ページの下部で常時開示する。
             導入前に「運営しています」と書くと先行記載になるので、lib/ads.ts の
-            フラグで実態に合わせる(/terms 第3条・/about と同じ切り替え)。 */}
+            フラグで実態に合わせる(/terms 第4条・/about と同じ切り替え)。 */}
         <p className="footer-bottom">
           © 2026 {SITE_NAME}　{HAS_ACTIVE_ADS ? "当サイトは広告収入で運営しています。" : "当サイトは広告収入での運営を予定しています。"}
           広告・PRであるものにはその旨を表示します。

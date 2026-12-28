@@ -61,7 +61,7 @@ export default function RootLayout({
       <body>
         {/* AdSense のサイト所有権の確認(meta)と、広告の読みこみ(script)。広告ユニットは置いていない
             (自動広告は AdSense の管理画面で入り切りする)。開示の文面は lib/ads.ts の
-            ADSENSE_ENABLED と連動して /privacy 第6条・/terms・/about・
+            ADSENSE_ENABLED と連動して /privacy 第7条・/terms・/about・
             フッターに出る。
             next/script は使わない。App Router の afterInteractive も
             beforeInteractive も、配信される HTML に script タグを出さず

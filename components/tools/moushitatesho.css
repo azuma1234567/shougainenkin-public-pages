@@ -389,3 +389,23 @@ html.mt-lp-lock, html.mt-lp-lock body { overflow: hidden; }
   .mt { background: #fff; }
   .mt-progress, .mt-bar { position: static; }
 }
+
+/* ---- AI(2026-12-28) ---- 同意の画面・待っているあいだ・答えに無い言葉 */
+.mt-doui dl { margin: 12px 0 0; }
+.mt-doui dl > div { padding: 10px 0; border-top: 1px solid var(--line); }
+.mt-doui dt { font-size: 14px; font-weight: 700; }
+.mt-doui dd { margin: 2px 0 0; font-size: 15px; line-height: 1.7; }
+.mt-okuru { margin: 4px 0 0; padding: 8px 0; border-block: 1px solid var(--line); font-size: 14px; }
+.mt-okuru summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.mt-okuru pre { margin: 0 0 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--paper-deep); font: inherit; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mt-doui .mt-doui-waku { font-weight: 700; }
+.mt-ai-bar { height: 4px; margin: 16px 0; overflow: hidden; border-radius: 2px; background: var(--primary-tint); }
+.mt-ai-bar i { display: block; width: 40%; height: 100%; border-radius: 2px; background: var(--ink-muted); }
+@media (prefers-reduced-motion: no-preference) { .mt-ai-bar i { animation: mt-ai-ugoku 1.4s ease-in-out infinite; } }
+@keyframes mt-ai-ugoku { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.mt-tashita { margin-top: 12px; }
+.mt-tashita.is-aru { padding: 12px 14px; border: 2px solid var(--warn); border-radius: var(--radius); font-size: 14px; line-height: 1.8; }
+.mt-tashita ul { margin: 6px 0; padding-left: 1.2em; list-style: disc; }
+/* 色だけにしない。下線も引く */
+.mt-tashita mark { padding: 1px 2px; background: #ffe9a8; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.mt-doui-gaikoku { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.7; }
