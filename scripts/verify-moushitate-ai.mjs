@@ -34,7 +34,7 @@ const draft = (more = {}, first = {}) => ({
 const BUN = "通院は月に1回くらいでした。食事のしたくは、母が週に3回来て、作りおきをしてくれました。";
 
 /* kaeru: にせの中継サーバーの返事。turnstile: "ok" | "ng" | "yobenai" */
-async function open({ d = draft(), width = 390, kaeru = () => ({ status: 200, body: { bun: BUN, kiken: false, nokori: 19 } }), turnstile = "ok", douiZumi = false, measured = false, path = PATH, slow = 0 } = {}) {
+async function open({ d = draft(), width = 390, kaeru = () => ({ status: 200, body: { bun: BUN, kiken: false, nokori: 19 } }), turnstile = "ok", douiZumi = false, measured = false, path = PATH, slow = 0, matsu = AI.tsunagu, tsuraiMiru = false } = {}) {
   const context = await browser.newContext({ locale: "ja-JP", viewport: { width, height: width < 700 ? 844 : 900 }, deviceScaleFactor: shots ? 2 : 1, hasTouch: width < 700, isMobile: width < 700, reducedMotion: "reduce" });
   const soto = [], okutta = [];
   await context.route((url) => !["localhost", "127.0.0.1", "shougainenkin-note.net"].includes(url.hostname), async (route) => {
@@ -57,11 +57,16 @@ async function open({ d = draft(), width = 390, kaeru = () => ({ status: 200, bo
   });
   if (measured) await context.addInitScript(() => { Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false, configurable: true }); if (!crypto.randomUUID) crypto.randomUUID = () => `00000000-0000-4000-8000-${Math.random().toString().slice(2, 14).padEnd(12, "0")}`; });
   await context.addInitScript(([k, v, dk, dv]) => { if (sessionStorage.getItem("kensa")) return; sessionStorage.setItem("kensa", "1"); if (v) localStorage.setItem(k, v); if (dv) localStorage.setItem(dk, dv); }, [DRAFT, d && JSON.stringify(d), KEY_DOUI, douiZumi ? JSON.stringify({ version: douiZumi === true ? DOUI_VERSION : douiZumi, at: "2026-12-28T00:00:00.000Z" }) : ""]);
+  /* 画面が変わるたびに見る: 「合っている」があるのに、相談窓口の案内が無い瞬間が1度でもあったか */
+  if (tsuraiMiru) await context.addInitScript(([atteiru, go]) => {
+    const m = (window.__tsurai = { mita: 0, nai: 0 });
+    new MutationObserver(() => { if (![...document.querySelectorAll(".mt-kakunin button")].some((e) => e.textContent === atteiru)) return; m.mita += 1; if (![...document.querySelectorAll(".mt-kakunin a")].some((e) => e.textContent === go)) m.nai += 1; }).observe(document, { childList: true, subtree: true });
+  }, [ATTEIRU, AI.tsuraiGo]);
   const page = await context.newPage(); page.setDefaultTimeout(7000);
   page.on("pageerror", (e) => errors.push({ text: e.message, url: page.url(), kind: "pageerror", path }));
   page.on("console", (m) => { if (m.type() === "error" && !/ERR_FAILED|status of (4|5)\d\d/.test(m.text())) errors.push({ text: m.text(), url: m.location().url, kind: "console", path }); });
   await page.goto((measured ? site.origin : origin) + path, { waitUntil: "load" });
-  if (d) { await page.getByRole("button", { name: "続きから", exact: true }).click(); await next(page, 2); await btn(page, AI.tsunagu).waitFor(); }
+  if (d) { await page.getByRole("button", { name: "続きから", exact: true }).click(); await next(page, 2); await btn(page, matsu).waitFor(); }
   return { page, context, soto, okutta };
 }
 const next = async (page, n = 1) => { for (let i = 0; i < n; i += 1) { await page.locator(".mt-next").click(); await page.waitForTimeout(80); } };
@@ -148,8 +153,17 @@ const parts = {
       await next(page, 1); await context.close(); }
   },
   async "つらい気持ち・見本"() {
-    { const { page, context } = await open({ douiZumi: true, kaeru: () => ({ status: 200, body: { bun: "消えたいと思うことがありました。", kiken: true, nokori: 3 } }) }); await aiOsu(page); await h3(page, KAKUNIN).waitFor();
-      ok("相談窓口への案内が出る", await page.getByRole("link", { name: AI.tsuraiGo }).isVisible()); same("行き先", await page.getByRole("link", { name: AI.tsuraiGo }).getAttribute("href"), "/soudan#sos"); await context.close(); }
+    /* 案内は、文・「合っている」と同時に出す(あとから読みこむ部品に入れない)。最長2秒待っても出なければ不合格 */
+    const TSURAI = "消えたいと思うことがありました。", annai = async (page, at) => {
+      const link = page.getByRole("link", { name: AI.tsuraiGo });
+      ok(`${at}: 相談窓口への案内が出る(最長2秒)`, await link.waitFor({ timeout: 2000 }).then(() => true, () => false));
+      const m = await page.evaluate(() => window.__tsurai); ok(`${at}: 「合っている」があるのに案内が無い瞬間は、1度も無い`, m.mita > 0 && m.nai === 0, m);
+      same(`${at}: 行き先`, await link.getAttribute("href", { timeout: 2000 }).catch(() => null), "/soudan#sos");
+    };
+    { const { page, context } = await open({ douiZumi: true, tsuraiMiru: true, kaeru: () => ({ status: 200, body: { bun: TSURAI, kiken: true, nokori: 3 } }) }); await aiOsu(page); await h3(page, KAKUNIN).waitFor();
+      await annai(page, "つないだとき"); await btn(page, AI.mouichido).click(); await h3(page, KAKUNIN).waitFor(); await annai(page, "もう一度つないだとき"); await context.close(); }
+    { const { page, context } = await open({ d: draft({}, { kouho: { bun: TSURAI, dekita: TSURAI, ai: true, tsurai: true } }), matsu: ATTEIRU, tsuraiMiru: true }); await annai(page, "下書きの続きから開いたとき"); await context.close(); }
+    { const { page, context } = await open({ douiZumi: true }); await aiOsu(page); await h3(page, KAKUNIN).waitFor(); await page.locator(".mt-tashita").waitFor(); ok("つらい気持ちが無いときは、案内を出さない", !(await page.getByRole("link", { name: AI.tsuraiGo }).count())); await context.close(); }
     { const { page, context, soto } = await open({ d: null }); await page.getByRole("button", { name: /見本で試す/ }).first().click(); await page.waitForTimeout(400);
       for (let i = 0; i < 4 && !(await btn(page, AI.tsunagu).count()); i += 1) { const s = page.getByRole("radio", { name: "質問に答えて書く" }).or(page.getByRole("button", { name: "質問に答えて書く", exact: true })).or(page.getByRole("tab", { name: "質問に答えて書く" })); if (await s.count()) { await s.first().click(); await page.waitForTimeout(200); const back = page.getByRole("button", { name: /^(答えを直す|質問に答えて書く)$/ }); if (!(await btn(page, AI.tsunagu).count()) && await back.count()) await back.last().click(); } else await next(page); await page.waitForTimeout(200); }
       if (await btn(page, AI.tsunagu).count()) { await aiOsu(page); await page.waitForTimeout(900); ok("見本: 送っていないと出る", (await page.locator(".mt").innerText()).includes(AI.mihon) || (await page.getByText("まだ答えがありません").count()) > 0, (await page.locator(".mt").innerText()).slice(0, 300)); }

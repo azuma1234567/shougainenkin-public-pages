@@ -5,6 +5,7 @@
    - 答えも、できた文も、下書きに残る。外へ送るのは、「AIに、文章につないでもらう」を押して、同意したときだけ(MoushitateshoAi.tsx)。
    - 前から用紙に入っていた文は、入れかえたあとも waku.maeno に1つ残し、戻せる。 */
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { AI, AI_ON } from "@/data/moushitatesho/ai-doui";
 import type { TextSlot } from "@/data/moushitatesho/layout";
@@ -138,7 +139,9 @@ export default function Shitsumon({ w, byoumei, mihon, index, setWaku, slot, fon
         <h3 ref={top} tabIndex={-1}>{KAKU.kakunin}</h3>
         <AutoText label={KAKU.kakunin} value={bun} onChange={(v) => set({ kouho: { ...w.kouho!, bun: v } })} />
         <Capacity meter slot={slot} text={bun} fontPt={fontPt} hint={KAKU.mijikaku} />
-        {ai && <AiShirase bun={bun} w={w} byoumei={byoumei} kiken={!!tsurai} mihon={mihon} />}
+        {/* つらい気持ちの案内は、あとから読みこむ部品(AiShirase)に入れない。文・「合っている」と同時に出す */}
+        {ai && tsurai && !mihon && <p className="mt-note-box">{AI.tsurai}<Link href="/soudan#sos" target="_blank">{AI.tsuraiGo}</Link></p>}
+        {ai && <AiShirase bun={bun} w={w} byoumei={byoumei} mihon={mihon} />}
         {mae && <p className="mt-note-box">前に直した文が、残っています。<button type="button" className="mt-link" onClick={() => set({ kouho: { ...w.kouho!, bun: mae, mae: bun } })}>{KAKU.modosu}</button></p>}
         <div className="mt-tasuke-waku mt-yomu"><p><b>{KAKU.yomu}</b></p><ul>{KAKU.mittsu.map((t) => <li key={t}>{t}</li>)}</ul></div>
         {!!w.text.trim() && w.text !== bun && <p className="mt-calm">{KAKU.irekae}</p>}

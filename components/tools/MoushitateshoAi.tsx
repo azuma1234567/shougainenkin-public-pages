@@ -77,7 +77,7 @@ export function AiOkuru({ byoumei, w, mihon, onDekita, onNashi, onModoru }: { by
 }
 
 /* できた文の中の、答えに無い言葉。直すたびに見直す。知らせるだけで、文は変えない */
-export function AiShirase({ bun, w, byoumei, kiken, mihon }: { bun: string; w: Waku; byoumei: string; kiken: boolean; mihon: boolean }) {
+export function AiShirase({ bun, w, byoumei, mihon }: { bun: string; w: Waku; byoumei: string; mihon: boolean }) {
   const found = useMemo(() => (mihon ? [] : tashitaKotoba(bun, w, byoumei)), [bun, w, byoumei, mihon]);
   const lines = useMemo(() => {
     let at = 0;
@@ -92,17 +92,14 @@ export function AiShirase({ bun, w, byoumei, kiken, mihon }: { bun: string; w: W
   }, [bun, found]);
   if (mihon) return <p className="mt-note-box">{AI.mihon}</p>;
   return (
-    <>
-      {kiken && <p className="mt-note-box">{AI.tsurai}<Link href="/soudan#sos" target="_blank">{AI.tsuraiGo}</Link></p>}
-      <div className={lines.length ? "mt-tashita is-aru" : "mt-tashita"} role="status">
-        {lines.length ? (
-          <>
-            <p><b>{AI.tashita}</b></p>
-            <ul>{lines.map((l) => <li key={l.from}>{l.parts.map((p, i) => (p.on ? <mark key={i}>{p.t}</mark> : <span key={i}>{p.t}</span>))}</li>)}</ul>
-            <p className="mt-calm">{AI.tashitaNote}</p>
-          </>
-        ) : <p className="mt-calm">{AI.tashitaNai}</p>}
-      </div>
-    </>
+    <div className={lines.length ? "mt-tashita is-aru" : "mt-tashita"} role="status">
+      {lines.length ? (
+        <>
+          <p><b>{AI.tashita}</b></p>
+          <ul>{lines.map((l) => <li key={l.from}>{l.parts.map((p, i) => (p.on ? <mark key={i}>{p.t}</mark> : <span key={i}>{p.t}</span>))}</li>)}</ul>
+          <p className="mt-calm">{AI.tashitaNote}</p>
+        </>
+      ) : <p className="mt-calm">{AI.tashitaNai}</p>}
+    </div>
   );
 }
