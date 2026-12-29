@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { isProductionHostname } from "@/lib/analytics-host";
 import { appStoreClick, appStorePlace, type AppStoreClick } from "@/lib/app-store-click";
 import { setAnalyticsSender } from "@/lib/analytics-send";
+import { onFirstInteraction, waitsForInteraction } from "@/lib/analytics-wait";
 import { recordSent } from "@/lib/kakunin";
 import { hasNaibu } from "@/lib/naibu";
 import { recordPathname } from "@/lib/nav-from";
@@ -217,6 +218,12 @@ export default function Analytics() {
   const [consent, setConsent] = useState<ConsentChoice | null>(null);
   const [analyticsInitialized, setAnalyticsInitialized] = useState(false);
   const [isReady, setIsReady] = useState(false);
+  /* gtag.js の読み方。null の間は読まない。
+     - 今までどおりの人(日本の時間帯・時間帯が分からない人): すぐ lazyOnload
+     - 端末の時間帯が日本でない人: 最初の操作まで null、操作があったら afterInteractive(海外のボットを数えない。lib/analytics-wait.ts)。
+       lazyOnload は「ブラウザが暇になったら」読む形で期限がなく、操作の直後に頼むと、いつまでも読まれないことがあった(2026-12-29) */
+  const [gtagStrategy, setGtagStrategy] = useState<"lazyOnload" | "afterInteractive" | null>(null);
+  const waitedRef = useRef(false);
   const analyticsConfiguredRef = useRef(false);
   const lastTrackedPathnameRef = useRef<string | null>(null);
   /* 最初の page_view より前に起きたイベント。gtag.js の設定(config)前に dataLayer へ積むと gtag.js は送り先が無いまま捨て、
@@ -276,6 +283,13 @@ export default function Analytics() {
 
     setConsent(savedConsent);
     setIsReady(true);
+
+    if (savedConsent === "denied" || !waitsForInteraction()) {
+      setGtagStrategy("lazyOnload");
+      return;
+    }
+    waitedRef.current = true;
+    return onFirstInteraction(window, () => setGtagStrategy("afterInteractive"));
   }, []);
 
   /* 最初の page_view を送るまではイベントを貯める(config 前に積むと gtag.js が捨て、page_view より先に送るとそれがセッション開始になる)。 */
@@ -480,8 +494,13 @@ export default function Analytics() {
     /* 設定前に見たページ(着地ページを含む)を古い順に、最後にいまのページを送る。
        参照元は初回だけ渡す。2ページ目以降はサイト内遷移なので渡さない。
        page_location はクエリ(?case= など)を含めるため href を使う。 */
-    const queue = pendingPageViewsRef.current.splice(0).filter((item) => item.pathname !== pathname);
-    queue.push({ pathname, href: window.location.href, referrer: document.referrer });
+    let queue = pendingPageViewsRef.current.splice(0);
+    /* 操作を待った人は、貯めたものをそのまま送る(いまのページも、開いたときに貯めてある)。
+       最初の操作が「#…」へのリンクだと、ここで住所を読み直すと着地ページの住所が変わってしまうため。 */
+    if (!waitedRef.current || queue[queue.length - 1]?.pathname !== pathname) {
+      queue = queue.filter((item) => item.pathname !== pathname);
+      queue.push({ pathname, href: window.location.href, referrer: document.referrer });
+    }
     for (const item of queue) {
       const isFirstPageView = lastTrackedPathnameRef.current === null;
       window.gtag("event", "page_view", {
@@ -499,13 +518,13 @@ export default function Analytics() {
 
   /* localStorage を読むまでは読み込まない(denied の人に一瞬でも gtag を読ませないため)。
      読むときも描画が終わってから(lazyOnload)。未選択の人にも読むが、LCP の前には走らせない(2026-09-15)。 */
-  if (!isReady || consent === "denied" || !isProductionSite()) return null;
+  if (!isReady || !gtagStrategy || consent === "denied" || !isProductionSite()) return null;
 
   return (
     <Script
       id="google-analytics-gtag"
       src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-      strategy="lazyOnload"
+      strategy={gtagStrategy}
       onLoad={configureAnalyticsOnce}
       onReady={configureAnalyticsOnce}
     />

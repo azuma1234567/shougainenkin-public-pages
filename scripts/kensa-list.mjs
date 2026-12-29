@@ -42,6 +42,7 @@ export const KENSA = [
   s("tanomu", "verify-tanomu.mjs", { ...o, heavy: true }),
   s("motion", "verify-motion.mjs", { ...o, heavy: true }),
   s("naibu", "verify-naibu.mjs", { ...o, heavy: true, alone: true }),
+  s("kaigai", "verify-kaigai.mjs", { ...o, heavy: true, alone: true }),
   s("mitate-print", "verify-mitate/print.mjs", { heavy: true, alone: true }),
   s("shorui-print", "verify-shorui/print.mjs", { heavy: true, alone: true }),
   s("madoguchi-print", "verify-madoguchi/print.mjs", { heavy: true, alone: true }),
